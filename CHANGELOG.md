@@ -1,0 +1,14 @@
+# Setup changelog
+
+Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y — date — ki bodlalo`.
+- Major (X): workflow ba brand e boro poriborton.
+- Minor (Y): notun reference, chhoto niyom, voice bodlano.
+
+## v2.0 — 2026-11-26
+- CLAUDE.md: "video banao <topic>" trigger, versioning niyom.
+- `.claude/skills/jr-motion/SKILL.md` v0.1: generic brand + REF-01 style, full workflow (script → ElevenLabs voice → scene plan → HyperFrames → preview → render → Drive).
+- `references/REFERENCES.md`: REF-01 add (Drive id 16FPs9eE...).
+- Long video = YouTube 16:9, short = Facebook Reels 9:16. Build er age scene plan + user OK.
+
+## v1.0 — 2026-11-26
+- Prothom CLAUDE.md: Drive folder gothon, guide er workflow.
