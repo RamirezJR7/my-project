@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.10 — 2026-11-26
+- CLAUDE.md: video er jonno shudhu `jr-motion` skill; account er `jr-style-video` use hobe na.
+
 ## v2.9 — 2026-11-26
 - jr-motion skill **v1.0** (setup shesh): Follow card er ID line chhoto o compact (user er feedback: boro ID bhalo lage na), app icon rongin.
 - Facebook icon er "f" puro shada fill (pichone boro shada gol).

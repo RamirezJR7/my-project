@@ -1,4 +1,4 @@
-# Project context for Claude (setup v2.9)
+# Project context for Claude (setup v2.10)
 
 Ei repo **shudhu motion video banano** er jonno. Onno coding project er jonno alada repo use hoy.
 
@@ -8,6 +8,7 @@ User Banglish e (Bangla, English horofe) kotha bolen. Uttor o Banglish e dao, sh
 ## TRIGGER: "video banao <topic>"
 User jodi bolen "video banao / video banabo / video chai <topic>" (ba emon kichu), **shathe shathe kaj shuru koro**:
 1. `.claude/skills/jr-motion/SKILL.md` puro pore nao (eta-i main workflow). Tarpor `references/REFERENCES.md`.
+   - Video er jonno **shudhu `jr-motion`** skill. Account e `jr-style-video` ba onno kono video skill thakleo use korbe na (user er siddhanto, 2026-11-26).
 2. Topic user nije den (Claude suggest kore na). Topic na dile shudhu "kon topic?" jiggesh koro. Setup niye kono proshno korbe na. Shudhu jodi length bujha na jay, ekta proshno: long (YouTube 16:9) naki short (Reels 9:16)?
 3. Skill er step 1 theke shuru koro. Script + scene plan dekhiye user er OK nao, tarpor build.
 
