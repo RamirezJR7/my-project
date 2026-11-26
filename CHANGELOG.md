@@ -4,6 +4,21 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.9 — 2026-11-26
+- jr-motion skill **v1.0** (setup shesh): Follow card er ID line chhoto o compact (user er feedback: boro ID bhalo lage na), app icon rongin.
+- Facebook icon er "f" puro shada fill (pichone boro shada gol).
+
+## v2.8 — 2026-11-26
+- jr-motion skill v0.9: Follow card e Facebook, Instagram, YouTube er asol app logo + handle (tin tai shob video te). `references/demo/` e demo frame.
+
+## v2.7 — 2026-11-26
+- jr-motion skill v0.8: notun **JR logo** (`assets/brand/logo_jr.png`) watermark ar Follow card e; "RAMIREZ" logo bad (file muche deya, git history te ache). Shuru te naam/logo intro ekhono nai.
+
+## v2.6 — 2026-11-26
+- jr-motion skill v0.7: video te naam **JR**; Facebook (Abdur Rahman), YouTube @AR_RAMIREZ7, Instagram @ramirez.jr77; Follow card e user er chobi, watermark "JR".
+- Reels Facebook + Instagram duita-tei; 9:16 safe zone (subtitle niche theke ~30% upore). TikTok pore.
+- `assets/brand/`: profile_photo.jpg, logo_ramirez.png.
+
 ## v2.5 — 2026-11-26
 - jr-motion skill v0.6 (style board e user er bachai): font **Baloo Da 2**; 4 style preset **1 Kagoj, 3 Chalk, 4 Rong, 5 Khata** (color code shoho), protita video te ekta propose; subtitle **L (~6% frame height)**. 2 Raat bad.
 - `references/style-board.html`: style board er copy.
