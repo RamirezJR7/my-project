@@ -1,12 +1,22 @@
 ---
 name: jr-motion
-version: 0.3
-description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
+version: 0.4
+description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v0.3: style protita video te alada)
+# jr-motion (v0.4: user er niyom shoho)
 
-> Brand ekhono fixed na. Notun brand niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
+> Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
+
+## 0. Channel ar content (user er uttor, 2026-11-26)
+- **Channel naam / link:** _(user dibe; ekhono faka. Faka thakle watermark ar naam dekhabe na)_
+  - Facebook: _(faka)_ · YouTube: _(faka)_
+- **Topic:** electrical / bigyan tips, ar shadharon gyan / mojar tottho. Protita topic **research kore** bola hoy (Step 1 dekho).
+- **Shuru:** hook, tarpor **shorashori topic**. Naam-intro **nai**.
+- **Character:** **majhe majhe** chhoto cartoon character (jokhon gopo/udahoron e manush lage). Chokh thakbe, majhe majhe chokh pitpit korbe (pura kalo shilhouette na).
+- **Subtitle:** guide er cheye **ektu boro**, phone e shohoje pora jay emon (9:16 e text height ~4-5% of frame height, 16:9 e ~5-6%). Niche, centre, je shobdo bola hocche sheta accent color e.
+- **Sound:** guide er moto (section Step 4).
+- **CTA (sheshe):** shob shomoy **Follow** + **Save** + **Comment e proshno** (topic niye ekta proshno). **Share** shudhu jokhon tips ta onnoder kaje lage ("je bondhu eta jane na, take pathao").
 
 ## 1. Style (protita video te bachai)
 User er kono fixed visual brand **nai**. Kono ekta style shob video te chapiye dibe na.
@@ -30,9 +40,11 @@ User er kono fixed visual brand **nai**. Kono ekta style shob video te chapiye d
 Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short → Facebook folder.
 
 ## 3. Workflow
-### Step 1: Script (shathe shathe)
+### Step 1: Research → Script (shathe shathe)
+- **Research age:** topic niye web search koro (boro/jotil topic e `anthropic-skills:deep-research`). Joruri protita tottho (number, karon, niyom) ontoto 2 ta bhalo source e mile kina dekho. Mile na emon ba shondeho thakle script e dibe na. Bipodjonok kaj (bidyut er line, tar chhoa) hole "nije korbe na, electrician dakho" sotorkota dao.
+- Script er niche **source list** (link) dao, jate user tottho check korte paren.
 - Bhasha: Bangla, dorkar moto English shobdo (Banglish bola er moto). Shohoj, class 7 er chhatro bujhbe emon. Bhodro.
-- Gothon: **hook** (prothom 2-3 s e problem/proshno) → karon/byakkha step by step → chhoto list/example (gram er udahoron: rickshaw, nouka, rannaghor) → solution → CTA (follow).
+- Gothon: **hook** (prothom 2-3 s e problem/proshno, kono naam-intro na) → shorashori topic: karon/byakkha step by step → chhoto list/example (gram er udahoron: rickshaw, nouka, rannaghor) → solution → CTA (section 0 er niyom).
 - Duita file:
   - `voice_script.txt`: voice er jonno. Number shobde ("২০২৪" → "দুই হাজার চব্বিশ"), English shobdo uccharon moto.
   - `subtitle_script.txt`: screen e ja dekhabe, shothik banan.
@@ -53,7 +65,8 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
 - Protita scene ekta HTML composition; protita word/object **tar shobder timestamp e** ashe. Voice kokhono age/pore jabe na.
 - Motion (shob style e kaj kore): word pop-in + halka scale, key word blur→focus, object float/zoom, list item ekta ekta, number 0 theke count up. Transition: motion/zoom blur, soft crossfade; hard cut kom. Khali frame na, shob centre e. Reference style nile tar transition o nao (jemon REF-01: cream↔black flash).
 - App/UI dekhate screenshot paste na, HTML e nije banao.
-- Subtitle: niche chhoto, je shobdo bola hocche sheta lal.
+- Subtitle: section 0 er size (guide er cheye ektu boro), niche centre, je shobdo bola hocche sheta accent color e.
+- Character (majhe majhe): flat cartoon, chokh shoho, majhe majhe chokh pitpit.
 - Sound: scene change e whoosh, kichu ashle pop, click e tick, typing e keyboard. Voice -16 LUFS, music -30 LUFS (long video te shudhu shanto music).
 
 ### Step 5: Preview → fix
@@ -72,4 +85,4 @@ User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 bar
 - **Real jinish (kolshi, nouka, rickshaw...) real photo er moto dekhabe**, line-drawing na. ElevenLabs image (seedream) e photoreal generate → `birefnet-v2-bg-removal` diye cutout → scene e boshao.
 - **Rong bastob er moto:** pani = pani er rong (halka nil/transparent), lal na (rokter moto lage). Lal accent shudhu text/pin/UI te, bastob jinisher rong bodlabe na.
 - **Ghori dekhale thik ghori:** 12 ta dag, ghontar kata + miniter kata, duitai centre theke ghure (SVG `svgOrigin:'50 50'`). Ek kata wala "gauge" na.
-- Technical: cloud session e `elevenlabsusercontent.com` (voice/image download) allow lage; "my-project (video)" environment e allow kora ache. jsdelivr block, tai GSAP ar font npm theke local `assets/` e rakho.
+- Technical: cloud session e `elevenlabsusercontent.com` (voice/image download) allow lage; "my-project-video" environment e allow kora ache. jsdelivr block, tai GSAP ar font npm theke local `assets/` e rakho.

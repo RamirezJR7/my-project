@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.3 — 2026-11-26
+- jr-motion skill v0.4: user er niyom (section 0): topic electrical/bigyan + mojar tottho, research kore script + source list, hook er por shorashori topic (naam-intro nai), character majhe majhe, subtitle guide er cheye ektu boro, sound guide er moto, CTA Follow + Save + Comment (Share dorkar hole). Channel naam/link ekhono faka.
+
 ## v2.2 — 2026-11-26
 - jr-motion skill v0.3: style ar fixed na. Protita video te scene plan er shathe style proposal; REF-01 shudhu majhe majhe, default na. Purono electrical reel style brand na.
 - Voice Tazim confirmed.
