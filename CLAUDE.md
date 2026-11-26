@@ -1,4 +1,4 @@
-# Project context for Claude (setup v2.3)
+# Project context for Claude (setup v2.5)
 
 Ei repo **shudhu motion video banano** er jonno. Onno coding project er jonno alada repo use hoy.
 
@@ -8,7 +8,7 @@ User Banglish e (Bangla, English horofe) kotha bolen. Uttor o Banglish e dao, sh
 ## TRIGGER: "video banao <topic>"
 User jodi bolen "video banao / video banabo / video chai <topic>" (ba emon kichu), **shathe shathe kaj shuru koro**:
 1. `.claude/skills/jr-motion/SKILL.md` puro pore nao (eta-i main workflow). Tarpor `references/REFERENCES.md`.
-2. Setup niye kono proshno korbe na. Shudhu jodi length bujha na jay, ekta proshno: long (YouTube 16:9) naki short (Reels 9:16)?
+2. Topic user nije den (Claude suggest kore na). Topic na dile shudhu "kon topic?" jiggesh koro. Setup niye kono proshno korbe na. Shudhu jodi length bujha na jay, ekta proshno: long (YouTube 16:9) naki short (Reels 9:16)?
 3. Skill er step 1 theke shuru koro. Script + scene plan dekhiye user er OK nao, tarpor build.
 
 User video na chaile (shudhu proshno, setup edit) video banano shuru korbe na.
@@ -35,4 +35,7 @@ Claude video project/                     folder id: 1nStOOHNV8A8v1WhNQozCfnKtfw
 ## Files
 - `.claude/skills/jr-motion/SKILL.md`: brand + full video workflow (main niyom).
 - `references/REFERENCES.md`: protita reference video er style notes.
+- `references/research/`: research report (trend + 14 idea PDF).
+- `ideas/IDEAS.md`: user er video idea list (status done/todo). Claude ekhan theke suggest kore na.
+- `ideas/PERFORMANCE.md`: kon video koto view; porer video er siddhanto.
 - `CHANGELOG.md`: setup er version history.
