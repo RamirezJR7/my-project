@@ -1,4 +1,4 @@
-# Project context for Claude (setup v2.10)
+# Project context for Claude (setup v2.11)
 
 Ei repo **shudhu motion video banano** er jonno. Onno coding project er jonno alada repo use hoy.
 
@@ -39,4 +39,5 @@ Claude video project/                     folder id: 1nStOOHNV8A8v1WhNQozCfnKtfw
 - `references/research/`: research report (trend + 14 idea PDF).
 - `ideas/IDEAS.md`: user er video idea list (status done/todo). Claude ekhan theke suggest kore na.
 - `ideas/PERFORMANCE.md`: kon video koto view; porer video er siddhanto.
+- `account-skills/jr-style-video/`: user er claude.ai account skill er copy (repo theke upload er jonno). Repo te video er main niyom `jr-motion`.
 - `CHANGELOG.md`: setup er version history.

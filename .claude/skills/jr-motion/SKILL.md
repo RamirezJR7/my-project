@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.0
+version: 1.1
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v1.0: setup shesh)
+# jr-motion (v1.1: voice demo, emoji na, title + description)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -46,7 +46,8 @@ User er kono ekta fixed look **nai**. Protita video te niche er **4 preset theke
 - 2 · Raat (nil + holud) user bachai **korenni**: nije theke use korbe na.
 - Key word: line er joruri shobdo boro (~1.5x), ExtraBold, preset er accent e.
 - Porishkar, 1 accent, khali frame na, shob centre e. Progress bar: niche patla, accent color.
-- Watermark/channel naam: user dile tobe. Ekhono nai.
+- Watermark ar Follow card: section 0 (JR logo).
+- **Emoji chobi na** (jr-style-video theke): 💾 🤡 erokom emoji scene e boshabe na. Icon ba jinish dorkar hole nije SVG e anko (ba real jinisher cutout). App logo `simple-icons` theke (section 0).
 - Guide er Ashik brand (purple `#690AFF`, tar naam) ar user er purono electrical style (navy + cyan) **use korbe na**.
 - Preset gulo chokhe dekhte: `references/style-board.html` (style board artifact: https://claude.ai/artifact/K3pg9ssUzCm7x1yrGu7YQM).
 
@@ -77,8 +78,14 @@ Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short �
 Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script line · scene (background, object, ki animate hobe) · key word · sound. Protita line e notun scene, druto pacing. User "ok" na bola porjonto build/voice na.
 
 ### Step 3: Voice (ElevenLabs)
-- Voice: **Tazim - Natural Bangla & Banglish** `yBrGXLW1RaXDUjUf3kQi` (user confirm korechen, 2026-11-26). User onno chaile ekhane bodlao.
-  - Bikolpo: Shadhin Bangla `OHhJ32z5ulznaiTfV1cI` (warm narrator), Rakib `VizHiwkPO7hXc967v4tE` (deep), Liza `pDooiQ9wKIe8k6NdwYPz` (female, energetic).
+- **Age demo shunao, tarpor Claude nije banao (user er niyom):** voice banar age user ke **3 ta voice er demo** dao, ekta line e naam + 2-3 shobde dhoron + shunar link:
+  | Voice | voice_id | Dhoron | Demo link |
+  |---|---|---|---|
+  | **Tazim** (default) | `yBrGXLW1RaXDUjUf3kQi` | Bangladeshi, Bangla-English mishiye, casual | https://storage.googleapis.com/eleven-public-prod/database/workspace/c6adb4ce539545e3b397d0626324b865/voices/yBrGXLW1RaXDUjUf3kQi/a902c7de-b791-4ba2-b109-e859a91fbcf3.mp3 |
+  | Shadhin Bangla | `OHhJ32z5ulznaiTfV1cI` | gorom, narrator, documentary | `creative_list_voices` (languages `["bn"]`) er `preview_url` |
+  | Rakib | `VizHiwkPO7hXc967v4tE` | bhari, confident | https://storage.googleapis.com/eleven-public-prod/database/workspace/a31dee9abdd04f819514ce0fccba0279/voices/VizHiwkPO7hXc967v4tE/g4SJnnxbTxCR6tYPgSDI.mp3 |
+  - Link kaj na korle `creative_list_voices` (`languages: ["bn"]`) diye notun `preview_url` nao. Topic onujayi onno voice (jemon Liza `pDooiQ9wKIe8k6NdwYPz`, meye, energetic) bhalo hole 3 ta-r ekta hishebe dekhate paro.
+  - User bachai na korle ba "same" bolle **Tazim**. Bachai na pawa porjonto voice generate korbe na (credit khoroch).
 - `creative_generate_speech` e `voice_script.txt` puro dao. Model er age `creative_get_model_guide` dekho (multilingual, Bangla support). `generations_count` default, **retry kore abar call korbe na** (credit khoroch). `creative_get_flow_run_status` diye shesh hoa porjonto dekho.
 - Word timing: same flow e `creative_transcribe_audio` (connect_from = speech node) diye protita shobder start/end time nao. Timing JSON scratchpad e rakho.
 
@@ -100,6 +107,11 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
 - User "ok/render" bolle final resolution e **chunk e render** (protita ~20-30 s), sheshe ffmpeg diye join + loudness thik.
 - Naam: `<topic-slug>_v1.mp4` (fix hole `_v2`...). Purono version rakho.
 - Drive e `YouTube/<topic-slug>/` ba `Facebook/<topic-slug>/` folder banao; video, `voice_script.txt`, `subtitle_script.txt`, voice audio upload koro. Upload na hole (size), artifact/file hishebe dao ar user ke bolo.
+- **Post er jonno lekha (video er shathe dao):**
+  - **Title:** Step 1 er title (proshno, "?", Shorts e 40 okkhorer moddhe).
+  - **Description:** 2-3 line Bangla: video te ki jana jabe + comment er proshno + follow. Long video te Shorts/onno video er link er jayga.
+  - **Hashtag:** **default dibe na**; user chaile 3-5 ta.
+  - Drive er video folder e `post.txt` hishebe o rakho.
 
 ## 4. Shikha (protita video er por)
 User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 barao (0.2...), `CHANGELOG.md` e likho.
