@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.1 — 2026-11-26
+- jr-motion skill v0.2: style ar fixed na. Protita video te scene plan er shathe style proposal; REF-01 shudhu majhe majhe, default na. Purono electrical reel style brand na.
+- Voice Tazim confirmed.
+
 ## v2.0 — 2026-11-26
 - CLAUDE.md: "video banao <topic>" trigger, versioning niyom.
 - `.claude/skills/jr-motion/SKILL.md` v0.1: generic brand + REF-01 style, full workflow (script → ElevenLabs voice → scene plan → HyperFrames → preview → render → Drive).

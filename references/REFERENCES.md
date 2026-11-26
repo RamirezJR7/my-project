@@ -8,7 +8,7 @@ Notun reference Drive er "Video making project" folder e (id `1kMuow_nMWvW31xYP_
 - **Drive file id:** `16FPs9eEZhDR0NajIducC4DIqCvUiMFwX` (asol naam `a25e73cf-d131-4b89-a053-c3d727f13c82.mp4`)
 - **Added:** 2026-11-26 · **Status:** active
 - **Format:** 9:16 vertical, 720x1280, 25 fps, 17.9 s, ~-14.5 LUFS. English voiceover. Topic: content creator growth ("You've got the ideas and content, but your growth? still stuck").
-- **Kon kaje:** short / Reels er main style reference.
+- **Kon kaje:** majhe majhe use hoy (shob video te na). Topic er shathe mile ba user bolle.
 
 ### Style notes
 - **Kinetic typography:** voice er protita shobdo shathe shathe screen e ashe (word-by-word). Line er shadharon shobdo chhoto, regular, kalo/shada; **key word boro, bold, lal** (`content`, `growth`, `noise`, `strategy`, `working hard`, `fix`).
