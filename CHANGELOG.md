@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.7 — 2026-11-26
+- jr-motion skill v0.8: notun **JR logo** (`assets/brand/logo_jr.png`) watermark ar Follow card e; "RAMIREZ" logo bad (file muche deya, git history te ache). Shuru te naam/logo intro ekhono nai.
+
 ## v2.6 — 2026-11-26
 - jr-motion skill v0.7: video te naam **JR**; Facebook (Abdur Rahman), YouTube @AR_RAMIREZ7, Instagram @ramirez.jr77; Follow card e user er chobi, watermark "JR".
 - Reels Facebook + Instagram duita-tei; 9:16 safe zone (subtitle niche theke ~30% upore). TikTok pore.
