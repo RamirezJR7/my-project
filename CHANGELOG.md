@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.13 — 2026-11-26
+- jr-motion skill v1.3: Nawwab voice table e; voice naam diye khoja; ElevenLabs image limit er shikha. IDEAS #6 done, PERFORMANCE e row.
+
 ## v2.12 — 2026-11-26
 - jr-motion skill v1.2: watermark upore-bame (safe zone er thik niche); voice e puro English bakko na.
 - `account-skills/jr-style-video/` → v2.1 (user claude.ai te je version upload korechen, tar copy) + zip.

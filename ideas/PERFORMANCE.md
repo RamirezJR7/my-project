@@ -15,3 +15,4 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 |---|---|---|---|---|---|---|---|
 | 1 | বৃষ্টির পর মাটির গন্ধ | | | | | | user banieche, number baki |
 | 5 | মোবাইল ডাটা কেন শেষ হয় | | | | | | user banieche, number baki |
+| 6 | ক্রিকেট বল বাতাসে বাঁক নেয় কেন? | FB + IG Reels | | 57.6 s | | | Chalk style, Nawwab voice, number baki |

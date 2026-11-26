@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.2
+version: 1.3
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v1.2: voice demo, emoji na, title + description, watermark upore-bame)
+# jr-motion (v1.3: Nawwab voice, voice demo, emoji na, title + description, watermark upore-bame)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -83,6 +83,7 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
   |---|---|---|---|
   | **Tazim** (default) | `yBrGXLW1RaXDUjUf3kQi` | Bangladeshi, Bangla-English mishiye, casual | https://storage.googleapis.com/eleven-public-prod/database/workspace/c6adb4ce539545e3b397d0626324b865/voices/yBrGXLW1RaXDUjUf3kQi/a902c7de-b791-4ba2-b109-e859a91fbcf3.mp3 |
   | Shadhin Bangla | `OHhJ32z5ulznaiTfV1cI` | gorom, narrator, documentary | `creative_list_voices` (languages `["bn"]`) er `preview_url` |
+  | Nawwab | `LpSiqa4DrVKsRgDvmfnZ` | Bangladeshi, gorom narrator, science explainer (user cricket-ball-swing e bachai korechen) | `creative_list_voices` search "Nawwab" er `preview_url` |
   | Rakib | `VizHiwkPO7hXc967v4tE` | bhari, confident | https://storage.googleapis.com/eleven-public-prod/database/workspace/a31dee9abdd04f819514ce0fccba0279/voices/VizHiwkPO7hXc967v4tE/g4SJnnxbTxCR6tYPgSDI.mp3 |
   - Link kaj na korle `creative_list_voices` (`languages: ["bn"]`) diye notun `preview_url` nao. Topic onujayi onno voice (jemon Liza `pDooiQ9wKIe8k6NdwYPz`, meye, energetic) bhalo hole 3 ta-r ekta hishebe dekhate paro.
   - User bachai na korle ba "same" bolle **Tazim**. Bachai na pawa porjonto voice generate korbe na (credit khoroch).
@@ -120,3 +121,5 @@ User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 bar
 - **Rong bastob er moto:** pani = pani er rong (halka nil/transparent), lal na (rokter moto lage). Lal accent shudhu text/pin/UI te, bastob jinisher rong bodlabe na.
 - **Ghori dekhale thik ghori:** 12 ta dag, ghontar kata + miniter kata, duitai centre theke ghure (SVG `svgOrigin:'50 50'`). Ek kata wala "gauge" na.
 - Technical: cloud session e `elevenlabsusercontent.com` (voice/image download) allow lage; "my-project-video" environment e allow kora ache. jsdelivr block, tai GSAP ar font npm theke local `assets/` e rakho.
+- **User voice er naam bolle** `creative_list_voices` e naam diye khojo (banan ektu alada hote pare: "Nawwar" → Nawwab). (cricket-ball-swing, 2026-11-26)
+- ElevenLabs free plan e **din e image limit** ache. Real jinisher chobi age banao (shobcheye joruri ta prothome); limit shesh hole chalk/SVG e anko ar user ke bolo.
