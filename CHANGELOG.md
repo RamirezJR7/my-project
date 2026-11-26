@@ -5,7 +5,7 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
 ## v2.13 — 2026-11-26
-- jr-motion skill v1.3: Nawwab voice table e; voice naam diye khoja; ElevenLabs image limit er shikha. IDEAS #6 done, PERFORMANCE e row.
+- jr-motion skill v1.3: Nawwab voice table e; voice naam diye khoja; ElevenLabs image limit ar Drive 10 MB limit er shikha. IDEAS #6 done, PERFORMANCE e row.
 
 ## v2.12 — 2026-11-26
 - jr-motion skill v1.2: watermark upore-bame (safe zone er thik niche); voice e puro English bakko na.

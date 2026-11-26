@@ -123,3 +123,4 @@ User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 bar
 - Technical: cloud session e `elevenlabsusercontent.com` (voice/image download) allow lage; "my-project-video" environment e allow kora ache. jsdelivr block, tai GSAP ar font npm theke local `assets/` e rakho.
 - **User voice er naam bolle** `creative_list_voices` e naam diye khojo (banan ektu alada hote pare: "Nawwar" → Nawwab). (cricket-ball-swing, 2026-11-26)
 - ElevenLabs free plan e **din e image limit** ache. Real jinisher chobi age banao (shobcheye joruri ta prothome); limit shesh hole chalk/SVG e anko ar user ke bolo.
+- **Drive connector e 10 MB er beshi file upload hoy na** (final video ~25-30 MB). Video ta file hishebe user ke dao, user nije Drive e rakhben; script/voice/post.txt Drive e upload koro. (cricket-ball-swing, 2026-11-26)
