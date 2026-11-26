@@ -1,6 +1,6 @@
 ---
 name: jr-motion
-version: 0.1
+version: 0.2
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
@@ -62,4 +62,8 @@ Table dekhao: line # · script line · scene (background cream/black, object, ki
 
 ## 4. Shikha (protita video er por)
 User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 barao (0.2...), `CHANGELOG.md` e likho.
-- (ekhono kichu nai)
+- **App er naam bolle tar asol logo dao** (WhatsApp, Messenger, YouTube, Play Store, Facebook...). Generic gray icon na. Logo SVG: npm `simple-icons` package (brand color shoho). (mobile-data-keno-shesh, 2026-11-26)
+- **Real jinish (kolshi, nouka, rickshaw...) real photo er moto dekhabe**, line-drawing na. ElevenLabs image (seedream) e photoreal generate → `birefnet-v2-bg-removal` diye cutout → scene e boshao.
+- **Rong bastob er moto:** pani = pani er rong (halka nil/transparent), lal na (rokter moto lage). Lal accent shudhu text/pin/UI te, bastob jinisher rong bodlabe na.
+- **Ghori dekhale thik ghori:** 12 ta dag, ghontar kata + miniter kata, duitai centre theke ghure (SVG `svgOrigin:'50 50'`). Ek kata wala "gauge" na.
+- Technical: cloud session e `elevenlabsusercontent.com` (voice/image download) allow lage; "my-project (video)" environment e allow kora ache. jsdelivr block, tai GSAP ar font npm theke local `assets/` e rakho.
