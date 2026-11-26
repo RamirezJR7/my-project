@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.5 — 2026-11-26
+- jr-motion skill v0.6 (style board e user er bachai): font **Baloo Da 2**; 4 style preset **1 Kagoj, 3 Chalk, 4 Rong, 5 Khata** (color code shoho), protita video te ekta propose; subtitle **L (~6% frame height)**. 2 Raat bad.
+- `references/style-board.html`: style board er copy.
+
 ## v2.4 — 2026-11-26
 - `ideas/IDEAS.md`: research PDF er 14 ta idea (#1 ar #5 done), notun category `problem` (problem solving).
 - `ideas/PERFORMANCE.md`: view er hishab; beshi view er dhoron beshi + hit video er long/v2.
