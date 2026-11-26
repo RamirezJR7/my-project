@@ -3,7 +3,7 @@ name: "jr-style-video"
 description: "Make a JR Style Bengali 'Why/কেন' animated explainer short or long video for Raj's faceless channel, from the topic Raj gives through voice, scene plan, preview and render."
 ---
 
-# JR Style Video — v2
+# JR Style Video — v2.1
 
 This skill makes animated Bengali "কেন?" explainer videos in JR Style for Raj's (JR's) channel on Facebook, Instagram and YouTube, for a Bangladeshi audience. Raj works only on a phone, is a student and is not an editor. Claude does most of the production. Raj gives the topic, changes one or two script lines, picks the voice from demos and gives the final OK. That is the channel's human touch.
 
@@ -50,12 +50,12 @@ Always talk to Raj in Bengali script. Keep everyday words in English (video, sce
 - **Analogy:** One local analogy per idea, such as a rickshaw, a clay pot, the bazaar, cricket, rain, load-shedding or cold drinks.
 - **End:** A one-line takeaway the viewer can tell a friend, then a comment question, Save, and Follow. Ask to share only when the tip is useful to send to a friend.
 - **Facts:** Keep every fact correct. Check any number or cause you add with a web search. If something is a theory, say "বিজ্ঞানীরা মনে করেন". For dangerous work (mains wiring, touching lines) add "নিজে করবে না, ইলেকট্রিশিয়ান ডাকো".
-- **Voice language:** Keep the voice mostly Bengali, with English words only where people naturally say them.
+- **Voice language:** Keep the voice mostly Bengali, with English words only where people naturally say them (single words like phone, data, charge). Never put whole English sentences in the voice, because Facebook may not monetize mixed-language reels.
 
 ## 3. Visual rules (same as `jr-motion`)
 
 - **Font:** **Baloo Da 2** for everything, Bengali and English. ExtraBold 800 for headlines and key words, Bold 700 for subtitles, Medium 500 for small text. If the CDN is blocked, use npm `@fontsource/baloo-da-2` locally. Fallback: Noto Sans Bengali.
-- **Style:** No single fixed look. Propose **one of four presets** per video in the scene plan:
+- **Style:** No single fixed look. Propose **one of four presets** per video in the scene plan (the numbers 1, 3, 4, 5 match `jr-motion`; there is no preset 2):
   | Preset | When | Background | Text | Accent | Look |
   |---|---|---|---|---|---|
   | **1 · Kagoj** | general tips, tech, fun facts | cream paper `#FBF6EF` with a faint grid; sometimes pure black `#000` scenes | `#14121A` (white on black) | red `#F00E14` (red glow on black) | cutouts of real objects, fast kinetic text, cream↔black flash |
@@ -66,7 +66,7 @@ Always talk to Raj in Bengali script. Keep everyday words in English (video, sce
 - **Subtitle:** Large, about **6% of the frame height**, at most two lines, centred, inside the safe zone. The current word is in the accent colour.
 - **9:16 safe zone:** Nothing in the top ~14%, the bottom ~30% or the right ~12%, where Facebook, Instagram and Shorts put their buttons and captions. The subtitle's bottom edge sits about 30% above the bottom of the frame.
 - **Characters:** Sometimes a flat cartoon character, when the story needs a person. Raj, a curious Bangladeshi boy with a big head and eyes that blink now and then, can be that character, drawn the same way every time.
-- **Brand:** Name shown is **JR**. A small JR logo watermark in a corner (about 8–10% of the frame width, 50–60% opacity, inside the safe zone). End card: comment question, Raj's round photo, JR logo with a short red-cyan glitch reveal, a small line of real app logos with handles (Facebook "Abdur Rahman", Instagram "@ramirez.jr77", YouTube "@AR_RAMIREZ7", small light-grey text), then a "+ ফলো করো" button with a cursor click. Logo and photo are in the repo's `assets/brand/`; never edit or AI-change Raj's photo.
+- **Brand:** Name shown is **JR**. A small JR logo watermark in the top-left corner, just below the top ~14% margin (about 8–10% of the frame width, 50–60% opacity). Never put it on the right side or the bottom, where the platform buttons cover it. End card: comment question, Raj's round photo, JR logo with a short red-cyan glitch reveal, a small line of real app logos with handles (Facebook "Abdur Rahman", Instagram "@ramirez.jr77", YouTube "@AR_RAMIREZ7", small light-grey text), then a "+ ফলো করো" button with a cursor click. Logo and photo are in the repo's `assets/brand/`; never edit or AI-change Raj's photo.
 - **Scenes:** A new scene on almost every line. In a short, never hold one scene for more than about 4 seconds.
 - **Transitions:** Soft ones only (slide, scale, crossfade, zoom blur), no hard cuts.
 - **Numbers:** Count up from zero.
@@ -97,6 +97,8 @@ Always talk to Raj in Bengali script. Keep everyday words in English (video, sce
 4. Does music or sound drown out the voice?
 5. Does any scene feel empty or too busy?
 6. Is there any emoji? (There must be none.)
+7. Is the JR watermark small, in the top-left and inside the safe zone, with no other brand text anywhere?
+8. Does the end card show the right handles, the JR logo and Raj's real, unedited photo?
 
 ## 7. Folder per video
 
@@ -122,5 +124,6 @@ When Raj points out a problem:
 3. Once Raj agrees, add the rule and bump the version below.
 
 ### Version notes
+- v2.1 (Nov 2026): fixed the watermark spot to the top-left (the right side and the bottom are covered by platform buttons), added a rule against whole English sentences in the voice (Facebook monetization), noted the preset numbers match `jr-motion`, and added two preview checks for the watermark and the end card.
 - v2 (Nov 2026): matched to the repo's `jr-motion` v1.1. Raj gives the topic; Claude plays three voice demos (Tazim default) and then makes the voice; Baloo Da 2; four style presets; large subtitles and safe zone; JR logo and end card; render 1440×2560 / 3840×2160; title and description, hashtags only on request.
 - v1 (Nov 2026): first version, built from the research report, the Motion Skill Guide and Raj's preferences.

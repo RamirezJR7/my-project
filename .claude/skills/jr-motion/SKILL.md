@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.1
+version: 1.2
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v1.1: voice demo, emoji na, title + description)
+# jr-motion (v1.2: voice demo, emoji na, title + description, watermark upore-bame)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -17,7 +17,7 @@ description: User er motion explainer video (Bangla/Banglish) banano. "video ban
   | YouTube | @AR_RAMIREZ7 | https://www.youtube.com/@AR_RAMIREZ7 |
   | Instagram | @ramirez.jr77 | https://www.instagram.com/ramirez.jr77/ |
 - **Brand file (repo):** `assets/brand/profile_photo.jpg` (user er chobi, Follow card e gol frame e), `assets/brand/logo_jr.png` ("JR" glitch logo: shada JR, lal-cyan split, kalo background, 1254x1254). Kalo/gara background e sorasori; cream/halka background e logo er kalo ongsho transparent kore (black → alpha) ba chhoto kalo rounded badge er bhitore. Purono "RAMIREZ" logo **ar use hobe na**.
-  - **Watermark:** kone chhoto **JR logo** (~8-10% frame width, ~50-60% opacity), safe zone er bhitore. Content dhakbe na.
+  - **Watermark:** chhoto **JR logo** **upore-bame**, upore ~14% margin er thik niche (~8-10% frame width, ~50-60% opacity). Dan dike ba niche kokhono na (platform er button e dheke jay). Content dhakbe na.
   - **Follow card (sheshe):** upore comment er proshno → user er chobi (gol, lal-cyan glitch border) → **JR logo** (lal-cyan glitch reveal, ~0.5 s) → **chhoto ID line**: asol app logo + handle, pashapashi (1-2 line, centre): Facebook logo + "Abdur Rahman", Instagram logo + "@ramirez.jr77", YouTube logo + "@AR_RAMIREZ7" (shob video te tin tai). ID er lekha **chhoto** (~1.9% frame height, Medium 500, halka dhushor `#D6D6D6`), icon lekhar soman size; boro kore na (user er feedback) → "+ ফলো করো" button e cursor click. App logo: npm `simple-icons` (`siFacebook`, `siInstagram`, `siYoutube`), asol brand color e (Facebook nil gol e **puro shada f**: simple-icons er path e f kata thake, tai pichone prai puro size er shada gol (r≈11.6/24) dao, noile f er nicher ongsho kalo dekhay; Instagram gradient; YouTube lal e shada play). "fb"/"ig" lekha na. Demo: `references/demo/follow_card.png`.
   - User er chobi edit/AI diye bodlabe na; shudhu crop/gol frame.
 - **Topic:** **user nije research kore topic den.** Claude topic suggest ba bachai korbe na. Topic na dile shudhu jiggesh koro "kon topic?". (User er topic er dhoron: keno hoy/bigyan, electrical tips, mojar tottho, problem solving.)
@@ -70,7 +70,7 @@ Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short �
 - Length: Reels/Shorts **30-60 s** (~70-150 shobdo). Long **8-12 min** (~130 shobdo/min).
 - **Title** (script er shathe dao): proshno akare, sheshe "?". Shorts title Bangla horofe, **40 okkhorer moddhe**. Long: "Bangla title? | English keyword" (jemon "লোডশেডিং কেন হয়? | Bangla Science Explained"). Shorts er description e long video er link er jayga rakho.
 - **Hook (prothom 3 s):** birodh ba bishmoy ("...kintu tobu keno?"). Prothom frame ei sobcheye boro keyword bold e.
-- **Voiceover mostly Bangla:** English shobdo shudhu jekhane swabhabik (Facebook monetization e "onek bhasha mishano" reel er shomossha hote pare).
+- **Voiceover mostly Bangla:** English shudhu ek-shobdo jekhane swabhabik (phone, data, charge). **Puro English bakko voice e na** (Facebook monetization e "onek bhasha mishano" reel er shomossha hote pare).
 - **Protita video alada:** notun script, local udahoron (rickshaw, kolshi, bhater thala), alada scene/style. Ek template barbar na (YouTube Jul 2026 policy: template-type channel monetization theke bad).
 - AI manush ke "bisheshoggo" (shastho/taka/ain) bananu na; cartoon character use koro. Photoreal AI scene thakle upload e "altered/synthetic" label er kotha user ke bolo. Onner porichito cartoon character na.
 

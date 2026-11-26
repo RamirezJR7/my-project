@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.12 — 2026-11-26
+- jr-motion skill v1.2: watermark upore-bame (safe zone er thik niche); voice e puro English bakko na.
+- `account-skills/jr-style-video/` → v2.1 (user claude.ai te je version upload korechen, tar copy) + zip.
+
 ## v2.11 — 2026-11-26
 - jr-motion skill v1.1: voice er age 3 ta demo (Tazim default, Shadhin, Rakib), user bachai korle Claude ElevenLabs e banay; emoji chobi na; sheshe title + description (hashtag shudhu user chaile).
 - `account-skills/jr-style-video/SKILL.md` v2: account skill er notun version, jr-motion er moto (topic user dey, voice demo, Baloo Da 2, 4 preset, safe zone, JR logo, render 1440x2560 / 3840x2160, title + description). User claude.ai te upload kore v1 replace korben.

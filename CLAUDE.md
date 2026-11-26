@@ -1,4 +1,4 @@
-# Project context for Claude (setup v2.11)
+# Project context for Claude (setup v2.12)
 
 Ei repo **shudhu motion video banano** er jonno. Onno coding project er jonno alada repo use hoy.
 
