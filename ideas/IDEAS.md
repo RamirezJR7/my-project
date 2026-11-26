@@ -3,7 +3,7 @@
 Source: `references/research/2026-11_bd-animation-trend-report.pdf` (Claude research, Nov 2026) + user er notun idea.
 
 **Niyom**
-- User "video banao" bole kintu topic na dile: niche theke porer `todo` idea suggest koro (Priority order age, tarpor `PERFORMANCE.md` e je dhoron bhalo cholche).
+- Eta **user er** list. Topic user nije research kore den; Claude ekhan theke suggest korbe na.
 - Video banano shesh hole `Status` → `done (tarikh)` ar `PERFORMANCE.md` e row add koro.
 - Notun idea ashle porer number diye niche add koro (#15, #16...). Kono idea muchbe na; bad hole `Status: skip`.
 - ⭐ = pore 8-12 min er long video te bhalo hobe. Kothinota: 🟢 shohoj · 🟡 majhari · 🔴 kothin.

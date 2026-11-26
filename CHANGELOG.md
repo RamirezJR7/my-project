@@ -8,7 +8,7 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - `ideas/IDEAS.md`: research PDF er 14 ta idea (#1 ar #5 done), notun category `problem` (problem solving).
 - `ideas/PERFORMANCE.md`: view er hishab; beshi view er dhoron beshi + hit video er long/v2.
 - `references/research/2026-11_bd-animation-trend-report.pdf` repo te.
-- jr-motion skill v0.5: 4 topic category, idea list theke suggest, PDF tips (title "?" ar 40 okkhor, Reels 30-60 s, long 8-12 min, hook, mostly Bangla voice, protita video alada). Channel naam "Why Explainer" na.
+- jr-motion skill v0.5: topic user nije den (Claude suggest/research kore na, shudhu tottho check), view dekhe style/hook/length thik kora, PDF tips (title "?" ar 40 okkhor, Reels 30-60 s, long 8-12 min, hook, mostly Bangla voice, protita video alada). Channel naam "Why Explainer" na.
 
 ## v2.3 — 2026-11-26
 - jr-motion skill v0.4: user er niyom (section 0): topic electrical/bigyan + mojar tottho, research kore script + source list, hook er por shorashori topic (naam-intro nai), character majhe majhe, subtitle guide er cheye ektu boro, sound guide er moto, CTA Follow + Save + Comment (Share dorkar hole). Channel naam/link ekhono faka.

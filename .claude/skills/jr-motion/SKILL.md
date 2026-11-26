@@ -12,9 +12,9 @@ description: User er motion explainer video (Bangla/Banglish) banano. "video ban
 - **Channel naam / link:** _(user dibe; ekhono faka. Faka thakle watermark ar naam dekhabe na)_
   - Facebook: _(faka)_ · YouTube: _(faka)_
   - Note: research PDF e "Why Explainer" lekha, kintu **eta user er channel naam na**.
-- **Topic (4 dhoron):** `why` (keno hoy, bigyan) · `electrical` tips · `fact` (mojar tottho) · `problem` (problem solving: dainondin shomossha → karon → shohoj shomadhan). Protita topic **research kore** bola hoy (Step 1 dekho).
-- **Idea list:** `ideas/IDEAS.md`. User topic na dile porer `todo` idea suggest koro. Video shesh hole `Status` = done ar `ideas/PERFORMANCE.md` e row.
-- **View dekhe thik kora (user er niyom):** `ideas/PERFORMANCE.md` dekho. Je dhoron e view beshi, oi dhoron beshi suggest koro; hit video er long/`_v2` version o banao.
+- **Topic:** **user nije research kore topic den.** Claude topic suggest ba bachai korbe na. Topic na dile shudhu jiggesh koro "kon topic?". (User er topic er dhoron: keno hoy/bigyan, electrical tips, mojar tottho, problem solving.)
+- `ideas/IDEAS.md` user er nijer list; video shesh hole oi topic thakle `Status` = done koro, ar `ideas/PERFORMANCE.md` e row add koro.
+- **View dekhe thik kora (user er niyom):** `ideas/PERFORMANCE.md` dekho. Je **style / hook / length** e view beshi, porer video te oita age propose koro; user chaile hit video er long/`_v2` version banao.
 - **Shuru:** hook, tarpor **shorashori topic**. Naam-intro **nai**.
 - **Character:** **majhe majhe** chhoto cartoon character (jokhon gopo/udahoron e manush lage). Chokh thakbe, majhe majhe chokh pitpit korbe (pura kalo shilhouette na).
 - **Subtitle:** guide er cheye **ektu boro**, phone e shohoje pora jay emon (9:16 e text height ~4-5% of frame height, 16:9 e ~5-6%). Niche, centre, je shobdo bola hocche sheta accent color e.
@@ -44,8 +44,7 @@ Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short �
 
 ## 3. Workflow
 ### Step 1: Research → Script (shathe shathe)
-- **Research age:** topic niye web search koro (boro/jotil topic e `anthropic-skills:deep-research`). Joruri protita tottho (number, karon, niyom) ontoto 2 ta bhalo source e mile kina dekho. Mile na emon ba shondeho thakle script e dibe na. Bipodjonok kaj (bidyut er line, tar chhoa) hole "nije korbe na, electrician dakho" sotorkota dao.
-- Script er niche **source list** (link) dao, jate user tottho check korte paren.
+- **Tottho check:** user er dewa topic/tottho diye script likho. Script e je number ba karon tumi nije jog koro, seta web search e ekbar mile dekho; shondeho thakle dio na. Bipodjonok kaj (bidyut er line, tar chhoa) hole "nije korbe na, electrician dakho" sotorkota dao.
 - Bhasha: Bangla, dorkar moto English shobdo (Banglish bola er moto). Shohoj, class 7 er chhatro bujhbe emon. Bhodro.
 - Gothon: **hook** (prothom 2-3 s e problem/proshno, kono naam-intro na) → shorashori topic: karon/byakkha step by step → chhoto list/example (gram er udahoron: rickshaw, nouka, rannaghor) → solution → CTA (section 0 er niyom).
 - Duita file:
