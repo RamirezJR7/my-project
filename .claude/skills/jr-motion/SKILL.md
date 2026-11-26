@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.0
+version: 1.2
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v1.0: setup shesh)
+# jr-motion (v1.2: voice demo, emoji na, title + description, watermark upore-bame)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -17,7 +17,7 @@ description: User er motion explainer video (Bangla/Banglish) banano. "video ban
   | YouTube | @AR_RAMIREZ7 | https://www.youtube.com/@AR_RAMIREZ7 |
   | Instagram | @ramirez.jr77 | https://www.instagram.com/ramirez.jr77/ |
 - **Brand file (repo):** `assets/brand/profile_photo.jpg` (user er chobi, Follow card e gol frame e), `assets/brand/logo_jr.png` ("JR" glitch logo: shada JR, lal-cyan split, kalo background, 1254x1254). Kalo/gara background e sorasori; cream/halka background e logo er kalo ongsho transparent kore (black → alpha) ba chhoto kalo rounded badge er bhitore. Purono "RAMIREZ" logo **ar use hobe na**.
-  - **Watermark:** kone chhoto **JR logo** (~8-10% frame width, ~50-60% opacity), safe zone er bhitore. Content dhakbe na.
+  - **Watermark:** chhoto **JR logo** **upore-bame**, upore ~14% margin er thik niche (~8-10% frame width, ~50-60% opacity). Dan dike ba niche kokhono na (platform er button e dheke jay). Content dhakbe na.
   - **Follow card (sheshe):** upore comment er proshno → user er chobi (gol, lal-cyan glitch border) → **JR logo** (lal-cyan glitch reveal, ~0.5 s) → **chhoto ID line**: asol app logo + handle, pashapashi (1-2 line, centre): Facebook logo + "Abdur Rahman", Instagram logo + "@ramirez.jr77", YouTube logo + "@AR_RAMIREZ7" (shob video te tin tai). ID er lekha **chhoto** (~1.9% frame height, Medium 500, halka dhushor `#D6D6D6`), icon lekhar soman size; boro kore na (user er feedback) → "+ ফলো করো" button e cursor click. App logo: npm `simple-icons` (`siFacebook`, `siInstagram`, `siYoutube`), asol brand color e (Facebook nil gol e **puro shada f**: simple-icons er path e f kata thake, tai pichone prai puro size er shada gol (r≈11.6/24) dao, noile f er nicher ongsho kalo dekhay; Instagram gradient; YouTube lal e shada play). "fb"/"ig" lekha na. Demo: `references/demo/follow_card.png`.
   - User er chobi edit/AI diye bodlabe na; shudhu crop/gol frame.
 - **Topic:** **user nije research kore topic den.** Claude topic suggest ba bachai korbe na. Topic na dile shudhu jiggesh koro "kon topic?". (User er topic er dhoron: keno hoy/bigyan, electrical tips, mojar tottho, problem solving.)
@@ -46,7 +46,8 @@ User er kono ekta fixed look **nai**. Protita video te niche er **4 preset theke
 - 2 · Raat (nil + holud) user bachai **korenni**: nije theke use korbe na.
 - Key word: line er joruri shobdo boro (~1.5x), ExtraBold, preset er accent e.
 - Porishkar, 1 accent, khali frame na, shob centre e. Progress bar: niche patla, accent color.
-- Watermark/channel naam: user dile tobe. Ekhono nai.
+- Watermark ar Follow card: section 0 (JR logo).
+- **Emoji chobi na** (jr-style-video theke): 💾 🤡 erokom emoji scene e boshabe na. Icon ba jinish dorkar hole nije SVG e anko (ba real jinisher cutout). App logo `simple-icons` theke (section 0).
 - Guide er Ashik brand (purple `#690AFF`, tar naam) ar user er purono electrical style (navy + cyan) **use korbe na**.
 - Preset gulo chokhe dekhte: `references/style-board.html` (style board artifact: https://claude.ai/artifact/K3pg9ssUzCm7x1yrGu7YQM).
 
@@ -69,7 +70,7 @@ Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short �
 - Length: Reels/Shorts **30-60 s** (~70-150 shobdo). Long **8-12 min** (~130 shobdo/min).
 - **Title** (script er shathe dao): proshno akare, sheshe "?". Shorts title Bangla horofe, **40 okkhorer moddhe**. Long: "Bangla title? | English keyword" (jemon "লোডশেডিং কেন হয়? | Bangla Science Explained"). Shorts er description e long video er link er jayga rakho.
 - **Hook (prothom 3 s):** birodh ba bishmoy ("...kintu tobu keno?"). Prothom frame ei sobcheye boro keyword bold e.
-- **Voiceover mostly Bangla:** English shobdo shudhu jekhane swabhabik (Facebook monetization e "onek bhasha mishano" reel er shomossha hote pare).
+- **Voiceover mostly Bangla:** English shudhu ek-shobdo jekhane swabhabik (phone, data, charge). **Puro English bakko voice e na** (Facebook monetization e "onek bhasha mishano" reel er shomossha hote pare).
 - **Protita video alada:** notun script, local udahoron (rickshaw, kolshi, bhater thala), alada scene/style. Ek template barbar na (YouTube Jul 2026 policy: template-type channel monetization theke bad).
 - AI manush ke "bisheshoggo" (shastho/taka/ain) bananu na; cartoon character use koro. Photoreal AI scene thakle upload e "altered/synthetic" label er kotha user ke bolo. Onner porichito cartoon character na.
 
@@ -77,8 +78,14 @@ Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short �
 Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script line · scene (background, object, ki animate hobe) · key word · sound. Protita line e notun scene, druto pacing. User "ok" na bola porjonto build/voice na.
 
 ### Step 3: Voice (ElevenLabs)
-- Voice: **Tazim - Natural Bangla & Banglish** `yBrGXLW1RaXDUjUf3kQi` (user confirm korechen, 2026-11-26). User onno chaile ekhane bodlao.
-  - Bikolpo: Shadhin Bangla `OHhJ32z5ulznaiTfV1cI` (warm narrator), Rakib `VizHiwkPO7hXc967v4tE` (deep), Liza `pDooiQ9wKIe8k6NdwYPz` (female, energetic).
+- **Age demo shunao, tarpor Claude nije banao (user er niyom):** voice banar age user ke **3 ta voice er demo** dao, ekta line e naam + 2-3 shobde dhoron + shunar link:
+  | Voice | voice_id | Dhoron | Demo link |
+  |---|---|---|---|
+  | **Tazim** (default) | `yBrGXLW1RaXDUjUf3kQi` | Bangladeshi, Bangla-English mishiye, casual | https://storage.googleapis.com/eleven-public-prod/database/workspace/c6adb4ce539545e3b397d0626324b865/voices/yBrGXLW1RaXDUjUf3kQi/a902c7de-b791-4ba2-b109-e859a91fbcf3.mp3 |
+  | Shadhin Bangla | `OHhJ32z5ulznaiTfV1cI` | gorom, narrator, documentary | `creative_list_voices` (languages `["bn"]`) er `preview_url` |
+  | Rakib | `VizHiwkPO7hXc967v4tE` | bhari, confident | https://storage.googleapis.com/eleven-public-prod/database/workspace/a31dee9abdd04f819514ce0fccba0279/voices/VizHiwkPO7hXc967v4tE/g4SJnnxbTxCR6tYPgSDI.mp3 |
+  - Link kaj na korle `creative_list_voices` (`languages: ["bn"]`) diye notun `preview_url` nao. Topic onujayi onno voice (jemon Liza `pDooiQ9wKIe8k6NdwYPz`, meye, energetic) bhalo hole 3 ta-r ekta hishebe dekhate paro.
+  - User bachai na korle ba "same" bolle **Tazim**. Bachai na pawa porjonto voice generate korbe na (credit khoroch).
 - `creative_generate_speech` e `voice_script.txt` puro dao. Model er age `creative_get_model_guide` dekho (multilingual, Bangla support). `generations_count` default, **retry kore abar call korbe na** (credit khoroch). `creative_get_flow_run_status` diye shesh hoa porjonto dekho.
 - Word timing: same flow e `creative_transcribe_audio` (connect_from = speech node) diye protita shobder start/end time nao. Timing JSON scratchpad e rakho.
 
@@ -100,6 +107,11 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
 - User "ok/render" bolle final resolution e **chunk e render** (protita ~20-30 s), sheshe ffmpeg diye join + loudness thik.
 - Naam: `<topic-slug>_v1.mp4` (fix hole `_v2`...). Purono version rakho.
 - Drive e `YouTube/<topic-slug>/` ba `Facebook/<topic-slug>/` folder banao; video, `voice_script.txt`, `subtitle_script.txt`, voice audio upload koro. Upload na hole (size), artifact/file hishebe dao ar user ke bolo.
+- **Post er jonno lekha (video er shathe dao):**
+  - **Title:** Step 1 er title (proshno, "?", Shorts e 40 okkhorer moddhe).
+  - **Description:** 2-3 line Bangla: video te ki jana jabe + comment er proshno + follow. Long video te Shorts/onno video er link er jayga.
+  - **Hashtag:** **default dibe na**; user chaile 3-5 ta.
+  - Drive er video folder e `post.txt` hishebe o rakho.
 
 ## 4. Shikha (protita video er por)
 User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 barao (0.2...), `CHANGELOG.md` e likho.
