@@ -1,17 +1,20 @@
 ---
 name: jr-motion
-version: 0.4
+version: 0.5
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v0.4: user er niyom shoho)
+# jr-motion (v0.5: user er niyom + idea list + PDF tips)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
 ## 0. Channel ar content (user er uttor, 2026-11-26)
 - **Channel naam / link:** _(user dibe; ekhono faka. Faka thakle watermark ar naam dekhabe na)_
   - Facebook: _(faka)_ · YouTube: _(faka)_
-- **Topic:** electrical / bigyan tips, ar shadharon gyan / mojar tottho. Protita topic **research kore** bola hoy (Step 1 dekho).
+  - Note: research PDF e "Why Explainer" lekha, kintu **eta user er channel naam na**.
+- **Topic (4 dhoron):** `why` (keno hoy, bigyan) · `electrical` tips · `fact` (mojar tottho) · `problem` (problem solving: dainondin shomossha → karon → shohoj shomadhan). Protita topic **research kore** bola hoy (Step 1 dekho).
+- **Idea list:** `ideas/IDEAS.md`. User topic na dile porer `todo` idea suggest koro. Video shesh hole `Status` = done ar `ideas/PERFORMANCE.md` e row.
+- **View dekhe thik kora (user er niyom):** `ideas/PERFORMANCE.md` dekho. Je dhoron e view beshi, oi dhoron beshi suggest koro; hit video er long/`_v2` version o banao.
 - **Shuru:** hook, tarpor **shorashori topic**. Naam-intro **nai**.
 - **Character:** **majhe majhe** chhoto cartoon character (jokhon gopo/udahoron e manush lage). Chokh thakbe, majhe majhe chokh pitpit korbe (pura kalo shilhouette na).
 - **Subtitle:** guide er cheye **ektu boro**, phone e shohoje pora jay emon (9:16 e text height ~4-5% of frame height, 16:9 e ~5-6%). Niche, centre, je shobdo bola hocche sheta accent color e.
@@ -49,7 +52,12 @@ Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short �
   - `voice_script.txt`: voice er jonno. Number shobde ("২০২৪" → "দুই হাজার চব্বিশ"), English shobdo uccharon moto.
   - `subtitle_script.txt`: screen e ja dekhabe, shothik banan.
   - Protita line e duita file e **shoman shonkhok shobdo**.
-- Short: 40-150 shobdo. Long: ~130 shobdo/min.
+- Length: Reels/Shorts **30-60 s** (~70-150 shobdo). Long **8-12 min** (~130 shobdo/min).
+- **Title** (script er shathe dao): proshno akare, sheshe "?". Shorts title Bangla horofe, **40 okkhorer moddhe**. Long: "Bangla title? | English keyword" (jemon "লোডশেডিং কেন হয়? | Bangla Science Explained"). Shorts er description e long video er link er jayga rakho.
+- **Hook (prothom 3 s):** birodh ba bishmoy ("...kintu tobu keno?"). Prothom frame ei sobcheye boro keyword bold e.
+- **Voiceover mostly Bangla:** English shobdo shudhu jekhane swabhabik (Facebook monetization e "onek bhasha mishano" reel er shomossha hote pare).
+- **Protita video alada:** notun script, local udahoron (rickshaw, kolshi, bhater thala), alada scene/style. Ek template barbar na (YouTube Jul 2026 policy: template-type channel monetization theke bad).
+- AI manush ke "bisheshoggo" (shastho/taka/ain) bananu na; cartoon character use koro. Photoreal AI scene thakle upload e "altered/synthetic" label er kotha user ke bolo. Onner porichito cartoon character na.
 
 ### Step 2: Scene plan → user OK (mandatory)
 Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script line · scene (background, object, ki animate hobe) · key word · sound. Protita line e notun scene, druto pacing. User "ok" na bola porjonto build/voice na.
