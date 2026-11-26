@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.8 — 2026-11-26
+- jr-motion skill v0.9: Follow card e Facebook, Instagram, YouTube er asol app logo + handle (tin tai shob video te). `references/demo/` e demo frame.
+
 ## v2.7 — 2026-11-26
 - jr-motion skill v0.8: notun **JR logo** (`assets/brand/logo_jr.png`) watermark ar Follow card e; "RAMIREZ" logo bad (file muche deya, git history te ache). Shuru te naam/logo intro ekhono nai.
 

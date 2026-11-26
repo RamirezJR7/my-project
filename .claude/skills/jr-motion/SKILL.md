@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 0.8
+version: 0.9
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v0.8: JR logo, channel info, Instagram, safe zone)
+# jr-motion (v0.9: JR logo, Follow card e app logo, Instagram, safe zone)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -18,7 +18,7 @@ description: User er motion explainer video (Bangla/Banglish) banano. "video ban
   | Instagram | @ramirez.jr77 | https://www.instagram.com/ramirez.jr77/ |
 - **Brand file (repo):** `assets/brand/profile_photo.jpg` (user er chobi, Follow card e gol frame e), `assets/brand/logo_jr.png` ("JR" glitch logo: shada JR, lal-cyan split, kalo background, 1254x1254). Kalo/gara background e sorasori; cream/halka background e logo er kalo ongsho transparent kore (black → alpha) ba chhoto kalo rounded badge er bhitore. Purono "RAMIREZ" logo **ar use hobe na**.
   - **Watermark:** kone chhoto **JR logo** (~8-10% frame width, ~50-60% opacity), safe zone er bhitore. Content dhakbe na.
-  - **Follow card (sheshe):** user er chobi + **JR logo** (logo er moto lal-cyan glitch reveal, ~0.5 s) + platform onujayi handle (Reels: Facebook + Instagram; YouTube: @AR_RAMIREZ7) + Follow button e click animation.
+  - **Follow card (sheshe):** upore comment er proshno → user er chobi (gol, lal-cyan glitch border) → **JR logo** (lal-cyan glitch reveal, ~0.5 s) → **3 ta line, protitay asol app logo + handle**: Facebook logo + "Abdur Rahman", Instagram logo + "@ramirez.jr77", YouTube logo + "@AR_RAMIREZ7" (shob video te tin tai) → "+ ফলো করো" button e cursor click. App logo: npm `simple-icons` (`siFacebook`, `siInstagram`, `siYoutube`), asol brand color e (Facebook nil gol e shada f, Instagram gradient, YouTube lal e shada play). "fb"/"ig" lekha na. Demo: `references/demo/follow_card.png`.
   - User er chobi edit/AI diye bodlabe na; shudhu crop/gol frame.
 - **Topic:** **user nije research kore topic den.** Claude topic suggest ba bachai korbe na. Topic na dile shudhu jiggesh koro "kon topic?". (User er topic er dhoron: keno hoy/bigyan, electrical tips, mojar tottho, problem solving.)
 - `ideas/IDEAS.md` user er nijer list; video shesh hole oi topic thakle `Status` = done koro, ar `ideas/PERFORMANCE.md` e row add koro.
