@@ -1,25 +1,35 @@
 ---
 name: jr-motion
-version: 0.6
+version: 0.7
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v0.6: font, 4 style preset, boro subtitle)
+# jr-motion (v0.7: channel info, Instagram, safe zone)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
 ## 0. Channel ar content (user er uttor, 2026-11-26)
-- **Channel naam / link:** _(user dibe; ekhono faka. Faka thakle watermark ar naam dekhabe na)_
-  - Facebook: _(faka)_ · YouTube: _(faka)_
-  - Note: research PDF e "Why Explainer" lekha, kintu **eta user er channel naam na**.
+- **Video te naam:** **JR** (watermark, Follow card). Research PDF er "Why Explainer" user er naam **na**.
+- **Account:**
+  | Platform | Video te dekhabe | Link (description e) |
+  |---|---|---|
+  | Facebook | Abdur Rahman | https://www.facebook.com/share/1A8xBVnmfe/ (handle pele bodlao) |
+  | YouTube | @AR_RAMIREZ7 | https://www.youtube.com/@AR_RAMIREZ7 |
+  | Instagram | @ramirez.jr77 | https://www.instagram.com/ramirez.jr77/ |
+- **Brand file (repo):** `assets/brand/profile_photo.jpg` (user er chobi, Follow card e gol frame e), `assets/brand/logo_ramirez.png` ("RAMIREZ" glitch logo, kalo background, 500x500).
+  - **Watermark:** kone chhoto "JR" lekha (Baloo Da 2, ~40% opacity), ba YouTube video te logo. Content dhakbe na.
+  - **Follow card (sheshe):** user er chobi + "JR" + platform onujayi handle (Reels: Facebook + Instagram; YouTube: @AR_RAMIREZ7) + Follow button e click animation.
+  - User er chobi edit/AI diye bodlabe na; shudhu crop/gol frame.
 - **Topic:** **user nije research kore topic den.** Claude topic suggest ba bachai korbe na. Topic na dile shudhu jiggesh koro "kon topic?". (User er topic er dhoron: keno hoy/bigyan, electrical tips, mojar tottho, problem solving.)
 - `ideas/IDEAS.md` user er nijer list; video shesh hole oi topic thakle `Status` = done koro, ar `ideas/PERFORMANCE.md` e row add koro.
 - **View dekhe thik kora (user er niyom):** `ideas/PERFORMANCE.md` dekho. Je **style / hook / length** e view beshi, porer video te oita age propose koro; user chaile hit video er long/`_v2` version banao.
 - **Shuru:** hook, tarpor **shorashori topic**. Naam-intro **nai**.
 - **Character:** **majhe majhe** chhoto cartoon character (jokhon gopo/udahoron e manush lage). Chokh thakbe, majhe majhe chokh pitpit korbe (pura kalo shilhouette na).
-- **Subtitle:** **boro (L)**: text height **~6% of frame height** (9:16 2560 px e ~150 px, 16:9 2160 px e ~130 px). 2 line er beshi na. Niche, centre, je shobdo bola hocche sheta preset er accent color e. (Style board e user bachai, 2026-11-26.)
+- **Subtitle:** **boro (L)**: text height **~6% of frame height** (9:16 2560 px e ~150 px, 16:9 2160 px e ~130 px). 2 line er beshi na. Centre, je shobdo bola hocche sheta preset er accent color e. (Style board e user bachai, 2026-11-26.)
+- **Platform:** short 9:16 video **Facebook + Instagram Reels** duita-tei jay (YouTube Shorts o hote pare). TikTok ekhon na. Long 16:9 shudhu YouTube.
+- **9:16 safe zone (Facebook/Instagram/Shorts er button, caption er niche jeno na pore):** upore ~14% ar niche ~30% e kono lekha/joruri jinish na; dan dike ~12% e (like/comment button) lekha na. Tai subtitle er **niche er kinara frame er niche theke ~30% upore** (720x1280 preview e y ≈ 900 px er upore). Badge upore ~15% er niche. Preview e check koro.
 - **Sound:** guide er moto (section Step 4).
-- **CTA (sheshe):** shob shomoy **Follow** + **Save** + **Comment e proshno** (topic niye ekta proshno). **Share** shudhu jokhon tips ta onnoder kaje lage ("je bondhu eta jane na, take pathao").
+- **CTA (sheshe, Follow card er shathe):** shob shomoy **Follow** + **Save** + **Comment e proshno** (topic niye ekta proshno). **Share** shudhu jokhon tips ta onnoder kaje lage ("je bondhu eta jane na, take pathao").
 
 ## 1. Style (protita video te bachai)
 User er kono ekta fixed look **nai**. Protita video te niche er **4 preset theke ekta** propose koro (topic er shathe mile emon), scene plan er shathe 1 line e: "Style: 3 · Chalk, karon ...". User OK korle build. User onno kichu chaile sheta.
@@ -77,7 +87,7 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
 - Protita scene ekta HTML composition; protita word/object **tar shobder timestamp e** ashe. Voice kokhono age/pore jabe na.
 - Motion (shob style e kaj kore): word pop-in + halka scale, key word blur→focus, object float/zoom, list item ekta ekta, number 0 theke count up. Transition: motion/zoom blur, soft crossfade; hard cut kom. Khali frame na, shob centre e. Reference style nile tar transition o nao (jemon REF-01: cream↔black flash).
 - App/UI dekhate screenshot paste na, HTML e nije banao.
-- Subtitle: section 0 er size (~6% frame height, Baloo Da 2 Bold), niche centre, je shobdo bola hocche sheta preset er accent e.
+- Subtitle: section 0 er size (~6% frame height, Baloo Da 2 Bold), centre, safe zone er bhitore (section 0), je shobdo bola hocche sheta preset er accent e.
 - Character (majhe majhe): flat cartoon, chokh shoho, majhe majhe chokh pitpit.
 - Sound: scene change e whoosh, kichu ashle pop, click e tick, typing e keyboard. Voice -16 LUFS, music -30 LUFS (long video te shudhu shanto music).
 
