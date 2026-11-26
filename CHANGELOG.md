@@ -6,6 +6,7 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 
 ## v2.9 — 2026-11-26
 - jr-motion skill **v1.0** (setup shesh): Follow card er ID line chhoto o compact (user er feedback: boro ID bhalo lage na), app icon rongin.
+- Facebook icon er "f" puro shada fill (pichone boro shada gol).
 
 ## v2.8 — 2026-11-26
 - jr-motion skill v0.9: Follow card e Facebook, Instagram, YouTube er asol app logo + handle (tin tai shob video te). `references/demo/` e demo frame.
