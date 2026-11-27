@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.3
+version: 1.4
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v1.3: Nawwab voice, voice demo, emoji na, title + description, watermark upore-bame)
+# jr-motion (v1.4: video repo te na, Nawwab voice, voice demo, emoji na, title + description, watermark upore-bame)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -107,7 +107,7 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
 ### Step 6: Render + Drive
 - User "ok/render" bolle final resolution e **chunk e render** (protita ~20-30 s), sheshe ffmpeg diye join + loudness thik.
 - Naam: `<topic-slug>_v1.mp4` (fix hole `_v2`...). Purono version rakho.
-- Drive e `YouTube/<topic-slug>/` ba `Facebook/<topic-slug>/` folder banao; video, `voice_script.txt`, `subtitle_script.txt`, voice audio upload koro. Upload na hole (size), artifact/file hishebe dao ar user ke bolo.
+- Drive e `YouTube/<topic-slug>/` ba `Facebook/<topic-slug>/` folder banao; video, `voice_script.txt`, `subtitle_script.txt`, voice audio upload koro. Upload na hole (size), file hishebe dao ar user ke bolo. Video **kokhono repo te na**.
 - **Post er jonno lekha (video er shathe dao):**
   - **Title:** Step 1 er title (proshno, "?", Shorts e 40 okkhorer moddhe).
   - **Description:** 2-3 line Bangla: video te ki jana jabe + comment er proshno + follow. Long video te Shorts/onno video er link er jayga.
@@ -123,4 +123,4 @@ User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 bar
 - Technical: cloud session e `elevenlabsusercontent.com` (voice/image download) allow lage; "my-project-video" environment e allow kora ache. jsdelivr block, tai GSAP ar font npm theke local `assets/` e rakho.
 - **User voice er naam bolle** `creative_list_voices` e naam diye khojo (banan ektu alada hote pare: "Nawwar" → Nawwab). (cricket-ball-swing, 2026-11-26)
 - ElevenLabs free plan e **din e image limit** ache. Real jinisher chobi age banao (shobcheye joruri ta prothome); limit shesh hole chalk/SVG e anko ar user ke bolo.
-- **Drive connector e 10 MB er beshi file upload hoy na** (final video ~25-30 MB). Video ta file hishebe user ke dao, user nije Drive e rakhben; script/voice/post.txt Drive e upload koro. (cricket-ball-swing, 2026-11-26)
+- **Video kokhono repo te dibe na** (user er niyom, 2026-11-27). Drive connector e boro file jay na (protita call e ~3 MB porjonto; final video ~25-30 MB), tai final video file hishebe user ke dao, user nije Drive e rakhben. Script/voice/post.txt Drive e upload koro.

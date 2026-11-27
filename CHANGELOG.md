@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.14 — 2026-11-27
+- jr-motion skill v1.4: video kokhono repo te na; Drive e na gele file hishebe user ke (Drive connector ~3 MB limit).
+
 ## v2.13 — 2026-11-26
 - jr-motion skill v1.3: Nawwab voice table e; voice naam diye khoja; ElevenLabs image limit ar Drive 10 MB limit er shikha. IDEAS #6 done, PERFORMANCE e row.
 
