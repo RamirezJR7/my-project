@@ -1,0 +1,89 @@
+<template>
+<style>
+@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2')}
+
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#F1EFE6;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.15;font-weight:800;text-align:center}
+.y{color:#FFE27A}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ch{fill:none;stroke:#F1EFE6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.chy{fill:none;stroke:#FFE27A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="root" data-composition-id="boat" data-width="1080" data-height="1920">
+<div id="boat-wrap" class="wrap">
+
+<svg width="0" height="0" style="position:absolute"><defs><filter id="s10-chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></defs></svg>
+<svg class="full"><g filter="url(#s10-chalk)">
+  <g id="s10-boat">
+    <path d="M290,760 Q540,900 800,740 L760,780 Q540,880 330,790 Z" fill="#6B4A2E" stroke="#F1EFE6" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M310,770 Q540,850 780,755" class="ch" style="stroke-width:4;opacity:.6"/>
+    
+  <circle cx="520" cy="560" r="44" class="ch" fill="#1F3B2F"/>
+  <g id="s10m-eyes">
+    <ellipse cx="504.6" cy="555.6" rx="7.92" ry="10.559999999999999" fill="#F1EFE6"/>
+    <ellipse cx="535.4" cy="555.6" rx="7.92" ry="10.559999999999999" fill="#F1EFE6"/>
+    <circle cx="506.8" cy="557.36" r="3.96" fill="#14241D"/>
+    <circle cx="537.6" cy="557.36" r="3.96" fill="#14241D"/>
+  </g>
+  <path d="M506.8,576.72 Q520,587.28 533.2,576.72" class="ch" style="stroke-width:5"/>
+    <path d="M520,604 L520,720 M520,720 L490,790 M520,720 L552,790" class="ch"/>
+    <g id="s10-oar"><path d="M520,650 L340,880" stroke="#C99A62" stroke-width="12" stroke-linecap="round"/>
+      <path d="M520,650 L450,640" class="ch"/><ellipse cx="335" cy="890" rx="16" ry="34" fill="#C99A62" transform="rotate(38 335 890)"/></g>
+  </g>
+  <g id="s10-water">
+    <path d="M120,850 q40,-22 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0" stroke="#9CD3F0" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M160,920 q40,-22 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0" stroke="#9CD3F0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M200,990 q40,-22 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0" stroke="#9CD3F0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>
+  </g>
+  <g id="s10-wa"><path d="M300,1010 L130,1010" stroke="#9CD3F0" stroke-width="14" stroke-linecap="round"/>
+    <path d="M175,972 L125,1010 L175,1048" stroke="#9CD3F0" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="s10-ba"><path d="M720,640 L900,640" class="chy" style="stroke-width:14"/>
+    <path d="M856,602 L906,640 L856,678" class="chy" style="stroke-width:14"/></g>
+</g></svg>
+<div class="t y" style="left:540px;top:370px;font-size:150px;font-weight:800;transform:translate(-50%,-50%);"><div id="s10-key">নৌকা</div></div>
+<div class="t " style="left:260px;top:1070px;font-size:56px;font-weight:700;transform:translate(-50%,-50%);color:#9CD3F0"><div id="s10-wt">পানি পেছনে</div></div>
+<div class="t y" style="left:780px;top:470px;font-size:58px;font-weight:700;transform:translate(-50%,-50%);"><div id="s10-bt">নৌকা সামনে</div></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+const $ = (s) => document.querySelector(s);
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at, s){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.15},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.24); }
+function blink(tl, sel, at){ tl.to(sel,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(sel,{scaleY:1,duration:0.08},at+0.08); }
+
+sceneIn(tl,'boat');
+
+tl.fromTo('#s10-boat,#s10-water',{opacity:0,y:40},{opacity:1,y:0,duration:0.35,stagger:0.05},0.02);
+focus(tl,'#s10-key',0.253);
+tl.to('#s10-water',{x:-30,duration:4.4,ease:'none'},0.1);
+blink(tl,'#s10m-eyes',1.0); blink(tl,'#s10m-eyes',3.0);
+tl.fromTo('#s10-oar',{rotation:-12,svgOrigin:'520 650'},{rotation:18,svgOrigin:'520 650',duration:0.9,ease:'power2.inOut'},1.333);
+tl.to('#s10-oar',{rotation:-12,svgOrigin:'520 650',duration:0.5},2.393);
+tl.to('#s10-oar',{rotation:18,svgOrigin:'520 650',duration:0.6},2.993);
+tl.set('#s10-wa,#s10-ba',{opacity:0},0);
+tl.fromTo('#s10-wa',{opacity:0,x:80},{opacity:1,x:0,duration:0.35,ease:'power3.out'},2.346);
+pop(tl,'#s10-wt',2.493);
+tl.to('#s10-boat',{x:110,duration:1.1,ease:'power2.inOut'},3.193);
+tl.fromTo('#s10-ba',{opacity:0,x:-60},{opacity:1,x:0,duration:0.3,ease:'power3.out'},3.693);
+pop(tl,'#s10-bt',3.693);
+
+sceneOut(tl,'boat',4.603);
+window.__timelines["boat"] = tl;
+})();
+</script>
+</template>

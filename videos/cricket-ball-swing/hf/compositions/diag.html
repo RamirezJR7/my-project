@@ -1,0 +1,128 @@
+<template>
+<style>
+@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2')}
+
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#F1EFE6;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.15;font-weight:800;text-align:center}
+.y{color:#FFE27A}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ch{fill:none;stroke:#F1EFE6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.chy{fill:none;stroke:#FFE27A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.d-f,.d-f2{fill:none;stroke:#F1EFE6;stroke-width:6;stroke-linecap:round;opacity:.9} .d-f2{stroke:#9CD3F0}</style>
+<div id="root" data-composition-id="diag" data-width="1080" data-height="1920">
+<div id="diag-wrap" class="wrap">
+
+<svg width="0" height="0" style="position:absolute"><defs><filter id="d-chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></defs></svg>
+<svg class="full"><g filter="url(#d-chalk)">
+  <defs><clipPath id="d-right"><rect x="540" y="510" width="150" height="300"/></clipPath></defs>
+  <g id="d-ballg">
+    <circle id="d-ball" cx="540" cy="660" r="140" fill="#7E1A1A" stroke="#F1EFE6" stroke-width="7"/>
+    <path d="M445,590 A115,115 0 0 1 510,548" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round" opacity=".85"/>
+    <g clip-path="url(#d-right)" opacity=".7">
+      <path d="M560,540 l30,26 M610,560 l34,22 M650,600 l26,30 M590,640 l40,20 M640,690 l30,26 M580,730 l36,18 M620,770 l26,22" stroke="#F1EFE6" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path id="d-seam" d="M588,528 L492,792" stroke="#F1EFE6" stroke-width="10" stroke-dasharray="6 9"/>
+    <g id="d-force"><path d="M540,660 L790,660" class="chy" style="stroke-width:16"/>
+      <path d="M750,622 L796,660 L750,698" class="chy" style="stroke-width:16"/></g>
+  </g>
+  <!-- symmetric flow -->
+  <g id="d-symL">
+    <path class="d-f d-fl" d="M440,300 C440,450 380,560 382,660 C384,760 430,860 440,1040"/>
+    <path class="d-f d-fl" d="M330,300 C330,470 290,580 292,660 C294,760 320,880 330,1040"/>
+  </g>
+  <g id="d-symR">
+    <path class="d-f d-fr" d="M640,300 C640,450 700,560 698,660 C696,760 650,860 640,1040"/>
+    <path class="d-f d-fr" d="M750,300 C750,470 790,580 788,660 C786,760 760,880 750,1040"/>
+  </g>
+  <path class="d-f" id="d-mid" d="M540,300 L540,505"/>
+  <!-- shiny side separates early -->
+  <g id="d-earlyL">
+    <path class="d-f2" d="M440,300 C440,450 380,560 382,655 C384,760 345,880 300,1040"/>
+    <path class="d-f2" d="M330,300 C330,470 290,580 280,660 C270,780 240,900 210,1040"/>
+    <circle cx="392" cy="650" r="14" fill="#FFE27A"/>
+  </g>
+  <!-- rough side: turbulent, hugs longer -->
+  <g id="d-lateR">
+    <path class="d-f2" d="M640,300 C640,450 700,560 696,640 C700,680 682,700 690,730 C680,760 660,770 650,790 C630,820 560,840 500,900 C450,950 420,990 400,1040"/>
+    <path class="d-f2" d="M750,300 C750,470 800,590 790,670 C790,760 740,830 680,880 C620,930 560,980 520,1040"/>
+    <path d="M700,600 q16,-12 20,8 q-4,18 -20,6 M708,690 q16,-10 18,10 q-6,16 -20,4 M686,760 q14,-12 20,6 q-4,16 -18,6" fill="none" stroke="#F1EFE6" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="648" cy="770" r="14" fill="#FFE27A"/>
+  </g>
+  <!-- wake arrow towards shiny side -->
+  <g id="d-wake"><path d="M520,830 C480,900 430,950 380,1000" class="ch" style="stroke-width:14"/>
+    <path d="M372,945 L374,1008 L436,1000" class="ch" style="stroke-width:14"/></g>
+</g></svg>
+<div class="t y" style="left:540px;top:370px;font-size:120px;font-weight:800;transform:translate(-50%,-50%);"><div id="d-air">বাতাস</div></div>
+<div class="t " style="left:190px;top:580px;font-size:62px;font-weight:700;transform:translate(-50%,-50%);"><div id="d-shL">চকচকে</div></div>
+<div class="t " style="left:870px;top:580px;font-size:62px;font-weight:700;transform:translate(-50%,-50%);"><div id="d-rgL">রুক্ষ</div></div>
+<div class="t y" style="left:250px;top:440px;font-size:60px;font-weight:800;transform:translate(-50%,-50%);"><div id="d-early">তাড়াতাড়ি ছাড়ে</div></div>
+<div class="t y" style="left:760px;top:440px;font-size:60px;font-weight:800;transform:translate(-50%,-50%);"><div id="d-late">বেশিক্ষণ জড়িয়ে</div></div>
+<div class="t " style="left:300px;top:1060px;font-size:58px;font-weight:700;transform:translate(-50%,-50%);"><div id="d-wakeT">বাতাস এদিকে ঠেলা</div></div>
+<div class="t y" style="left:540px;top:340px;font-size:130px;font-weight:800;transform:translate(-50%,-50%);"><div id="d-opp">উল্টো দিকে!</div></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+const $ = (s) => document.querySelector(s);
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at, s){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.15},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.24); }
+function blink(tl, sel, at){ tl.to(sel,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(sel,{scaleY:1,duration:0.08},at+0.08); }
+
+sceneIn(tl,'diag');
+
+tl.fromTo('#d-ballg',{opacity:0,scale:0.6,transformOrigin:'540px 660px'},{opacity:1,scale:1,duration:0.35,ease:'back.out(1.8)'},0.02);
+tl.set('#d-force',{opacity:0},0);
+pop(tl,'#d-shL',0.3); pop(tl,'#d-rgL',0.4);
+focus(tl,'#d-air',0.32);
+draw(tl,'#d-mid',0.38,0.5);
+draw(tl,'.d-fl',0.48,1.4); draw(tl,'.d-fr',0.48,1.4);
+tl.to('#d-air',{opacity:0,duration:0.25},2.78);
+// S7 shiny side leaves early
+tl.to('#d-symL',{opacity:0.15,duration:0.3},3.0);
+tl.to('#d-shL',{color:'#FFE27A',scale:1.2,duration:0.25},3.0);
+tl.set('#d-earlyL circle',{opacity:0},0);
+draw(tl,'#d-earlyL .d-f2',4.18,0.8);
+tl.to('#d-earlyL circle',{opacity:1,duration:0.2},4.78);
+focus(tl,'#d-early',4.32);
+// S8 rough side hugs longer
+tl.to('#d-shL',{color:'#F1EFE6',scale:1,duration:0.25},5.92);
+tl.to('#d-early',{opacity:0,duration:0.25},5.92);
+tl.to('#d-symR',{opacity:0.15,duration:0.3},5.92);
+tl.to('#d-rgL',{color:'#FFE27A',scale:1.2,duration:0.25},5.92);
+tl.set('#d-lateR circle, #d-lateR path:not(.d-f2)',{opacity:0},0);
+draw(tl,'#d-lateR .d-f2',7.18,1.3);
+tl.to('#d-lateR path:not(.d-f2)',{opacity:1,duration:0.3},7.2);
+tl.to('#d-lateR circle',{opacity:1,duration:0.2},8.68);
+focus(tl,'#d-late',8.493);
+// S9 wake + force
+tl.to('#d-late',{opacity:0,duration:0.25},10.12);
+tl.to('#d-rgL',{color:'#F1EFE6',scale:1,duration:0.25},10.12);
+draw(tl,'#d-wake path',10.48,0.8);
+pop(tl,'#d-wakeT',11.44);
+tl.to('#d-wake',{x:-14,y:10,duration:0.2,yoyo:true,repeat:3},12.28);
+tl.to('#d-force',{opacity:1,duration:0.2},13.18);
+tl.fromTo('#d-force',{scaleX:0,transformOrigin:'540px 660px'},{scaleX:1,duration:0.35,ease:'back.out(2)'},13.18);
+tl.to('#d-ballg',{x:110,duration:1.0,ease:'power2.inOut'},13.32);
+tl.to('#d-symL,#d-symR,#d-mid,#d-earlyL,#d-lateR,#d-wake,#d-wakeT,#d-shL',{opacity:0.15,duration:0.3},14.08);
+focus(tl,'#d-opp',14.12);
+tl.to('#d-rgL',{color:'#FFE27A',scale:1.3,duration:0.3,ease:'back.out(2)'},15.0);
+
+sceneOut(tl,'diag',16.387);
+window.__timelines["diag"] = tl;
+})();
+</script>
+</template>
