@@ -1,0 +1,58 @@
+<template>
+<style>
+@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2')}
+
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#F1EFE6;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.15;font-weight:800;text-align:center}
+.y{color:#FFE27A}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ch{fill:none;stroke:#F1EFE6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.chy{fill:none;stroke:#FFE27A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+<div id="s5-wrap" class="wrap">
+
+<svg width="0" height="0" style="position:absolute"><defs><filter id="s5-chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></defs></svg>
+<svg class="full"><g filter="url(#s5-chalk)">
+  <path id="s5-ref" d="M540,360 L540,1030" class="ch" style="stroke-width:5;stroke-dasharray:6 20;opacity:.6"/>
+  <path id="s5-arc" d="M540,420 A270,270 0 0 1 640,440" class="chy"/>
+</g></svg>
+<img id="s5-ball" class="abs" src="assets/img/ball.png" style="left:290px;top:440px;width:500px;height:516px"/>
+<div class="t y" style="left:800px;top:380px;font-size:140px;font-weight:800;transform:translate(-50%,-50%);"><div id="s5-key">বাঁকা</div></div>
+<div class="t " style="left:300px;top:380px;font-size:80px;font-weight:700;transform:translate(-50%,-50%);"><div id="s5-l">সিম</div></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+const $ = (s) => document.querySelector(s);
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at, s){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.15},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.24); }
+function blink(tl, sel, at){ tl.to(sel,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(sel,{scaleY:1,duration:0.08},at+0.08); }
+
+sceneIn(tl,'s5');
+
+tl.fromTo('#s5-ball',{opacity:0,y:40},{opacity:1,y:0,duration:0.3},0.03);
+pop(tl,'#s5-l',0.3);
+tl.fromTo('#s5-ball',{rotation:-2},{rotation:20,transformOrigin:'50% 50%',duration:0.5,ease:'back.out(1.8)'},1.48);
+draw(tl,'#s5-arc',1.58,0.35);
+focus(tl,'#s5-key',1.547);
+
+sceneOut(tl,'s5',3.0);
+window.__timelines["s5"] = tl;
+})();
+</script>
+</template>

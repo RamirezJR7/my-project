@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.3
+version: 1.5
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v1.3: topic onujayi length, timing check, norom music, realistic jinish)
+# jr-motion (v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -86,6 +86,7 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
   |---|---|---|---|
   | **Tazim** (default) | `yBrGXLW1RaXDUjUf3kQi` | Bangladeshi, Bangla-English mishiye, casual | https://storage.googleapis.com/eleven-public-prod/database/workspace/c6adb4ce539545e3b397d0626324b865/voices/yBrGXLW1RaXDUjUf3kQi/a902c7de-b791-4ba2-b109-e859a91fbcf3.mp3 |
   | Shadhin Bangla | `OHhJ32z5ulznaiTfV1cI` | gorom, narrator, documentary | `creative_list_voices` (languages `["bn"]`) er `preview_url` |
+  | Nawwab | `LpSiqa4DrVKsRgDvmfnZ` | Bangladeshi, gorom narrator, science explainer (user cricket-ball-swing e bachai korechen) | `creative_list_voices` search "Nawwab" er `preview_url` |
   | Rakib | `VizHiwkPO7hXc967v4tE` | bhari, confident | https://storage.googleapis.com/eleven-public-prod/database/workspace/a31dee9abdd04f819514ce0fccba0279/voices/VizHiwkPO7hXc967v4tE/g4SJnnxbTxCR6tYPgSDI.mp3 |
   - Link kaj na korle `creative_list_voices` (`languages: ["bn"]`) diye notun `preview_url` nao. Topic onujayi onno voice (jemon Liza `pDooiQ9wKIe8k6NdwYPz`, meye, energetic) bhalo hole 3 ta-r ekta hishebe dekhate paro.
   - User bachai na korle ba "same" bolle **Tazim**. Bachai na pawa porjonto voice generate korbe na (credit khoroch).
@@ -112,7 +113,7 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
 ### Step 6: Render + Drive
 - User "ok/render" bolle ar Step 3 er line check pass hole final resolution e **chunk (tukra) e render**: ~20-30 s er tukra, kata scene er shurute, whole frame e. Tukra gulo **sound chara** render → join → **ekta alada mix kora audio** (voice + music + effect) jog, jeno sound kokhono chobi theke shore na jay. Sheshe kayekta key word e frame dhore check: chobi = subtitle = voice.
 - Naam: `<topic-slug>_v1.mp4` (fix hole `_v2`...). Purono version rakho.
-- Drive e `YouTube/<topic-slug>/` ba `Facebook/<topic-slug>/` folder banao; video, `voice_script.txt`, `subtitle_script.txt`, voice audio upload koro. Upload na hole (size), artifact/file hishebe dao ar user ke bolo.
+- Drive e `YouTube/<topic-slug>/` ba `Facebook/<topic-slug>/` folder banao; video, `voice_script.txt`, `subtitle_script.txt`, voice audio upload koro. Upload na hole (size), file hishebe dao ar user ke bolo. Video **kokhono repo te na**.
 - **Post er jonno lekha (video er shathe dao):**
   - **Title:** Step 1 er title (proshno, "?", Shorts e 40 okkhorer moddhe).
   - **Description:** 2-3 line Bangla: video te ki jana jabe + comment er proshno + follow. Long video te Shorts/onno video er link er jayga.
@@ -126,3 +127,6 @@ User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 bar
 - **Rong bastob er moto:** pani = pani er rong (halka nil/transparent), lal na (rokter moto lage). Lal accent shudhu text/pin/UI te, bastob jinisher rong bodlabe na.
 - **Ghori dekhale thik ghori:** 12 ta dag, ghontar kata + miniter kata, duitai centre theke ghure (SVG `svgOrigin:'50 50'`). Ek kata wala "gauge" na.
 - Technical: cloud session e `elevenlabsusercontent.com` (voice/image download) allow lage; "my-project-video" environment e allow kora ache. jsdelivr block, tai GSAP ar font npm theke local `assets/` e rakho.
+- **User voice er naam bolle** `creative_list_voices` e naam diye khojo (banan ektu alada hote pare: "Nawwar" → Nawwab). (cricket-ball-swing, 2026-11-26)
+- ElevenLabs free plan e **din e image limit** ache. Real jinisher chobi age banao (shobcheye joruri ta prothome); limit shesh hole chalk/SVG e anko ar user ke bolo.
+- **Video kokhono repo te dibe na** (user er niyom, 2026-11-27). Drive connector e boro file jay na (protita call e ~3 MB porjonto; final video ~25-30 MB), tai final video file hishebe user ke dao, user nije Drive e rakhben. Script/voice/post.txt Drive e upload koro.

@@ -1,0 +1,74 @@
+<template>
+<style>
+@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2')}
+
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#F1EFE6;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.15;font-weight:800;text-align:center}
+.y{color:#FFE27A}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ch{fill:none;stroke:#F1EFE6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.chy{fill:none;stroke:#FFE27A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="root" data-composition-id="rev" data-width="1080" data-height="1920">
+<div id="rev-wrap" class="wrap">
+
+<svg width="0" height="0" style="position:absolute"><defs><filter id="s11-chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></defs></svg>
+<svg class="full"><g filter="url(#s11-chalk)">
+  <g id="s11-speed"><path d="M150,520 L330,520 M120,600 L300,600 M160,680 L320,680 M760,540 L930,540 M780,640 L940,640" class="ch" style="stroke-width:6;opacity:.75"/></g>
+  <path id="s11-ghost" d="M540,1020 C540,800 545,690 560,620 C580,540 610,500 650,470" class="ch" style="stroke-width:5;stroke-dasharray:6 16;opacity:.45"/>
+  <path id="s11-path" d="M540,1020 C540,800 535,690 520,620 C500,540 470,500 430,470" class="chy"/>
+</g></svg>
+<img id="s11-ball" class="abs" src="assets/img/ball_old.png" style="left:340px;top:420px;width:400px;height:413px"/>
+<div class="t " style="left:540px;top:340px;font-size:110px;font-weight:800;transform:translate(-50%,-50%);"><div id="s11-old">পুরনো বল</div></div>
+<div class="t y" style="left:540px;top:900px;font-size:80px;font-weight:800;transform:translate(-50%,-50%);"><div id="s11-fast">খুব জোরে!</div></div>
+<div class="t " style="left:760px;top:540px;font-size:46px;font-weight:700;transform:translate(-50%,-50%);opacity:.7"><div id="s11-new">নতুন বল</div></div>
+<div class="t y" style="left:300px;top:400px;font-size:72px;font-weight:800;transform:translate(-50%,-50%);"><div id="s11-shine">চকচকে দিকে</div></div>
+<div class="t y" style="left:540px;top:760px;font-size:150px;font-weight:800;transform:translate(-50%,-50%);"><div id="s11-key">রিভার্স সুইং</div></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+const $ = (s) => document.querySelector(s);
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at, s){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.15},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.24); }
+function blink(tl, sel, at){ tl.to(sel,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(sel,{scaleY:1,duration:0.08},at+0.08); }
+
+sceneIn(tl,'rev');
+
+focus(tl,'#s11-old',0.21);
+tl.fromTo('#s11-ball',{opacity:0,scale:0.5,rotation:-40},{opacity:1,scale:1,rotation:0,duration:0.4,ease:'back.out(1.6)'},0.21);
+draw(tl,'#s11-speed path',1.19,0.3);
+tl.fromTo('#s11-ball',{x:0},{x:12,duration:0.05,yoyo:true,repeat:7},1.29);
+pop(tl,'#s11-fast',1.33);
+tl.to('#s11-old,#s11-fast,#s11-speed',{opacity:0,duration:0.2},1.74);
+tl.to('#s11-ball',{x:0,y:520,scale:0.3,rotation:180,duration:0.3,ease:'power2.in'},1.79);
+tl.set('#s11-ghost',{opacity:0},0);
+tl.to('#s11-ghost',{opacity:0.45,duration:0.3},1.99);
+pop(tl,'#s11-new',2.09);
+draw(tl,'#s11-path',2.09,1.7);
+tl.to('#s11-ball',{y:300,duration:0.75,ease:'none'},2.09);
+tl.to('#s11-ball',{x:-30,y:120,duration:0.4,ease:'none'},2.84);
+tl.to('#s11-ball',{x:-110,y:-30,duration:0.55,ease:'power1.out'},3.24);
+focus(tl,'#s11-shine',3.65);
+tl.to('#s11-path,#s11-ghost,#s11-new,#s11-ball',{opacity:0.2,duration:0.3},5.29);
+tl.fromTo('#s11-key',{opacity:0,scale:0.3,rotation:-6},{opacity:1,scale:1,rotation:-3,duration:0.4,ease:'back.out(2.4)'},5.61);
+
+sceneOut(tl,'rev',6.719);
+window.__timelines["rev"] = tl;
+})();
+</script>
+</template>
