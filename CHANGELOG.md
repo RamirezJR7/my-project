@@ -4,6 +4,12 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.13 — 2026-11-28
+- jr-motion skill v1.3 (jr-style-video v2.4 theke, user er bachai): length topic onujayi (Shorts ≥1 min, long ≥8 min); protita line shune timing check; asset sheet + 20-40 s chhoto preview; chunk sound chara render + ekta mix audio + frame check; asol JR logo watermark box chara; character e shading, kapor accent e na; jinish realistic chobi.
+- Notun: shob video te **khub norom background music**, voice er onek niche (-30 theke -32 LUFS, ducking).
+- Raj character **na** (user er pochondo na).
+- `account-skills/jr-style-video/` → v2.4 copy.
+
 ## v2.12 — 2026-11-26
 - jr-motion skill v1.2: watermark upore-bame (safe zone er thik niche); voice e puro English bakko na.
 - `account-skills/jr-style-video/` → v2.1 (user claude.ai te je version upload korechen, tar copy) + zip.

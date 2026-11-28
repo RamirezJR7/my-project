@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.2
+version: 1.3
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v1.2: voice demo, emoji na, title + description, watermark upore-bame)
+# jr-motion (v1.3: topic onujayi length, timing check, norom music, realistic jinish)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -17,14 +17,15 @@ description: User er motion explainer video (Bangla/Banglish) banano. "video ban
   | YouTube | @AR_RAMIREZ7 | https://www.youtube.com/@AR_RAMIREZ7 |
   | Instagram | @ramirez.jr77 | https://www.instagram.com/ramirez.jr77/ |
 - **Brand file (repo):** `assets/brand/profile_photo.jpg` (user er chobi, Follow card e gol frame e), `assets/brand/logo_jr.png` ("JR" glitch logo: shada JR, lal-cyan split, kalo background, 1254x1254). Kalo/gara background e sorasori; cream/halka background e logo er kalo ongsho transparent kore (black → alpha) ba chhoto kalo rounded badge er bhitore. Purono "RAMIREZ" logo **ar use hobe na**.
-  - **Watermark:** chhoto **JR logo** **upore-bame**, upore ~14% margin er thik niche (~8-10% frame width, ~50-60% opacity). Dan dike ba niche kokhono na (platform er button e dheke jay). Content dhakbe na.
+  - **Watermark:** **protita video ar preview e** asol **JR glitch logo** (`logo_jr.png`), kalo ongsho muche transparent, **pichone kono box na**; difference blend (halka scene e dhushor, gara scene e shada). **Upore-bame**, upore ~14% margin er thik niche (~8-10% frame width, ~50-60% opacity). Dan dike ba niche kokhono na (button e dheke jay). "JR" lekha gol diye kokhono na; logo na pele user ke chao.
   - **Follow card (sheshe):** upore comment er proshno → user er chobi (gol, lal-cyan glitch border) → **JR logo** (lal-cyan glitch reveal, ~0.5 s) → **chhoto ID line**: asol app logo + handle, pashapashi (1-2 line, centre): Facebook logo + "Abdur Rahman", Instagram logo + "@ramirez.jr77", YouTube logo + "@AR_RAMIREZ7" (shob video te tin tai). ID er lekha **chhoto** (~1.9% frame height, Medium 500, halka dhushor `#D6D6D6`), icon lekhar soman size; boro kore na (user er feedback) → "+ ফলো করো" button e cursor click. App logo: npm `simple-icons` (`siFacebook`, `siInstagram`, `siYoutube`), asol brand color e (Facebook nil gol e **puro shada f**: simple-icons er path e f kata thake, tai pichone prai puro size er shada gol (r≈11.6/24) dao, noile f er nicher ongsho kalo dekhay; Instagram gradient; YouTube lal e shada play). "fb"/"ig" lekha na. Demo: `references/demo/follow_card.png`.
   - User er chobi edit/AI diye bodlabe na; shudhu crop/gol frame.
 - **Topic:** **user nije research kore topic den.** Claude topic suggest ba bachai korbe na. Topic na dile shudhu jiggesh koro "kon topic?". (User er topic er dhoron: keno hoy/bigyan, electrical tips, mojar tottho, problem solving.)
 - `ideas/IDEAS.md` user er nijer list; video shesh hole oi topic thakle `Status` = done koro, ar `ideas/PERFORMANCE.md` e row add koro.
 - **View dekhe thik kora (user er niyom):** `ideas/PERFORMANCE.md` dekho. Je **style / hook / length** e view beshi, porer video te oita age propose koro; user chaile hit video er long/`_v2` version banao.
 - **Shuru:** hook, tarpor **shorashori topic**. Naam-intro **nai**.
-- **Character:** **majhe majhe** chhoto cartoon character (jokhon gopo/udahoron e manush lage). Chokh thakbe, majhe majhe chokh pitpit korbe (pura kalo shilhouette na).
+- **Character:** **majhe majhe** cartoon character (jokhon gopo/udahoron e manush lage). Chokh thakbe, majhe majhe chokh pitpit. Flat na: gradient shading, halka chhaya, patla norom outline, chhoto detail (chokher moni, chuler chokchoke bhab, kaporer bhaj). Kapor preset er accent color e na (mishe jay). **jr-style-video er "Raj" character use korbe na** (user er pochondo na); protita video te topic onujayi character.
+- **Jinish/object: realistic chobi** (kolshi, cricket ball, phone, rickshaw...): ElevenLabs image e photoreal → `birefnet-v2-bg-removal` cutout → halka chhaya diye scene e. SVG shudhu diagram, tir chinho, icon e.
 - **Subtitle:** **boro (L)**: text height **~6% of frame height** (9:16 2560 px e ~150 px, 16:9 2160 px e ~130 px). 2 line er beshi na. Centre, je shobdo bola hocche sheta preset er accent color e. (Style board e user bachai, 2026-11-26.)
 - **Platform:** short 9:16 video **Facebook + Instagram Reels** duita-tei jay (YouTube Shorts o hote pare). TikTok ekhon na. Long 16:9 shudhu YouTube.
 - **9:16 safe zone (Facebook/Instagram/Shorts er button, caption er niche jeno na pore):** upore ~14% ar niche ~30% e kono lekha/joruri jinish na; dan dike ~12% e (like/comment button) lekha na. Tai subtitle er **niche er kinara frame er niche theke ~30% upore** (720x1280 preview e y ≈ 900 px er upore). Badge upore ~15% er niche. Preview e check koro.
@@ -55,7 +56,7 @@ User er kono ekta fixed look **nai**. Protita video te niche er **4 preset theke
 | Type | Kokhon | Ratio | Final render |
 |---|---|---|---|
 | Long | ~8 min ba beshi / user "YouTube" bolle | 16:9 | 3840x2160, 30 fps |
-| Short | ~15-90 s / user "Reels/Short/Facebook" bolle | 9:16 | 1440x2560, 30 fps |
+| Short | kom pokkhe 1 min (Shorts 3 min porjonto) / user "Reels/Short/Facebook" bolle | 9:16 | 1440x2560, 30 fps |
 Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short → Facebook folder.
 
 ## 3. Workflow
@@ -67,7 +68,9 @@ Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short �
   - `voice_script.txt`: voice er jonno. Number shobde ("২০২৪" → "দুই হাজার চব্বিশ"), English shobdo uccharon moto.
   - `subtitle_script.txt`: screen e ja dekhabe, shothik banan.
   - Protita line e duita file e **shoman shonkhok shobdo**.
-- Length: Reels/Shorts **30-60 s** (~70-150 shobdo). Long **8-12 min** (~130 shobdo/min).
+- **Length topic er gobhirota onujayi**, fixed na: itihash/pechoner golpo, asol chinta, twist, darshok ki korbe, jotota topic e ache. Lokkho: darshok bhabbe "aro lomba holo na keno". Kaje lage emon gobhirota kata na, faltu kotha jog na.
+  - Reels/Shorts **kom pokkhe 1 min** (dorkar hole 3 min porjonto), shadharonoto ~20-30 line.
+  - Long **kom pokkhe 8 min**, gobhirota thakle 15-20 min o thik; protita 60-90 s e notun twist/proshno. (~130 shobdo/min)
 - **Title** (script er shathe dao): proshno akare, sheshe "?". Shorts title Bangla horofe, **40 okkhorer moddhe**. Long: "Bangla title? | English keyword" (jemon "লোডশেডিং কেন হয়? | Bangla Science Explained"). Shorts er description e long video er link er jayga rakho.
 - **Hook (prothom 3 s):** birodh ba bishmoy ("...kintu tobu keno?"). Prothom frame ei sobcheye boro keyword bold e.
 - **Voiceover mostly Bangla:** English shudhu ek-shobdo jekhane swabhabik (phone, data, charge). **Puro English bakko voice e na** (Facebook monetization e "onek bhasha mishano" reel er shomossha hote pare).
@@ -87,7 +90,8 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
   - Link kaj na korle `creative_list_voices` (`languages: ["bn"]`) diye notun `preview_url` nao. Topic onujayi onno voice (jemon Liza `pDooiQ9wKIe8k6NdwYPz`, meye, energetic) bhalo hole 3 ta-r ekta hishebe dekhate paro.
   - User bachai na korle ba "same" bolle **Tazim**. Bachai na pawa porjonto voice generate korbe na (credit khoroch).
 - `creative_generate_speech` e `voice_script.txt` puro dao. Model er age `creative_get_model_guide` dekho (multilingual, Bangla support). `generations_count` default, **retry kore abar call korbe na** (credit khoroch). `creative_get_flow_run_status` diye shesh hoa porjonto dekho.
-- Word timing: same flow e `creative_transcribe_audio` (connect_from = speech node) diye protita shobder start/end time nao. Timing JSON scratchpad e rakho.
+- Word timing: same flow e `creative_transcribe_audio` (connect_from = speech node) diye protita shobder start/end time nao. Na hole local alignment. Timing JSON scratchpad e rakho.
+- **Line check (shune):** protita line er prothom ~1.5 s transcribe kore script er prothom shobder shathe milao; na mille oi line er timing thik koro. Khub druto/dhir line flag koro. **Sob line pass na hole long render na**: ekta bhul line porer sob scene sorie dey (ager video te scene voice er 2-3 s age chole gechilo).
 
 ### Step 4: Build (HyperFrames)
 - Age `anthropic-skills:hyperframes` skill load koro (render er jonno `anthropic-skills:hyperframes-cli`).
@@ -96,15 +100,17 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
 - App/UI dekhate screenshot paste na, HTML e nije banao.
 - Subtitle: section 0 er size (~6% frame height, Baloo Da 2 Bold), centre, safe zone er bhitore (section 0), je shobdo bola hocche sheta preset er accent e.
 - Character (majhe majhe): flat cartoon, chokh shoho, majhe majhe chokh pitpit.
-- Sound: scene change e whoosh, kichu ashle pop, click e tick, typing e keyboard. Voice -16 LUFS, music -30 LUFS (long video te shudhu shanto music).
+- Sound: scene change e whoosh, kichu ashle pop, click e tick, typing e keyboard.
+- **Background music (shob video te, user er niyom):** **khub norom, shanto sur** (soft piano/pad/lo-fi; drum, beat ar tikha shobdo kom) jeno kane na lage. Voice -16 LUFS, music **~-30 theke -32 LUFS**; kotha cholar shomoy music aro ~3-6 dB nambe (ducking), faka jaygay halka uthbe. **Kotha kokhono chapa porbe na.** Music royalty-free ba nije banano (ElevenLabs music); credit lagle user ke age bolo.
 
 ### Step 5: Preview → fix
-- Kom resolution e (16:9 1280x720 / 9:16 720x1280) voice shoho preview banao, artifact/file hishebe user ke dao.
-- Nijeo check koro: protita text thik shobde ashe? kichu screen er baire? subtitle pora jay? sound voice ke dhake? kono scene khali/boring?
+- Age **asset sheet**: sob jinish, chobi, character ek page e, naam shoho. User OK dile preview.
+- Tarpor **chhoto preview** (shudhu ~20-40 s, usage bachate), kom resolution e (16:9 1280x720 / 9:16 720x1280), voice + music shoho, artifact/file hishebe user ke dao.
+- Nijeo check koro: protita text thik shobde ashe? kichu screen er baire? subtitle pora jay? **music ba sound voice ke dhake?** kono scene khali/boring? watermark upore-bame ache?
 - User je time/scene bolen **shudhu sheta** thik koro, puro video abar na.
 
 ### Step 6: Render + Drive
-- User "ok/render" bolle final resolution e **chunk e render** (protita ~20-30 s), sheshe ffmpeg diye join + loudness thik.
+- User "ok/render" bolle ar Step 3 er line check pass hole final resolution e **chunk (tukra) e render**: ~20-30 s er tukra, kata scene er shurute, whole frame e. Tukra gulo **sound chara** render → join → **ekta alada mix kora audio** (voice + music + effect) jog, jeno sound kokhono chobi theke shore na jay. Sheshe kayekta key word e frame dhore check: chobi = subtitle = voice.
 - Naam: `<topic-slug>_v1.mp4` (fix hole `_v2`...). Purono version rakho.
 - Drive e `YouTube/<topic-slug>/` ba `Facebook/<topic-slug>/` folder banao; video, `voice_script.txt`, `subtitle_script.txt`, voice audio upload koro. Upload na hole (size), artifact/file hishebe dao ar user ke bolo.
 - **Post er jonno lekha (video er shathe dao):**

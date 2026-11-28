@@ -3,7 +3,7 @@ name: "jr-style-video"
 description: "Make a JR Style Bengali 'Why/কেন' animated explainer short or long video for Raj's faceless channel, from the topic Raj gives through voice, scene plan, preview and render."
 ---
 
-# JR Style Video — v2.1
+# JR Style Video — v2.4
 
 This skill makes animated Bengali "কেন?" explainer videos in JR Style for Raj's (JR's) channel on Facebook, Instagram and YouTube, for a Bangladeshi audience. Raj works only on a phone, is a student and is not an editor. Claude does most of the production. Raj gives the topic, changes one or two script lines, picks the voice from demos and gives the final OK. That is the channel's human touch.
 
@@ -29,12 +29,12 @@ Always talk to Raj in Bengali script. Keep everyday words in English (video, sce
    - If a link fails, get fresh `preview_url`s from `creative_list_voices` (`languages: ["bn"]`). Another voice that suits the topic may replace one of the three (for example Liza `pDooiQ9wKIe8k6NdwYPz`, female, energetic).
    - If Raj says "same" or doesn't choose, use **Tazim**. Don't generate until he has chosen, because each take costs credits.
    - Then Claude makes the voice with the ElevenLabs connector (`creative_generate_speech`, the whole `voice_script.txt`, one take, never call again to retry) and waits on `creative_get_flow_run_status`.
-5. **Timing:** Get the time of every word from the audio (`creative_transcribe_audio` on the speech node, with word timestamps).
+5. **Timing:** Get the time of every word from the audio (`creative_transcribe_audio` on the speech node, with word timestamps). If that isn't possible (no credits, or the voice came from another tool like Cartesia), align locally, then **check every line by listening**: transcribe the first ~1.5 s of each line and compare with the script's first words; fix any line that doesn't match. Also flag lines whose speaking speed is far off the average. Never render a long video until all lines pass this check, because one wrong line shifts every scene after it.
 6. **Assets:** Draw each character and object as custom SVG, or use a cutout of a real object. Never use emoji. App logos come from the npm `simple-icons` package in their real colours.
 7. **Build:** Build with HyperFrames (HTML to video). Every element appears on the exact word that names it.
-8. **Preview:** Show a lower-resolution preview with the voice first (9:16 720×1280, 16:9 1280×720). Raj checks it on his phone.
+8. **Preview:** First show the asset sheet (every SVG on one page with labels). Then show a lower-resolution preview with the voice (9:16 720×1280, 16:9 1280×720), only a short part, about 20–40 seconds, to save usage. Raj checks it on his phone.
 9. **Fix:** Change only the parts Raj points out, never the whole video.
-10. **Render:** Only after Raj confirms. Render in chunks of 20–30 seconds and join them at the end.
+10. **Render:** Only after Raj confirms and the line check in step 5 has passed. Render in chunks of 20–30 seconds (cut points on whole frames, at scene starts), render the chunks without audio, join them, and add one separately mixed audio track (voice, music, sound effects) so the sound can never drift from the picture. After joining, grab frames at a few key words and confirm the picture matches the subtitle and voice.
     - Shorts/Reels: 9:16, **1440×2560**, 30fps.
     - Long video: 16:9, **3840×2160**, 30fps.
     - File name `<topic-slug>_v1.mp4`; fixes become `_v2`, `_v3`, and old versions are kept.
@@ -42,8 +42,9 @@ Always talk to Raj in Bengali script. Keep everyday words in English (video, sce
 
 ## 2. Script rules
 
-- **Shorts:** 30–60 seconds, about 10–13 lines.
-- **Long video:** 8–12 minutes, with a new twist or question every 60–90 seconds.
+- **Length follows the topic's depth, not a fixed number.** Go as deep as the topic allows: history or background, the real worry or catch, a twist, and what the viewer should do. The goal is that a viewer who connects wishes the video were longer and wants to watch more, which builds watch time and reach. Never cut useful depth just to hit a short length, and never pad with filler.
+- **Shorts:** at least **1 minute**, longer when the topic needs it, up to the platform limit (YouTube Shorts allows up to 3 minutes). Usually about 20–30 lines.
+- **Long video:** at least **8 minutes**, and longer is fine (15–20 minutes) when there is real depth. Add a new twist or question every 60–90 seconds.
 - **Hook (lines 1–2):** Start with a surprise or a contradiction ("...কিন্তু তাহলে কেন?"). No intro, no greeting, no name intro.
 - **Title:** A question ending in "?". Shorts titles in Bengali script, under 40 characters. Long: "বাংলা শিরোনাম? | English keyword".
 - **Language:** Simple enough for a class 7 student.
@@ -65,8 +66,9 @@ Always talk to Raj in Bengali script. Keep everyday words in English (video, sce
 - **Key word:** About 1.5× bigger, ExtraBold, in the preset's accent colour. It pops in on the exact word.
 - **Subtitle:** Large, about **6% of the frame height**, at most two lines, centred, inside the safe zone. The current word is in the accent colour.
 - **9:16 safe zone:** Nothing in the top ~14%, the bottom ~30% or the right ~12%, where Facebook, Instagram and Shorts put their buttons and captions. The subtitle's bottom edge sits about 30% above the bottom of the frame.
-- **Characters:** Sometimes a flat cartoon character, when the story needs a person. Raj, a curious Bangladeshi boy with a big head and eyes that blink now and then, can be that character, drawn the same way every time.
-- **Brand:** Name shown is **JR**. A small JR logo watermark in the top-left corner, just below the top ~14% margin (about 8–10% of the frame width, 50–60% opacity). Never put it on the right side or the bottom, where the platform buttons cover it. End card: comment question, Raj's round photo, JR logo with a short red-cyan glitch reveal, a small line of real app logos with handles (Facebook "Abdur Rahman", Instagram "@ramirez.jr77", YouTube "@AR_RAMIREZ7", small light-grey text), then a "+ ফলো করো" button with a cursor click. Logo and photo are in the repo's `assets/brand/`; never edit or AI-change Raj's photo.
+- **Characters:** Sometimes a cartoon character, when the story needs a person. Raj, a curious Bangladeshi boy with a big head and eyes that blink now and then, can be that character, drawn the same way every time. **Raj's shirt is never red** (blue by default) so he doesn't blend with the red accent.
+- **Look of objects and characters:** Not plain flat fills. Give every SVG some depth: light-to-dark gradient shading, a soft drop shadow, thinner softer outlines, small highlights and details (iris colour, hair shine, cloth folds), so things look more real while staying drawn.
+- **Brand:** Name shown is **JR**. **Every video and every preview always carries the JR logo watermark**: Raj's white glitch "JR" logo (red-cyan edges), made transparent (black removed), with no box behind it: blend it (difference blend) so it shows grey on light scenes and white on dark scenes. Top-left corner, just below the top ~14% margin (about 8–10% of the frame width, 50–60% opacity). Never a plain "JR" text circle instead of the logo. If the logo file isn't in the session, ask Raj to send it. Never put it on the right side or the bottom, where the platform buttons cover it. End card: comment question, Raj's round photo, JR logo with a short red-cyan glitch reveal, a small line of real app logos with handles (Facebook "Abdur Rahman", Instagram "@ramirez.jr77", YouTube "@AR_RAMIREZ7", small light-grey text), then a "+ ফলো করো" button with a cursor click. Logo and photo are in the repo's `assets/brand/`; never edit or AI-change Raj's photo.
 - **Scenes:** A new scene on almost every line. In a short, never hold one scene for more than about 4 seconds.
 - **Transitions:** Soft ones only (slide, scale, crossfade, zoom blur), no hard cuts.
 - **Numbers:** Count up from zero.
@@ -124,6 +126,9 @@ When Raj points out a problem:
 3. Once Raj agrees, add the rule and bump the version below.
 
 ### Version notes
+- v2.4 (Nov 2026): length now follows topic depth. Shorts are at least 1 minute (up to the platform limit) and long videos at least 8 minutes with no fixed upper limit; scripts go as deep as the topic allows so viewers want more.
+- v2.3 (Nov 2026): every line's timing is checked by listening before a long render (a wrong line had pushed scenes 2–3 s ahead of the voice), chunks render without audio and one mixed audio track is added after joining, and the watermark has no box behind it.
+- v2.2 (Nov 2026): the real JR glitch logo is always the watermark (never a text circle), Raj's shirt is not red, objects and characters get shading for a more real look, and previews are short (20–40 s) after an asset sheet.
 - v2.1 (Nov 2026): fixed the watermark spot to the top-left (the right side and the bottom are covered by platform buttons), added a rule against whole English sentences in the voice (Facebook monetization), noted the preset numbers match `jr-motion`, and added two preview checks for the watermark and the end card.
 - v2 (Nov 2026): matched to the repo's `jr-motion` v1.1. Raj gives the topic; Claude plays three voice demos (Tazim default) and then makes the voice; Baloo Da 2; four style presets; large subtitles and safe zone; JR logo and end card; render 1440×2560 / 3840×2160; title and description, hashtags only on request.
 - v1 (Nov 2026): first version, built from the research report, the Motion Skill Guide and Raj's preferences.
