@@ -16,5 +16,5 @@
 Guide bole: subtitle nai, watermark nai, mukh nai, English label, -14 LUFS bass music. Amra: **chokh thakbe, Bangla label, JR watermark, norom music** (`jr-motion`). Voiceover dile subtitle `jr-motion` er niyome; voice chara (shudhu chobi + music) user chaile.
 
 ## Build
-- `demo_build.py`: rig (`man()`; joint CSS var `--a`, nested SVG group; outline + rim filter), pose list (`stand, low, high, crouch, jump, victory, kneel, sit, write, slump`), 2 golpo (deyal banano, 100 din). `python3 demo_build.py` → `demo2/` HyperFrames project; assets ager video theke copy koro, `pad.wav`/`thud.wav`/`chime.wav` ffmpeg e banano.
+- `demo_build.py`: rig (`man()`; joint angle CSS var root e (`--thN`, `--uaN`...), nested SVG group, protita limb outline-copy + shada-copy, rim filter), pose list (`stand, low, high, crouch, jump, victory, kneel, sit, write, slump`), 2 golpo (deyal banano, 100 din). `python3 demo_build.py` → `demo2/` HyperFrames project; assets ager video theke copy koro, `pad.wav`/`thud.wav`/`chime.wav` ffmpeg e banano.
 - Demo output: `stickman_demo_v3.mp4` (24 s, plain haat-pa; v2 e joint e dag chhilo). Video repo te rakha hoy na.
