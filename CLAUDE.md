@@ -1,9 +1,9 @@
-# Project context for Claude (setup v2.18)
+# Project context for Claude (setup v2.20)
 
 Ei repo **shudhu motion video banano** er jonno. Onno coding project er jonno alada repo use hoy.
 
 ## Bhasha
-User Banglish e (Bangla, English horofe) kotha bolen. Uttor o Banglish e dao, shohoj bhashay.
+User Banglish e (Bangla, English horofe) kotha bolen. **Uttor dao Bangla horofe (বাংলা লিপি)**, shohoj bhashay (user er niyom, 2026-11-30). Technical naam/command English e thakte pare.
 
 ## TRIGGER: "video banao <topic>"
 User jodi bolen "video banao / video banabo / video chai <topic>" (ba emon kichu), **shathe shathe kaj shuru koro**:
@@ -14,6 +14,12 @@ User jodi bolen "video banao / video banabo / video chai <topic>" (ba emon kichu
 4. Skill er step 1 theke shuru koro. Script + scene plan dekhiye user er OK nao, tarpor build.
 
 User video na chaile (shudhu proshno, setup edit) video banano shuru korbe na.
+
+## Environment (cloud)
+- **Shob video (shob category) `my-project-video` environment e banao.** Etai default; alada environment lagbe na.
+- Eta allow kore: `elevenlabsusercontent.com` (voice/image), `commons.wikimedia.org` + `upload.wikimedia.org` (public-domain chobi), npm/pip package. Unsplash er chobi download korte `images.unsplash.com` o lagbe (user Settings e add korben).
+- `Default` environment e egulo nai: video kaje Default nibe na. Onno (coding) repo-r jonno alada environment.
+- Notun host lagle get_environment → update_environment e chao; deny hole user ke host er naam bolo.
 
 ## Project file kothay
 Shob file **Google Drive** e (Google Drive connector). Session cloud e chole, user er computer er folder pawa jabe na.
