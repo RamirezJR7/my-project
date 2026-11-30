@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.20 — 2026-11-30
+- Documentary: v2 style (3D reconstruction + 3D board + asol map) ekhon **standard**; chobi sourcing krom; porer bar er improve list.
+- CLAUDE.md: uttor Bangla horofe; "Environment" section (shob video `my-project-video` e). jr-motion v1.9.
+
 ## v2.19 — 2026-11-30
 - Documentary category v2: realistic animation (three.js 3D reconstruction, asol Natural Earth map, 3D card fly-in, procedural kagoj texture). User er WW1 reference frame sheet. Environment e Wikimedia host allow kora.
 
