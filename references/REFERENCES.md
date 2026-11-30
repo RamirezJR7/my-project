@@ -22,3 +22,4 @@ Notun reference Drive er "Video making project" folder e (id `1kMuow_nMWvW31xYP_
 - **Transition:** motion blur / zoom blur cut, cream ↔ black flash, soft focus pull. Hard cut kom.
 - **Structure:** hook (problem) → karon → chhoto list card → solution ("It rewards strategy") → profile/CTA ("Hit the [button] to fix that").
 - **Sound:** fast voiceover, halka background music, whoosh/pop (skill e dekho).
+

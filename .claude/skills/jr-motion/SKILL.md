@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.5
+version: 1.8
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
+# jr-motion (v1.8: documentary category, stickman haat-pa plain; v1.7: video category (stickman story / motivation); v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -44,6 +44,7 @@ User er kono ekta fixed look **nai**. Protita video te niche er **4 preset theke
 | **4 · Rong** | problem solving, list, step-by-step | flat teal `#0F8F86` | card e gara `#16302D`, background e shada | komla `#FF6A2B` (subtitle highlight holud `#FFD166`) | shada rounded card + niche shokto chhaya, flat rong er icon/jinish, card pop-in |
 | **5 · Khata** | porashona, student, porikkha | khata kagoj `#FDFDF8` + nil line `#CFE0F5` + bame lal margin | kolom nil `#1D3B8F` | lal kolom `#D7262B` (key word e dheu underline) | kolom diye lekha/dag kata, sticky note, doodle |
 
+- **Video category (2026-11-30):** user category er naam bolle ("stickman story video", "stickman motivation video", "documentary video") **preset na, `categories/<folder>/README.md` er look** use koro. List: `categories/README.md`. Workflow (step 1-6) shob category te same.
 - 2 · Raat (nil + holud) user bachai **korenni**: nije theke use korbe na.
 - Key word: line er joruri shobdo boro (~1.5x), ExtraBold, preset er accent e.
 - Porishkar, 1 accent, khali frame na, shob centre e. Progress bar: niche patla, accent color.
@@ -130,3 +131,4 @@ User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 bar
 - **User voice er naam bolle** `creative_list_voices` e naam diye khojo (banan ektu alada hote pare: "Nawwar" → Nawwab). (cricket-ball-swing, 2026-11-26)
 - ElevenLabs free plan e **din e image limit** ache. Real jinisher chobi age banao (shobcheye joruri ta prothome); limit shesh hole chalk/SVG e anko ar user ke bolo.
 - **Video kokhono repo te dibe na** (user er niyom, 2026-11-27). Drive connector e boro file jay na (protita call e ~3 MB porjonto; final video ~25-30 MB), tai final video file hishebe user ke dao, user nije Drive e rakhben. Script/voice/post.txt Drive e upload koro.
+- **Stickman er haat-pa plain, ek tana** (user, 2026-11-30): kunui/hantu te kata/dag/alada outline na. Limb er puro outline age, tarpor shada (motivation demo v2 te joint e dag chhilo, v3 e thik).

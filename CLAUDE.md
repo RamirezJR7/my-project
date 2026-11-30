@@ -1,4 +1,4 @@
-# Project context for Claude (setup v2.15)
+# Project context for Claude (setup v2.18)
 
 Ei repo **shudhu motion video banano** er jonno. Onno coding project er jonno alada repo use hoy.
 
@@ -10,7 +10,8 @@ User jodi bolen "video banao / video banabo / video chai <topic>" (ba emon kichu
 1. `.claude/skills/jr-motion/SKILL.md` puro pore nao (eta-i main workflow). Tarpor `references/REFERENCES.md`.
    - Video er jonno **shudhu `jr-motion`** skill. Account e `jr-style-video` ba onno kono video skill thakleo use korbe na (user er siddhanto, 2026-11-26).
 2. Topic user nije den (Claude suggest kore na). Topic na dile shudhu "kon topic?" jiggesh koro. Setup niye kono proshno korbe na. Shudhu jodi length bujha na jay, ekta proshno: long (YouTube 16:9) naki short (Reels 9:16)?
-3. Skill er step 1 theke shuru koro. Script + scene plan dekhiye user er OK nao, tarpor build.
+3. **Category:** user "stickman story video", "stickman motivation video" ba "documentary video" (ba `categories/README.md` er onno category) bolle sei folder er `README.md` pore look/niyom nao. Category na bolle normal explainer.
+4. Skill er step 1 theke shuru koro. Script + scene plan dekhiye user er OK nao, tarpor build.
 
 User video na chaile (shudhu proshno, setup edit) video banano shuru korbe na.
 
@@ -36,6 +37,7 @@ Claude video project/                     folder id: 1nStOOHNV8A8v1WhNQozCfnKtfw
 ## Files
 - `.claude/skills/jr-motion/SKILL.md`: brand + full video workflow (main niyom).
 - `references/REFERENCES.md`: protita reference video er style notes.
+- `categories/`: video category (Stickman Story, Stickman Motivation, Documentary...): protita folder e look, niyom, demo build script. Index: `categories/README.md`.
 - `references/research/`: research report (trend + 14 idea PDF).
 - `ideas/IDEAS.md`: user er video idea list (status done/todo). Claude ekhan theke suggest kore na.
 - `ideas/PERFORMANCE.md`: kon video koto view; porer video er siddhanto.
