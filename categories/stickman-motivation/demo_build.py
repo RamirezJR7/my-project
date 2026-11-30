@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Demo 2: dark 2.5D stick-figure metaphor shorts (REF-02 style), white stickmen. -> scratchpad/demo2"""
 import os, json, random, math
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = "."
 OUT = os.path.join(BASE, "demo2")
 W, H = 1080, 1920
 INK, WHITE, RIM = "#111114", "#F2F2F2", "#9A9EA6"

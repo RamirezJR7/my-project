@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.17 — 2026-11-30
+- REF-02 bad; tar jaygay **video category**: `categories/stickman-story/` (Stickman Story Video, user er office-golpo reference video theke) ar `categories/stickman-motivation/` (Stickman Motivation Video, user er zip guide theke). Duitatei stickman shada, chokh shoho.
+- jr-motion skill v1.7: Stickman preset bad, category niyom add. CLAUDE.md e category trigger.
+
 ## v2.16 — 2026-11-30
 - REF-02: stickman golpo video + user er "dark stick-figure" guide (`references/ref-02/`). Stickman **shada**, chokh shoho (user er niyom).
 - jr-motion skill v1.6: notun preset **6 · Stickman**. Demo build script `references/ref-02/stickman_demo_build.py`.
