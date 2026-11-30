@@ -38,4 +38,5 @@
 - Render: 2 CPU e ~1 min video = 8-15 min.
 - **User er feedback (2026-11-30): animation "jos", pochondo hoyeche; audio bhalo hoyni (free voice).**
 - **Haat (user er feedback):** patla ink line na — jamar hata-r moto mota tube (outline + suit rong), hat r=17; jinish dhorle hater mutho jinisher upore (angul dag shoho). `kit3.py` e fix kora.
+- **Pa (user er OK, 2026-11-30):** haater moto mota pant er nol (outline + suit er gara rong, `pants` key diye bodlano jay) + chhoto juta (`shoe`). `kit3.THICK_LEGS = True` (default). Tulona: `legs_before_after.jpg`.
 - Demo: `animated_story_demo_v2.mp4` (haat fix); v1 (43 s, 16:9): "কোকের দাম ৭০ বছর ৫ সেন্টে আটকে ছিল কেন?" (part 1 teaser). Video repo te rakha hoy na.

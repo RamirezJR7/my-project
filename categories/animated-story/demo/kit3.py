@@ -178,6 +178,9 @@ def _arm(spec):
     return (lerp(ea[0], eb[0], k), lerp(ea[1], eb[1], k)), (lerp(ha[0], hb[0], k), lerp(ha[1], hb[1], k)), (sb if k > .5 else sa)
 
 
+THICK_LEGS = True
+
+
 def draw_char3(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, brow_tilt=0.0, arms=('down', 'down'),
                tilt=0.0, bob=0.0, squash=0.0, sweat=-1.0, light=-1, rim=None, hat=False, legs=None, pupil=0.0, sparkle=0.0):
     """x,y = feet. s=1 -> head radius 100px. light: -1 key from left, +1 from right. face: -1..1 (3/4 turn)."""
@@ -187,7 +190,13 @@ def draw_char3(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, 
     # --- legs (plain ink lines, no feet)
     if legs is None: legs = ((-24, 0, 0), (24, 0, 0))
     for (hx0, fx, lift) in legs:
-        c.drawLine(hx0, BODY_BOT - 8, hx0 + fx, -lift, ink(lw))
+        if THICK_LEGS:   # trouser legs like the sleeves + small shoes
+            c.drawLine(hx0, BODY_BOT - 8, hx0 + fx, -lift - 10, ink(lw * 3.8))
+            c.drawLine(hx0, BODY_BOT - 8, hx0 + fx, -lift - 10, ink(lw * 2.5, spec.get('pants', spec['suit_d'])))
+            sx_ = hx0 + fx + (8 if face >= 0 else -8)
+            oval(c, sx_ - 22, -lift - 16, sx_ + 22, -lift + 4, spec.get('shoe', '#2A1E18'), lw * .8)
+        else:
+            c.drawLine(hx0, BODY_BOT - 8, hx0 + fx, -lift, ink(lw))
     c.translate(0, -bob); c.scale(1 + squash * .6, 1 - squash)
     # --- body (pill)
     body = skia.Path(); body.addRRect(skia.RRect.MakeRectXY(skia.Rect(-84, BODY_TOP, 84, BODY_BOT), 66, 72))

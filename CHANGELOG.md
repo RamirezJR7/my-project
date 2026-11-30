@@ -6,6 +6,7 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 
 ## v2.21 — 2026-11-30
 - Notun category **Animated Story Video** (`categories/animated-story/`): user er aivxer "2D Animation Long Form" skill (skia gol-matha puppet, raater alo, polaroid ending) + business-story script guide PDF; Bangla lekha (skia textlayout), Bangla draft voice (Coqui VITS); demo build (`demo/`).
+- Character: haat ar pa mota (jamar hata/pant + juta), user er OK.
 - jr-motion v1.10: golpo/manush drishye animated-story kit prothom pochondo; golpo topic er script gothon (PDF theke).
 
 ## v2.20 — 2026-11-30
