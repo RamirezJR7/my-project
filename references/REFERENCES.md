@@ -22,3 +22,19 @@ Notun reference Drive er "Video making project" folder e (id `1kMuow_nMWvW31xYP_
 - **Transition:** motion blur / zoom blur cut, cream ↔ black flash, soft focus pull. Hard cut kom.
 - **Structure:** hook (problem) → karon → chhoto list card → solution ("It rewards strategy") → profile/CTA ("Hit the [button] to fix that").
 - **Sound:** fast voiceover, halka background music, whoosh/pop (skill e dekho).
+
+---
+
+## REF-02
+- **Source:** chat e upload (2026-11-30): stickman office-golpo video (`5289fcde-...mp4`, 1080x1920, 30 fps, 60.6 s, English voice) + user er dewa guide `references/ref-02/stick-figure-guide.md` ("Dark Minimalist Stick-Figure Visual Metaphor" prompt). Video ta Drive e nai (21 MB, connector e jay na): user "Video making project" folder e rakhle Drive file id ekhane likho.
+- **Added:** 2026-11-30 · **Status:** active · Frame sheet: `references/ref-02/ref02_frames.png`
+- **Kon kaje:** golpo/udahoron, life lesson, "keno/ki hoy" er gopo, contrast (bhul vs thik).
+
+### Style notes
+- **Character (user er niyom):** stickman **shada** (`#F2F2F2`), boro gol matha, mota gara outline (`#111114`), ekpashe dhushor rim chhaya (`#9A9EA6`), mota gol (capsule) haat-pa. Chokh thakbe (video er moto, majhe majhe pitpit); mukh shudhu dorkar hole (dat-ber-kora hashi, bhoy). Dur er haat-pa ektu dhushor (`#C9CCD3`) jate shorir theke alada bojha jay. Character frame er 30-55% uchu, kokhono chhoto na.
+- **Poribesh:** 2.5D perspective room/rasta/shohor (deyal-chhad-mejhe), gara base (`#0B0B0E`-`#262932`); aloy diye golpo: lamp er amber cone, janala/rod, raat → bhor (amber `#FF9F1C` / gold `#FFD166`), thanda nil (`#38BDF8`), bipod lal (`#EF4444`). Ghori ghore, calendar (দিন ১ → দিন ১০০).
+- **Golpo:** 10-12 s er chhoto golpo, 3 beat: shuru (1x) → contrast/porishrom (druto, fast-forward) → payoff (1x, jeter anondo / harar bhenge pora), 0.5 s kalo fade. Layout ghuriye: 2 jon ek frame e / 1 joner journey / split-screen.
+- **Nora-chora:** joint diye pose (kandh-kunui, uru-hantu), anticipation (bosa → laf), squash, follow-through; dhakka te camera kape, dhulo.
+- **Lekha:** 1-3 shobder label character er upore, payoff e 3-8 shobder header (gold), counter. Bangla, Baloo Da 2 ExtraBold.
+- **Guide er je niyom user er niyomer shathe mele na (user er niyom jeté):** guide bole subtitle/watermark nai, mukh nai, English label, -14 LUFS bass music. Amra: voice thakle subtitle (section 0 er niyom), JR watermark, chokh thakbe, Bangla label, norom music (-30 LUFS).
+- **Build:** `references/ref-02/stickman_demo_build.py` e rig (CSS var `--a` diye joint rotate, nested SVG group), pose list, 2 ta demo golpo (deyal banano, 100 din). Notun video te ei rig theke shuru koro.
