@@ -20,7 +20,7 @@
 
 ## Amader adaptation (Bangla)
 - **Bangla lekha:** skia `textlayout` (HarfBuzz) diye — juktakkhor thik bose (`demo/demo.py` er `bn()`, `pop_label`, `bn_tag`, `bn_lower_third`, `bn_stamp`). Font: **Atma Bold** (hate-lekha label), **Galada** (kalo card), Baloo Da 2; Google Fonts GitHub theke `~/vid/fonts/`.
-- **Voice:** final video te ElevenLabs Bangla voice (`jr-motion` voice table: Tazim/Nawwab...). Draft/demo te free **Coqui VITS Bengali** (sherpa-onnx `vits-coqui-bn-custom_female`, meyeli; quality draft level). Kokoro (skill er default) Bangla pare na.
+- **Voice:** final video te ElevenLabs Bangla voice (`jr-motion` voice table: Tazim/Nawwab...). Free **Coqui VITS Bengali** (sherpa-onnx) shudhu timing test er jonno; **user er feedback (2026-11-30): audio bhalo na** — user ke dekhano video te kokhono na, shob somoy ElevenLabs. Kokoro (skill er default) Bangla pare na.
 - Brand logo/mascot anka na: generic bottle/product ("COLA"), naam card e real naam.
 - JR watermark + Follow card (`jr-motion` section 0) final video te jog koro.
 
@@ -36,4 +36,5 @@
 - Files: `lib.py`, `kit3.py` (aivxer character + alo kit, path patch kora), `base.py` (example er set/prop function, timeline chara), `audiolib.py` (voice chain, music synth, SFX), `tts_bn.py` (line → wav + `lines.json`), `demo.py` (timeline, Bangla text, shot gulo, render), `mix.py` (audio).
 - Chalano: `python3 tts_bn.py` → `python3 demo.py stills 4,12,...` (contact sheet dekho) → `python3 demo.py render 0 2 & python3 demo.py render 1 2` → `python3 demo.py join` → `python3 mix.py` → ffmpeg mux + loudnorm (voice -16 LUFS).
 - Render: 2 CPU e ~1 min video = 8-15 min.
+- **User er feedback (2026-11-30): animation "jos", pochondo hoyeche; audio bhalo hoyni (free voice).**
 - Demo: `animated_story_demo_v1.mp4` (43 s, 16:9): "কোকের দাম ৭০ বছর ৫ সেন্টে আটকে ছিল কেন?" (part 1 teaser). Video repo te rakha hoy na.
