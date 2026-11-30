@@ -7,5 +7,6 @@ Category na bolle (shudhu "video banao <topic>") = normal explainer (`jr-motion`
 |---|---|---|
 | Stickman Story Video | `stickman-story/` | "stickman story video banao <topic>" |
 | Stickman Motivation Video | `stickman-motivation/` | "stickman motivation video banao <topic>" |
+| Documentary Video | `documentary/` | "documentary video banao <topic>" |
 
 Notun category: notun folder + ei table e row + `CHANGELOG.md`.

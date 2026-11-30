@@ -15,7 +15,6 @@ FONTS = """@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/f
 CSS = f"""{FONTS}
 #root{{position:absolute;inset:0;overflow:hidden;background:#0B0B0E;font-family:'Baloo Da 2',sans-serif}}
 svg.full{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}
-.j{{transform:rotate(calc(var(--a) * 1deg));transform-origin:0 0}}
 .lb{{fill:none;stroke:{WHITE};stroke-linecap:round;stroke-linejoin:round}}
 .lab{{font-family:'Baloo Da 2';font-weight:800;fill:#fff;letter-spacing:2px;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-opacity:.55;stroke-width:10px}}
 """
@@ -26,10 +25,10 @@ def defs(c):
 <filter id="{c}-ol" x="-30%" y="-30%" width="160%" height="160%">
  <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
  <feFlood flood-color="{INK}"/><feComposite in2="d" operator="in" result="o"/>
- <feOffset in="SourceAlpha" dx="-9" dy="-6" result="off"/>
- <feComposite in="SourceAlpha" in2="off" operator="out" result="rim"/>
- <feFlood flood-color="{RIM}"/><feComposite in2="rim" operator="in" result="rc"/>
- <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/><feMergeNode in="rc"/></feMerge>
+ <feOffset in="SourceAlpha" dx="-7" dy="-5" result="off"/>
+ <feComposite in="SourceAlpha" in2="off" operator="out" result="rim0"/><feMorphology in="rim0" operator="erode" radius="2" result="rim"/>
+ <feFlood flood-color="{RIM}" flood-opacity=".8"/><feComposite in2="rim" operator="in" result="rc"/>
+ <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rc"/></feMerge>
 </filter>
 <filter id="{c}-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="{c}-soft"><feGaussianBlur stdDeviation="30"/></filter>
@@ -43,35 +42,52 @@ def defs(c):
 </defs>"""
 
 
-def seg(L, w, col=None):
-    if col is None:
-        return f'<path class="lb" d="M0 0 V{L}" stroke-width="{w}"/>'
-    return (f'<path d="M0 0 V{L}" fill="none" stroke="{INK}" stroke-width="{w + 12}" stroke-linecap="round"/>'
-            f'<path d="M0 0 V{L}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
+FAR = "#C9CCD3"
+JOINTS = ["tor", "hd", "uaF", "faF", "uaN", "faN", "thF", "shF", "thN", "shN"]
 
 
-def limb(p, a, b, L1, L2, w, end="", col=WHITE):
-    return (f'<g class="j" id="{p}-{a}" style="--a:0">{seg(L1, w, col)}<g transform="translate(0,{L1})">'
-            f'<g class="j" id="{p}-{b}" style="--a:0">{seg(L2, w, col)}{end}</g></g></g>')
+def R(k):
+    # joint rotation read from a CSS variable on the character root (inherited by every copy)
+    return f'style="transform:rotate(calc(var(--{k}) * 1deg));transform-origin:0 0"'
+
+
+def chain_leg(side, col, w, outline):
+    st, ww = (INK, w + 12) if outline else (col, w)
+    foot = f'<path d="M0 85 H24" fill="none" stroke="{st}" stroke-width="{ww - 4}" stroke-linecap="round"/>'
+    ln = lambda L: f'<path d="M0 0 V{L}" fill="none" stroke="{st}" stroke-width="{ww}" stroke-linecap="round"/>'
+    return (f'<g transform="translate(0,-170)"><g {R("th" + side)}>{ln(85)}<g transform="translate(0,85)">'
+            f'<g {R("sh" + side)}>{ln(85)}{foot}</g></g></g></g>')
+
+
+def chain_arm(side, col, w, outline):
+    st, ww = (INK, w + 12) if outline else (col, w)
+    hand = f'<circle cx="0" cy="66" r="{21 if outline else 15}" fill="{st}"/>'
+    ln = lambda L: f'<path d="M0 0 V{L}" fill="none" stroke="{st}" stroke-width="{ww}" stroke-linecap="round"/>'
+    return (f'<g transform="translate(0,-170)"><g {R("tor")}><g transform="translate(0,-138)"><g {R("ua" + side)}>{ln(72)}'
+            f'<g transform="translate(0,72)"><g {R("fa" + side)}>{ln(66)}{hand}</g></g></g></g></g></g>')
+
+
+def chain_body(p, outline):
+    st, add = (INK, 12) if outline else (WHITE, 0)
+    eyes = "" if outline else (f'<ellipse id="{p}-e1" cx="14" cy="-84" rx="6" ry="10" fill="{INK}"/>'
+                               f'<ellipse id="{p}-e2" cx="38" cy="-84" rx="6" ry="10" fill="{INK}"/>')
+    return (f'<g transform="translate(0,-170)"><g {R("tor")}>'
+            f'<path d="M0 0 V-150" fill="none" stroke="{st}" stroke-width="{46 + add}" stroke-linecap="round"/>'
+            f'<g transform="translate(0,-158)"><g {R("hd")}>'
+            f'<path d="M0 10 V-30" fill="none" stroke="{st}" stroke-width="{22 + add}" stroke-linecap="round"/>'
+            f'<circle cx="0" cy="-76" r="{58 + add / 2}" fill="{st}"/>{eyes}</g></g></g></g>')
 
 
 def man(c, p):
-    """White capsule stickman, faces right. Local feet (0,0); hip (0,-170); height ~463."""
-    foot = f'<path d="M0 85 H24" fill="none" stroke="{INK}" stroke-width="36" stroke-linecap="round"/><path class="lb" d="M0 85 H24" stroke-width="24"/>'
-    footF = foot.replace('class="lb"', 'fill="none" stroke-linecap="round" stroke="#C9CCD3"')
-    hand = f'<circle cx="0" cy="66" r="15" fill="{WHITE}" stroke="{INK}" stroke-width="6"/>'
-    handF = f'<circle cx="0" cy="66" r="15" fill="#C9CCD3" stroke="{INK}" stroke-width="6"/>'
-    legF = f'<g transform="translate(0,-170)">{limb(p, "thF", "shF", 85, 85, 30, footF, "#C9CCD3")}</g>'
-    legN = f'<g transform="translate(0,-170)">{limb(p, "thN", "shN", 85, 85, 30, foot)}</g>'
-    armF = f'<g transform="translate(0,-138)">{limb(p, "uaF", "faF", 72, 66, 26, handF, "#C9CCD3")}</g>'
-    armN = f'<g transform="translate(0,-138)">{limb(p, "uaN", "faN", 72, 66, 26, hand)}</g>'
-    head = (f'<g transform="translate(0,-158)"><g class="j" id="{p}-hd" style="--a:0">'
-            f'<path class="lb" d="M0 0 V-30" stroke-width="22"/><circle cx="0" cy="-76" r="58" fill="{WHITE}"/>'
-            f'<ellipse id="{p}-e1" cx="14" cy="-84" rx="6" ry="10" fill="{INK}"/><ellipse id="{p}-e2" cx="38" cy="-84" rx="6" ry="10" fill="{INK}"/>'
-            f'</g></g>')
-    torso = (f'<g transform="translate(0,-170)"><g class="j" id="{p}-tor" style="--a:0">{armF}'
-             f'<path class="lb" d="M0 0 V-150" stroke-width="46"/>{head}{armN}</g></g>')
-    return (f'<g id="{p}" filter="url(#{c}-ol)">{legF}{torso}{legN}</g>')
+    """White capsule stickman, faces right. Feet (0,0), hip (0,-170), height ~463.
+    Each limb = outline copy then white copy of the SAME joint chain -> no seams at elbow/knee."""
+    vars_ = ";".join(f"--{k}:0" for k in JOINTS)
+    parts = [chain_leg("F", FAR, 30, True), chain_leg("F", FAR, 30, False),
+             chain_arm("F", FAR, 26, True), chain_arm("F", FAR, 26, False),
+             chain_body(p, True), chain_body(p, False),
+             chain_leg("N", WHITE, 30, True), chain_leg("N", WHITE, 30, False),
+             chain_arm("N", WHITE, 26, True), chain_arm("N", WHITE, 26, False)]
+    return f'<g id="{p}" style="{vars_}" filter="url(#{c}-ol)">{"".join(parts)}</g>'
 
 
 # ---- poses (facing right; + torso = lean forward, - limb = forward) ----
@@ -90,8 +106,10 @@ POSES = {
 
 JSLIB = """
 const J=(p,k)=>'#'+p+'-'+k;
-function S(p,t,name,o){ const ps=Object.assign({},POSES[name],o||{}); for(const k in ps) tl.set(J(p,k),{'--a':ps[k]},t); }
-function P(p,t,d,name,e,o){ const ps=Object.assign({},POSES[name],o||{}); for(const k in ps) tl.to(J(p,k),{'--a':ps[k],duration:d,ease:e||'power2.inOut'},t+(k[0]==='h'?0:(k[0]==='f'?0.04:0.02))); }
+function vars(o){ const r={}; for(const k in o) r['--'+k]=o[k]; return r; }
+function S(p,t,name,o){ tl.set('#'+p, vars(Object.assign({},POSES[name],o||{})), t); }
+function P(p,t,d,name,e,o){ const ps=Object.assign({},POSES[name],o||{}); const v=vars(ps);
+  tl.to('#'+p, Object.assign({duration:d,ease:e||'power2.inOut'}, v), t); }
 function blink(p,t){ tl.to([J(p,'e1'),J(p,'e2')],{scaleY:0.12,transformOrigin:'50% 50%',duration:0.06},t).to([J(p,'e1'),J(p,'e2')],{scaleY:1,duration:0.09},t+0.08); }
 """
 
