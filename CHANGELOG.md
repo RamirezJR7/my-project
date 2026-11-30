@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.21 — 2026-11-30
+- Notun category **Animated Story Video** (`categories/animated-story/`): user er aivxer "2D Animation Long Form" skill (skia gol-matha puppet, raater alo, polaroid ending) + business-story script guide PDF; Bangla lekha (skia textlayout), Bangla draft voice (Coqui VITS); demo build (`demo/`).
+- jr-motion v1.10: golpo/manush drishye animated-story kit prothom pochondo; golpo topic er script gothon (PDF theke).
+
 ## v2.20 — 2026-11-30
 - Documentary: v2 style (3D reconstruction + 3D board + asol map) ekhon **standard**; chobi sourcing krom; porer bar er improve list.
 - CLAUDE.md: uttor Bangla horofe; "Environment" section (shob video `my-project-video` e). jr-motion v1.9.
