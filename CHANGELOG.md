@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.19 — 2026-11-30
+- Documentary category v2: realistic animation (three.js 3D reconstruction, asol Natural Earth map, 3D card fly-in, procedural kagoj texture). User er WW1 reference frame sheet. Environment e Wikimedia host allow kora.
+
 ## v2.18 — 2026-11-30
 - Notun category **Documentary Video** (`categories/documentary/`): user er "OP AI Documentary Style" guide (`source/`) + Titanic demo build.
 - Stickman Motivation: haat-pa plain (joint e dag na), rig bodlano; demo v3. jr-motion skill v1.8.

@@ -14,6 +14,15 @@
 - **Texture:** grain (seed 12/s), vignette.
 - **Sound:** `source/scripts/sound_bed.py` (drone + whoosh, typing, thud, projector clatter); voice thakle voice sobcheye upore, music niche (`jr-motion` niyom).
 
+## Realistic animation (v2, user er feedback 2026-11-30: "aro realistic, onnora onek sundor banay")
+User er reference: classroom e WW1 presentation (frame: `reference_ww1_frames.jpg`): lal Europe map desh dhore dhore ashe, 3D plane, chhera kagoj, flag card ure eshe pore, cutout chobi parallax. Rong thik chhilo; animation aro "asol" chai. Tai:
+- **3D reconstruction (three.js), flat cartoon na:** asol 3D jinish (jahaj, iceberg), raater shomudro (dheu vertex animation), tara, chad, fog, jahajer jalano janala (raat e alo), camera dolly/handheld drift, dhakka e shake + flash + borofer tukro. Label "3D RECONSTRUCTION · NOT FOOTAGE". HyperFrames e `hf-seek` er time diye render (runtimes niyom), three@0.149 `three.min.js`.
+- **Asol map:** Natural Earth coastline (npm `world-atlas` + `d3-geo`, `tools/bake_map.mjs` e bake), desh gulo ekta ekta pop-in (reference er moto), great-circle route, route e jahaj marker chole, tarikh ticker. Fake hate-anka map na.
+- **Card 3D te:** perspective e upor theke ure eshe pore (rotationX/Y, z), chhaya upore thakle boro + halka, porle chhoto + gara; motion blur shuru te. Board puro 3D swing kore dhoke.
+- **Texture:** procedural kagoj (fibre, dag, kinara gara) ar board felt (`tools/make_textures.py`), chhera kagojer kinara (clip-path), film grain.
+- **Shomudro:** specular reflection dile sada jhapsha dag hoy; Lambert material, gara rong `#021017`.
+- **Chobi:** asol archival chobi shobcheye bhalo (Wikimedia Commons public domain). Ei environment e Commons/Unsplash image host block thakle 3D/procedural; AI image dile "AI IMAGE" label.
+
 ## Shotto niyom (guide theke, mandatory)
 - Tottho bananu na: tarikh, shonkha, naam jachai kora. Shondeho hole bolo "dabi kora hoy" / "report onujayi".
 - Banano chobi kokhono "asol chobi/document" hishebe dekhabe na: chobi card e "ILLUSTRATION", map e "SCHEMATIC MAP", reconstruction e "ILLUSTRATIVE RECONSTRUCTION". Nakol document/screenshot/quote na.
@@ -25,4 +34,5 @@ Guide e Hindi voice + English label + OP AI brand. Amra: **Bangla voice, JR wate
 ## Build
 - `demo_build.py`: HyperFrames demo (Titanic, 21 s, 16:9): `board` composition (camera keys `CAM`, card, map, notes, counter, strings, thesis) + `vint` composition (vintage insert). `card_anchor()` diye exact pin/suto. Sound: `python3 -I source/scripts/sound_bed.py doc/cues.json doc/assets/sfx/bed.wav`.
 - `source/scripts/board_engine.py`, `vintage_engine.py`: user er guide er Python/OpenCV engine (reference; cv2 lage). Amra HyperFrames e banai.
-- Demo output: `documentary_demo_v1.mp4`. Video repo te rakha hoy na.
+- Demo output: `documentary_demo_v1.mp4` (flat board).
+- **v2:** `demo_build_v2.py` (three.js jahaj + 3D board + asol map). Chalate: `WORK=<folder> MAP=<map.json> OUT=<out> python3 demo_build_v2.py`; age `tools/` e `npm i three@0.149.0 d3-geo@3.1.0 topojson-client@3.1.0 world-atlas@2.0.2`, `node tools/bake_map.mjs map.json`, `python3 tools/make_textures.py <out>/assets/img`. Output `documentary_demo_v2.mp4` (25.6 s). Video repo te rakha hoy na.
