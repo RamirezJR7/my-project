@@ -245,6 +245,9 @@ def shot_close(c, t, gt):
                tilt=(2 * math.sin(gt * 11) if shock else 1.5 * math.sin(gt * 2)), bob=2 + 2 * math.sin(gt * 2.4), squash=sq,
                sweat=(gt - (n4 + 2.2)) * 1.1 if shock else -1, light=1, rim='#FFE6B0', pupil=.6)
     bottle(c, 820 + 44 * 2.15, 1390 - 150 * 2.15, 1.05, rot=6)
+    hx0, hy0 = 820 + 44 * 2.15, 1390 - 214 * 2.15          # hand grips the bottle
+    circ(c, hx0, hy0, 38, CUST['skin'], LW)
+    for k_ in (-14, 0, 14): c.drawLine(hx0 - 30, hy0 + k_, hx0 - 6, hy0 + k_ + 2, ink(LW * .8))
     add_light(c, 1500, 380, 700, '#FFD98A', 36)
     pop_label(c, gt, n4 + 1.6, [("১৯৫৯ সালেও", 74, CREAM), ("৫ সেন্ট!", 150, LIME)], 1430, 260, rot=-5)
 

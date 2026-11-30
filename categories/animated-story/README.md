@@ -37,4 +37,5 @@
 - Chalano: `python3 tts_bn.py` → `python3 demo.py stills 4,12,...` (contact sheet dekho) → `python3 demo.py render 0 2 & python3 demo.py render 1 2` → `python3 demo.py join` → `python3 mix.py` → ffmpeg mux + loudnorm (voice -16 LUFS).
 - Render: 2 CPU e ~1 min video = 8-15 min.
 - **User er feedback (2026-11-30): animation "jos", pochondo hoyeche; audio bhalo hoyni (free voice).**
-- Demo: `animated_story_demo_v1.mp4` (43 s, 16:9): "কোকের দাম ৭০ বছর ৫ সেন্টে আটকে ছিল কেন?" (part 1 teaser). Video repo te rakha hoy na.
+- **Haat (user er feedback):** patla ink line na — jamar hata-r moto mota tube (outline + suit rong), hat r=17; jinish dhorle hater mutho jinisher upore (angul dag shoho). `kit3.py` e fix kora.
+- Demo: `animated_story_demo_v2.mp4` (haat fix); v1 (43 s, 16:9): "কোকের দাম ৭০ বছর ৫ সেন্টে আটকে ছিল কেন?" (part 1 teaser). Video repo te rakha hoy na.

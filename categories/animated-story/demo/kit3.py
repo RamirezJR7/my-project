@@ -224,8 +224,9 @@ def draw_char3(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, 
         ex, ey, hx_, hy_ = e[0] * m, e[1], h[0] * m, h[1]
         cx_, cy_ = 1.35 * ex - 0.175 * (sx + hx_), 1.35 * ey - 0.175 * (sy + hy_)
         ap = skia.Path(); ap.moveTo(sx, sy); ap.quadTo(cx_, cy_, hx_, hy_)
-        c.drawPath(ap, ink(lw))
-        if show: circ(c, hx_, hy_, 13, spec['skin'], lw * .8)
+        c.drawPath(ap, ink(lw * 3.6))                       # sleeve outline
+        c.drawPath(ap, ink(lw * 2.3, spec['suit']))         # sleeve in suit colour
+        if show: circ(c, hx_, hy_, 17, spec['skin'], lw * .8)
     # --- head
     c.save(); c.translate(0, HEAD_CY); c.rotate(tilt)
     head = skia.Path(); head.addCircle(0, 0, R)
