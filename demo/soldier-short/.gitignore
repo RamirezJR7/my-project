@@ -1,0 +1,5 @@
+frames/
+node_modules
+stills/a/
+*.wav
+work/*.log
