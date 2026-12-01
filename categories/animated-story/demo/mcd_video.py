@@ -76,7 +76,6 @@ def s_diner(c, t, gt):
     add_light(c, 820, 300, 700, '#FFD98A', 40)
     pop_label(c, g, 2.2, [("সবসময় ভিড়!", 110, LIME)], 1470, 250, rot=-4)
     bn_lower_third(c, "দুই ভাই", "দ্রুত রান্নাঘর · ১৯৪৮", g - 3.2, 1180, 930)
-    f = skia.Font(KALAM, 24); c.drawString(CREDIT["diner"], 40, 60, f, fp('#FFFFFF', 170))
 
 
 def s_office(c, t, gt):

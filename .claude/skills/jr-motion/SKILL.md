@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.10
+version: 1.11
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v1.10: animated story kit (aivxer 2D puppet) + golpo script gothon; v1.9: chobi jekhan theke paro (Drive > Commons > Unsplash > 3D > AI); v1.8: documentary category, stickman haat-pa plain; v1.7: video category (stickman story / motivation); v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
+# jr-motion (v1.11: anti-copy watermark niyom, chobir credit shudhu description e; v1.10: animated story kit (aivxer 2D puppet) + golpo script gothon; v1.9: chobi jekhan theke paro (Drive > Commons > Unsplash > 3D > AI); v1.8: documentary category, stickman haat-pa plain; v1.7: video category (stickman story / motivation); v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -17,7 +17,12 @@ description: User er motion explainer video (Bangla/Banglish) banano. "video ban
   | YouTube | @AR_RAMIREZ7 | https://www.youtube.com/@AR_RAMIREZ7 |
   | Instagram | @ramirez.jr77 | https://www.instagram.com/ramirez.jr77/ |
 - **Brand file (repo):** `assets/brand/profile_photo.jpg` (user er chobi, Follow card e gol frame e), `assets/brand/logo_jr.png` ("JR" glitch logo: shada JR, lal-cyan split, kalo background, 1254x1254). Kalo/gara background e sorasori; cream/halka background e logo er kalo ongsho transparent kore (black → alpha) ba chhoto kalo rounded badge er bhitore. Purono "RAMIREZ" logo **ar use hobe na**.
-  - **Watermark:** **protita video ar preview e** asol **JR glitch logo** (`logo_jr.png`), kalo ongsho muche transparent, **pichone kono box na**; difference blend (halka scene e dhushor, gara scene e shada). **Upore-bame**, upore ~14% margin er thik niche (~8-10% frame width, ~50-60% opacity). Dan dike ba niche kokhono na (button e dheke jay). "JR" lekha gol diye kokhono na; logo na pele user ke chao.
+  - **Watermark:** **protita video ar preview e** asol **JR glitch logo** (`logo_jr.png`), kalo ongsho muche transparent, **pichone kono box na**; difference blend (halka scene e dhushor, gara scene e shada). Shuru te **upore-bame**, upore ~14% margin er thik niche (~8-10% frame width, ~50-60% opacity). Dan dike ba niche kokhono na (button e dheke jay).
+  - **Anti-copy (user er niyom, 2026-12-01; protita short e, long eo):** user er video copy hocche, tai protita video te **2-3 ta** (beshi na, dorshok jeno birokto na hoy):
+    1. **Watermark ek jaygay thake na:** protita 8-12 s e norom bhabe notun jaygay sore jay (upore-bame → majhe-bame → ...), shob somoy safe zone er bhitore, subtitle er upore kokhono na.
+    2. **Majhe follow pill:** video er ~50% e chhoto "JR logo + @handle + ফলো" pill ~3 s, niche er 30% safe zone er upore.
+    3. **Drishyer jinish e JR logo:** 1-2 ta object er bhitore (calendar er pata, phone er screen, dokaner sign) jate muchte gele jinish ta nosto hoy.
+    4. **End card shesh line cholar shomoy-i ashe**, alada chup tail na (jate kete bad dewa na jay). "JR" lekha gol diye kokhono na; logo na pele user ke chao.
   - **Follow card (sheshe):** upore comment er proshno → user er chobi (gol, lal-cyan glitch border) → **JR logo** (lal-cyan glitch reveal, ~0.5 s) → **chhoto ID line**: asol app logo + handle, pashapashi (1-2 line, centre): Facebook logo + "Abdur Rahman", Instagram logo + "@ramirez.jr77", YouTube logo + "@AR_RAMIREZ7" (shob video te tin tai). ID er lekha **chhoto** (~1.9% frame height, Medium 500, halka dhushor `#D6D6D6`), icon lekhar soman size; boro kore na (user er feedback) → "+ ফলো করো" button e cursor click. App logo: npm `simple-icons` (`siFacebook`, `siInstagram`, `siYoutube`), asol brand color e (Facebook nil gol e **puro shada f**: simple-icons er path e f kata thake, tai pichone prai puro size er shada gol (r≈11.6/24) dao, noile f er nicher ongsho kalo dekhay; Instagram gradient; YouTube lal e shada play). "fb"/"ig" lekha na. Demo: `references/demo/follow_card.png`.
   - User er chobi edit/AI diye bodlabe na; shudhu crop/gol frame.
 - **Topic:** **user nije research kore topic den.** Claude topic suggest ba bachai korbe na. Topic na dile shudhu jiggesh koro "kon topic?". (User er topic er dhoron: keno hoy/bigyan, electrical tips, mojar tottho, problem solving.)
@@ -134,4 +139,4 @@ User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 bar
 - ElevenLabs free plan e **din e image limit** ache. Real jinisher chobi age banao (shobcheye joruri ta prothome); limit shesh hole chalk/SVG e anko ar user ke bolo.
 - **Video kokhono repo te dibe na** (user er niyom, 2026-11-27). Drive connector e boro file jay na (protita call e ~3 MB porjonto; final video ~25-30 MB), tai final video file hishebe user ke dao, user nije Drive e rakhben. Script/voice/post.txt Drive e upload koro.
 - **Stickman er haat-pa plain, ek tana** (user, 2026-11-30): kunui/hantu te kata/dag/alada outline na. Limb er puro outline age, tarpor shada (motivation demo v2 te joint e dag chhilo, v3 e thik).
-- **Chobi dorkar hole jekhan theke paro** (user, 2026-11-30): user/Drive → Wikimedia Commons (public domain) → Unsplash → 3D/procedural → AI (label). Credit chhoto kore. Environment `my-project-video` (CLAUDE.md).
+- **Chobi dorkar hole jekhan theke paro** (user, 2026-11-30): user/Drive → Wikimedia Commons (public domain) → Unsplash → 3D/procedural → AI (label). **Photographer er naam screen e na** (user, 2026-12-01; Unsplash/public domain e lage na): credit shudhu video er description/`post.txt` e. CC-BY chobi hole description e credit mandatory. Environment `my-project-video` (CLAUDE.md).

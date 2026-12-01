@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.22 — 2026-12-01
+- jr-motion v1.11: anti-copy niyom (watermark 8-12 s por por sore jay, majhe follow pill, object e JR logo, end card shesh line er sathe; protita video te 2-3 ta). Chobir photographer credit screen e na, description e.
+- `ideas/ANIMATED_STORY_IDEAS.md` (vidIQ 30 idea) + McDonald's demo script.
+
 ## v2.21 — 2026-11-30
 - Notun category **Animated Story Video** (`categories/animated-story/`): user er aivxer "2D Animation Long Form" skill (skia gol-matha puppet, raater alo, polaroid ending) + business-story script guide PDF; Bangla lekha (skia textlayout), Bangla draft voice (Coqui VITS); demo build (`demo/`).
 - Character: haat ar pa mota (jamar hata/pant + juta), user er OK.

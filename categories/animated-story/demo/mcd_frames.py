@@ -25,7 +25,6 @@ def polaroid(c, key, cx, cy, w, h, rot, tape=True):
     img_cover(c, IMG[key], -w / 2, -h / 2, w / 2, h / 2); c.drawRect(skia.Rect(-w / 2, -h / 2, w / 2, h / 2), ink(LW * .6))
     if tape:
         c.save(); c.rotate(-4); c.drawRect(skia.Rect(-70, -h / 2 - 50, 70, -h / 2 - 6), fp('#E8DCA8', 210)); c.restore()
-    f = skia.Font(KALAM, 22); c.drawString(CREDIT[key], -w / 2, h / 2 + 92, f, fp('#6A6252'))
     c.restore()
 
 
@@ -83,7 +82,6 @@ def f5(c, t):   # real 1950s-style diner photo + two brothers in front
     add_light(c, 820, 300, 700, '#FFD98A', 40)
     pop_label(c, 9, 0, [("সবসময় ভিড়!", 110, LIME)], 1470, 250, rot=-4)
     bn_lower_third(c, "দুই ভাই", "দ্রুত রান্নাঘর · ১৯৪৮", 1.0, 1180, 930)
-    f = skia.Font(KALAM, 24); c.drawString(CREDIT["diner"], 40, 60, f, fp('#FFFFFF', 170))
 
 
 def f6(c, t):   # the milkshake-machine salesman
