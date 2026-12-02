@@ -43,6 +43,9 @@ Claude video project/                     folder id: 1nStOOHNV8A8v1WhNQozCfnKtfw
 - File khujte: Drive `search_files` e `'<folder id>' in ancestors`. Naam na, id diye khojo (user rename korte paren).
 - Drive er video `download_file_content` dile tool-results e .mp4 save hoy; scratchpad e copy kore ffmpeg diye frame dekho.
 
+## Niyom bodlanor age proshno (user er niyom, 2026-12-02)
+User kono niyom/setting/style update korte bolle, edit er **age ekta chhoto proshno koro: kothay hobe?** (jemon: shudhu 3D Animation, shudhu 2D Animation, shob video / puro brand (jr-motion), naki shudhu ei video). User er uttor na pawa porjonto kon file e likhbe thik korbe na. User nijei jayga bole dile proshno lagbe na.
+
 ## Versioning (shob edit e mandatory)
 - **Setup/skill edit:** `CHANGELOG.md` e notun version + 1 line. Skill bodlale `SKILL.md` er `version:` baraw.
 - **Reference video:** Drive er "Video making project" e notun .mp4 pele (REFERENCES.md e nai emon id), porer number diye entry add koro: `REF-02`, `REF-03`... frame dekhe style notes likho, CHANGELOG update koro.

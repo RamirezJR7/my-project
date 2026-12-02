@@ -1,6 +1,6 @@
 ---
 name: 3d-animation
-version: 1.9
+version: 1.10
 description: "3D Animation: make a vertical (9:16) animated cartoon short, 20-60 s, in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or Reels/Shorts story video in Bangla (বাংলা) or English. Trigger when the user says '3D animation banao', '3d animation video banao', '3D short banao', 'short 3D', 'cartoon short banao'. Not for long videos (use 2d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -27,7 +27,7 @@ The look: flat 2D bean-head cartoon characters (canvas-drawn "cards" with plum o
 - **JR logo in the scene (JR channel):** in 2-4 shots put the channel logo (`tools/jr_brand/jr_logo.png`) on a real object (a sign, poster, crate, bus or wall) as a textured plane; paint it straight on the surface or fill a picture frame with it (no black box needed); keep the centre watermark small and light (~12 % width, 7 % opacity); the corner JR watermark stays fixed top-left for the whole short (it does not move).
 - Stories, characters and shots are always original. Never recreate another creator's video shot for shot. Offer an original take on the same idea instead.
 - No real, named living people as characters, and no brand mascots or logos.
-- **Captions on (JR channel, user 2026-12-02):** one word at a time: only the word being spoken is on screen (small pop-in), synced to the voice; no full lines. Big (~6-7 % of frame height), shrink only for a very long word, above the bottom 30 % safe zone. Tool: `tools/jr_brand/subtitles_short.py`.
+- **Captions on, 3D Animation only (JR channel, user 2026-12-02; other categories keep the jr-motion subtitle style):** one word at a time: only the word being spoken is on screen (small pop-in), synced to the voice; no full lines. Big (~6-7 % of frame height), shrink only for a very long word, above the bottom 30 % safe zone. Tool: `tools/jr_brand/subtitles_short.py`.
 - Never edit or re-time the voice. The picture is timed to it, and every visual reaction lands 0-3 frames before its word.
 - **Audio levels:** the music bed sits at 50 % of the voice level (−6 dB, gated RMS). SFX sit at 50 % or slightly less, with peaks capped so no hit pokes out over the narration. Always mix with `mix.py`, never by hand. Use no ducking or compression that would change this ratio; only one linear gain plus a peak limiter goes on the whole mix.
 - Keep the user informed with a task list. Send a stills contact sheet before the long render.
