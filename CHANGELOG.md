@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.36 — 2026-12-02
+- Notun tool `tools/jr_brand/make_overlays_short.py`: 9:16 short er follow card (safe zone er bhitore, ID 3 line e) + watermark PNG. 3D Animation short e use hoy.
+
 ## v2.35 — 2026-12-02
 - Niyom thik (user): kone JR watermark **3D Animation e sthir**; **2D/long video te aager moto 3-5 bar sore** (jr-motion v1.21, 3D skill v1.8, 2D/3D category README).
 
