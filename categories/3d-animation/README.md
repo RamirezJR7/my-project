@@ -16,7 +16,7 @@ The kit and the full workflow live in the uploadable skill **[`account-skills/3d
 All on-screen words live in the `TEXT` table of the project's `story.js` (`TEXT.en`, `TEXT.bn`). Bangla is drawn as whole words so conjuncts stay joined. The voice is recorded per language (ElevenLabs).
 
 ## Our rules on top of the skill (JR channel)
-- **JR anti-copy:** light centre logo (7 %), gliding watermark, JR logo on 2-4 scene objects, follow card on the last line. Tools: `tools/jr_brand/`.
+- **JR anti-copy:** small light centre logo (~12 % width, 7 %), corner watermark that jumps to a new spot only 3-4 times per video, JR logo on 2-4 scene objects, follow card on the last line. Tools: `tools/jr_brand/`.
 - **Every scene looks different (user rule, 2026-12-02):** each scene of the story happens in its own place or a clearly changed setting (different location, time of day day/dusk/night, weather, props, camera angle or distance). Never keep one backdrop or one frame for the whole video; the art style stays the same throughout. Night only where the story is at night.
 - Workflow and brand rules: [`.claude/skills/jr-motion/SKILL.md`](../../.claude/skills/jr-motion/SKILL.md) (topic from the user, JR watermark, Follow card, 9:16 safe zone). The user uploads the voice; the finished MP4 goes to the user as a file and the user puts it in the Drive "Facebook" folder.
 - Story and characters always original; no real living people, no brand logos.

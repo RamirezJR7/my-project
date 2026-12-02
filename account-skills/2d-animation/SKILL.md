@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-version: 1.6
+version: 1.7
 description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / business / history / psychology video in Bangla (বাংলা) or English. Trigger when the user says '2D animation banao', '2d animation video banao', 'long 2D', 'animated story video banao' or asks for a long 2D animated video. Not for short vertical videos (use 3d-animation) or a plain 'video banao' explainer."
 ---
 

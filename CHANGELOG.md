@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.31 — 2026-12-02
+- Anti-copy (user feedback): majher logo ~12%; kone watermark protita 10 s na, puro video te 3-4 bar hothat jayga bodlay; scene e JR sorasori deyal/sign/baser gaye ba chobir frame puro vore (kalo box chara, halka jaygay `jr_logo_dark.png`). jr-motion v1.17, 2D skill v1.7.
+
 ## v2.30 — 2026-12-02
 - Anti-copy (user): majher JR logo chhoto (~19%) ar halka (7%); scene er jinish e JR (`"jr": true`, 2D engine er shob set e); long video te subscribe card (`@AR_RAMIREZ7`, ~30% ar ~65%). Notun tool `tools/jr_brand/` (make_overlays.py + finish.py). jr-motion v1.16, 2D skill v1.6, 3D skill v1.5.
 

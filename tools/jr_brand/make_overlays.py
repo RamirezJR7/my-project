@@ -88,7 +88,7 @@ c3.drawRRect(skia.RRect.MakeRectXY(skia.Rect(bx0, by0, bx1, by1), 33, 33), paint
 label(c3, "সাবস্ক্রাইব", (bx0 + bx1) / 2 + 12, by1 - 20, 34, "#FFFFFF", align="center", stroke=0, skew=0)
 bell = skia.Path(); bell.moveTo(492, 80); bell.quadTo(492, 50, 504, 48); bell.quadTo(516, 50, 516, 80); bell.close(); c3.drawPath(bell, paint("#FFFFFF")); c3.drawCircle(504, 84, 4, paint("#FFFFFF"))
 s3.makeImageSnapshot().save(f"{OUT}/subscribe_card.png", skia.kPNG)
-# ---------- smaller, lighter centre watermark (v2): ~19% width
-w = 360; h = int(w * logo.height() / logo.width()); s4 = skia.Surface(w, h); c4 = s4.getCanvas(); c4.clear(skia.Color(0, 0, 0, 0)); logo_draw(c4, w / 2, h / 2, w)
+# ---------- small, light centre watermark (v2): ~12% width, 7 % opacity in finish.py
+w = 230; h = int(w * logo.height() / logo.width()); s4 = skia.Surface(w, h); c4 = s4.getCanvas(); c4.clear(skia.Color(0, 0, 0, 0)); logo_draw(c4, w / 2, h / 2, w)
 s4.makeImageSnapshot().save(f"{OUT}/wm_center_v2.png", skia.kPNG)
 print("subscribe ok")

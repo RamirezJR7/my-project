@@ -24,7 +24,7 @@ The look: flat 2D bean-head cartoon characters (canvas-drawn "cards" with plum o
 
 ## Rules
 - **Every scene looks different (user rule, 2026-12-02):** each scene of the story happens in its own place or a clearly changed setting (different location, time of day day/dusk/night, weather, props, camera angle or distance). Never keep one backdrop or one frame for the whole video; the art style stays the same throughout. Night only where the story is at night.
-- **JR logo in the scene (JR channel):** in 2-4 shots put the channel logo (`tools/jr_brand/jr_logo.png`) on a real object (a sign, poster, crate, bus or wall) as a textured plane; keep the centre watermark small and light (~19 % width, 7 % opacity).
+- **JR logo in the scene (JR channel):** in 2-4 shots put the channel logo (`tools/jr_brand/jr_logo.png`) on a real object (a sign, poster, crate, bus or wall) as a textured plane; paint it straight on the surface or fill a picture frame with it (no black box needed); keep the centre watermark small and light (~12 % width, 7 % opacity); the corner watermark moves only 3-4 times per video.
 - Stories, characters and shots are always original. Never recreate another creator's video shot for shot. Offer an original take on the same idea instead.
 - No real, named living people as characters, and no brand mascots or logos.
 - No captions unless the user asks. Diegetic text (a carved message, a sign) is fine, and it must read correctly (not mirrored).
