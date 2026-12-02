@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.38 — 2026-12-02
+- Niyom (user): **porer video theke subtitle** (3D Animation o): **ek shomoy ekta shobdo** (je shobdo bola hocche shudhu seta), voice sync; user prothome 'bakko' bolechilen, pore thik korechen: shobdo. Notun tool `tools/jr_brand/subtitles_short.py` (jr-motion v1.22, 3D skill v1.9).
+
 ## v2.37 — 2026-12-02
 - `make_overlays_short.py` ekhon animated end card er layer o banay (question, logo, ID, button, followed button, cursor): lekha slide in, logo glitch reveal, ID stagger, button pop, cursor click + ripple, button "ফলো করা হলো" hoy (user: end card e animation chai).
 
