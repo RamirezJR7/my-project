@@ -1,4 +1,4 @@
-# Project context for Claude (setup v2.25)
+# Project context for Claude (setup v2.32)
 
 > Onno AI (ChatGPT, Gemini, Codex...) ba manush: age `README.md` ar `AGENTS.md` pore nao (English e repo map).
 
@@ -59,4 +59,5 @@ Claude video project/                     folder id: 1nStOOHNV8A8v1WhNQozCfnKtfw
 - `account-skills/2d-animation/` + `.zip`: 2D Animation skill (engine shoho). `account-skills/3d-animation/` + `.zip`: 3D Animation skill (kit shoho). Duita-i claude.ai te upload korar jonno; code edit korle zip abar banao (`bash tools/zip_skills.sh`).
 - `demo/`: test/tulona (9 style demo, soldier short). Video workflow er ongsho na.
 - `README.md` (manush) ar `AGENTS.md` (onno AI): English e repo map.
+- `tools/jr_brand/`: JR watermark, subscribe card, follow card (long 16:9 video er final mux).
 - `CHANGELOG.md`: setup er version history.

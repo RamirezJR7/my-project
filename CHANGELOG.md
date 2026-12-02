@@ -4,6 +4,26 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.32 — 2026-12-02
+- Notun YouTube channel **@JR7WhatIf** (follow card, subscribe card, description). Follow card e user er chobi na, shudhu boro JR logo. jr-motion v1.18.
+
+## v2.31 — 2026-12-02
+- Anti-copy (user feedback): majher logo ~12%; kone watermark protita 10 s na, puro video te 3-4 bar hothat jayga bodlay; scene e JR sorasori deyal/sign/baser gaye ba chobir frame puro vore (kalo box chara, halka jaygay `jr_logo_dark.png`). jr-motion v1.17, 2D skill v1.7.
+
+## v2.30 — 2026-12-02
+- Anti-copy (user): majher JR logo chhoto (~19%) ar halka (7%); scene er jinish e JR (`"jr": true`, 2D engine er shob set e); long video te subscribe card (`@AR_RAMIREZ7`, ~30% ar ~65%). Notun tool `tools/jr_brand/` (make_overlays.py + finish.py). jr-motion v1.16, 2D skill v1.6, 3D skill v1.5.
+
+## v2.29 — 2026-12-02
+- Niyom (user): 2D Animation ar 3D Animation e **protita scene alada** (jayga, din/bikel/raat, abohawa, jinish, camera); style ek. 2D skill v1.5, 3D skill v1.4, jr-motion v1.15, category README duita.
+
+## v2.28 — 2026-12-02
+- 2D Animation skill v1.4 (user feedback, bKash video): dress ekta sojha shape (pet gol na, pregnant mone hoy na); notun Bangladesh set: `factory` (garments), `shopfront` (mudi dokan), `village`, `bank`, `busstand`; niyom: jayga ar din/bikel/raat bodlabe, shob shot raat na, `cam` diye frame bodlao.
+
+## v2.27 — 2026-12-02
+- jr-motion v1.14: anti-copy niyom (watermark 8-12 s por por sore jay, majhe follow pill, object e JR logo, end card shesh line er sathe; protita video te 2-3 ta). Chobir photographer credit screen e na, description e.
+- `ideas/ANIMATED_STORY_IDEAS.md` (vidIQ 30 idea) + McDonald's demo script.
+- Centre e sbochchho JR logo (~13% opacity) protita video te. bKash long video: voice script (user nije voice deben) + 3 demo frame.
+
 ## v2.26 — 2026-12-02
 - Skill upload fix: description e `<topic>` chilo (claude.ai XML tag mone kore reject kore). Bad dewa hoyeche; skill v1.3, zip notun.
 

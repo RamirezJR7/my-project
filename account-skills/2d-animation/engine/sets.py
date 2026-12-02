@@ -160,7 +160,7 @@ def set_office(c, o):
     for i in range(1, 9): c.drawLine(-900, 820 + i * i * 6.5, W + 900, 820 + i * i * 6.5, ink(3, '#553520'))
     line(c, -900, 820, W + 900, 820, LW)
     win = window(c, 150, 96, 800, 640, time, seed=o.get('seed', 5))
-    frame_pic(c, 990, 190); wall_clock(c, 1330, 250); calendar(c, 1500, 170, *(o.get('calendar', 'MAY 12').split(' ', 1) + ['12'])[:2])
+    (jr_framed(c, 1075, 290, 200) if o.get('jr') else frame_pic(c, 990, 190)); wall_clock(c, 1330, 250); calendar(c, 1500, 170, *(o.get('calendar', 'MAY 12').split(' ', 1) + ['12'])[:2])
     rect(c, 1430, 560, 1610, 800, '#7A2228', LW, r=26)
     c.drawOval(skia.Rect(1160, 1030, 1900, 1090), fp((0, 0, 0), 70, blur=14)); rect(c, 1230, 800, 1850, 1062, '#6E4426', LW)
     for (dx0, dx1) in ((1262, 1520), (1560, 1818)):
@@ -202,6 +202,7 @@ def set_home(c, o):
     # floor lamp
     line(c, 1500, 1040, 1500, 640, 14, INK); line(c, 1500, 1040, 1500, 640, 7, '#D0A548'); oval(c, 1440, 1030, 1560, 1052, '#2B2D3C', LW * .7)
     poly(c, [(1430, 640), (1570, 640), (1540, 540), (1460, 540)], '#FFF0C8', LW)
+    if o.get('jr'): jr_framed(c, 900, 330, 190)
     plant(c, 1800, 1010, 1.0); rug(c, 520, 980, 1420, 1120, '#3F6E8C')
     return dict(floor=1030, ambient=AMBIENT[time],
                 lights=[('pool', 1500, 640, 640, .95), ('pool', 960, 640, 520, .8), ('path', win, .8, 10), ('oval', 960, 1030, 520, 120, .6)],
@@ -232,6 +233,7 @@ def set_street(c, o):
         for kx in range(-6, 32):
             xx = kx * (wd + 10) + (row % 2) * wd / 2 - 100
             c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(xx, yy, xx + wd, yy + 24 + row * 2), 10, 10), fp(shade(road, 1.12) if r.random() < .7 else shade(road, 1.25)))
+    if o.get('jr'): jr_mark(c, 330, 600, 170, dark=time == 'day')
     street_lamp(c, 560, 842, 330); cone = cone_path(560, 300, 80, 760, 780, lean=110)
     return dict(floor=1000, ambient=dict(night='#5A69B6', dusk=AMBIENT['dusk'], day=AMBIENT['day'])[time],
                 lights=[('path', cone, .92, 24), ('oval', 690, 1000, 520, 120, .85), ('pool', 1260, 640, 380, .9), ('pool', 960, 560, 420, .5)],
@@ -338,5 +340,183 @@ def set_bridge(c, o):
                 bulbs=[(1320, 470, 130, '#FFF0B4', 170), (1320, 520, 420, '#FFD98A', 44)], cone=cone, spots=[(560, 1000), (960, 1000), (1400, 1000)])
 
 
+
+# ---------------------------------------------------------------- JR logo inside scene objects (anti-copy, v1.6): shot field "jr": true
+_JR = {}
+def _jr_img(dark):
+    k = "jr_logo_dark.png" if dark else "jr_logo.png"
+    if k not in _JR:
+        import os as _os
+        _JR[k] = skia.Image.open(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "assets", k))
+    return _JR[k]
+
+
+def jr_mark(c, x, y, w, dark=False, panel=False, rot=0.0):
+    """Channel logo painted straight on a surface (no box by default). dark=True: ink-coloured logo for light surfaces."""
+    im = _jr_img(dark); h = w * im.height() / im.width(); c.save(); c.translate(x, y); c.rotate(rot)
+    if panel: rect(c, -w / 2 - 16, -h / 2 - 14, w / 2 + 16, h / 2 + 14, '#1C1B22', LW * .6, r=10)
+    c.drawImageRect(im, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), skia.SamplingOptions(skia.FilterMode.kLinear)); c.restore()
+
+
+def jr_framed(c, cx, cy, w, mat='#F3EBD6'):
+    """A landscape picture frame on the wall whose whole picture is the logo."""
+    im = _jr_img(True); h = w * im.height() / im.width(); pad = 16
+    rect(c, cx - w / 2 - pad - 16, cy - h / 2 - pad - 16, cx + w / 2 + pad + 16, cy + h / 2 + pad + 16, '#C39A45', LW)
+    rect(c, cx - w / 2 - pad, cy - h / 2 - pad, cx + w / 2 + pad, cy + h / 2 + pad, mat, LW * .6)
+    c.drawImageRect(im, skia.Rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), skia.SamplingOptions(skia.FilterMode.kLinear))
+
+
+# ---------------------------------------------------------------- Bangladesh sets (v1.4): factory, shopfront, village, bank, busstand
+def tree(c, x, y, s=1.0, leaf='#3E9A56', trunk='#6B4428'):
+    rect(c, x - 14 * s, y - 150 * s, x + 14 * s, y, trunk, LW * .8)
+    p = None
+    for dx, dy, r in ((-60, -170, 70), (0, -230, 86), (62, -170, 70), (0, -150, 66)):
+        q = skia.Path(); q.addCircle(x + dx * s, y + dy * s, r * s); p = q if p is None else skia.Op(p, q, skia.PathOp.kUnion_PathOp)
+    shape(c, p, leaf, LW * .8)
+
+
+def banana_tree(c, x, y, s=1.0, leaf='#4FA84A'):
+    line(c, x, y, x + 6 * s, y - 230 * s, 34 * s, INK); line(c, x, y, x + 6 * s, y - 230 * s, 22 * s, '#8FA85A')
+    for a_ in (-150, -110, -60, -20, 30):
+        a = math.radians(a_); ex, ey = x + 6 * s + 170 * s * math.cos(a), y - 230 * s + 120 * s * math.sin(a) - 20 * s
+        lf = skia.Path(); lf.moveTo(x + 6 * s, y - 230 * s); lf.quadTo((x + ex) / 2, ey - 70 * s, ex, ey); lf.quadTo((x + ex) / 2, ey + 10 * s, x + 6 * s, y - 230 * s); lf.close()
+        shape(c, lf, leaf, LW * .7)
+
+
+def ground(c, y0, col, line_col=None):
+    c.drawRect(skia.Rect(-900, y0, W + 900, H + 600), fp(col)); line(c, -900, y0, W + 900, y0, LW)
+
+
+def _sky_dressing(c, time, sunx=1560):
+    if time == 'night': stars(c); moon(c, sunx, 150, 40)
+    elif time == 'day': sun(c, sunx, 160); cloud(c, 420, 220, 1.1, '#FFFFFF', 235); cloud(c, 1150, 300, .8, '#FFFFFF', 220)
+    else: cloud(c, 600, 250, 1.1, '#E58A7A'); cloud(c, 1300, 200, .8, '#E58A7A')
+
+
+def set_factory(c, o):
+    """Garment factory: long sawtooth-roof building, sign board, iron gate (sign text = o['shop'])."""
+    time = o.get('time', 'day'); sky(c, time, 700); _sky_dressing(c, time, 1700)
+    blur_begin(c, 2.0); far_city(c, 600, time, 11); c.restore()
+    wall = dict(day='#E2D5BC', dusk='#9C8296', night='#3A4170')[time]; win = dict(day='#9FC6DE', dusk='#6E5A88', night='#F2D88C')[time]
+    rect(c, 120, 330, 1500, 820, wall, LW)
+    for i in range(7):   # sawtooth roof
+        x0 = 120 + i * 197; poly(c, [(x0, 330), (x0 + 197, 330), (x0 + 197, 250)], shade(wall, .8), LW); rect(c, x0 + 150, 262, x0 + 190, 322, win, LW * .5)
+    for j in range(3):
+        for i in range(10):
+            wx, wy = 170 + i * 132, 400 + j * 120; rect(c, wx, wy, wx + 86, wy + 70, win, LW * .6); line(c, wx + 43, wy, wx + 43, wy + 70, LW * .4)
+            if time == 'night': c.drawRect(skia.Rect(wx - 10, wy - 10, wx + 96, wy + 80), fp('#FFD98A', 30, blur=8))
+    rect(c, 1580, 190, 1650, 820, shade(wall, .75), LW); rect(c, 1570, 170, 1660, 200, shade(wall, .6), LW)  # chimney
+    sign = o.get('shop', 'গার্মেন্টস কারখানা'); sw = min(760, text_w(sign, 64) + 120)
+    rect(c, 810 - sw / 2, 150, 810 + sw / 2, 236, '#2F5A8A', LW, r=10); label(c, sign, 810, 214, fit_size(sign, 64, sw - 60), CREAM, align='center', skew=0)
+    line(c, 810 - sw / 3, 236, 810 - sw / 3, 330, LW * 1.2); line(c, 810 + sw / 3, 236, 810 + sw / 3, 330, LW * 1.2)
+    # boundary wall + gate
+    rect(c, -900, 700, W + 900, 840, dict(day='#C9B79A', dusk='#7E6680', night='#2C3360')[time], LW)
+    rect(c, 1060, 600, 1120, 840, '#8A7A6A', LW); rect(c, 1540, 600, 1600, 840, '#8A7A6A', LW)
+    for k in range(13): line(c, 1132 + k * 32, 640, 1132 + k * 32, 840, 9, '#2B2D3C')
+    line(c, 1120, 650, 1540, 650, 12, '#2B2D3C'); line(c, 1120, 760, 1540, 760, 12, '#2B2D3C')
+    ground(c, 840, dict(day='#A8A29A', dusk='#6A5E78', night='#30365A')[time])
+    for k in range(-4, 24): c.drawRect(skia.Rect(k * 140, 950, k * 140 + 70, 962), fp('#F2EEE8', 120))
+    if o.get('jr'): jr_mark(c, 230, 772, 190, dark=time == 'day')
+    street_lamp(c, 380, 842, 380); cone = cone_path(380, 350, 80, 700, 680, lean=80)
+    return dict(floor=1000, ambient=AMBIENT[time], lights=[('path', cone, .9, 24), ('oval', 460, 1000, 500, 120, .8), ('pool', 810, 500, 700, .6)],
+                bulbs=[(380, 340, 130, '#FFF0B4', 170)], cone=cone, spots=[(560, 1000), (900, 1000), (1300, 1000)])
+
+
+def set_shopfront(c, o):
+    """Neighbourhood grocery (mudi dokan): open front, shelves of goods, hanging packets, counter (sign text = o['shop'])."""
+    time = o.get('time', 'day'); sky(c, time, 300); _sky_dressing(c, time, 1750)
+    wall = dict(day='#D9C29A', dusk='#8E7086', night='#3B3A66')[time]
+    rect(c, -900, 120, W + 900, 840, wall, LW)
+    sign = o.get('shop', 'মুদি দোকান'); rect(c, 300, 150, 1620, 270, '#C8242C', LW, r=8)
+    label(c, sign, 960, 240, fit_size(sign, 84, 1100), '#FFF3C8', align='center', stroke=8, skew=-0.06)
+    rect(c, 300, 290, 1620, 800, '#5A3A22', LW)  # shop opening
+    inside = '#7A5232' if time != 'night' else '#6A4A30'; rect(c, 330, 310, 1590, 790, inside, LW * .6)
+    r = random.Random(12); cols = ['#E8B04A', '#C8242C', '#2F8A5A', '#3B6EA8', '#F4EFE2', '#E07A3A', '#8A3B8A']
+    for k in range(3):
+        y = 430 + k * 125; rect(c, 340, y, 1580, y + 14, '#3E2616', LW * .5); x = 352
+        while x < 1560:
+            w = r.uniform(28, 60); h = r.uniform(50, 95); kind = r.random()
+            if kind < .3: circ(c, x + w / 2, y - h / 2, min(w, h) / 2, r.choice(cols), LW * .45)
+            else: rect(c, x, y - h, x + w, y, r.choice(cols), LW * .45, r=6)
+            x += w + 6
+    for k in range(16):  # hanging chips packets
+        px = 360 + k * 78; line(c, px, 300, px, 330, 3, INK); rect(c, px - 24, 330, px + 24, 392, r.choice(cols), LW * .45, r=6)
+    rect(c, 300, 700, 1620, 840, '#8E5C36', LW)  # counter
+    for k in range(4): rect(c, 420 + k * 120, 610, 500 + k * 120, 700, '#CFE6F0', LW * .6, r=18); rect(c, 425 + k * 120, 640, 495 + k * 120, 700, r.choice(cols), 0, r=14)
+    poster = o.get('poster')
+    if poster:
+        rect(c, 1240, 560, 1560, 690, '#FFF3C8', LW, r=8); label(c, poster, 1400, 645, fit_size(poster, 48, 280), '#C8242C', align='center', skew=0)
+    ground(c, 840, dict(day='#B8B2A8', dusk='#6A5E78', night='#30365A')[time])
+    for k in range(-4, 24): line(c, k * 160, 840, k * 160 - 220, H + 200, 3, shade(dict(day='#B8B2A8', dusk='#6A5E78', night='#30365A')[time], .85))
+    if o.get('jr'): jr_mark(c, 1500, 212, 170)
+    line(c, 960, 280, 960, 330, 4, INK); circ(c, 960, 344, 18, '#FFF0B4', LW * .6)
+    return dict(floor=1000, ambient=dict(night='#5A69B6', dusk=AMBIENT['dusk'], day=AMBIENT['day'])[time],
+                lights=[('pool', 960, 560, 760, .95), ('oval', 960, 1000, 700, 140, .7)], bulbs=[(960, 344, 420, '#FFD98A', 60)],
+                spots=[(520, 1000), (960, 1000), (1400, 1000)])
+
+
+def set_village(c, o):
+    """Village yard: tin-roof house, banana + round trees, field and pond."""
+    time = o.get('time', 'day'); sky(c, time, 720); _sky_dressing(c, time, 1600)
+    far = dict(day='#6FAE5C', dusk='#6A6A7A', night='#1E3A3A')[time]
+    p = skia.Path(); p.moveTo(-900, 640)
+    for k in range(-6, 30): p.quadTo(k * 110 + 55, 560 + (k % 3) * 20, k * 110 + 110, 640)
+    p.lineTo(W + 900, 700); p.lineTo(-900, 700); p.close(); c.drawPath(p, fp(far))
+    ground(c, 690, dict(day='#9CC76A', dusk='#7A7A6A', night='#2A4A3A')[time])
+    wallc = dict(day='#C9A27A', dusk='#8E6E72', night='#4A3E50')[time]; roof = dict(day='#8E9AA8', dusk='#6E6A86', night='#3A4060')[time]
+    rect(c, 980, 520, 1620, 860, wallc, LW)
+    for k in range(1, 12): line(c, 980 + k * 53, 520, 980 + k * 53, 860, 3, shade(wallc, .85))
+    poly(c, [(920, 540), (1680, 540), (1560, 380), (1040, 380)], roof, LW)
+    for k in range(1, 22): line(c, 940 + k * 34, 540, 1048 + k * 24, 382, 3, shade(roof, .8))
+    rect(c, 1240, 640, 1360, 860, '#6B4428', LW); circ(c, 1340, 750, 6, '#D0A548', LW * .4)
+    rect(c, 1060, 620, 1170, 720, '#2B2D3C' if time == 'night' else '#4A3A2A', LW); line(c, 1115, 620, 1115, 720, LW * .5)
+    if time == 'night': c.drawRect(skia.Rect(1050, 610, 1180, 730), fp('#FFD98A', 60, blur=10)); rect(c, 1062, 622, 1168, 718, '#F2D88C', LW * .5)
+    banana_tree(c, 820, 860, 1.0); tree(c, 260, 840, 1.25, dict(day='#3E9A56', dusk='#5A6A5A', night='#1E4A3A')[time]); tree(c, 1800, 820, 1.0, dict(day='#4FA84A', dusk='#5A6A5A', night='#1E4A3A')[time])
+    if o.get('jr'): jr_mark(c, 1490, 600, 150, dark=time != 'night')
+    pond = dict(day='#5FA8D8', dusk='#6A5A8A', night='#1A2C5A')[time]; oval(c, -200, 900, 420, 1010, pond, LW)
+    ground(c, 860, dict(day='#C9A46A', dusk='#8A7468', night='#3A3448')[time])
+    return dict(floor=1000, ambient=AMBIENT[time], lights=[('pool', 1115, 670, 420, .9), ('oval', 960, 1000, 600, 140, .5), ('pool', 1600, 150, 300, .4)],
+                bulbs=[(1115, 670, 260, '#FFD98A', 50)], spots=[(560, 1000), (900, 1000), (1400, 1000)])
+
+
+def set_bank(c, o):
+    """Bank hall: teller counter with glass windows, ceiling lights, tiled floor (sign text = o['shop'])."""
+    time = o.get('time', 'day'); wall = '#DCE6EC' if time != 'night' else '#5A6A8A'
+    c.drawRect(skia.Rect(-900, -600, W + 900, 860), fp(wall))
+    for i in range(-14, 48): c.drawLine(i * 90, -600, i * 90, 860, ink(4, shade(wall, .95)))
+    sign = o.get('shop', 'ব্যাংক'); rect(c, 560, 90, 1360, 190, '#1F4E79', LW, r=10); label(c, sign, 960, 168, fit_size(sign, 70, 700), '#FFFFFF', align='center', skew=0)
+    rect(c, 140, 300, 1780, 640, '#F7F3E8', LW)
+    for k in range(4):
+        x0 = 190 + k * 400; rect(c, x0, 330, x0 + 330, 620, '#BFE3F2', LW * .7)
+        c.drawLine(x0 + 40, 340, x0 + 120, 610, ink(10, '#FFFFFF', 90)); label(c, ["ক্যাশ", "জমা", "উত্তোলন", "তথ্য"][k], x0 + 165, 400, 40, '#1F4E79', align='center', skew=0)
+    rect(c, 100, 640, 1820, 860, '#8E5C36', LW); rect(c, 80, 620, 1840, 660, '#A87A50', LW)
+    if o.get('jr'): jr_framed(c, 300, 200, 200)
+    wall_clock(c, 1660, 200, 54)
+    for k in range(5): circ(c, 260 + k * 350, 30, 30, '#FFF6D0', LW * .6)
+    ground(c, 860, '#E8DFCF' if time != 'night' else '#4A4E6A')
+    for i in range(-8, 30): c.drawLine(i * 160, 860, i * 160 - 260, H + 300, ink(3, '#CFC4B0'))
+    for j in range(1, 6): c.drawLine(-900, 860 + j * j * 9, W + 900, 860 + j * j * 9, ink(3, '#CFC4B0'))
+    return dict(floor=1020, ambient=AMBIENT[time], lights=[('pool', 960, 400, 1000, .95)], bulbs=[], spots=[(520, 1020), (960, 1020), (1400, 1020)])
+
+
+def set_busstand(c, o):
+    """Bus stand: parked bus on the left, ticket counter booth on the right (sign text = o['shop'])."""
+    time = o.get('time', 'dusk'); sky(c, time, 760); _sky_dressing(c, time, 1500)
+    blur_begin(c, 2.0); far_city(c, 660, time, 6); c.restore()
+    ground(c, 760, dict(day='#B8B2A8', dusk='#5E5470', night='#30365A')[time])
+    bc = o.get('bus', '#C8242C'); rect(c, -260, 420, 900, 860, bc, LW, r=40); rect(c, -260, 720, 900, 760, '#F4EFE2', LW * .6)
+    for k in range(6): rect(c, -200 + k * 175, 470, -60 + k * 175, 600, '#BFE3F2' if time == 'day' else '#F2D88C', LW * .6, r=10)
+    rect(c, 760, 470, 870, 760, '#2B2D3C', LW * .7, r=8)
+    if o.get('jr'): jr_mark(c, 330, 665, 230)
+    for wx in (40, 640): circ(c, wx, 870, 70, '#2B2D3C', LW); circ(c, wx, 870, 28, '#8A8A92', LW * .6)
+    rect(c, 1180, 420, 1760, 840, '#2F6B4E', LW); rect(c, 1240, 520, 1700, 700, '#F6DE96' if time != 'day' else '#CFE6F0', LW * .7)
+    sign = o.get('shop', 'বাস কাউন্টার'); rect(c, 1160, 340, 1780, 430, '#F4EFE2', LW, r=8); label(c, sign, 1470, 408, fit_size(sign, 60, 560), '#2F6B4E', align='center', skew=0)
+    rect(c, 1160, 700, 1780, 740, '#8E5C36', LW)
+    ground(c, 900, dict(day='#8C8A90', dusk='#4A4460', night='#262A48')[time])
+    return dict(floor=1000, ambient=AMBIENT[time], lights=[('pool', 1470, 610, 520, .95), ('oval', 1300, 1000, 600, 130, .7), ('pool', 300, 540, 500, .6)],
+                bulbs=[(1470, 610, 360, '#FFD98A', 50)], spots=[(560, 1000), (960, 1000), (1400, 1000)])
+
+
 SETS = dict(bridge=set_bridge, office=set_office, home=set_home, street=set_street, skyline=set_skyline, board=set_board, table=set_table,
-            void=set_void, black=set_black, map=set_map)
+            void=set_void, black=set_black, map=set_map,
+            factory=set_factory, shopfront=set_shopfront, village=set_village, bank=set_bank, busstand=set_busstand)

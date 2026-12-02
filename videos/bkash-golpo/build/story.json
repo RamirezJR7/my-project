@@ -1,0 +1,1938 @@
+{
+ "title": "bkash-golpo_v1",
+ "lang": "bn",
+ "mood": "upbeat",
+ "cast": {
+  "rina": {
+   "skin": "tan",
+   "outfit": "dress",
+   "color": "#2F7A8A",
+   "hair": "bun",
+   "hair_col": "#1C1B22"
+  },
+  "kamal": {
+   "skin": "tan",
+   "outfit": "suit",
+   "color": "#3B4660",
+   "shirt": "#F4EFE2",
+   "tie": "#C8242C",
+   "hair": "short",
+   "hair_col": "#1C1B22",
+   "glasses": true
+  },
+  "iqbal": {
+   "skin": "tan",
+   "outfit": "suit",
+   "color": "#6A4A32",
+   "shirt": "#F4EFE2",
+   "tie": "#2F6B4E",
+   "hair": "slick",
+   "hair_col": "#6A6A72",
+   "moustache": true
+  },
+  "agent": {
+   "skin": "brown",
+   "outfit": "tshirt",
+   "color": "#D9963E",
+   "hair": "short",
+   "hair_col": "#1C1B22",
+   "beard": true,
+   "hat": "cap",
+   "hat_col": "#2F6B4E"
+  },
+  "ma": {
+   "skin": "tan",
+   "outfit": "dress",
+   "color": "#8A3B5A",
+   "hair": "bun",
+   "hair_col": "#8A8A92"
+  },
+  "chhele": {
+   "skin": "brown",
+   "outfit": "tshirt",
+   "color": "#2F7A5A",
+   "hair": "curly",
+   "hair_col": "#1C1B22"
+  },
+  "baba": {
+   "skin": "brown",
+   "outfit": "tshirt",
+   "color": "#3B6EA8",
+   "hair": "short",
+   "hair_col": "#2A1E16",
+   "moustache": true,
+   "hat": "cap",
+   "hat_col": "#F4EFE2"
+  },
+  "banker": {
+   "skin": "fair",
+   "outfit": "suit",
+   "color": "#4A4F5C",
+   "shirt": "#F4EFE2",
+   "tie": "#C8242C",
+   "hair": "short",
+   "hair_col": "#2A1E16"
+  },
+  "super": {
+   "skin": "brown",
+   "outfit": "sweater",
+   "color": "#7A5A3A",
+   "hair": "short",
+   "hair_col": "#1C1B22",
+   "moustache": true
+  },
+  "postman": {
+   "skin": "tan",
+   "outfit": "sweater",
+   "color": "#B23A2E",
+   "hair": "short",
+   "hair_col": "#1C1B22",
+   "hat": "cap",
+   "hat_col": "#B23A2E"
+  }
+ },
+ "shots": [
+  {
+   "kind": "wide",
+   "s": [
+    0,
+    1
+   ],
+   "set": "factory",
+   "shop": "গার্মেন্টস কারখানা",
+   "time": "dusk",
+   "tag": "ঢাকা · ২০১০",
+   "chars": [
+    {
+     "id": "rina",
+     "x": 760,
+     "emotion": "tired",
+     "pose": "idle",
+     "face": 0.4,
+     "beats": [
+      {
+       "at": "বেতন",
+       "pose": "present",
+       "emotion": "smile"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "icon": "money",
+     "x": 1000,
+     "y": 640,
+     "s": 0.5,
+     "at": "বেতন"
+    }
+   ],
+   "labels": [
+    {
+     "text": "বেতন!",
+     "at": "বেতন",
+     "color": "cream",
+     "x": 1480,
+     "y": 330
+    }
+   ],
+   "cam": {
+    "zoom": [
+     1.0,
+     1.16
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      820,
+      600
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "icon",
+   "s": [
+    2,
+    3
+   ],
+   "icons": [
+    {
+     "name": "house",
+     "label": "গ্রামে মা",
+     "at": "গ্রামে"
+    },
+    {
+     "name": "money",
+     "label": "৫০০০ ৳",
+     "at": "পাঁচ"
+    }
+   ],
+   "stamp": {
+    "text": "অ্যাকাউন্ট নেই!",
+    "at": "অ্যাকাউন্ট",
+    "color": "red",
+    "size": 90,
+    "x": 960,
+    "y": 430
+   }
+  },
+  {
+   "kind": "wide",
+   "s": [
+    4
+   ],
+   "set": "busstand",
+   "shop": "বাস কাউন্টার",
+   "awning": "#2F6B4E",
+   "time": "dusk",
+   "chars": [
+    {
+     "id": "rina",
+     "x": 700,
+     "emotion": "nervous",
+     "pose": "present",
+     "face": 0.6
+    },
+    {
+     "id": "super",
+     "x": 1180,
+     "emotion": "neutral",
+     "pose": "present",
+     "face": -0.6
+    }
+   ],
+   "labels": [
+    {
+     "text": "সুপারভাইজারের হাতে",
+     "at": "সুপারভাইজারের",
+     "color": "cream",
+     "size": 90
+    }
+   ],
+   "cam": {
+    "zoom": [
+     1.12,
+     1.0
+    ],
+    "focus": [
+     [
+      900,
+      600
+     ],
+     [
+      960,
+      545
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "closeup",
+   "s": [
+    5
+   ],
+   "who": "rina",
+   "side": "left",
+   "set": "busstand",
+   "shop": "চায়ের দোকান",
+   "time": "dusk",
+   "emotion": "worried",
+   "bubble": {
+    "who": "rina",
+    "text": "পৌঁছাবে তো?",
+    "thought": true,
+    "at": 0.05
+   }
+  },
+  {
+   "kind": "table",
+   "s": [
+    6
+   ],
+   "items": [
+    {
+     "type": "phone",
+     "messages": [
+      "৫০০০ ৳ পাঠানো হলো",
+      "মা: পাইছি!"
+     ],
+     "at": 0.05
+    }
+   ],
+   "labels": [
+    {
+     "text": "কয়েক সেকেন্ডে!",
+     "at": "সেকেন্ডে",
+     "color": "lime"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "s": [
+    7
+   ],
+   "text": "আসল চমক একদম শেষে…"
+  },
+  {
+   "kind": "crowd",
+   "s": [
+    8
+   ],
+   "count": 22,
+   "emotion": "worried",
+   "highlight": "rina",
+   "set": "street",
+   "shop": "চায়ের দোকান",
+   "labels": [
+    {
+     "text": "বেশিরভাগের অ্যাকাউন্ট নেই",
+     "at": "বেশিরভাগ",
+     "color": "cream",
+     "size": 86
+    }
+   ],
+   "time": "day"
+  },
+  {
+   "kind": "closeup",
+   "calendar": "জুলাই ২১",
+   "s": [
+    9,
+    10
+   ],
+   "who": "rina",
+   "side": "left",
+   "set": "street",
+   "shop": "মোবাইলের দোকান",
+   "time": "day",
+   "emotion": "smile",
+   "pose": "present",
+   "beats": [
+    {
+     "at": "মোবাইল",
+     "emotion": "happy"
+    }
+   ],
+   "labels": [
+    {
+     "text": "সবার পকেটে: ফোন",
+     "at": "মোবাইল",
+     "color": "lime"
+    }
+   ]
+  },
+  {
+   "kind": "versus",
+   "s": [
+    11,
+    12
+   ],
+   "left": {
+    "who": "rina",
+    "title": "কথা যায়",
+    "emotion": "happy",
+    "pose": "explain",
+    "at": "কথা"
+   },
+   "right": {
+    "who": "rina",
+    "title": "টাকা কেন না?",
+    "emotion": "thinking",
+    "pose": "think",
+    "at": "টাকা"
+   }
+  },
+  {
+   "kind": "wide",
+   "s": [
+    13
+   ],
+   "set": "office",
+   "era": "modern",
+   "calendar": "জুলাই ২১",
+   "wall": "blue",
+   "time": "night",
+   "chars": [
+    {
+     "id": "kamal",
+     "x": 900,
+     "emotion": "thinking",
+     "pose": "think",
+     "face": 0.3
+    }
+   ],
+   "bubble": {
+    "who": "kamal",
+    "text": "",
+    "icon": "bulb",
+    "thought": true,
+    "at": "প্রশ্নটা"
+   },
+   "lower_third": {
+    "name": "কামাল কাদির",
+    "sub": "বিকাশের প্রতিষ্ঠাতা",
+    "at": "কামাল"
+   }
+  },
+  {
+   "kind": "icon",
+   "s": [
+    14,
+    15
+   ],
+   "icons": [
+    {
+     "name": "phone",
+     "label": "সেলবাজার",
+     "at": "সেলবাজার"
+    },
+    {
+     "name": "shopping",
+     "text": "কেনাবেচা",
+     "label": "ফোনে বাজার",
+     "at": "বাজার"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "s": [
+    16
+   ],
+   "items": [
+    {
+     "type": "phone",
+     "messages": [
+      "বিক্রি হবে: গরু",
+      "পুরোনো সাইকেল আছে",
+      "জমির খবর"
+     ],
+     "at": "গরু"
+    }
+   ]
+  },
+  {
+   "kind": "walk",
+   "s": [
+    17
+   ],
+   "set": "village",
+   "shop": "হাট",
+   "time": "day",
+   "chars": [
+    {
+     "id": "agent",
+     "emotion": "tired",
+     "pose": "hold"
+    }
+   ],
+   "props": [
+    {
+     "icon": "money",
+     "x": 1500,
+     "y": 760,
+     "s": 0.55,
+     "at": "নগদ"
+    }
+   ],
+   "labels": [
+    {
+     "text": "আবার নগদ!",
+     "at": "নগদ",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "kind": "versus",
+   "s": [
+    18,
+    19
+   ],
+   "left": {
+    "who": "kamal",
+    "title": "বাজার ফোনে",
+    "emotion": "happy",
+    "pose": "present",
+    "at": "বাজারটা"
+   },
+   "right": {
+    "who": "kamal",
+    "title": "টাকা আসেনি",
+    "emotion": "worried",
+    "pose": "shrug",
+    "at": "টাকাটা"
+   }
+  },
+  {
+   "kind": "wide",
+   "s": [
+    20
+   ],
+   "set": "office",
+   "era": "modern",
+   "calendar": "জুলাই ২১",
+   "wall": "teal",
+   "time": "day",
+   "tag": "আমেরিকা",
+   "chars": [
+    {
+     "id": "iqbal",
+     "x": 720,
+     "emotion": "confident",
+     "pose": "arms_crossed",
+     "face": 0.5
+    },
+    {
+     "id": "kamal",
+     "x": 1200,
+     "emotion": "excited",
+     "pose": "explain",
+     "face": -0.5
+    }
+   ],
+   "lower_third": {
+    "name": "ইকবাল কাদির",
+    "sub": "বড় ভাই",
+    "at": "ইকবাল"
+   },
+   "cam": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      980,
+      560
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "table",
+   "s": [
+    21,
+    22
+   ],
+   "items": [
+    {
+     "type": "letter",
+     "title": "মানি ইন মোশন",
+     "text": "চলমান টাকা",
+     "at": "মোশন",
+     "ring_at": "চলমান"
+    }
+   ],
+   "labels": [
+    {
+     "text": "মানি ইন মোশন",
+     "at": "মোশন",
+     "color": "lime",
+     "x": 1450,
+     "y": 330
+    },
+    {
+     "text": "= চলমান টাকা",
+     "at": "চলমান",
+     "color": "cream",
+     "x": 1450,
+     "y": 480
+    }
+   ]
+  },
+  {
+   "kind": "closeup",
+   "calendar": "জুলাই ২১",
+   "s": [
+    23,
+    24
+   ],
+   "who": "iqbal",
+   "side": "left",
+   "set": "office",
+   "time": "day",
+   "emotion": "worried",
+   "pose": "shrug",
+   "talk": true,
+   "labels": [
+    {
+     "text": "মানুষ বিশ্বাস করবে?",
+     "at": "বিশ্বাস",
+     "color": "cream"
+    }
+   ],
+   "tag": "নাট্যরূপ"
+  },
+  {
+   "kind": "closeup",
+   "calendar": "জুলাই ২১",
+   "s": [
+    25
+   ],
+   "who": "kamal",
+   "side": "right",
+   "set": "office",
+   "time": "day",
+   "emotion": "smug",
+   "pose": "explain",
+   "talk": true,
+   "labels": [
+    {
+     "text": "ফোনকে তো করেছিল!",
+     "at": "ফোনকে",
+     "color": "lime"
+    }
+   ]
+  },
+  {
+   "kind": "icon",
+   "s": [
+    26,
+    27
+   ],
+   "icons": [
+    {
+     "name": "book",
+     "label": "নিয়ম: ব্যাংক লাগবে",
+     "at": "ব্যাংক"
+    }
+   ]
+  },
+  {
+   "kind": "wide",
+   "s": [
+    28,
+    29
+   ],
+   "set": "bank",
+   "era": "modern",
+   "wall": "grey",
+   "time": "day",
+   "chars": [
+    {
+     "id": "kamal",
+     "x": 760,
+     "emotion": "happy",
+     "pose": "present",
+     "face": 0.6
+    },
+    {
+     "id": "banker",
+     "x": 1160,
+     "emotion": "confident",
+     "pose": "present_left",
+     "face": -0.6
+    }
+   ],
+   "labels": [],
+   "stamp": {
+    "text": "৫১% ব্যাংকের",
+    "at": "অর্ধেকের",
+    "x": 1590,
+    "y": 740,
+    "size": 80
+   },
+   "shop": "ব্র্যাক ব্যাংক",
+   "cam": {
+    "zoom": [
+     1.3,
+     1.02
+    ],
+    "focus": [
+     [
+      960,
+      600
+     ],
+     [
+      960,
+      545
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "icon",
+   "s": [
+    30,
+    31
+   ],
+   "icons": [
+    {
+     "name": "calendar",
+     "top": "জুলাই ২০১১",
+     "text": "২১",
+     "label": "চালু হলো বিকাশ!",
+     "at": "জুলাই"
+    }
+   ]
+  },
+  {
+   "kind": "closeup",
+   "s": [
+    32,
+    33
+   ],
+   "who": "rina",
+   "side": "right",
+   "set": "shopfront",
+   "shop": "মুদি দোকান",
+   "time": "day",
+   "emotion": "thinking",
+   "pose": "think",
+   "bubble": {
+    "who": "rina",
+    "text": "নগদ ঢুকবে কীভাবে?",
+    "thought": true,
+    "at": "নগদ"
+   }
+  },
+  {
+   "kind": "wide",
+   "s": [
+    34,
+    35
+   ],
+   "set": "shopfront",
+   "shop": "মুদি দোকান",
+   "awning": "#C8242C",
+   "time": "day",
+   "chars": [
+    {
+     "id": "agent",
+     "x": 1180,
+     "emotion": "happy",
+     "pose": "present_left",
+     "face": -0.5
+    }
+   ],
+   "labels": [
+    {
+     "text": "এজেন্ট!",
+     "at": "এজেন্ট",
+     "color": "lime",
+     "x": 620,
+     "y": 380
+    }
+   ],
+   "poster": "ফ্লেক্সিলোড",
+   "cam": {
+    "zoom": [
+     1.15,
+     1.15
+    ],
+    "focus": [
+     [
+      700,
+      560
+     ],
+     [
+      1220,
+      560
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "table",
+   "s": [
+    36,
+    37
+   ],
+   "items": [
+    {
+     "type": "cash",
+     "text": "৫০০ ৳",
+     "at": "নগদ"
+    },
+    {
+     "type": "phone",
+     "messages": [
+      "ক্যাশ ইন: ৫০০ ৳"
+     ],
+     "at": "ক্যাশ"
+    }
+   ],
+   "labels": [
+    {
+     "text": "ক্যাশ ইন",
+     "at": "ক্যাশ",
+     "color": "lime"
+    }
+   ]
+  },
+  {
+   "kind": "wide",
+   "s": [
+    38
+   ],
+   "set": "shopfront",
+   "shop": "মুদি দোকান",
+   "awning": "#C8242C",
+   "time": "dusk",
+   "chars": [
+    {
+     "id": "rina",
+     "x": 700,
+     "emotion": "happy",
+     "pose": "present",
+     "face": 0.6
+    },
+    {
+     "id": "agent",
+     "x": 1180,
+     "emotion": "smile",
+     "pose": "present_left",
+     "face": -0.6
+    }
+   ],
+   "labels": [
+    {
+     "text": "ক্যাশ আউট",
+     "at": "আউট",
+     "color": "lime",
+     "x": 960,
+     "y": 260
+    }
+   ],
+   "poster": "এজেন্ট"
+  },
+  {
+   "kind": "icon",
+   "s": [
+    39
+   ],
+   "icons": [
+    {
+     "name": "phone",
+     "label": "এই ফোন",
+     "at": "এক"
+    },
+    {
+     "name": "phone",
+     "label": "ওই ফোন",
+     "at": "আরেক"
+    }
+   ],
+   "labels": [
+    {
+     "text": "সেন্ড মানি",
+     "at": "সেন্ড",
+     "color": "red",
+     "x": 960,
+     "y": 200
+    }
+   ]
+  },
+  {
+   "kind": "list",
+   "s": [
+    40
+   ],
+   "number": 3,
+   "text": "শুরুতে ৩টা সেবা",
+   "who": "kamal",
+   "emotion": "confident"
+  },
+  {
+   "kind": "counter",
+   "s": [
+    41
+   ],
+   "value": {
+    "from": 0,
+    "to": 3.5,
+    "suffix": " লাখ+",
+    "at": "সাড়ে"
+   },
+   "caption": "এজেন্ট (আজ)",
+   "icon": "house"
+  },
+  {
+   "kind": "closeup",
+   "calendar": "জুলাই ২১",
+   "s": [
+    42,
+    43
+   ],
+   "who": "rina",
+   "side": "left",
+   "set": "home",
+   "time": "night",
+   "emotion": "thinking",
+   "pose": "think",
+   "bubble": {
+    "who": "rina",
+    "text": "টাকা কোথায় থাকে?",
+    "thought": true,
+    "at": "কোথায়"
+   }
+  },
+  {
+   "kind": "versus",
+   "s": [
+    44,
+    45,
+    46
+   ],
+   "left": {
+    "who": "rina",
+    "title": "ফোনে: হিসাব",
+    "emotion": "smile",
+    "pose": "present",
+    "at": "হিসাব"
+   },
+   "right": {
+    "who": "banker",
+    "title": "ব্যাংকে: আসল টাকা",
+    "emotion": "confident",
+    "pose": "present",
+    "at": "আসল"
+   }
+  },
+  {
+   "kind": "icon",
+   "s": [
+    47
+   ],
+   "icons": [
+    {
+     "name": "phone",
+     "label": "ফোনে ৫০০ ৳",
+     "at": "ক্যাশ"
+    },
+    {
+     "name": "lock",
+     "label": "ব্যাংকে ৫০০ ৳",
+     "at": "ব্যাংকে"
+    }
+   ],
+   "labels": [
+    {
+     "text": "সমান সমান",
+     "at": "সমান",
+     "color": "red",
+     "x": 960,
+     "y": 200
+    }
+   ]
+  },
+  {
+   "kind": "closeup",
+   "s": [
+    48,
+    49
+   ],
+   "who": "banker",
+   "side": "left",
+   "set": "bank",
+   "time": "day",
+   "emotion": "confident",
+   "pose": "present",
+   "labels": [
+    {
+     "text": "বিশ্বাস",
+     "at": "বিশ্বাস",
+     "color": "lime",
+     "size": 150
+    }
+   ],
+   "shop": "ব্যাংক"
+  },
+  {
+   "kind": "title",
+   "text": "টাকা আসে কোথা থেকে?",
+   "sub": "অধ্যায় ২",
+   "hold": 1.8
+  },
+  {
+   "kind": "closeup",
+   "calendar": "জুলাই ২১",
+   "s": [
+    50
+   ],
+   "who": "kamal",
+   "side": "left",
+   "set": "office",
+   "time": "dusk",
+   "emotion": "thinking",
+   "pose": "think",
+   "bubble": {
+    "who": "kamal",
+    "text": "",
+    "icon": "coins",
+    "thought": true,
+    "at": "কামায়"
+   }
+  },
+  {
+   "kind": "table",
+   "s": [
+    51
+   ],
+   "items": [
+    {
+     "type": "cash",
+     "text": "ক্যাশ আউট",
+     "at": 0.05,
+     "stamp": {
+      "text": "চার্জ",
+      "at": "চার্জ"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "icon",
+   "s": [
+    52
+   ],
+   "icons": [
+    {
+     "name": "money",
+     "label": "১০০০ ৳ তুললে",
+     "at": "তুললে"
+    },
+    {
+     "name": "coins",
+     "label": "১৮.৫০ ৳ কাটে",
+     "at": "আঠারো"
+    }
+   ]
+  },
+  {
+   "kind": "icon",
+   "s": [
+    53
+   ],
+   "icons": [
+    {
+     "name": "house",
+     "label": "দোকানদার",
+     "at": "দোকানদার"
+    },
+    {
+     "name": "car",
+     "label": "পরিবেশক",
+     "at": "পরিবেশক"
+    },
+    {
+     "name": "phone",
+     "label": "বিকাশ",
+     "at": "বিকাশের"
+    }
+   ]
+  },
+  {
+   "kind": "wide",
+   "s": [
+    54
+   ],
+   "set": "shopfront",
+   "shop": "ফ্লেক্সিলোড",
+   "awning": "#2F6B4E",
+   "time": "night",
+   "chars": [
+    {
+     "id": "agent",
+     "x": 960,
+     "emotion": "happy",
+     "pose": "idle",
+     "beats": [
+      {
+       "at": "আয়",
+       "pose": "celebrate",
+       "emotion": "excited"
+      }
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "text": "দোকানদারেরও আয়!",
+     "at": "আয়",
+     "color": "lime"
+    }
+   ],
+   "poster": "এজেন্ট",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      960,
+      600
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "skyline",
+   "s": [
+    55
+   ],
+   "time": "dusk",
+   "labels": [
+    {
+     "text": "প্রতি মোড়ে দোকান",
+     "at": "মোড়ে",
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "kind": "wide",
+   "s": [
+    56,
+    57,
+    58
+   ],
+   "set": "shopfront",
+   "shop": "মুদি দোকান",
+   "awning": "#C8242C",
+   "time": "day",
+   "tag": "নাট্যরূপ",
+   "chars": [
+    {
+     "id": "rina",
+     "x": 700,
+     "emotion": "smile",
+     "pose": "idle",
+     "face": 0.6,
+     "talk": [
+      57
+     ],
+     "beats": [
+      {
+       "at": "আপনাকেও",
+       "emotion": "smug",
+       "pose": "point"
+      }
+     ]
+    },
+    {
+     "id": "agent",
+     "x": 1200,
+     "emotion": "confident",
+     "pose": "explain",
+     "face": -0.6,
+     "talk": [
+      56,
+      58
+     ],
+     "beats": [
+      {
+       "at": "আমাকেও",
+       "emotion": "shocked",
+       "pose": "push"
+      }
+     ]
+    }
+   ],
+   "stamp": {
+    "text": "কাউকে না!",
+    "at": "আমাকেও",
+    "x": 960,
+    "y": 300,
+    "size": 110
+   },
+   "poster": "এজেন্ট",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      950,
+      600
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "crowd",
+   "s": [
+    59,
+    60
+   ],
+   "count": 16,
+   "emotion": "nervous",
+   "set": "void",
+   "labels": [
+    {
+     "text": "হারিয়ে যাবে?",
+     "at": "হারিয়ে",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "s": [
+    61
+   ],
+   "items": [
+    {
+     "type": "phone",
+     "messages": [
+      "ভুল করে টাকা চলে গেছে",
+      "ফেরত দিন প্লিজ!"
+     ],
+     "at": "ভুল",
+     "stamp": {
+      "text": "প্রতারণা",
+      "at": "ফেরত"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "s": [
+    62,
+    63
+   ],
+   "text": "পিন কাউকে বলবেন না",
+   "color": "#FF6B9A"
+  },
+  {
+   "kind": "versus",
+   "s": [
+    64,
+    65,
+    66
+   ],
+   "left": {
+    "who": "banker",
+    "title": "ব্যাংকের সেবা",
+    "emotion": "confident",
+    "pose": "present",
+    "at": "ব্যাংকের"
+   },
+   "right": {
+    "who": "postman",
+    "title": "ডাক বিভাগের সেবা",
+    "emotion": "happy",
+    "pose": "present_left",
+    "at": "ডাক"
+   }
+  },
+  {
+   "kind": "icon",
+   "s": [
+    67
+   ],
+   "icons": [
+    {
+     "name": "gift",
+     "label": "ক্যাশব্যাক",
+     "at": "ক্যাশব্যাক"
+    },
+    {
+     "name": "target",
+     "label": "অফার",
+     "at": "অফার"
+    },
+    {
+     "name": "coins",
+     "label": "কম চার্জ",
+     "at": "চার্জ"
+    }
+   ]
+  },
+  {
+   "kind": "wide",
+   "s": [
+    68,
+    69
+   ],
+   "set": "village",
+   "wall": "sand",
+   "time": "day",
+   "chars": [
+    {
+     "id": "ma",
+     "x": 720,
+     "emotion": "smile",
+     "pose": "point",
+     "face": 0.6
+    },
+    {
+     "id": "chhele",
+     "x": 1180,
+     "s": 0.85,
+     "emotion": "happy",
+     "pose": "idle",
+     "face": -0.6
+    }
+   ],
+   "bubble": {
+    "who": "ma",
+    "text": "বিকাশ করে দাও!",
+    "at": "বিকাশ"
+   },
+   "labels": [
+    {
+     "text": "নাম = কাজ",
+     "at": "কাজের",
+     "color": "lime",
+     "x": 1500,
+     "y": 300
+    }
+   ],
+   "cam": {
+    "zoom": [
+     1.2,
+     1.05
+    ],
+    "focus": [
+     [
+      900,
+      620
+     ],
+     [
+      960,
+      560
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "skyline",
+   "s": [
+    70
+   ],
+   "time": "night",
+   "labels": [
+    {
+     "text": "বড় বড় নাম",
+     "at": "নাম",
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "kind": "list",
+   "s": [
+    71
+   ],
+   "number": 1,
+   "text": "২০১৩ · আইএফসি",
+   "who": "kamal",
+   "emotion": "excited"
+  },
+  {
+   "kind": "list",
+   "s": [
+    72
+   ],
+   "number": 2,
+   "text": "২০১৪ · গেটস ফাউন্ডেশন",
+   "who": "iqbal",
+   "emotion": "happy",
+   "badge": "sky"
+  },
+  {
+   "kind": "table",
+   "s": [
+    73
+   ],
+   "items": [
+    {
+     "type": "newspaper",
+     "title": "দৈনিক খবর · ২০১৮",
+     "text": "অ্যান্ট ফাইন্যান্সিয়াল এল",
+     "at": "আঠারো",
+     "ring_at": "অ্যান্ট"
+    }
+   ]
+  },
+  {
+   "kind": "list",
+   "s": [
+    74
+   ],
+   "number": 4,
+   "text": "২০২১ · সফটব্যাংক",
+   "who": "kamal",
+   "emotion": "excited",
+   "badge": "red"
+  },
+  {
+   "kind": "counter",
+   "s": [
+    75
+   ],
+   "value": {
+    "from": 0,
+    "to": 200,
+    "suffix": " কোটি ডলার",
+    "at": "দুইশো"
+   },
+   "caption": "বিকাশের দাম (খবর অনুযায়ী)"
+  },
+  {
+   "kind": "wide",
+   "s": [
+    76
+   ],
+   "set": "office",
+   "era": "modern",
+   "calendar": "জুলাই ২১",
+   "wall": "plum",
+   "time": "day",
+   "chars": [
+    {
+     "id": "iqbal",
+     "x": 640,
+     "emotion": "confident",
+     "pose": "pockets",
+     "face": 0.5
+    },
+    {
+     "id": "banker",
+     "x": 960,
+     "emotion": "smile",
+     "pose": "present"
+    },
+    {
+     "id": "kamal",
+     "x": 1280,
+     "emotion": "happy",
+     "pose": "present_left",
+     "face": -0.5
+    }
+   ],
+   "labels": [
+    {
+     "text": "দুনিয়ার টেবিলে",
+     "at": "টেবিলে",
+     "color": "lime",
+     "x": 960,
+     "y": 250
+    }
+   ],
+   "cam": {
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      960,
+      600
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "title",
+   "s": [
+    77,
+    78
+   ],
+   "text": "২০২০ · করোনা",
+   "color": "#FF5A4E"
+  },
+  {
+   "kind": "walk",
+   "s": [
+    79
+   ],
+   "set": "street",
+   "shop": "বন্ধ",
+   "awning": "#6A6A72",
+   "time": "dusk",
+   "chars": [
+    {
+     "id": "rina",
+     "emotion": "worried",
+     "pose": "idle"
+    }
+   ],
+   "labels": [
+    {
+     "text": "রাস্তা ফাঁকা",
+     "at": "রাস্তা",
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "s": [
+    80
+   ],
+   "items": [
+    {
+     "type": "phone",
+     "messages": [
+      "বেতন জমা হয়েছে"
+     ],
+     "at": "বেতন",
+     "stamp": {
+      "text": "মোবাইলে",
+      "at": "মোবাইলে"
+     }
+    }
+   ],
+   "labels": [
+    {
+     "text": "বেতন সরাসরি ফোনে",
+     "at": "বেতন",
+     "color": "lime"
+    }
+   ]
+  },
+  {
+   "kind": "closeup",
+   "s": [
+    81
+   ],
+   "who": "rina",
+   "side": "right",
+   "set": "factory",
+   "time": "day",
+   "emotion": "happy",
+   "pose": "present",
+   "beats": [
+    {
+     "at": "ফোনেই",
+     "pose": "celebrate",
+     "emotion": "excited"
+    }
+   ],
+   "labels": [
+    {
+     "text": "বেতন এখন ফোনে!",
+     "at": "ফোনেই",
+     "color": "lime"
+    }
+   ],
+   "shop": "গার্মেন্টস কারখানা"
+  },
+  {
+   "kind": "list",
+   "s": [
+    82,
+    83
+   ],
+   "number": 3,
+   "text": "৩টা সেবা? এখন অনেক!",
+   "who": "agent",
+   "emotion": "excited",
+   "badge": "lime"
+  },
+  {
+   "kind": "icon",
+   "s": [
+    84
+   ],
+   "icons": [
+    {
+     "name": "phone",
+     "label": "রিচার্জ",
+     "at": "রিচার্জ"
+    },
+    {
+     "name": "bulb",
+     "label": "বিদ্যুৎ বিল",
+     "at": "বিদ্যুৎ"
+    },
+    {
+     "name": "book",
+     "label": "স্কুল কলেজের বেতন",
+     "at": "স্কুল"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "s": [
+    85
+   ],
+   "items": [
+    {
+     "type": "phone",
+     "messages": [
+      "দোকানে দাম দেওয়া হলো",
+      "অনলাইন অর্ডার: পরিশোধ"
+     ],
+     "at": "দোকানে"
+    }
+   ]
+  },
+  {
+   "kind": "icon",
+   "s": [
+    86
+   ],
+   "icons": [
+    {
+     "name": "coins",
+     "label": "সঞ্চয়",
+     "at": "সঞ্চয়"
+    },
+    {
+     "name": "moneybag",
+     "label": "ছোট ঋণ",
+     "at": "ঋণও"
+    }
+   ]
+  },
+  {
+   "kind": "closeup",
+   "calendar": "জুলাই ২১",
+   "s": [
+    87
+   ],
+   "who": "rina",
+   "side": "left",
+   "set": "home",
+   "time": "day",
+   "emotion": "smug",
+   "pose": "present",
+   "labels": [
+    {
+     "text": "পকেটে ছোট ব্যাংক",
+     "at": "পকেটের",
+     "color": "lime"
+    }
+   ]
+  },
+  {
+   "kind": "wide",
+   "s": [
+    88,
+    89,
+    90
+   ],
+   "set": "village",
+   "wall": "green",
+   "time": "dusk",
+   "tag": "নাট্যরূপ",
+   "chars": [
+    {
+     "id": "ma",
+     "x": 720,
+     "emotion": "neutral",
+     "pose": "idle",
+     "face": 0.6,
+     "talk": [
+      89
+     ],
+     "beats": [
+      {
+       "at": "লাইনে",
+       "emotion": "shocked",
+       "pose": "hips"
+      }
+     ]
+    },
+    {
+     "id": "chhele",
+     "x": 1180,
+     "s": 0.85,
+     "emotion": "happy",
+     "pose": "hold",
+     "face": -0.6,
+     "talk": [
+      88,
+      90
+     ],
+     "beats": [
+      {
+       "at": "পকেটে",
+       "emotion": "smug",
+       "pose": "celebrate"
+      }
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "text": "লাইন এখন পকেটে!",
+     "at": "পকেটে",
+     "color": "lime",
+     "x": 960,
+     "y": 250
+    }
+   ],
+   "cam": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      960,
+      620
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "counter",
+   "s": [
+    91
+   ],
+   "value": {
+    "from": 0,
+    "to": 8.2,
+    "suffix": " কোটি",
+    "at": "আট"
+   },
+   "caption": "নিবন্ধিত গ্রাহক · ২০২৫ শেষে",
+   "icon": "phone"
+  },
+  {
+   "kind": "counter",
+   "s": [
+    92
+   ],
+   "value": {
+    "from": 0,
+    "to": 20000,
+    "suffix": " কোটি ৳",
+    "at": "বিশ"
+   },
+   "caption": "প্রবাসী আয় · ২০২৫",
+   "color": "#DCEBF5"
+  },
+  {
+   "kind": "map",
+   "s": [
+    93
+   ],
+   "places": [
+    {
+     "name": "দুবাই",
+     "x": 520,
+     "y": 560
+    },
+    {
+     "name": "গ্রাম",
+     "x": 1420,
+     "y": 640
+    }
+   ],
+   "vehicle": "plane",
+   "at": "দুবাই",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "টুং"
+    }
+   ],
+   "labels": [
+    {
+     "text": "টুং!",
+     "at": "টুং",
+     "color": "lime",
+     "x": 1420,
+     "y": 420
+    }
+   ]
+  },
+  {
+   "kind": "versus",
+   "s": [
+    94,
+    95
+   ],
+   "left": {
+    "who": "ma",
+    "title": "টাকা পাইছি!",
+    "emotion": "excited",
+    "pose": "celebrate",
+    "at": "পাইছি"
+   },
+   "right": {
+    "who": "baba",
+    "title": "এত তাড়াতাড়ি?",
+    "emotion": "shocked",
+    "pose": "point",
+    "at": "তাড়াতাড়ি"
+   },
+   "tag": "নাট্যরূপ"
+  },
+  {
+   "kind": "closeup",
+   "s": [
+    96
+   ],
+   "who": "ma",
+   "side": "right",
+   "set": "village",
+   "time": "night",
+   "emotion": "happy",
+   "pose": "hold",
+   "talk": true,
+   "labels": [
+    {
+     "text": "পাঠাইলা, পাইলাম!",
+     "at": "পাইলাম",
+     "color": "lime"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "s": [
+    97
+   ],
+   "text": "আসল চমক…"
+  },
+  {
+   "kind": "closeup",
+   "calendar": "জুলাই ২১",
+   "s": [
+    98
+   ],
+   "who": "iqbal",
+   "side": "left",
+   "set": "office",
+   "time": "night",
+   "emotion": "smug",
+   "pose": "pockets",
+   "labels": [
+    {
+     "text": "মনে আছে?",
+     "at": "মনে",
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "s": [
+    99
+   ],
+   "items": [
+    {
+     "type": "newspaper",
+     "title": "দৈনিক খবর",
+     "text": "গ্রামীণফোন শুরু করলেন ইকবাল কাদির",
+     "at": "শুরু",
+     "ring_at": "গ্রামীণফোন"
+    }
+   ]
+  },
+  {
+   "kind": "crowd",
+   "s": [
+    100
+   ],
+   "count": 24,
+   "emotion": "happy",
+   "set": "street",
+   "shop": "চায়ের দোকান",
+   "labels": [
+    {
+     "text": "হাতে মোবাইল ফোন",
+     "at": "মোবাইল",
+     "color": "lime"
+    }
+   ],
+   "time": "day"
+  },
+  {
+   "kind": "wide",
+   "s": [
+    101
+   ],
+   "set": "office",
+   "era": "modern",
+   "calendar": "জুলাই ২১",
+   "wall": "teal",
+   "time": "night",
+   "chars": [
+    {
+     "id": "iqbal",
+     "x": 760,
+     "emotion": "smile",
+     "pose": "pockets",
+     "face": 0.5
+    },
+    {
+     "id": "kamal",
+     "x": 1160,
+     "emotion": "happy",
+     "pose": "present_left",
+     "face": -0.5
+    }
+   ],
+   "polaroid": {
+    "at": "টাকা",
+    "who": "iqbal",
+    "caption": "ফোন দিল, তারপর টাকা"
+   }
+  },
+  {
+   "kind": "closeup",
+   "calendar": "জুলাই ২১",
+   "s": [
+    102,
+    103
+   ],
+   "who": "kamal",
+   "side": "left",
+   "set": "office",
+   "time": "night",
+   "emotion": "thinking",
+   "pose": "think",
+   "bubble": {
+    "who": "kamal",
+    "text": "লাভ কীভাবে?",
+    "thought": true,
+    "at": "লাভ"
+   }
+  },
+  {
+   "kind": "skyline",
+   "s": [
+    104,
+    105,
+    106
+   ],
+   "time": "night",
+   "labels": [
+    {
+     "text": "পরের পর্বে…",
+     "at": "পরের",
+     "color": "cream",
+     "x": 960,
+     "y": 300
+    }
+   ]
+  }
+ ]
+}
