@@ -21,6 +21,7 @@ It is a **merge** of two kits that had almost the same look (user decision, 2026
 Characters are free to add: every video gets its own cast (hair, outfit colour, glasses, beard, hat).
 
 ## Our rules on top of the skill (JR channel)
+- **Every scene looks different (user rule, 2026-12-02):** each scene of the story happens in its own place or a clearly changed setting (different location, time of day day/dusk/night, weather, props, camera angle or distance). Never keep one backdrop or one frame for the whole video; the art style stays the same throughout. Night only where the story is at night.
 - Workflow and brand rules: [`.claude/skills/jr-motion/SKILL.md`](../../.claude/skills/jr-motion/SKILL.md) (topic comes from the user, JR watermark, Follow card). The finished MP4 goes to the user as a file; the user puts it in the Drive "YouTube" folder.
 - Voice: **the user uploads it** (made on ElevenLabs; good Bangla voices in jr-motion's voice table: Tazim / Nawwab / Shadhin). The free Coqui Bangla voice is only for timing tests (user: "audio bhalo na").
 - Script for business/story topics: `script_guide_business_story.pdf` (hook → setup → mechanism → conflict → turning point → payoff; never invent quotes, numbers or motives).

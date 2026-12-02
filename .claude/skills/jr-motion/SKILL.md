@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.14
+version: 1.15
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, scene plan, user er upload kora voice, HyperFrames build, preview, render, final MP4 user ke file hishebe (user nije Drive e rakhen).
 ---
 
-# jr-motion (v1.14: anti-copy (centre e sbochchho JR logo, watermark sore jay, follow pill, object e logo, end card shesh line e), chobir credit screen e na; v1.13: voice user upload kore, final MP4 user ke file hishebe, Drive e user nije rakhen; v1.11: category 2D Animation (16:9) + 3D Animation (9:16), Bangla/English; preset shudhu 1 · Kagoj ar 2 · Rong; Stickman Story bad; v1.10: animated story kit (aivxer 2D puppet) + golpo script gothon; v1.9: chobi jekhan theke paro (Drive > Commons > Unsplash > 3D > AI); v1.8: documentary category, stickman haat-pa plain; v1.7: video category (stickman story / motivation); v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
+# jr-motion (v1.15: 2D/3D Animation e protita scene alada jayga/din-raat/frame; v1.14: anti-copy (centre e sbochchho JR logo, watermark sore jay, follow pill, object e logo, end card shesh line e), chobir credit screen e na; v1.13: voice user upload kore, final MP4 user ke file hishebe, Drive e user nije rakhen; v1.11: category 2D Animation (16:9) + 3D Animation (9:16), Bangla/English; preset shudhu 1 · Kagoj ar 2 · Rong; Stickman Story bad; v1.10: animated story kit (aivxer 2D puppet) + golpo script gothon; v1.9: chobi jekhan theke paro (Drive > Commons > Unsplash > 3D > AI); v1.8: documentary category, stickman haat-pa plain; v1.7: video category (stickman story / motivation); v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -49,7 +49,7 @@ User er kono ekta fixed look **nai**. Protita video te niche er **2 preset theke
 | **1 · Kagoj** (REF-01) | shadharon tips, tech, mojar tottho, porashona | cream paper `#FBF6EF` + khub halka grid; majhe majhe pure black `#000` scene | `#14121A` (black scene e shada) | lal `#F00E14` (black e lal glow) | real jinisher cutout chobi, druto kinetic text, cream↔black flash (`references/REFERENCES.md` REF-01) |
 | **2 · Rong** | problem solving, list, step-by-step, bigyan byakkha | flat teal `#0F8F86` | card e gara `#16302D`, background e shada | komla `#FF6A2B` (subtitle highlight holud `#FFD166`) | shada rounded card + niche shokto chhaya, flat rong er icon/jinish, card pop-in |
 
-- **Video category (2026-12-02):** user category er naam bolle ("2D animation video" / "animated story video", "3D animation video", "stickman motivation video", "documentary video") **preset na, `categories/<folder>/README.md` er look** use koro. List: `categories/README.md`. 2D Animation ar 3D Animation er nijer workflow ache (`account-skills/2d-animation/SKILL.md`, `account-skills/3d-animation/SKILL.md`): oi step gulo follow koro, tar upore ei file er brand/topic/voice/Drive niyom. Duita-i Bangla ba English (user je bhasha chay).
+- **Video category (2026-12-02):** user category er naam bolle ("2D animation video" / "animated story video", "3D animation video", "stickman motivation video", "documentary video") **preset na, `categories/<folder>/README.md` er look** use koro. List: `categories/README.md`. 2D Animation ar 3D Animation er nijer workflow ache (`account-skills/2d-animation/SKILL.md`, `account-skills/3d-animation/SKILL.md`): oi step gulo follow koro, tar upore ei file er brand/topic/voice/Drive niyom. Duita-i Bangla ba English (user je bhasha chay). **Protita scene alada (user er niyom, 2026-12-02):** 2D ar 3D Animation duitatei protita scene notun jayga ba bodlano setting (jayga, din/bikel/raat, abohawa, jinish, camera angle/dur); sara video ek background/ek frame na; style ek thakbe; raat shudhu golpe raat hole.
 - **Chalk ar Khata preset bad (user, 2026-12-02).** Purono 4 · Rong ekhon 2 · Rong. Stickman Story category bad.
 - Purono "Raat" preset (nil + holud) user bachai **korenni**: nije theke use korbe na.
 - Key word: line er joruri shobdo boro (~1.5x), ExtraBold, preset er accent e.
