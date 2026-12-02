@@ -1,7 +1,7 @@
 """Final JR mux for a 2D Animation long video (16:9):
 video.mp4 + mix.wav -> MP4 with the JR anti-copy layer:
   - centre JR logo, small (~12 % width) and very light (7 %), whole video
-  - small JR watermark (55 %) that jumps to a new spot only 3-4 times per video (top-left -> mid-left -> top)
+  - small JR watermark (55 %) that jumps to a new spot 3-5 times per video (top-left -> mid-left -> top)
   - subscribe card (bottom-right, 4 s, slides in) at the given times (default ~30 % and ~65 % of the video)
   - follow card from the start of the last line(s) to the end
 Usage: python3 tools/jr_brand/finish.py <project P> <overlay dir> <out.mp4> [--follow-sentence N] [--subscribe 95,240]
@@ -15,8 +15,8 @@ R.setup(P); tl = R._G["tl"]; nS = len(tl.S)
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{P}/work/video.mp4"], capture_output=True, text=True).stdout)
 fs = int(arg("--follow-sentence", nS - 2)); TFC = round(tl.sent_span(fs)[0] - 0.15, 2)
 subs = [float(x) for x in arg("--subscribe", f"{dur * .3:.1f},{dur * .65:.1f}").split(",") if x] if dur >= 180 else []
-# corner watermark: jumps to a new spot only a few times (8 min video -> about 4 spots), never every few seconds
-step = max(90.0, dur / 4)
+# corner watermark: jumps 3-5 times per long video (user rule; 8 min -> 5 spots, 4 jumps), never every few seconds
+step = max(90.0, dur / 5)
 X = "if(eq({p},0),48,if(eq({p},1),48,560))"; Y = "if(eq({p},0),40,if(eq({p},1),470,34))"
 p = f"mod(floor(t/{step:.1f}),3)"; xe = X.format(p=p); ye = Y.format(p=p)
 fc = (f"[1]format=rgba,colorchannelmixer=aa=0.07[c];[2]format=rgba,colorchannelmixer=aa=0.55[s];[3]format=rgba,fade=in:st={TFC}:d=0.4:alpha=1[f];"

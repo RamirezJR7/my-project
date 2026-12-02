@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.35 — 2026-12-02
+- Niyom thik (user): kone JR watermark **3D Animation e sthir**; **2D/long video te aager moto 3-5 bar sore** (jr-motion v1.21, 3D skill v1.8, 2D/3D category README).
+
 ## v2.34 — 2026-12-02
 - Niyom (user): **kone JR watermark sthir thakleo chole**; 3-4 bar sorano optional (jr-motion v1.20, 3D skill v1.7, 2D/3D category README).
 - 3D Animation "জানালা ট্যাক্স" short shuru: voice er age look preview (6 ta frame) user ke dekhano.
