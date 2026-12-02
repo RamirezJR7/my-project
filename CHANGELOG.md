@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.34 — 2026-12-02
+- Niyom (user): **kone JR watermark sthir thakleo chole**; 3-4 bar sorano optional (jr-motion v1.20, 3D skill v1.7, 2D/3D category README).
+- 3D Animation "জানালা ট্যাক্স" short shuru: voice er age look preview (6 ta frame) user ke dekhano.
+
 ## v2.33 — 2026-12-02
 - Niyom thik kora (user): **din/raat golpo onujayi** (raat hole raat, din hole din; jor kore mix na). Scene alada howar karon: bKash video ek template er moto dekhacchilo. Bangladesh set er list shuru matro: golpo te notun jayga lagle notun set banao.
 - **Scene er jinish e JR optional** (kono video te shob shomoy, kono te majhe majhe; badhyotamulok na).
