@@ -1,12 +1,12 @@
 ---
-name: short-3d-video
-version: 1.0
-description: "Short 3D: make a vertical (9:16) animated cartoon short, 20-60 s, in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short, Reels/Shorts story video or 'short 3D video', in Bangla (বাংলা) or English."
+name: 3d-animation
+version: 1.1
+description: "3D Animation: make a vertical (9:16) animated cartoon short, 20-60 s, in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short, Reels/Shorts story video or '3D animation video', in Bangla (বাংলা) or English."
 ---
 
-# Short 3D (Bangla + English): idea → script → voiceover → finished MP4
+# 3D Animation (Bangla + English): idea → script → voiceover → finished MP4
 
-**Use this for shorts only (20-60 s).** It is the most expensive style per second (each new world is code, and CPU WebGL renders at ~3-5 s per frame), so long videos use the Long 2D skill instead.
+**Use this for shorts only (20-60 s).** It is the most expensive style per second (each new world is code, and CPU WebGL renders at ~3-5 s per frame), so long videos use the 2D Animation skill instead.
 
 ## Language (one skill, two languages)
 Everything is identical except the words:
@@ -74,7 +74,7 @@ Keep the final script text. It drives the timing in Stage 4, so no speech recogn
 Do everything from here without stopping. Ask only if the timing cannot be resolved.
 
 ### 4.0 Get the kit
-The code kit ships **inside this skill folder** at `kit/` (engine, tools, worked example, Bangla fonts, plus vendored three.js r160 and the `toon.ts` Pen library from github.com/mromidev/claude-animated-shorts, both MIT). Locate the folder with `find / -name SKILL.md -path "*short-3d-video*" 2>/dev/null` and treat its `kit/` as read-only.
+The code kit ships **inside this skill folder** at `kit/` (engine, tools, worked example, Bangla fonts, plus vendored three.js r160 and the `toon.ts` Pen library from github.com/mromidev/claude-animated-shorts, both MIT). Locate the folder with `find / -name SKILL.md -path "*3d-animation*" 2>/dev/null` and treat its `kit/` as read-only.
 
 Then run `bash <skill>/kit/tools/setup.sh ~/shorts/<slug>`. It copies the engine and tools into the project, installs the vendored three.js, strips the types from `toon.ts` with Node 22 `module.stripTypeScriptTypes`, and links Playwright. No network is needed. If the vendored files are missing, it falls back to npm or a git clone.
 - Requirements: Node 22.6+, Python 3 with numpy + Pillow, ffmpeg, and Playwright with Chromium (`npm i -g playwright && npx playwright install chromium` if missing).
@@ -162,4 +162,4 @@ Rewrite the cue table for the story; the synths stay. `audio.py` writes only ste
 - `mix.py`: gated-RMS level lock (music and SFX at 50 % of the voice). `finish.sh`: linear loudness gain, limiter, encode, QA.
 - Characters: the Pen API from mromidev/claude-animated-shorts `templates/bridge/toon.ts`, extended in the same module scope by the cast file.
 ---
-*Short 3D is built on the cartoon-short-kit and github.com/mromidev/claude-animated-shorts (MIT): toon.ts, look values and readability rules. Bangla support added for JR. Details: `CREDITS.md`.*
+*3D Animation is built on the cartoon-short-kit and github.com/mromidev/claude-animated-shorts (MIT): toon.ts, look values and readability rules. Bangla support added for JR. Details: `CREDITS.md`.*

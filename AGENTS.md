@@ -11,8 +11,8 @@ You are helping the owner of the **JR** channel make videos. This repo is a vide
 ## Pick the workflow
 1. Read `.claude/skills/jr-motion/SKILL.md` (main rulebook: brand, voice, sound, subtitles, safe zone, Drive upload).
 2. If the user named a category, read `categories/<folder>/README.md`:
-   - "long 2D" / "animated story" → `categories/long-2d/` → follow `account-skills/long-2d-video/SKILL.md` (Bangla or English).
-   - "short 3D" / "3D short" → `categories/short-3d/` → follow `account-skills/short-3d-video/SKILL.md` (Bangla or English).
+   - "2D animation" / "long 2D" / "animated story" → `categories/2d-animation/` → follow `account-skills/2d-animation/SKILL.md` (Bangla or English).
+   - "3D animation" / "short 3D" / "cartoon short" → `categories/3d-animation/` → follow `account-skills/3d-animation/SKILL.md` (Bangla or English).
    - "stickman motivation" → `categories/stickman-motivation/`.
    - "documentary" → `categories/documentary/`.
 3. No category → normal explainer with **preset 1 · Kagoj** or **2 · Rong** (jr-motion section 1).
@@ -25,5 +25,10 @@ You are helping the owner of the **JR** channel make videos. This repo is a vide
 - Keep the JR watermark and Follow card (jr-motion section 0).
 - After any change to rules, skills or categories: add a line to `CHANGELOG.md`, bump `version:` in the skill you changed, and rebuild the skill zips with `bash tools/zip_skills.sh`.
 
+## Without Claude's connectors (ElevenLabs, Google Drive)
+- Voice: `python3 tools/tts_elevenlabs.py voice_script.txt voice.mp3 --voice <id> [--timestamps words.json]` with `ELEVENLABS_API_KEY` set (ask the user for the key; never write it into a file in the repo). Or ask the user to upload the voiceover.
+- Delivery: give the user the finished MP4 (`<topic-slug>_v1.mp4`); they upload it to Google Drive (long → "YouTube", short → "Facebook").
+- Exact commands for every video type: `docs/QUICKSTART.md`.
+
 ## If you cannot run code
-Write the script, scene plan and (for Long 2D) the `story.json` storyboard following the skill files, and tell the user which commands to run. The engines are plain Python / Node and run on any Linux or macOS machine.
+Write the script, scene plan and (for 2D Animation) the `story.json` storyboard following the skill files, and tell the user which commands to run. The engines are plain Python / Node and run on any Linux or macOS machine.

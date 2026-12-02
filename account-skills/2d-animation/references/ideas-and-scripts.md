@@ -1,4 +1,4 @@
-# Ideas and scripts (Long 2D)
+# Ideas and scripts (2D Animation)
 
 > Originally written for ReachMora creators. For Bangla videos the same structure applies; write in everyday Bangla, about 120-130 words per minute, numbers as words in the spoken script.
 

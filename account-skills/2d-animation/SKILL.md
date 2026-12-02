@@ -1,10 +1,10 @@
 ---
-name: long-2d-video
-version: 1.0
-description: "Long 2D: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / explainer / business / history / psychology video, a 'long 2D video', 'animated story video' or 'faceless channel video', in Bangla (বাংলা) or English."
+name: 2d-animation
+version: 1.1
+description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / explainer / business / history / psychology video, a '2D animation video', 'animated story video' or 'faceless channel video', in Bangla (বাংলা) or English."
 ---
 
-# Long 2D (Bangla + English)
+# 2D Animation (Bangla + English)
 
 Topic → script → voiceover → finished **16:9** MP4. You never write drawing code for a normal video: you write a **`story.json`** storyboard (shot kinds + fields) and the engine in `engine/` times it to the voiceover and renders it.
 
@@ -47,7 +47,7 @@ Follow `references/ideas-and-scripts.md`: about 150 words/min in English (3 min 
 
 ## Step 3: Build (after the voiceover arrives) — work through without stopping
 ### 3.0 Setup (once per session)
-- Find this skill folder: `find / -name SKILL.md -path "*long-2d-video*" 2>/dev/null`. Call it `<skill>`; treat it as read-only.
+- Find this skill folder: `find / -name SKILL.md -path "*2d-animation*" 2>/dev/null`. Call it `<skill>`; treat it as read-only.
 - `bash <skill>/scripts/setup.sh` installs skia-python, numpy, scipy, soundfile, sherpa-onnx and the English speech model (~460 MB from GitHub). On Linux skia also needs `libEGL.so.1` (`apt-get install -y libegl1`). If the model download fails, timing falls back to pause detection (say so).
 - Run every command from the skill folder: `cd <skill> && python3 -m engine <command> <P>`.
 
@@ -93,4 +93,4 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 **Style bible:** one near-black ink line (#18161B, 6 px at 1080p) on everything; flat fills with one hard shadow; poses snap with overshoot; every shot slowly pushes in; navy night with warm lamp pools, or a cream-paper day; lime and cream hand-lettering with a thick ink stroke; red marker rings and stamps; black chapter cards with white handwriting; polaroid ending.
 
 ---
-*Long 2D merges "ReachMora 2D Long-Form" (made by ReachMora) and the "Claude 2D Animation Long Form" character kit (by aivxer), with Bangla support added. Keep these credits when sharing. Details: `CREDITS.md`.*
+*2D Animation merges "ReachMora 2D Long-Form" (made by ReachMora) and the "Claude 2D Animation Long Form" character kit (by aivxer), with Bangla support added. Keep these credits when sharing. Details: `CREDITS.md`.*

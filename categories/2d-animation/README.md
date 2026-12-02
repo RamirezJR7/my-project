@@ -1,11 +1,11 @@
-# Category: Long 2D (লম্বা 2D ভিডিও)
+# Category: 2D Animation (লম্বা 2D ভিডিও)
 
 **What:** long-form 2D animated YouTube video, **16:9**, 3-15 min, in **Bangla or English**. Flat ink-on-paper cartoon with round-head puppet characters, night lighting, pop-in labels, stamps, documents, charts, counters and a polaroid ending.
-**Trigger (user):** "long 2D video banao <topic>", "animated story video banao <topic>", "2D animation video", "business story video", "cartoon golpo" (long).
-**For shorts (Reels/Shorts, 9:16) use [`../short-3d/`](../short-3d/) instead.**
+**Trigger (user):** "2D animation video banao <topic>", "animated story video banao <topic>", "2D animation video", "business story video", "cartoon golpo" (long).
+**For shorts (Reels/Shorts, 9:16) use [`../3d-animation/`](../3d-animation/) instead.**
 
 ## Where the code is
-The engine and the full workflow live in the uploadable skill **[`account-skills/long-2d-video/`](../../account-skills/long-2d-video/)**:
+The engine and the full workflow live in the uploadable skill **[`account-skills/2d-animation/`](../../account-skills/2d-animation/)**:
 - `SKILL.md`: the step-by-step workflow (topic → script → voiceover → storyboard → render → sound → MP4) and both languages.
 - `engine/`: the Python renderer (`python3 -m engine <command> <project>`).
 - `references/story-format.md`: every shot kind and field of `story.json`.
@@ -29,4 +29,4 @@ Characters are free to add: every video gets its own cast (hair, outfit colour, 
 ## Files here
 - `script_guide_business_story.pdf`: script guide for animated business-story videos.
 - `legs_before_after.jpg`: thin vs thick limbs (user picked thick).
-- `original-aivxer/`: the original aivxer skill (`source/`) and our first Bangla demo build (`demo/`, the Coke 5¢ teaser). Kept for credit and reference only; new videos use `account-skills/long-2d-video/`.
+- `original-aivxer/`: the original aivxer skill (`source/`) and our first Bangla demo build (`demo/`, the Coke 5¢ teaser). Kept for credit and reference only; new videos use `account-skills/2d-animation/`.

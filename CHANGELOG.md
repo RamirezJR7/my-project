@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.23 — 2026-12-02
+- Category naam: **2D Animation** (`categories/2d-animation/`, skill `account-skills/2d-animation/`, 16:9 long) ar **3D Animation** (`categories/3d-animation/`, skill `account-skills/3d-animation/`, 9:16 short). Purono trigger (long 2D, animated story, short 3D, cartoon short) o kaj kore. Skill v1.1, jr-motion v1.12.
+- Backup onno AI er jonno: `GEMINI.md` (Gemini CLI), `docs/QUICKSTART.md` (protita video type er command), `tools/tts_elevenlabs.py` (connector chara ElevenLabs voice, API key diye, word timestamp shoho), AGENTS.md e connector chara path.
+
 ## v2.22 — 2026-12-02
 - Notun category **Long 2D** (`categories/long-2d/`, 16:9 long): ReachMora 2D kit + purono Animated Story (aivxer) **merge** kore ekta engine; Bangla + English (`"lang"`), Bangla lekha (HarfBuzz), Bangla digit, `।` diye sentence, mota haat-pa, `bridge` set. Skill: `account-skills/long-2d-video/` (+ zip, upload er jonno).
 - Notun category **Short 3D** (`categories/short-3d/`, 9:16 short): cartoon-short-kit; Bangla + English (`TEXT` table, `LANG_VIDEO=bn`), Bangla timing, `mix.py` (music voice er 50 %), linear-gain `finish.sh`, three.js + toon.ts vendored. Skill: `account-skills/short-3d-video/` (+ zip).

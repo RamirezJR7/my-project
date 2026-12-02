@@ -1,4 +1,4 @@
-"""Long 2D kit (ReachMora 2D Long-Form + aivxer puppets, Bangla support): helpers, lighting, grade, puppet characters.
+"""2D Animation kit (ReachMora 2D Long-Form + aivxer puppets, Bangla support): helpers, lighting, grade, puppet characters.
 Flat cel-shaded round-head puppets with one uniform ink line, navy night lighting,
 bloom, vignette. Everything is drawn with skia-python."""
 import math, os, random

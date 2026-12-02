@@ -2,7 +2,7 @@
 """Animated Story style demo (categories/animated-story, aivxer 2D puppet kit, skia) — same bridge-guard story, 8 s, 16:9, silent.
 usage: python3 aivxer_demo.py stills 1.0,4.0,...  |  python3 aivxer_demo.py render <outdir>"""
 import os, sys, math
-KIT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../categories/long-2d/original-aivxer/demo"))
+KIT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../categories/2d-animation/original-aivxer/demo"))
 sys.path.insert(0, KIT)
 from base import *  # noqa  (kit3: draw_char3, night, add_light, finish, vignette ... + sky, stars, moon, far_city)
 import skia
