@@ -1,6 +1,6 @@
 # my-project: JR motion video studio
 
-**বাংলায় এক লাইনে:** এই repo শুধু JR channel এর ভিডিও বানানোর জন্য। Claude (বা অন্য AI) কে এই repo দিয়ে বলুন **"video banao <topic>"** (বা "2D animation video banao …", "3D animation video banao …")। AI script আর scene plan দেখাবে, আপনি OK বললে voice, build, render করে Google Drive এ রাখবে।
+**বাংলায় এক লাইনে:** এই repo শুধু JR channel এর ভিডিও বানানোর জন্য। Claude (বা অন্য AI) কে এই repo দিয়ে বলুন **"video banao <topic>"** (বা "2D animation video banao …", "3D animation video banao …")। AI script আর scene plan দেখাবে, আপনি OK বলে voiceover upload করবেন, AI build আর render করে final MP4 ফাইল আপনাকে দেবে, আপনি নিজে Google Drive এ রাখবেন।
 
 This repository holds everything needed to make videos for the **JR** channel (Bangla first, English possible): rules, brand, styles, code engines, references and history. It is not a software product. Any AI assistant (Claude, ChatGPT, Gemini, Codex...) or person can follow it:
 - [`AGENTS.md`](AGENTS.md): rules for every AI (Codex reads it automatically). [`GEMINI.md`](GEMINI.md) imports it for Gemini CLI. [`CLAUDE.md`](CLAUDE.md): Claude (Banglish).
@@ -17,7 +17,7 @@ This repository holds everything needed to make videos for the **JR** channel (B
 | A life-lesson stickman video | `stickman motivation video banao <topic>` | short or long | Bangla | [`categories/stickman-motivation`](categories/stickman-motivation/) |
 | A documentary / investigation | `documentary video banao <topic>` | 16:9 | Bangla | [`categories/documentary`](categories/documentary/) |
 
-The user always gives the topic; the AI never picks one. Every video: script + scene plan → user OK → voice (ElevenLabs) → build → preview → render → Google Drive. Details and brand rules (JR watermark, Follow card, subtitles, safe zones, music levels) are in [`jr-motion`](.claude/skills/jr-motion/SKILL.md).
+The user always gives the topic; the AI never picks one. Every video: script + scene plan → user OK → **the user uploads the voiceover** → build → preview → render → **MP4 given to the user as a file** (the user puts it on Google Drive). Details and brand rules (JR watermark, Follow card, subtitles, safe zones, music levels) are in [`jr-motion`](.claude/skills/jr-motion/SKILL.md).
 
 ## Repository map
 

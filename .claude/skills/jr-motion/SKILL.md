@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.12
-description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
+version: 1.13
+description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, scene plan, user er upload kora voice, HyperFrames build, preview, render, final MP4 user ke file hishebe (user nije Drive e rakhen).
 ---
 
-# jr-motion (v1.11: category 2D Animation (16:9) + 3D Animation (9:16), Bangla/English; preset shudhu 1 · Kagoj ar 2 · Rong; Stickman Story bad; v1.10: animated story kit (aivxer 2D puppet) + golpo script gothon; v1.9: chobi jekhan theke paro (Drive > Commons > Unsplash > 3D > AI); v1.8: documentary category, stickman haat-pa plain; v1.7: video category (stickman story / motivation); v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
+# jr-motion (v1.13: voice user upload kore, final MP4 user ke file hishebe, Drive e user nije rakhen; v1.11: category 2D Animation (16:9) + 3D Animation (9:16), Bangla/English; preset shudhu 1 · Kagoj ar 2 · Rong; Stickman Story bad; v1.10: animated story kit (aivxer 2D puppet) + golpo script gothon; v1.9: chobi jekhan theke paro (Drive > Commons > Unsplash > 3D > AI); v1.8: documentary category, stickman haat-pa plain; v1.7: video category (stickman story / motivation); v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -57,7 +57,7 @@ User er kono ekta fixed look **nai**. Protita video te niche er **2 preset theke
 |---|---|---|---|
 | Long | ~8 min ba beshi / user "YouTube" bolle | 16:9 | 3840x2160, 30 fps |
 | Short | kom pokkhe 1 min (Shorts 3 min porjonto) / user "Reels/Short/Facebook" bolle | 9:16 | 1440x2560, 30 fps |
-Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short → Facebook folder.
+Bujha na gele ekta proshno koro. Final MP4 user ke file hishebe dao; user nije Drive e rakhen (long → YouTube folder, short → Facebook folder).
 
 ## 3. Workflow
 ### Step 1: Research → Script (shathe shathe)
@@ -81,9 +81,11 @@ Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short �
 ### Step 2: Scene plan → user OK (mandatory)
 Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script line · scene (background, object, ki animate hobe) · key word · sound. Protita line e notun scene, druto pacing. User "ok" na bola porjonto build/voice na.
 
-### Step 3: Voice (ElevenLabs)
+### Step 3: Voice (user upload kore)
+- **Default (user er niyom, 2026-12-02): voice user nije banan ar upload koren.** Script + scene plan OK hole `voice_script.txt` dao (recording er jonno) ar bolo "voiceover upload korun". Voice na asha porjonto build shuru korbe na. Niche er voice table user ke dao jodi user ElevenLabs e nije banate chan (kon voice bhalo).
+- **Claude nije voice banabe shudhu user bolle** ("tumi voice banao"): tokhon niche er demo → bachai → generate niyom.
 - **ElevenLabs connector na thakle** (onno AI, ba Claude subscription chara): `python3 tools/tts_elevenlabs.py voice_script.txt voice.mp3 --voice <voice_id> --timestamps words.json` (`ELEVENLABS_API_KEY` lagbe), ba user nije voice upload korbe. Drive connector na thakle final MP4 user ke file hishebe dao. Shob command: `docs/QUICKSTART.md`.
-- **Age demo shunao, tarpor Claude nije banao (user er niyom):** voice banar age user ke **3 ta voice er demo** dao, ekta line e naam + 2-3 shobde dhoron + shunar link:
+- **(User chaile) age demo shunao, tarpor Claude nije banao:** voice banar age user ke **3 ta voice er demo** dao, ekta line e naam + 2-3 shobde dhoron + shunar link:
   | Voice | voice_id | Dhoron | Demo link |
   |---|---|---|---|
   | **Tazim** (default) | `yBrGXLW1RaXDUjUf3kQi` | Bangladeshi, Bangla-English mishiye, casual | https://storage.googleapis.com/eleven-public-prod/database/workspace/c6adb4ce539545e3b397d0626324b865/voices/yBrGXLW1RaXDUjUf3kQi/a902c7de-b791-4ba2-b109-e859a91fbcf3.mp3 |
@@ -93,7 +95,7 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
   - Link kaj na korle `creative_list_voices` (`languages: ["bn"]`) diye notun `preview_url` nao. Topic onujayi onno voice (jemon Liza `pDooiQ9wKIe8k6NdwYPz`, meye, energetic) bhalo hole 3 ta-r ekta hishebe dekhate paro.
   - User bachai na korle ba "same" bolle **Tazim**. Bachai na pawa porjonto voice generate korbe na (credit khoroch).
 - `creative_generate_speech` e `voice_script.txt` puro dao. Model er age `creative_get_model_guide` dekho (multilingual, Bangla support). `generations_count` default, **retry kore abar call korbe na** (credit khoroch). `creative_get_flow_run_status` diye shesh hoa porjonto dekho.
-- Word timing: same flow e `creative_transcribe_audio` (connect_from = speech node) diye protita shobder start/end time nao. Na hole local alignment. Timing JSON scratchpad e rakho.
+- Word timing: upload kora voice ElevenLabs flow e attach kore `creative_transcribe_audio` diye protita shobder start/end time nao (Claude nije banale connect_from = speech node). Na hole local alignment (`voice_script.txt` + silence). Timing JSON scratchpad e rakho.
 - **Line check (shune):** protita line er prothom ~1.5 s transcribe kore script er prothom shobder shathe milao; na mille oi line er timing thik koro. Khub druto/dhir line flag koro. **Sob line pass na hole long render na**: ekta bhul line porer sob scene sorie dey (ager video te scene voice er 2-3 s age chole gechilo).
 
 ### Step 4: Build (HyperFrames)
@@ -113,15 +115,15 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
 - Nijeo check koro: protita text thik shobde ashe? kichu screen er baire? subtitle pora jay? **music ba sound voice ke dhake?** kono scene khali/boring? watermark upore-bame ache?
 - User je time/scene bolen **shudhu sheta** thik koro, puro video abar na.
 
-### Step 6: Render + Drive
+### Step 6: Render + user ke file
 - User "ok/render" bolle ar Step 3 er line check pass hole final resolution e **chunk (tukra) e render**: ~20-30 s er tukra, kata scene er shurute, whole frame e. Tukra gulo **sound chara** render → join → **ekta alada mix kora audio** (voice + music + effect) jog, jeno sound kokhono chobi theke shore na jay. Sheshe kayekta key word e frame dhore check: chobi = subtitle = voice.
 - Naam: `<topic-slug>_v1.mp4` (fix hole `_v2`...). Purono version rakho.
-- Drive e `YouTube/<topic-slug>/` ba `Facebook/<topic-slug>/` folder banao; video, `voice_script.txt`, `subtitle_script.txt`, voice audio upload koro. Upload na hole (size), file hishebe dao ar user ke bolo. Video **kokhono repo te na**.
+- **Final MP4 user ke file hishebe dao** (SendUserFile), shathe `subtitle_script.txt` ar `post.txt`. **Drive e upload korbe na: user nije rakhen** (`YouTube/<topic-slug>/` ba `Facebook/<topic-slug>/`). Video **kokhono repo te na**.
 - **Post er jonno lekha (video er shathe dao):**
   - **Title:** Step 1 er title (proshno, "?", Shorts e 40 okkhorer moddhe).
   - **Description:** 2-3 line Bangla: video te ki jana jabe + comment er proshno + follow. Long video te Shorts/onno video er link er jayga.
   - **Hashtag:** **default dibe na**; user chaile 3-5 ta.
-  - Drive er video folder e `post.txt` hishebe o rakho.
+  - `post.txt` file hishebe o dao (user Drive e rakhben).
 
 ## 4. Shikha (protita video er por)
 User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 barao (0.2...), `CHANGELOG.md` e likho.
@@ -132,6 +134,6 @@ User kichu pochondo/opochondo bolle ekhane ekta line add koro, `version` 0.1 bar
 - Technical: cloud session e `elevenlabsusercontent.com` (voice/image download) allow lage; "my-project-video" environment e allow kora ache. jsdelivr block, tai GSAP ar font npm theke local `assets/` e rakho.
 - **User voice er naam bolle** `creative_list_voices` e naam diye khojo (banan ektu alada hote pare: "Nawwar" → Nawwab). (cricket-ball-swing, 2026-11-26)
 - ElevenLabs free plan e **din e image limit** ache. Real jinisher chobi age banao (shobcheye joruri ta prothome); limit shesh hole chalk/SVG e anko ar user ke bolo.
-- **Video kokhono repo te dibe na** (user er niyom, 2026-11-27). Drive connector e boro file jay na (protita call e ~3 MB porjonto; final video ~25-30 MB), tai final video file hishebe user ke dao, user nije Drive e rakhben. Script/voice/post.txt Drive e upload koro.
+- **Video kokhono repo te dibe na** (user er niyom, 2026-11-27). Final video ar onno file user ke file hishebe dao, user nije Drive e rakhben (2026-12-02 theke Claude Drive e upload kore na).
 - **Stickman er haat-pa plain, ek tana** (user, 2026-11-30): kunui/hantu te kata/dag/alada outline na. Limb er puro outline age, tarpor shada (motivation demo v2 te joint e dag chhilo, v3 e thik).
 - **Chobi dorkar hole jekhan theke paro** (user, 2026-11-30): user/Drive → Wikimedia Commons (public domain) → Unsplash → 3D/procedural → AI (label). Credit chhoto kore. Environment `my-project-video` (CLAUDE.md).

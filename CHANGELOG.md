@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.25 — 2026-12-02
+- Claude o (jr-motion v1.13, CLAUDE.md): **voice user upload koren**, final MP4 user ke file hishebe, **Drive e user nije rakhen**; Claude Drive e upload kore na. Claude voice banay shudhu user bolle.
+
 ## v2.24 — 2026-12-02
 - Onno AI (AGENTS/GEMINI/QUICKSTART) ar 2d/3d-animation skill e default: **voice user upload korbe, final MP4 user ke file hishebe dibe, user nije Drive e rakhbe.** ElevenLabs shudhu user chaile.
 - Skill description e Banglish trigger ("2D animation banao", "3D animation banao", "3D short banao", "cartoon short banao"); skill v1.2.

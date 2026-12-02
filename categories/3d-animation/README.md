@@ -16,7 +16,7 @@ The kit and the full workflow live in the uploadable skill **[`account-skills/3d
 All on-screen words live in the `TEXT` table of the project's `story.js` (`TEXT.en`, `TEXT.bn`). Bangla is drawn as whole words so conjuncts stay joined. The voice is recorded per language (ElevenLabs).
 
 ## Our rules on top of the skill (JR channel)
-- Workflow and brand rules: [`.claude/skills/jr-motion/SKILL.md`](../../.claude/skills/jr-motion/SKILL.md) (topic from the user, JR watermark, Follow card, 9:16 safe zone, Drive upload). Output → Drive "Facebook" folder.
+- Workflow and brand rules: [`.claude/skills/jr-motion/SKILL.md`](../../.claude/skills/jr-motion/SKILL.md) (topic from the user, JR watermark, Follow card, 9:16 safe zone). The user uploads the voice; the finished MP4 goes to the user as a file and the user puts it in the Drive "Facebook" folder.
 - Story and characters always original; no real living people, no brand logos.
 
 ## Demos

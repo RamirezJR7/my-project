@@ -1,4 +1,4 @@
-# Project context for Claude (setup v2.22)
+# Project context for Claude (setup v2.25)
 
 > Onno AI (ChatGPT, Gemini, Codex...) ba manush: age `README.md` ar `AGENTS.md` pore nao (English e repo map).
 
@@ -24,6 +24,10 @@ User video na chaile (shudhu proshno, setup edit) video banano shuru korbe na.
 - Eta allow kore: `elevenlabsusercontent.com` (voice/image), `commons.wikimedia.org` + `upload.wikimedia.org` (public-domain chobi), npm/pip package. Unsplash er chobi download korte `images.unsplash.com` o lagbe (user Settings e add korben).
 - `Default` environment e egulo nai: video kaje Default nibe na. Onno (coding) repo-r jonno alada environment.
 - Notun host lagle get_environment → update_environment e chao; deny hole user ke host er naam bolo.
+
+## Voice ar output (user er niyom, 2026-12-02)
+- **Voice user upload koren** (Claude nije banay shudhu user bolle).
+- **Final MP4 user ke file hishebe dao; Drive e user nije rakhen.** Claude Drive e upload kore na. (Drive theke reference video/chobi pora jay.)
 
 ## Project file kothay
 Shob file **Google Drive** e (Google Drive connector). Session cloud e chole, user er computer er folder pawa jabe na.
