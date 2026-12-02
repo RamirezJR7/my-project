@@ -1,10 +1,10 @@
 ---
 name: jr-motion
-version: 1.10
+version: 1.11
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, ElevenLabs voice, scene plan, HyperFrames build, preview, render, Google Drive e upload.
 ---
 
-# jr-motion (v1.10: animated story kit (aivxer 2D puppet) + golpo script gothon; v1.9: chobi jekhan theke paro (Drive > Commons > Unsplash > 3D > AI); v1.8: documentary category, stickman haat-pa plain; v1.7: video category (stickman story / motivation); v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
+# jr-motion (v1.11: category Long 2D (16:9) + Short 3D (9:16), Bangla/English; preset shudhu 1 · Kagoj ar 2 · Rong; Stickman Story bad; v1.10: animated story kit (aivxer 2D puppet) + golpo script gothon; v1.9: chobi jekhan theke paro (Drive > Commons > Unsplash > 3D > AI); v1.8: documentary category, stickman haat-pa plain; v1.7: video category (stickman story / motivation); v1.5: topic onujayi length, timing check, norom music, realistic jinish, Nawwab voice, video repo te na)
 
 > Notun niyom ba pochondo pele `version` barao ar `CHANGELOG.md` update koro.
 
@@ -24,7 +24,7 @@ description: User er motion explainer video (Bangla/Banglish) banano. "video ban
 - `ideas/IDEAS.md` user er nijer list; video shesh hole oi topic thakle `Status` = done koro, ar `ideas/PERFORMANCE.md` e row add koro.
 - **View dekhe thik kora (user er niyom):** `ideas/PERFORMANCE.md` dekho. Je **style / hook / length** e view beshi, porer video te oita age propose koro; user chaile hit video er long/`_v2` version banao.
 - **Shuru:** hook, tarpor **shorashori topic**. Naam-intro **nai**.
-- **Character:** **majhe majhe** cartoon character (jokhon gopo/udahoron e manush lage). Chokh thakbe, majhe majhe chokh pitpit. Flat na: gradient shading, halka chhaya, patla norom outline, chhoto detail (chokher moni, chuler chokchoke bhab, kaporer bhaj). Kapor preset er accent color e na (mishe jay). **jr-style-video er "Raj" character use korbe na** (user er pochondo na); protita video te topic onujayi character. **Golpo/manush/business drishye prothom pochondo: `categories/animated-story/` er gol-matha 2D puppet kit** (aivxer style: mota ink outline, raater alo, pose overshoot, mukh voice er sathe nore, polaroid ending). Protita video te notun chehara.
+- **Character:** **majhe majhe** cartoon character (jokhon gopo/udahoron e manush lage). Chokh thakbe, majhe majhe chokh pitpit. Flat na: gradient shading, halka chhaya, patla norom outline, chhoto detail (chokher moni, chuler chokchoke bhab, kaporer bhaj). Kapor preset er accent color e na (mishe jay). **jr-style-video er "Raj" character use korbe na** (user er pochondo na); protita video te topic onujayi character. **Golpo/manush/business drishye prothom pochondo: Long 2D er gol-matha 2D puppet** (`account-skills/long-2d-video/`: mota ink outline, raater alo, pose overshoot, mukh voice er sathe nore, polaroid ending). Protita video te notun chehara.
 - **Jinish/object: realistic chobi** (kolshi, cricket ball, phone, rickshaw...): ElevenLabs image e photoreal → `birefnet-v2-bg-removal` cutout → halka chhaya diye scene e. SVG shudhu diagram, tir chinho, icon e.
 - **Subtitle:** **boro (L)**: text height **~6% of frame height** (9:16 2560 px e ~150 px, 16:9 2160 px e ~130 px). 2 line er beshi na. Centre, je shobdo bola hocche sheta preset er accent color e. (Style board e user bachai, 2026-11-26.)
 - **Platform:** short 9:16 video **Facebook + Instagram Reels** duita-tei jay (YouTube Shorts o hote pare). TikTok ekhon na. Long 16:9 shudhu YouTube.
@@ -33,19 +33,18 @@ description: User er motion explainer video (Bangla/Banglish) banano. "video ban
 - **CTA (sheshe, Follow card er shathe):** shob shomoy **Follow** + **Save** + **Comment e proshno** (topic niye ekta proshno). **Share** shudhu jokhon tips ta onnoder kaje lage ("je bondhu eta jane na, take pathao").
 
 ## 1. Style (protita video te bachai)
-User er kono ekta fixed look **nai**. Protita video te niche er **4 preset theke ekta** propose koro (topic er shathe mile emon), scene plan er shathe 1 line e: "Style: 3 · Chalk, karon ...". User OK korle build. User onno kichu chaile sheta.
+User er kono ekta fixed look **nai**. Protita video te niche er **2 preset theke ekta** propose koro (topic er shathe mile emon), scene plan er shathe 1 line e: "Style: 2 · Rong, karon ...". User OK korle build. User onno kichu chaile sheta.
 
 **Font (shob preset e, user er bachai):** **Baloo Da 2** (Google Fonts; Bangla + English duita-i). Headline/key word ExtraBold 800, subtitle Bold 700, chhoto lekha Medium 500. Cloud e CDN block hole npm `@fontsource/baloo-da-2` theke local `assets/` e rakho. Fallback: Noto Sans Bengali.
 
 | Preset | Kokhon | Background | Text | Accent (key word, pin, progress bar) | Look |
 |---|---|---|---|---|---|
-| **1 · Kagoj** (REF-01) | shadharon tips, tech, mojar tottho | cream paper `#FBF6EF` + khub halka grid; majhe majhe pure black `#000` scene | `#14121A` (black scene e shada) | lal `#F00E14` (black e lal glow) | real jinisher cutout chobi, druto kinetic text, cream↔black flash (`references/REFERENCES.md` REF-01) |
-| **3 · Chalk** | bigyan byakkha, formula, diagram | blackboard sobuj `#1F3B2F` + halka chalk dust texture | chalk shada `#F1EFE6` | chalk holud `#FFE27A` | hate-anka line/diagram (SVG stroke draw-on), title e chalk-er moto lekha |
-| **4 · Rong** | problem solving, list, step-by-step | flat teal `#0F8F86` | card e gara `#16302D`, background e shada | komla `#FF6A2B` (subtitle highlight holud `#FFD166`) | shada rounded card + niche shokto chhaya, flat rong er icon/jinish, card pop-in |
-| **5 · Khata** | porashona, student, porikkha | khata kagoj `#FDFDF8` + nil line `#CFE0F5` + bame lal margin | kolom nil `#1D3B8F` | lal kolom `#D7262B` (key word e dheu underline) | kolom diye lekha/dag kata, sticky note, doodle |
+| **1 · Kagoj** (REF-01) | shadharon tips, tech, mojar tottho, porashona | cream paper `#FBF6EF` + khub halka grid; majhe majhe pure black `#000` scene | `#14121A` (black scene e shada) | lal `#F00E14` (black e lal glow) | real jinisher cutout chobi, druto kinetic text, cream↔black flash (`references/REFERENCES.md` REF-01) |
+| **2 · Rong** | problem solving, list, step-by-step, bigyan byakkha | flat teal `#0F8F86` | card e gara `#16302D`, background e shada | komla `#FF6A2B` (subtitle highlight holud `#FFD166`) | shada rounded card + niche shokto chhaya, flat rong er icon/jinish, card pop-in |
 
-- **Video category (2026-11-30):** user category er naam bolle ("stickman story video", "stickman motivation video", "documentary video", "animated story video") **preset na, `categories/<folder>/README.md` er look** use koro. List: `categories/README.md`. Workflow (step 1-6) shob category te same.
-- 2 · Raat (nil + holud) user bachai **korenni**: nije theke use korbe na.
+- **Video category (2026-12-02):** user category er naam bolle ("long 2D video" / "animated story video", "short 3D video", "stickman motivation video", "documentary video") **preset na, `categories/<folder>/README.md` er look** use koro. List: `categories/README.md`. Long 2D ar Short 3D er nijer workflow ache (`account-skills/long-2d-video/SKILL.md`, `account-skills/short-3d-video/SKILL.md`): oi step gulo follow koro, tar upore ei file er brand/topic/voice/Drive niyom. Duita-i Bangla ba English (user je bhasha chay).
+- **Chalk ar Khata preset bad (user, 2026-12-02).** Purono 4 · Rong ekhon 2 · Rong. Stickman Story category bad.
+- Purono "Raat" preset (nil + holud) user bachai **korenni**: nije theke use korbe na.
 - Key word: line er joruri shobdo boro (~1.5x), ExtraBold, preset er accent e.
 - Porishkar, 1 accent, khali frame na, shob centre e. Progress bar: niche patla, accent color.
 - Watermark ar Follow card: section 0 (JR logo).
@@ -65,7 +64,7 @@ Bujha na gele ekta proshno koro. Output Drive: long → YouTube folder, short �
 - **Tottho check:** user er dewa topic/tottho diye script likho. Script e je number ba karon tumi nije jog koro, seta web search e ekbar mile dekho; shondeho thakle dio na. Bipodjonok kaj (bidyut er line, tar chhoa) hole "nije korbe na, electrician dakho" sotorkota dao.
 - Bhasha: Bangla, dorkar moto English shobdo (Banglish bola er moto). Shohoj, class 7 er chhatro bujhbe emon. Bhodro.
 - Gothon: **hook** (prothom 2-3 s e problem/proshno, kono naam-intro na) → shorashori topic: karon/byakkha step by step → chhoto list/example (gram er udahoron: rickshaw, nouka, rannaghor) → solution → CTA (section 0 er niyom).
-  - **Golpo/business topic e** (company, founder, scam, "keno emon hoy"; `categories/animated-story/script_guide_business_story.pdf`): hook (sotti nirdishto ghotona/birodh) → setup → business mechanism (ke taka dey, ke pay, udahoron) → conflict/escalation → turning point + fol → payoff (central proshner uttor). ~30 s por por chhoto dui-character skit. Quote/dialogue/shonkha/motive bananu na; "changed everything", "you won't believe", "only time will tell" er moto bakko na.
+  - **Golpo/business topic e** (company, founder, scam, "keno emon hoy"; `categories/long-2d/script_guide_business_story.pdf`): hook (sotti nirdishto ghotona/birodh) → setup → business mechanism (ke taka dey, ke pay, udahoron) → conflict/escalation → turning point + fol → payoff (central proshner uttor). ~30 s por por chhoto dui-character skit. Quote/dialogue/shonkha/motive bananu na; "changed everything", "you won't believe", "only time will tell" er moto bakko na.
 - Duita file:
   - `voice_script.txt`: voice er jonno. Number shobde ("২০২৪" → "দুই হাজার চব্বিশ"), English shobdo uccharon moto.
   - `subtitle_script.txt`: screen e ja dekhabe, shothik banan.
@@ -103,7 +102,7 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
 - App/UI dekhate screenshot paste na, HTML e nije banao.
 - Subtitle: section 0 er size (~6% frame height, Baloo Da 2 Bold), centre, safe zone er bhitore (section 0), je shobdo bola hocche sheta preset er accent e.
 - Character (majhe majhe): flat cartoon, chokh shoho, majhe majhe chokh pitpit.
-- **Character/golpo shot (animated-story kit):** skia e alada mp4 (same size, 30 fps, crf 17) render kore HyperFrames er chunk er sathe concat; Bangla lekha skia `textlayout` diye (`categories/animated-story/demo/demo.py` er `bn()`), font Atma/Galada. Voice final e ElevenLabs.
+- **Character/golpo shot (Long 2D engine):** `account-skills/long-2d-video/` e chhoto `story.json` (`"lang": "bn"`) diye skia mp4 (same size, 30 fps) render kore HyperFrames er chunk er sathe concat; Bangla lekha engine nije thik kore (HarfBuzz, font Atma/Galada). Voice final e ElevenLabs.
 - Sound: scene change e whoosh, kichu ashle pop, click e tick, typing e keyboard.
 - **Background music (shob video te, user er niyom):** **khub norom, shanto sur** (soft piano/pad/lo-fi; drum, beat ar tikha shobdo kom) jeno kane na lage. Voice -16 LUFS, music **~-30 theke -32 LUFS**; kotha cholar shomoy music aro ~3-6 dB nambe (ducking), faka jaygay halka uthbe. **Kotha kokhono chapa porbe na.** Music royalty-free ba nije banano (ElevenLabs music); credit lagle user ke age bolo.
 

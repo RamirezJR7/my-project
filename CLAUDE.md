@@ -1,4 +1,6 @@
-# Project context for Claude (setup v2.21)
+# Project context for Claude (setup v2.22)
+
+> Onno AI (ChatGPT, Gemini, Codex...) ba manush: age `README.md` ar `AGENTS.md` pore nao (English e repo map).
 
 Ei repo **shudhu motion video banano** er jonno. Onno coding project er jonno alada repo use hoy.
 
@@ -8,9 +10,11 @@ User Banglish e (Bangla, English horofe) kotha bolen. **Uttor dao Bangla horofe 
 ## TRIGGER: "video banao <topic>"
 User jodi bolen "video banao / video banabo / video chai <topic>" (ba emon kichu), **shathe shathe kaj shuru koro**:
 1. `.claude/skills/jr-motion/SKILL.md` puro pore nao (eta-i main workflow). Tarpor `references/REFERENCES.md`.
-   - Video er jonno **shudhu `jr-motion`** skill. Account e `jr-style-video` ba onno kono video skill thakleo use korbe na (user er siddhanto, 2026-11-26).
+   - Video er jonno **`jr-motion`** skill main niyom. Account e `jr-style-video` thakleo use korbe na (user er siddhanto, 2026-11-26).
+   - **Long 2D** ar **Short 3D** category te tader nijer skill er workflow: repo te `account-skills/long-2d-video/SKILL.md`, `account-skills/short-3d-video/SKILL.md` (account e upload korle oi naam e-o thakbe). Brand/topic/voice/Drive niyom `jr-motion` theke.
 2. Topic user nije den (Claude suggest kore na). Topic na dile shudhu "kon topic?" jiggesh koro. Setup niye kono proshno korbe na. Shudhu jodi length bujha na jay, ekta proshno: long (YouTube 16:9) naki short (Reels 9:16)?
-3. **Category:** user "stickman story video", "stickman motivation video", "documentary video" ba "animated story video" (ba `categories/README.md` er onno category) bolle sei folder er `README.md` pore look/niyom nao. Category na bolle normal explainer.
+3. **Category:** user "long 2D video" / "animated story video" (→ `long-2d`), "short 3D video" (→ `short-3d`), "stickman motivation video", "documentary video" (ba `categories/README.md` er onno category) bolle sei folder er `README.md` pore look/niyom nao. Category na bolle normal explainer (preset 1 · Kagoj ba 2 · Rong).
+   - **Bhasha:** Long 2D ar Short 3D Bangla ba English duitai pare. User na bolle Bangla.
 4. Skill er step 1 theke shuru koro. Script + scene plan dekhiye user er OK nao, tarpor build.
 
 User video na chaile (shudhu proshno, setup edit) video banano shuru korbe na.
@@ -43,9 +47,12 @@ Claude video project/                     folder id: 1nStOOHNV8A8v1WhNQozCfnKtfw
 ## Files
 - `.claude/skills/jr-motion/SKILL.md`: brand + full video workflow (main niyom).
 - `references/REFERENCES.md`: protita reference video er style notes.
-- `categories/`: video category (Stickman Story, Stickman Motivation, Documentary, Animated Story...): protita folder e look, niyom, demo build script. Index: `categories/README.md`.
+- `categories/`: video category (Long 2D, Short 3D, Stickman Motivation, Documentary): protita folder e look, niyom, kothay code. Index: `categories/README.md`.
 - `references/research/`: research report (trend + 14 idea PDF).
 - `ideas/IDEAS.md`: user er video idea list (status done/todo). Claude ekhan theke suggest kore na.
 - `ideas/PERFORMANCE.md`: kon video koto view; porer video er siddhanto.
 - `account-skills/jr-style-video/`: user er claude.ai account skill er copy (repo theke upload er jonno). Repo te video er main niyom `jr-motion`.
+- `account-skills/long-2d-video/` + `.zip`: Long 2D skill (engine shoho). `account-skills/short-3d-video/` + `.zip`: Short 3D skill (kit shoho). Duita-i claude.ai te upload korar jonno; code edit korle zip abar banao (`bash tools/zip_skills.sh`).
+- `demo/`: test/tulona (9 style demo, soldier short). Video workflow er ongsho na.
+- `README.md` (manush) ar `AGENTS.md` (onno AI): English e repo map.
 - `CHANGELOG.md`: setup er version history.

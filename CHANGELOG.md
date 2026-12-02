@@ -4,6 +4,13 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.22 — 2026-12-02
+- Notun category **Long 2D** (`categories/long-2d/`, 16:9 long): ReachMora 2D kit + purono Animated Story (aivxer) **merge** kore ekta engine; Bangla + English (`"lang"`), Bangla lekha (HarfBuzz), Bangla digit, `।` diye sentence, mota haat-pa, `bridge` set. Skill: `account-skills/long-2d-video/` (+ zip, upload er jonno).
+- Notun category **Short 3D** (`categories/short-3d/`, 9:16 short): cartoon-short-kit; Bangla + English (`TEXT` table, `LANG_VIDEO=bn`), Bangla timing, `mix.py` (music voice er 50 %), linear-gain `finish.sh`, three.js + toon.ts vendored. Skill: `account-skills/short-3d-video/` (+ zip).
+- **Stickman Story** category bad (user er pochondo hoyni). **Animated Story** → Long 2D e merge (purono code `categories/long-2d/original-aivxer/`).
+- Explainer preset: **Chalk ar Khata bad**; thakbe 1 · Kagoj ar 2 · Rong (purono 4 · Rong). Style board update.
+- Repo map: `README.md` (manush), notun `AGENTS.md` (onno AI), `tools/zip_skills.sh`, `demo/` (9-style tulona). jr-motion v1.11.
+
 ## v2.21 — 2026-11-30
 - Notun category **Animated Story Video** (`categories/animated-story/`): user er aivxer "2D Animation Long Form" skill (skia gol-matha puppet, raater alo, polaroid ending) + business-story script guide PDF; Bangla lekha (skia textlayout), Bangla draft voice (Coqui VITS); demo build (`demo/`).
 - Character: haat ar pa mota (jamar hata/pant + juta), user er OK.

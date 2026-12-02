@@ -1,0 +1,145 @@
+{
+ "title": "bridge-guard-bn",
+ "lang": "bn",
+ "mood": "mystery",
+ "cast": {
+  "guard": {
+   "skin": "tan",
+   "outfit": "suit",
+   "color": "#A3241C",
+   "tie": "none",
+   "hair": "short",
+   "hair_col": "#2A1E16",
+   "beard": true
+  },
+  "kid": {
+   "skin": "brown",
+   "outfit": "tshirt",
+   "color": "#2F7A5A",
+   "hair": "curly",
+   "hair_col": "#1C1B22"
+  }
+ },
+ "shots": [
+  {
+   "kind": "wide",
+   "s": [
+    0
+   ],
+   "set": "bridge",
+   "time": "night",
+   "tag": "নদীর সেতু",
+   "chars": [
+    {
+     "id": "guard",
+     "x": 860,
+     "emotion": "confident",
+     "pose": "arms_crossed",
+     "face": 0.3
+    }
+   ],
+   "labels": [
+    {
+     "text": "৩০ বছর!",
+     "at": "ত্রিশ",
+     "color": "lime"
+    }
+   ]
+  },
+  {
+   "kind": "wide",
+   "s": [
+    1
+   ],
+   "set": "bridge",
+   "time": "dusk",
+   "chars": [
+    {
+     "id": "guard",
+     "x": 700,
+     "emotion": "neutral",
+     "pose": "idle"
+    },
+    {
+     "id": "kid",
+     "x": 1250,
+     "s": 0.8,
+     "emotion": "happy",
+     "pose": "point",
+     "face": -0.6
+    }
+   ],
+   "labels": [
+    {
+     "text": "পাগল?",
+     "at": "পাগল",
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "kind": "closeup",
+   "s": [
+    2
+   ],
+   "who": "guard",
+   "side": "left",
+   "set": "bridge",
+   "time": "night",
+   "emotion": "thinking",
+   "beats": [
+    {
+     "at": "নিরাপদ",
+     "emotion": "shocked"
+    }
+   ],
+   "labels": [
+    {
+     "text": "নিরাপদ না!",
+     "at": "নিরাপদ",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "kind": "counter",
+   "s": [
+    3
+   ],
+   "value": {
+    "from": 0,
+    "to": 30,
+    "at": "ত্রিশ"
+   },
+   "caption": "বছর পাহারা",
+   "icon": "hourglass"
+  },
+  {
+   "kind": "wide",
+   "s": [
+    4
+   ],
+   "set": "bridge",
+   "time": "night",
+   "chars": [
+    {
+     "id": "guard",
+     "x": 860,
+     "emotion": "worried",
+     "pose": "point"
+    }
+   ],
+   "stamp": {
+    "text": "সতর্ক",
+    "at": "পচে",
+    "x": 1400,
+    "y": 420
+   },
+   "polaroid": {
+    "at": "পচে",
+    "who": "guard",
+    "caption": "সে-ই ঠিক ছিল"
+   }
+  }
+ ]
+}
