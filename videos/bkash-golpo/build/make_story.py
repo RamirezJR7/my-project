@@ -16,12 +16,12 @@ L = lambda text, at, color="lime", **k: dict(text=text, at=at, color=color, **k)
 shots = [
  # --- hook
  {"kind": "wide", "s": [0, 1], "set": "street", "shop": "গার্মেন্টস", "time": "dusk", "tag": "ঢাকা · ২০১০",
-  "chars": [{"id": "rina", "x": 760, "emotion": "tired", "pose": "idle", "face": 0.4, "beats": [{"at": "বেতন", "pose": "hold", "emotion": "smile"}]}],
+  "chars": [{"id": "rina", "x": 760, "emotion": "tired", "pose": "idle", "face": 0.4, "beats": [{"at": "বেতন", "pose": "present", "emotion": "smile"}]}],
   "props": [{"icon": "money", "x": 1000, "y": 640, "s": 0.5, "at": "বেতন"}], "labels": [L("বেতন!", "বেতন", "cream", x=1480, y=330)]},
  {"kind": "icon", "s": [2, 3], "icons": [{"name": "house", "label": "গ্রামে মা", "at": "গ্রামে"}, {"name": "money", "label": "৫০০০ ৳", "at": "পাঁচ"}],
   "stamp": {"text": "অ্যাকাউন্ট নেই!", "at": "অ্যাকাউন্ট", "color": "red", "size": 90, "x": 960, "y": 430}},
  {"kind": "wide", "s": [4], "set": "street", "shop": "বাস কাউন্টার", "awning": "#2F6B4E", "time": "night",
-  "chars": [{"id": "rina", "x": 700, "emotion": "nervous", "pose": "present", "face": 0.6}, {"id": "super", "x": 1180, "emotion": "neutral", "pose": "hold", "face": -0.6}],
+  "chars": [{"id": "rina", "x": 700, "emotion": "nervous", "pose": "present", "face": 0.6}, {"id": "super", "x": 1180, "emotion": "neutral", "pose": "present", "face": -0.6}],
   "labels": [L("সুপারভাইজারের হাতে", "সুপারভাইজারের", "cream", size=90)]},
  {"kind": "closeup", "calendar": "জুলাই ২১", "s": [5], "who": "rina", "side": "left", "set": "street", "shop": "চায়ের দোকান", "time": "night", "emotion": "worried",
   "bubble": {"who": "rina", "text": "পৌঁছাবে তো?", "thought": True, "at": 0.05}},
@@ -31,7 +31,7 @@ shots = [
  # --- problem
  {"kind": "crowd", "s": [8], "count": 22, "emotion": "worried", "highlight": "rina", "set": "street", "shop": "চায়ের দোকান",
   "labels": [L("বেশিরভাগের অ্যাকাউন্ট নেই", "বেশিরভাগ", "cream", size=86)]},
- {"kind": "closeup", "calendar": "জুলাই ২১", "s": [9, 10], "who": "rina", "side": "left", "set": "street", "shop": "চায়ের দোকান", "time": "night", "emotion": "smile", "pose": "hold", "beats": [{"at": "মোবাইল", "emotion": "happy"}], "labels": [L("সবার পকেটে: ফোন", "মোবাইল", "lime")]},
+ {"kind": "closeup", "calendar": "জুলাই ২১", "s": [9, 10], "who": "rina", "side": "left", "set": "street", "shop": "চায়ের দোকান", "time": "night", "emotion": "smile", "pose": "present", "beats": [{"at": "মোবাইল", "emotion": "happy"}], "labels": [L("সবার পকেটে: ফোন", "মোবাইল", "lime")]},
  {"kind": "versus", "s": [11, 12], "left": {"who": "rina", "title": "কথা যায়", "emotion": "happy", "pose": "explain", "at": "কথা"},
   "right": {"who": "rina", "title": "টাকা কেন না?", "emotion": "thinking", "pose": "think", "at": "টাকা"}},
  # --- part A
@@ -69,7 +69,7 @@ shots = [
  {"kind": "table", "s": [36, 37], "items": [{"type": "cash", "text": "৫০০ ৳", "at": "নগদ"}, {"type": "phone", "messages": ["ক্যাশ ইন: ৫০০ ৳"], "at": "ক্যাশ"}],
   "labels": [L("ক্যাশ ইন", "ক্যাশ", "lime")]},
  {"kind": "wide", "s": [38], "set": "street", "shop": "মুদি দোকান", "awning": "#C8242C", "time": "night",
-  "chars": [{"id": "rina", "x": 700, "emotion": "happy", "pose": "hold", "face": 0.6}, {"id": "agent", "x": 1180, "emotion": "smile", "pose": "present_left", "face": -0.6}],
+  "chars": [{"id": "rina", "x": 700, "emotion": "happy", "pose": "present", "face": 0.6}, {"id": "agent", "x": 1180, "emotion": "smile", "pose": "present_left", "face": -0.6}],
   "labels": [L("ক্যাশ আউট", "আউট", "lime", x=960, y=260)]},
  {"kind": "icon", "s": [39], "icons": [{"name": "phone", "label": "এই ফোন", "at": "এক"}, {"name": "phone", "label": "ওই ফোন", "at": "আরেক"}],
   "labels": [L("সেন্ড মানি", "সেন্ড", "red", x=960, y=200)]},
@@ -78,7 +78,7 @@ shots = [
  # --- part B
  {"kind": "closeup", "calendar": "জুলাই ২১", "s": [42, 43], "who": "rina", "side": "left", "set": "home", "time": "night", "emotion": "thinking", "pose": "think",
   "bubble": {"who": "rina", "text": "টাকা কোথায় থাকে?", "thought": True, "at": "কোথায়"}},
- {"kind": "versus", "s": [44, 45, 46], "left": {"who": "rina", "title": "ফোনে: হিসাব", "emotion": "smile", "pose": "hold", "at": "হিসাব"},
+ {"kind": "versus", "s": [44, 45, 46], "left": {"who": "rina", "title": "ফোনে: হিসাব", "emotion": "smile", "pose": "present", "at": "হিসাব"},
   "right": {"who": "banker", "title": "ব্যাংকে: আসল টাকা", "emotion": "confident", "pose": "present", "at": "আসল"}},
  {"kind": "icon", "s": [47], "icons": [{"name": "phone", "label": "ফোনে ৫০০ ৳", "at": "ক্যাশ"}, {"name": "lock", "label": "ব্যাংকে ৫০০ ৳", "at": "ব্যাংকে"}], "labels": [L("সমান সমান", "সমান", "red", x=960, y=200)]},
  {"kind": "closeup", "calendar": "জুলাই ২১", "s": [48, 49], "who": "banker", "side": "left", "set": "office", "time": "night", "emotion": "confident", "pose": "present", "labels": [L("বিশ্বাস", "বিশ্বাস", "lime", size=150)]},
@@ -123,14 +123,14 @@ shots = [
  {"kind": "walk", "s": [79], "set": "street", "shop": "বন্ধ", "awning": "#6A6A72", "time": "dusk", "chars": [{"id": "rina", "emotion": "worried", "pose": "idle"}],
   "labels": [L("রাস্তা ফাঁকা", "রাস্তা", "cream")]},
  {"kind": "table", "s": [80], "items": [{"type": "phone", "messages": ["বেতন জমা হয়েছে"], "at": "বেতন", "stamp": {"text": "মোবাইলে", "at": "মোবাইলে"}}], "labels": [L("বেতন সরাসরি ফোনে", "বেতন", "lime")]},
- {"kind": "closeup", "calendar": "জুলাই ২১", "s": [81], "who": "rina", "side": "right", "set": "home", "time": "dusk", "emotion": "happy", "pose": "hold",
+ {"kind": "closeup", "calendar": "জুলাই ২১", "s": [81], "who": "rina", "side": "right", "set": "home", "time": "dusk", "emotion": "happy", "pose": "present",
   "beats": [{"at": "ফোনেই", "pose": "celebrate", "emotion": "excited"}], "labels": [L("বেতন এখন ফোনে!", "ফোনেই", "lime")]},
  # --- part E
  {"kind": "list", "s": [82, 83], "number": 3, "text": "৩টা সেবা? এখন অনেক!", "who": "agent", "emotion": "excited", "badge": "lime"},
  {"kind": "icon", "s": [84], "icons": [{"name": "phone", "label": "রিচার্জ", "at": "রিচার্জ"}, {"name": "bulb", "label": "বিদ্যুৎ বিল", "at": "বিদ্যুৎ"}, {"name": "book", "label": "স্কুল কলেজের বেতন", "at": "স্কুল"}]},
  {"kind": "table", "s": [85], "items": [{"type": "phone", "messages": ["দোকানে দাম দেওয়া হলো", "অনলাইন অর্ডার: পরিশোধ"], "at": "দোকানে"}]},
  {"kind": "icon", "s": [86], "icons": [{"name": "coins", "label": "সঞ্চয়", "at": "সঞ্চয়"}, {"name": "moneybag", "label": "ছোট ঋণ", "at": "ঋণও"}]},
- {"kind": "closeup", "calendar": "জুলাই ২১", "s": [87], "who": "rina", "side": "left", "set": "home", "time": "night", "emotion": "smug", "pose": "hold",
+ {"kind": "closeup", "calendar": "জুলাই ২১", "s": [87], "who": "rina", "side": "left", "set": "home", "time": "night", "emotion": "smug", "pose": "present",
   "labels": [L("পকেটে ছোট ব্যাংক", "পকেটের", "lime")]},
  {"kind": "wide", "s": [88, 89, 90], "set": "home", "wall": "green", "time": "night", "tag": "নাট্যরূপ",
   "chars": [{"id": "ma", "x": 720, "emotion": "neutral", "pose": "idle", "face": 0.6, "talk": [89], "beats": [{"at": "লাইনে", "emotion": "shocked", "pose": "hips"}]},
@@ -158,5 +158,35 @@ shots = [
   "bubble": {"who": "kamal", "text": "লাভ কীভাবে?", "thought": True, "at": "লাভ"}},
  {"kind": "skyline", "s": [104, 105, 106], "time": "night", "labels": [L("পরের পর্বে…", "পরের", "cream", x=960, y=300)]}
 ]
+
+# ---- v2: places + time of day + camera variety (user feedback)
+U = {
+ 0: dict(set="factory", shop="গার্মেন্টস কারখানা", time="dusk", cam={"zoom": [1.0, 1.16], "focus": [[960, 545], [820, 600]]}),
+ 2: dict(set="busstand", time="dusk", shop="বাস কাউন্টার", cam={"zoom": [1.12, 1.0], "focus": [[900, 600], [960, 545]]}),
+ 3: dict(set="busstand", time="dusk"),
+ 6: dict(time="day"),
+ 7: dict(time="day", shop="মোবাইলের দোকান"),
+ 12: dict(set="village", time="day"),
+ 14: dict(time="day", cam={"zoom": [1.0, 1.2], "focus": [[960, 545], [980, 560]]}),
+ 16: dict(time="day"), 17: dict(time="day"),
+ 19: dict(set="bank", shop="ব্র্যাক ব্যাংক", time="day", labels=[], cam={"zoom": [1.3, 1.02], "focus": [[960, 600], [960, 545]]}),
+ 21: dict(set="shopfront", time="day", shop="মুদি দোকান"),
+ 22: dict(set="shopfront", time="day", shop="মুদি দোকান", poster="ফ্লেক্সিলোড", cam={"zoom": [1.15, 1.15], "focus": [[700, 560], [1220, 560]]}),
+ 24: dict(set="shopfront", time="dusk", shop="মুদি দোকান", poster="এজেন্ট"),
+ 31: dict(set="bank", time="day", shop="ব্যাংক"),
+ 33: dict(time="dusk"),
+ 37: dict(set="shopfront", time="night", shop="ফ্লেক্সিলোড", poster="এজেন্ট", cam={"zoom": [1.0, 1.15], "focus": [[960, 545], [960, 600]]}),
+ 39: dict(set="shopfront", time="day", shop="মুদি দোকান", poster="এজেন্ট", cam={"zoom": [1.0, 1.2], "focus": [[960, 545], [950, 600]]}),
+ 45: dict(set="village", time="day", cam={"zoom": [1.2, 1.05], "focus": [[900, 620], [960, 560]]}),
+ 52: dict(time="day", cam={"zoom": [1.0, 1.15], "focus": [[960, 545], [960, 600]]}),
+ 56: dict(set="factory", time="day", shop="গার্মেন্টস কারখানা"),
+ 61: dict(time="day"),
+ 62: dict(set="village", time="dusk", cam={"zoom": [1.0, 1.2], "focus": [[960, 545], [960, 620]]}),
+ 67: dict(set="village", time="night"),
+ 71: dict(time="day"),
+}
+for i, u in U.items():
+    shots[i].update(u)
+    if shots[i].get("set") in ("factory", "shopfront", "village", "bank", "busstand") and "calendar" in shots[i]: shots[i].pop("calendar")
 json.dump({"title": "bkash-golpo_v1", "lang": "bn", "mood": "upbeat", "cast": cast, "shots": shots}, open(f"{P}/story.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(shots), "shots")

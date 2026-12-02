@@ -3,7 +3,7 @@ sys.path.insert(0, "/home/user/my-project/account-skills/2d-animation")
 from engine import render as R, shots as SH
 from PIL import Image
 P = sys.argv[1]; OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True); OV = os.path.dirname(P) + "/ovl"
-picks = [(0, .75), (9, .85), (19, .9), (39, .7), (63, .95), (72, .95)]
+picks = [(0, .75), (2, .6), (19, .9), (22, .6), (39, .7), (45, .6), (62, .5)]
 R.setup(P); tl = R._G["tl"]
 POS = [(48, 40), (48, 470), (560, 34)]
 def wm_pos(t): return POS[int(t // 10) % 3]

@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.28 — 2026-12-02
+- 2D Animation skill v1.4 (user feedback, bKash video): dress ekta sojha shape (pet gol na, pregnant mone hoy na); notun Bangladesh set: `factory` (garments), `shopfront` (mudi dokan), `village`, `bank`, `busstand`; niyom: jayga ar din/bikel/raat bodlabe, shob shot raat na, `cam` diye frame bodlao.
+
 ## v2.27 — 2026-12-02
 - jr-motion v1.14: anti-copy niyom (watermark 8-12 s por por sore jay, majhe follow pill, object e JR logo, end card shesh line er sathe; protita video te 2-3 ta). Chobir photographer credit screen e na, description e.
 - `ideas/ANIMATED_STORY_IDEAS.md` (vidIQ 30 idea) + McDonald's demo script.

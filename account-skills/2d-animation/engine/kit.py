@@ -344,12 +344,13 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         else:
             c.drawLine(hx0, BODY_BOT - 8, hx0 + fx, -lift, ink(lw))
     c.translate(0, -bob); c.scale(1 + squash * .6, 1 - squash)
-    if outfit == 'dress':
-        sk = skia.Path(); sk.moveTo(-70, BODY_BOT - 70); sk.lineTo(70, BODY_BOT - 70); sk.lineTo(104, BODY_BOT + 30); sk.quadTo(0, BODY_BOT + 46, -104, BODY_BOT + 30); sk.close()
-        shape(c, sk, spec['suit'], lw)
     if spec.get('hair') == 'long':
         lh = skia.Path(); lh.addRRect(skia.RRect.MakeRectXY(skia.Rect(-R - 14, HEAD_CY - 40, R + 14, HEAD_CY + 150), 60, 60)); shape(c, lh, spec['hair_col'], lw)
-    body = skia.Path(); body.addRRect(skia.RRect.MakeRectXY(skia.Rect(-84, BODY_TOP, 84, BODY_BOT), 66, 72))
+    body = skia.Path()
+    if outfit == 'dress':  # one plain straight dress from the shoulders to below the knee (no round belly, no separate skirt)
+        body.moveTo(-60, BODY_TOP + 56); body.quadTo(-62, BODY_TOP, -10, BODY_TOP); body.lineTo(10, BODY_TOP); body.quadTo(62, BODY_TOP, 60, BODY_TOP + 56)
+        body.lineTo(86, BODY_BOT + 34); body.quadTo(0, BODY_BOT + 44, -86, BODY_BOT + 34); body.close()
+    else: body.addRRect(skia.RRect.MakeRectXY(skia.Rect(-84, BODY_TOP, 84, BODY_BOT), 66, 72))
     c.drawPath(body, fp(spec['suit'])); c.save(); c.clipPath(body, doAntiAlias=True)
     sh = skia.Path(body); sh.offset(light * 16, -5); c.drawPath(skia.Op(body, sh, skia.PathOp.kDifference_PathOp), fp(spec['suit_d']))
     if outfit == 'suit':

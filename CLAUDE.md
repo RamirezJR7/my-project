@@ -1,4 +1,4 @@
-# Project context for Claude (setup v2.27)
+# Project context for Claude (setup v2.28)
 
 > Onno AI (ChatGPT, Gemini, Codex...) ba manush: age `README.md` ar `AGENTS.md` pore nao (English e repo map).
 

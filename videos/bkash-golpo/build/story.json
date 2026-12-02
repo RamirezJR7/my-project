@@ -98,8 +98,8 @@
     0,
     1
    ],
-   "set": "street",
-   "shop": "গার্মেন্টস",
+   "set": "factory",
+   "shop": "গার্মেন্টস কারখানা",
    "time": "dusk",
    "tag": "ঢাকা · ২০১০",
    "chars": [
@@ -112,7 +112,7 @@
      "beats": [
       {
        "at": "বেতন",
-       "pose": "hold",
+       "pose": "present",
        "emotion": "smile"
       }
      ]
@@ -135,7 +135,23 @@
      "x": 1480,
      "y": 330
     }
-   ]
+   ],
+   "cam": {
+    "zoom": [
+     1.0,
+     1.16
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      820,
+      600
+     ]
+    ]
+   }
   },
   {
    "kind": "icon",
@@ -169,10 +185,10 @@
    "s": [
     4
    ],
-   "set": "street",
+   "set": "busstand",
    "shop": "বাস কাউন্টার",
    "awning": "#2F6B4E",
-   "time": "night",
+   "time": "dusk",
    "chars": [
     {
      "id": "rina",
@@ -185,7 +201,7 @@
      "id": "super",
      "x": 1180,
      "emotion": "neutral",
-     "pose": "hold",
+     "pose": "present",
      "face": -0.6
     }
    ],
@@ -196,19 +212,34 @@
      "color": "cream",
      "size": 90
     }
-   ]
+   ],
+   "cam": {
+    "zoom": [
+     1.12,
+     1.0
+    ],
+    "focus": [
+     [
+      900,
+      600
+     ],
+     [
+      960,
+      545
+     ]
+    ]
+   }
   },
   {
    "kind": "closeup",
-   "calendar": "জুলাই ২১",
    "s": [
     5
    ],
    "who": "rina",
    "side": "left",
-   "set": "street",
+   "set": "busstand",
    "shop": "চায়ের দোকান",
-   "time": "night",
+   "time": "dusk",
    "emotion": "worried",
    "bubble": {
     "who": "rina",
@@ -264,7 +295,8 @@
      "color": "cream",
      "size": 86
     }
-   ]
+   ],
+   "time": "day"
   },
   {
    "kind": "closeup",
@@ -276,10 +308,10 @@
    "who": "rina",
    "side": "left",
    "set": "street",
-   "shop": "চায়ের দোকান",
-   "time": "night",
+   "shop": "মোবাইলের দোকান",
+   "time": "day",
    "emotion": "smile",
-   "pose": "hold",
+   "pose": "present",
    "beats": [
     {
      "at": "মোবাইল",
@@ -389,7 +421,7 @@
    "s": [
     17
    ],
-   "set": "street",
+   "set": "village",
    "shop": "হাট",
    "time": "day",
    "chars": [
@@ -446,7 +478,7 @@
    "era": "modern",
    "calendar": "জুলাই ২১",
    "wall": "teal",
-   "time": "night",
+   "time": "day",
    "tag": "আমেরিকা",
    "chars": [
     {
@@ -468,6 +500,22 @@
     "name": "ইকবাল কাদির",
     "sub": "বড় ভাই",
     "at": "ইকবাল"
+   },
+   "cam": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      980,
+      560
+     ]
+    ]
    }
   },
   {
@@ -512,7 +560,7 @@
    "who": "iqbal",
    "side": "left",
    "set": "office",
-   "time": "night",
+   "time": "day",
    "emotion": "worried",
    "pose": "shrug",
    "talk": true,
@@ -534,7 +582,7 @@
    "who": "kamal",
    "side": "right",
    "set": "office",
-   "time": "night",
+   "time": "day",
    "emotion": "smug",
    "pose": "explain",
    "talk": true,
@@ -566,11 +614,10 @@
     28,
     29
    ],
-   "set": "office",
+   "set": "bank",
    "era": "modern",
-   "calendar": "জুলাই ২১",
    "wall": "grey",
-   "time": "night",
+   "time": "day",
    "chars": [
     {
      "id": "kamal",
@@ -587,21 +634,30 @@
      "face": -0.6
     }
    ],
-   "labels": [
-    {
-     "text": "ব্র্যাক ব্যাংক",
-     "at": "ব্র্যাক",
-     "color": "cream",
-     "x": 960,
-     "y": 250
-    }
-   ],
+   "labels": [],
    "stamp": {
     "text": "৫১% ব্যাংকের",
     "at": "অর্ধেকের",
     "x": 1590,
     "y": 740,
     "size": 80
+   },
+   "shop": "ব্র্যাক ব্যাংক",
+   "cam": {
+    "zoom": [
+     1.3,
+     1.02
+    ],
+    "focus": [
+     [
+      960,
+      600
+     ],
+     [
+      960,
+      545
+     ]
+    ]
    }
   },
   {
@@ -622,16 +678,15 @@
   },
   {
    "kind": "closeup",
-   "calendar": "জুলাই ২১",
    "s": [
     32,
     33
    ],
    "who": "rina",
    "side": "right",
-   "set": "street",
-   "shop": "চায়ের দোকান",
-   "time": "night",
+   "set": "shopfront",
+   "shop": "মুদি দোকান",
+   "time": "day",
    "emotion": "thinking",
    "pose": "think",
    "bubble": {
@@ -647,10 +702,10 @@
     34,
     35
    ],
-   "set": "street",
+   "set": "shopfront",
    "shop": "মুদি দোকান",
    "awning": "#C8242C",
-   "time": "night",
+   "time": "day",
    "chars": [
     {
      "id": "agent",
@@ -668,7 +723,24 @@
      "x": 620,
      "y": 380
     }
-   ]
+   ],
+   "poster": "ফ্লেক্সিলোড",
+   "cam": {
+    "zoom": [
+     1.15,
+     1.15
+    ],
+    "focus": [
+     [
+      700,
+      560
+     ],
+     [
+      1220,
+      560
+     ]
+    ]
+   }
   },
   {
    "kind": "table",
@@ -703,16 +775,16 @@
    "s": [
     38
    ],
-   "set": "street",
+   "set": "shopfront",
    "shop": "মুদি দোকান",
    "awning": "#C8242C",
-   "time": "night",
+   "time": "dusk",
    "chars": [
     {
      "id": "rina",
      "x": 700,
      "emotion": "happy",
-     "pose": "hold",
+     "pose": "present",
      "face": 0.6
     },
     {
@@ -731,7 +803,8 @@
      "x": 960,
      "y": 260
     }
-   ]
+   ],
+   "poster": "এজেন্ট"
   },
   {
    "kind": "icon",
@@ -815,7 +888,7 @@
     "who": "rina",
     "title": "ফোনে: হিসাব",
     "emotion": "smile",
-    "pose": "hold",
+    "pose": "present",
     "at": "হিসাব"
    },
    "right": {
@@ -855,15 +928,14 @@
   },
   {
    "kind": "closeup",
-   "calendar": "জুলাই ২১",
    "s": [
     48,
     49
    ],
    "who": "banker",
    "side": "left",
-   "set": "office",
-   "time": "night",
+   "set": "bank",
+   "time": "day",
    "emotion": "confident",
    "pose": "present",
    "labels": [
@@ -873,7 +945,8 @@
      "color": "lime",
      "size": 150
     }
-   ]
+   ],
+   "shop": "ব্যাংক"
   },
   {
    "kind": "title",
@@ -890,7 +963,7 @@
    "who": "kamal",
    "side": "left",
    "set": "office",
-   "time": "night",
+   "time": "dusk",
    "emotion": "thinking",
    "pose": "think",
    "bubble": {
@@ -964,7 +1037,7 @@
    "s": [
     54
    ],
-   "set": "street",
+   "set": "shopfront",
    "shop": "ফ্লেক্সিলোড",
    "awning": "#2F6B4E",
    "time": "night",
@@ -989,7 +1062,24 @@
      "at": "আয়",
      "color": "lime"
     }
-   ]
+   ],
+   "poster": "এজেন্ট",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      960,
+      600
+     ]
+    ]
+   }
   },
   {
    "kind": "skyline",
@@ -1012,10 +1102,10 @@
     57,
     58
    ],
-   "set": "street",
+   "set": "shopfront",
    "shop": "মুদি দোকান",
    "awning": "#C8242C",
-   "time": "night",
+   "time": "day",
    "tag": "নাট্যরূপ",
    "chars": [
     {
@@ -1060,6 +1150,23 @@
     "x": 960,
     "y": 300,
     "size": 110
+   },
+   "poster": "এজেন্ট",
+   "cam": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      950,
+      600
+     ]
+    ]
    }
   },
   {
@@ -1159,9 +1266,9 @@
     68,
     69
    ],
-   "set": "home",
+   "set": "village",
    "wall": "sand",
-   "time": "night",
+   "time": "day",
    "chars": [
     {
      "id": "ma",
@@ -1192,7 +1299,23 @@
      "x": 1500,
      "y": 300
     }
-   ]
+   ],
+   "cam": {
+    "zoom": [
+     1.2,
+     1.05
+    ],
+    "focus": [
+     [
+      900,
+      620
+     ],
+     [
+      960,
+      560
+     ]
+    ]
+   }
   },
   {
    "kind": "skyline",
@@ -1277,7 +1400,7 @@
    "era": "modern",
    "calendar": "জুলাই ২১",
    "wall": "plum",
-   "time": "night",
+   "time": "day",
    "chars": [
     {
      "id": "iqbal",
@@ -1308,7 +1431,23 @@
      "x": 960,
      "y": 250
     }
-   ]
+   ],
+   "cam": {
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      960,
+      600
+     ]
+    ]
+   }
   },
   {
    "kind": "title",
@@ -1371,16 +1510,15 @@
   },
   {
    "kind": "closeup",
-   "calendar": "জুলাই ২১",
    "s": [
     81
    ],
    "who": "rina",
    "side": "right",
-   "set": "home",
-   "time": "dusk",
+   "set": "factory",
+   "time": "day",
    "emotion": "happy",
-   "pose": "hold",
+   "pose": "present",
    "beats": [
     {
      "at": "ফোনেই",
@@ -1394,7 +1532,8 @@
      "at": "ফোনেই",
      "color": "lime"
     }
-   ]
+   ],
+   "shop": "গার্মেন্টস কারখানা"
   },
   {
    "kind": "list",
@@ -1474,9 +1613,9 @@
    "who": "rina",
    "side": "left",
    "set": "home",
-   "time": "night",
+   "time": "day",
    "emotion": "smug",
-   "pose": "hold",
+   "pose": "present",
    "labels": [
     {
      "text": "পকেটে ছোট ব্যাংক",
@@ -1492,9 +1631,9 @@
     89,
     90
    ],
-   "set": "home",
+   "set": "village",
    "wall": "green",
-   "time": "night",
+   "time": "dusk",
    "tag": "নাট্যরূপ",
    "chars": [
     {
@@ -1542,7 +1681,23 @@
      "x": 960,
      "y": 250
     }
-   ]
+   ],
+   "cam": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "focus": [
+     [
+      960,
+      545
+     ],
+     [
+      960,
+      620
+     ]
+    ]
+   }
   },
   {
    "kind": "counter",
@@ -1631,13 +1786,12 @@
   },
   {
    "kind": "closeup",
-   "calendar": "জুলাই ২১",
    "s": [
     96
    ],
    "who": "ma",
    "side": "right",
-   "set": "home",
+   "set": "village",
    "time": "night",
    "emotion": "happy",
    "pose": "hold",
@@ -1707,7 +1861,8 @@
      "at": "মোবাইল",
      "color": "lime"
     }
-   ]
+   ],
+   "time": "day"
   },
   {
    "kind": "wide",

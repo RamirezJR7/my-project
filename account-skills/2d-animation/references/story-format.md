@@ -76,6 +76,7 @@ Give every main character a distinct silhouette and colour (hair shape plus outf
 
 ### `wide`: a set with full-body characters
 `set`: `bridge` (wooden footbridge over a river), `office` (`era`: `modern`/`old`, `wall`, `calendar: "MAY 1925"`), `home` (living room, `wall`), `street` (`shop: "CAFE"`, `awning`), `board`, `void`.
+Bangladesh sets (v1.4): `factory` (garment factory with sign board and iron gate, `shop` = sign text), `shopfront` (mudi dokan: shelves, hanging packets, counter; `shop` = sign, `poster` = small poster), `village` (tin-roof house, banana tree, pond, yard), `bank` (teller counter with glass windows; `shop` = sign), `busstand` (parked bus + ticket counter; `shop` = sign, `bus` = colour). All sets work in `day`, `dusk` and `night`, and as the blurred background of a `closeup`.
 `wall` colours: `green blue plum teal sand grey cream brick`. 1-3 characters (default positions spread out). `dialogue` is an alias.
 
 ### `closeup`: one character, big, over the blurred set
@@ -116,6 +117,9 @@ Types: `newspaper`, `letter` (`title`, `text`), `contract`, `receipt` (`rows: [[
 Spoken (`s` given): the words type in with the voice, which suits punchlines like "Here's the strange part." Silent (no `s`): a chapter card, with `text` plus `sub` (for example "CHAPTER TWO"). The music cuts out under it with a low boom.
 
 ## Pacing rules that make long videos watchable
+
+- **Places and time of day change (user rule):** the story moves between real places (factory, shop, bank, village, office, bus stand...), each in the same flat style. Mix `day`, `dusk` and `night`: night is for night scenes only, not the default for every shot. Vary the framing with `cam` (push in, pull out, slow pan) so consecutive world shots never look like the same frame.
+- **Dresses are plain:** the `dress` outfit is one straight shape from shoulder to knee. Avoid the `hold` pose (hands on the belly) for dress characters; use `present`, `explain`, `point`.
 
 - **Shot length:** 3-8 s. 3 min is about 30-40 shots, 5 min 50-65, 10 min 100-130, 15 min 150-190. If a sentence runs longer than about 9 s, give it two beats or labels.
 - **Never more than two of the same kind in a row.** Rotate world shots (wide, closeup, walk) with graphics (icon, counter, chart, table, versus, list).
