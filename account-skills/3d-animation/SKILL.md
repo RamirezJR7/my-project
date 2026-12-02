@@ -1,7 +1,7 @@
 ---
 name: 3d-animation
-version: 1.2
-description: "3D Animation: make a vertical (9:16) animated cartoon short, 20-60 s, in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or Reels/Shorts story video in Bangla (বাংলা) or English. Trigger when the user says '3D animation banao <topic>', '3d animation video banao', '3D short banao', 'short 3D', 'cartoon short banao'. Not for long videos (use 2d-animation) or a plain 'video banao' explainer."
+version: 1.3
+description: "3D Animation: make a vertical (9:16) animated cartoon short, 20-60 s, in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or Reels/Shorts story video in Bangla (বাংলা) or English. Trigger when the user says '3D animation banao', '3d animation video banao', '3D short banao', 'short 3D', 'cartoon short banao'. Not for long videos (use 2d-animation) or a plain 'video banao' explainer."
 ---
 
 # 3D Animation (Bangla + English): idea → script → voiceover → finished MP4
