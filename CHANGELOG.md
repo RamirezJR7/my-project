@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.32 — 2026-12-02
+- Notun YouTube channel **@JR7WhatIf** (follow card, subscribe card, description). Follow card e user er chobi na, shudhu boro JR logo. jr-motion v1.18.
+
 ## v2.31 — 2026-12-02
 - Anti-copy (user feedback): majher logo ~12%; kone watermark protita 10 s na, puro video te 3-4 bar hothat jayga bodlay; scene e JR sorasori deyal/sign/baser gaye ba chobir frame puro vore (kalo box chara, halka jaygay `jr_logo_dark.png`). jr-motion v1.17, 2D skill v1.7.
 

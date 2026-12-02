@@ -89,7 +89,7 @@ def doc_cash(c, o, t, ring=0.0):
 def doc_phone(c, o, t, ring=0.0):
     soft_shadow(c, -182, -352, 202, 372); rect(c, -190, -360, 190, 360, '#1E1E26', LW, r=40)
     rect(c, -166, -320, 166, 320, '#EAF2FA', LW * .5, r=18); rect(c, -40, -344, 40, -332, '#3A3A46', 0, r=6)
-    msgs = o.get('messages') or [o.get('text', 'New message')]
+    msgs = o.get('messages') or [o.get('text', 'নতুন মেসেজ' if LANG == 'bn' else 'New message')]
     for i, m in enumerate(msgs[:4]):
         y = -270 + i * 140; mine = i % 2 == 1; x0, x1 = (-140, 110) if not mine else (-110, 140)
         rect(c, x0, y, x1, y + 110, '#FFFFFF' if not mine else '#7FD07A', LW * .5, r=22)

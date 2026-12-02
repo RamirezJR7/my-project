@@ -44,15 +44,10 @@ def lw(s, size): return skia.Font(baloo, size).measureText(s)
 surf = skia.Surface(W, H); c = surf.getCanvas(); c.clear(skia.Color(0, 0, 0, 255))
 q = QUESTION
 label(c, q, W / 2, 150, 54, "#E4E4E4", align="center", stroke=0, skew=0)
-# profile photo
-cx, cy, r = W / 2, 330, 120
-c.drawCircle(cx - 7, cy, r + 10, paint("#FF2D55")); c.drawCircle(cx + 7, cy, r + 10, paint("#22D3EE")); c.drawCircle(cx, cy, r + 4, paint("#FFFFFF"))
-ph = skia.Image.open(f"{REPO}/assets/brand/profile_photo.jpg")
-c.save(); pth = skia.Path(); pth.addCircle(cx, cy, r); c.clipPath(pth, doAntiAlias=True)
-c.drawImageRect(ph, skia.Rect(cx - r, cy - r, cx + r, cy + r), skia.SamplingOptions(skia.FilterMode.kLinear)); c.restore()
-logo_draw(c, W / 2, 560, 330)
+# no profile photo (user, 2026-12-02): the JR logo is the hero of the card
+logo_draw(c, W / 2, 430, 560)
 # IDs (small, light grey), one line
-items = [("facebook", "Abdur Rahman"), ("instagram", "@ramirez.jr77"), ("youtube", "@AR_RAMIREZ7")]
+items = [("facebook", "Abdur Rahman"), ("instagram", "@ramirez.jr77"), ("youtube", "@JR7WhatIf")]
 sz = 30; isz = 32; gap = 56; tw = sum(isz + 12 + lw(t, sz) for _, t in items) + gap * 2; x = W / 2 - tw / 2; y = 705
 for name, t in items:
     icon(c, name, x, y - isz + 6, isz); x += isz + 12; x += latin(c, t, x, y, sz, "#D6D6D6") + gap
@@ -81,7 +76,7 @@ c3.drawRRect(skia.RRect.MakeRectXY(skia.Rect(0, 0, SW - 12, SH - 16), 60, 60), p
 # round avatar with JR
 c3.drawCircle(68, 67, 50, paint("#FF2D55")); c3.drawCircle(74, 67, 50, paint("#22D3EE")); c3.drawCircle(71, 67, 48, paint("#0B0B10"))
 logo_draw(c3, 71, 67, 78)
-icon(c3, "youtube", 140, 28, 34); latin(c3, "@AR_RAMIREZ7", 184, 56, 32, "#FFFFFF")
+icon(c3, "youtube", 140, 28, 34); latin(c3, "@JR7WhatIf", 184, 56, 32, "#FFFFFF")
 label(c3, "আরও গল্পের জন্য", 140, 106, 30, "#BDBDC6", stroke=0, skew=0)
 bx0, by0, bx1, by1 = 470, 34, 672, 100
 c3.drawRRect(skia.RRect.MakeRectXY(skia.Rect(bx0, by0, bx1, by1), 33, 33), paint("#FF0000"))
