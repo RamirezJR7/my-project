@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-version: 1.7
+version: 1.8
 description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / business / history / psychology video in Bangla (বাংলা) or English. Trigger when the user says '2D animation banao', '2d animation video banao', 'long 2D', 'animated story video banao' or asks for a long 2D animated video. Not for short vertical videos (use 3d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -22,7 +22,7 @@ One skill, two languages. Everything is the same except the text:
 Ask once which language if the user didn't say. Default: the language the user writes in.
 
 ## Hard rules
-- **Every scene looks different (user rule, 2026-12-02):** each scene of the story happens in its own place or a clearly changed setting (different location, time of day day/dusk/night, weather, props, camera angle or distance). Never keep one backdrop or one frame for the whole video; the art style stays the same throughout. Night only where the story is at night. Use the Bangladesh sets (`factory`, `shopfront`, `village`, `bank`, `busstand`) plus office/home/street/bridge, and `cam` for framing.
+- **Every scene looks different (user rule, 2026-12-02):** each scene of the story happens in its own place or a clearly changed setting (different location, time of day day/dusk/night, weather, props, camera angle or distance). Never keep one backdrop or one frame for the whole video (e.g. the bKash video looked like one template); the art style stays the same throughout. **Time of day follows the story:** night if the scene happens at night, day if it happens in the day; no forced mix and no default. Pick the place the story needs: Bangladesh sets (`factory`, `shopfront`, `village`, `bank`, `busstand`), office/home/street/bridge, and **add a new set when the story needs a place that doesn't exist yet** (school, hospital, bazar, rice field, river ghat, tea stall, rickshaw road...). Use `cam` for framing.
 - **Original characters only.** Copy the *style*, never another channel's characters, logos or videos. Real people are generic puppets with a name card, never a likeness. No brand mascots or logos.
 - **Facts:** check every fact, date and number you add with a web search. Never invent statistics for charts or counters. Say which facts you could not check. Claims about companies: "the company says"; allegations are not proof.
 - **Never edit the voice.** The picture follows the voiceover. Silent chapter cards shift it later; they never cut it.
@@ -31,7 +31,7 @@ Ask once which language if the user didn't say. Default: the language the user w
 - Keep the user informed with a task list; long renders take a while.
 
 ## Step 1: Topic and length
-- The user gives the topic. If they ask for ideas, read `references/ideas-and-scripts.md` and give 10 numbered ideas (title, hook line, payoff, why it performs, best length, fact status).
+- The user gives the topic. If they ask for ideas, research on vidIQ when available (outliers, trending, keyword demand), read `references/ideas-and-scripts.md` and give 5-8 numbered ideas that suit 2D animation (title, hook line, payoff, why it performs, best length, fact status).
 - Length: ask with one question: **3 min / 5 min / 10 min / 15 min** (best length first, "(Recommended)").
 
 ## Step 2: Script
