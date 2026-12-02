@@ -2,7 +2,7 @@
 Usage: python3 tools/jr_brand/subtitles_short.py <phrases.json> <voice_script.txt> <subtitle_script.txt> <out_dir>
 - phrases.json: from the 3D kit's timing.py (phrase start/end + speech segments).
 - voice_script / subtitle_script: same number of words per line (numbers as words vs digits).
-Chunks = whole sentences (phrases up to । ? !); a long sentence gets a smaller font to stay within 2 lines.
+Shows ONE word at a time (only the word being spoken), as the user asked.
 Word times = each phrase's speech time split by word length (pause-aware). Writes out_dir/subs.json and out_dir/sub_<chunk>_<word>.png
 (transparent W x 420 strips, pasted at y=TOP). Style (jr-motion): Baloo Da 2, ~6 % frame height, max 2 lines, current word in yellow,
 bottom edge above the 30 % bottom safe zone."""
@@ -54,35 +54,20 @@ def layout(ids, size):  # greedy wrap at this font size
         if cur and cw + sp + ww > MAXW: lines.append(cur); cur, cw = [], 0
         cur.append(i); cw += (sp if cw else 0) + ww
     lines.append(cur); return lines, sp
-# sentences: phrases joined until the voice text ends with । ? !
-sent, cur = [], []
-for pi, ph in enumerate(d["phrases"]):
-    cur.append(pi)
-    if ph["text"].strip()[-1:] in "।?!": sent.append(cur); cur = []
-if cur: sent.append(cur)
-chunks = []
-for group in sent:
-    ids = [i for i, w in enumerate(words) if w["chunk_ph"] in group]; size = SIZE
-    lines, sp = layout(ids, size)
-    while len(lines) > 2 and size > 60: size -= 4; lines, sp = layout(ids, size)
-    chunks.append((lines, size, sp))
+# one word at a time (user rule): each word is its own strip, shown from its start until the next word starts
+WSIZE = 128
 out = []
-for ci, (lines, size, sp) in enumerate(chunks):
-    ids = [i for ln in lines for i in ln]
-    for hi in ids:
-        surf = skia.Surface(W, STRIP_H); c = surf.getCanvas(); c.clear(skia.Color(0, 0, 0, 0))
-        base = STRIP_H - 40 - (len(lines) - 1) * size * 1.22
-        for li, ln in enumerate(lines):
-            ws = [para(words[i]["t"], fill("#ffffff"), size) for i in ln]; tw = sum(p.LongestLine for p in ws) + sp * (len(ws) - 1); x = (W - tw) / 2; y = base + li * size * 1.22
-            for i, p in zip(ln, ws):
-                on = i == hi; col = HI if on else "#FFFFFF"
-                for paint in (stroke(16 * size / SIZE), fill(col)):
-                    q = para(words[i]["t"], paint, size); q.paint(c, x, y - q.AlphabeticBaseline)
-                x += p.LongestLine + sp
-        name = f"sub_{ci:03d}_{hi:03d}.png"; surf.makeImageSnapshot().save(os.path.join(OUT, name), skia.kPNG)
-    out.append({"words": [{"i": i, "s": words[i]["s"], "e": words[i]["e"], "png": f"sub_{ci:03d}_{i:03d}.png"} for i in ids], "s": words[ids[0]]["s"], "e": words[ids[-1]]["e"], "size": size})
-for j, ch in enumerate(out):  # hold each sentence until the next one starts (short gaps) or 0.35 s after its last word
+for i, w in enumerate(words):
+    size = WSIZE
+    while para(w["t"], fill("#ffffff"), size).LongestLine > MAXW and size > 70: size -= 4
+    surf = skia.Surface(W, STRIP_H); c = surf.getCanvas(); c.clear(skia.Color(0, 0, 0, 0))
+    p0 = para(w["t"], fill("#ffffff"), size); x = (W - p0.LongestLine) / 2; y = STRIP_H - 60
+    for paint in (stroke(18 * size / WSIZE), fill("#FFFFFF")):
+        q = para(w["t"], paint, size); q.paint(c, x, y - q.AlphabeticBaseline)
+    name = f"w_{i:03d}.png"; surf.makeImageSnapshot().save(os.path.join(OUT, name), skia.kPNG)
+    out.append({"words": [{"i": i, "s": w["s"], "e": w["e"], "png": name}], "s": w["s"], "e": w["e"], "size": size})
+for j, ch in enumerate(out):  # hold until the next word starts (short gaps) or 0.3 s after the word
     nxt = out[j + 1]["s"] if j + 1 < len(out) else 1e9
-    ch["show_to"] = nxt if nxt - ch["e"] < 0.7 else ch["e"] + 0.35
+    ch["show_to"] = nxt if nxt - ch["e"] < 0.5 else ch["e"] + 0.3
 json.dump({"top": TOP, "chunks": out}, open(os.path.join(OUT, "subs.json"), "w"), ensure_ascii=False, indent=1)
-print("subtitles:", len(out), "chunks,", len(words), "words")
+print("subtitles:", len(words), "words (one at a time)")
