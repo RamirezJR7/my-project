@@ -1,0 +1,24 @@
+# Category: 3D Animation (ছোট 3D ভিডিও)
+
+**What:** vertical cartoon short, **9:16**, 20-60 s, in **Bangla or English**. Flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras, depth of field, painted textures, music and SFX at half the voice level.
+**Trigger (user):** "3D animation video banao <topic>", "3D short", "cartoon short", "Reels cartoon".
+**Shorts only.** It costs the most per second (each new 3D world is new code; CPU WebGL renders at ~3-5 s per frame, so 20 s ≈ 30-60 min). Long videos use [`../2d-animation/`](../2d-animation/).
+
+## Where the code is
+The kit and the full workflow live in the uploadable skill **[`account-skills/3d-animation/`](../../account-skills/3d-animation/)**:
+- `SKILL.md`: intake → script → voiceover → timing → shot plan → world → cast → motion → look check → sound → render → finish, in Bangla and English.
+- `kit/engine/`: three.js renderer (`main.js`), painted textures (`paint.js`), cast (`roman.js` on the `toon.ts` Pen library), motion helpers, Bangla fonts.
+- `kit/tools/`: `setup.sh`, `timing.py`, `render.mjs`, `sheet.py`, `mix.py`, `finish.sh`.
+- `kit/example/soldier/`: "The Soldier Who Never Left" (19.7 s, 8 shots). `?lang=bn` (or `LANG_VIDEO=bn`) renders the Bangla text version.
+- `kit/vendor/`: three.js r160 and `toon.ts`, so setup needs no network.
+
+## Language
+All on-screen words live in the `TEXT` table of the project's `story.js` (`TEXT.en`, `TEXT.bn`). Bangla is drawn as whole words so conjuncts stay joined. The voice is recorded per language (ElevenLabs).
+
+## Our rules on top of the skill (JR channel)
+- Workflow and brand rules: [`.claude/skills/jr-motion/SKILL.md`](../../.claude/skills/jr-motion/SKILL.md) (topic from the user, JR watermark, Follow card, 9:16 safe zone). The user uploads the voice; the finished MP4 goes to the user as a file and the user puts it in the Drive "Facebook" folder.
+- Story and characters always original; no real living people, no brand logos.
+
+## Demos
+- `demo/soldier-short/`: the first full render of the example (English voice, time-warped to a new ElevenLabs voiceover).
+- `demo/style-demos/`: the 9-style comparison (3D Animation is clip 9).

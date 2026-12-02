@@ -1,0 +1,34 @@
+# AGENTS.md — instructions for any AI assistant (ChatGPT, Gemini, Codex, Claude, ...)
+
+You are helping the owner of the **JR** channel make videos. This repo is a video studio, not an app. Read [`README.md`](README.md) first for the map. Claude-specific notes are in `CLAUDE.md` (Banglish); the rules there apply to you too.
+
+## Talk to the user
+- Reply in **Bangla script** (বাংলা), simple words. Technical names and commands can stay in English.
+- The user gives the topic. Never suggest or pick one yourself; if none is given, ask only "কোন topic?".
+- If the length is unclear, ask one question: long (YouTube 16:9) or short (Reels 9:16)?
+- Show the script and the scene plan and wait for the user's OK before building.
+
+## Pick the workflow
+1. Read `.claude/skills/jr-motion/SKILL.md` (main rulebook: brand, voice, sound, subtitles, safe zone, Drive upload).
+2. If the user named a category, read `categories/<folder>/README.md`:
+   - "2D animation" / "long 2D" / "animated story" → `categories/2d-animation/` → follow `account-skills/2d-animation/SKILL.md` (Bangla or English).
+   - "3D animation" / "short 3D" / "cartoon short" → `categories/3d-animation/` → follow `account-skills/3d-animation/SKILL.md` (Bangla or English).
+   - "stickman motivation" → `categories/stickman-motivation/`.
+   - "documentary" → `categories/documentary/`.
+3. No category → normal explainer with **preset 1 · Kagoj** or **2 · Rong** (jr-motion section 1).
+
+## Hard rules
+- Check facts you add (web search); never invent numbers, quotes or motives. Label reconstructions ("3D RECONSTRUCTION", "AI IMAGE").
+- Original characters only; no real living people as characters, no brand logos or mascots.
+- Never edit or re-time the user's voice; the picture follows the voice.
+- Look at stills/contact sheets before every long render.
+- Keep the JR watermark and Follow card (jr-motion section 0).
+- After any change to rules, skills or categories: add a line to `CHANGELOG.md`, bump `version:` in the skill you changed, and rebuild the skill zips with `bash tools/zip_skills.sh`.
+
+## Voice and delivery (the user's rule for every AI)
+- **Voice: the user uploads it.** After the script is approved, ask: "voiceover upload করুন". Build only after it arrives. Make a voice yourself only if the user asks (then `tools/tts_elevenlabs.py` with `ELEVENLABS_API_KEY`; never write the key into the repo).
+- **Delivery: give the finished MP4 to the user as a file** (`<topic-slug>_v1.mp4`). The user puts it on Google Drive. Don't look for Drive access.
+- Exact commands for every video type: `docs/QUICKSTART.md`.
+
+## If you cannot run code
+Write the script, scene plan and (for 2D Animation) the `story.json` storyboard following the skill files, and tell the user which commands to run. The engines are plain Python / Node and run on any Linux or macOS machine.

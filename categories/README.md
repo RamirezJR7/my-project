@@ -1,13 +1,15 @@
-# Video category
+# Video categories
 
-Protita category er nijer folder: `README.md` (look + niyom), demo build script, reference.
-Category na bolle (shudhu "video banao <topic>") = normal explainer (`jr-motion` er preset 1/3/4/5).
+Every category has its own folder with a `README.md` (look, rules, where the code is).
+No category named ("video banao <topic>") = the normal **explainer** from `jr-motion` (preset 1 · Kagoj or 2 · Rong).
 
-| Category | Folder | Trigger |
-|---|---|---|
-| Stickman Story Video | `stickman-story/` | "stickman story video banao <topic>" |
-| Stickman Motivation Video | `stickman-motivation/` | "stickman motivation video banao <topic>" |
-| Documentary Video | `documentary/` | "documentary video banao <topic>" |
-| Animated Story Video (2D cartoon / business golpo) | `animated-story/` | "animated story video banao <topic>" |
+| Category | Folder | Format | Language | Trigger (user says) | Engine |
+|---|---|---|---|---|---|
+| **2D Animation** | `2d-animation/` | 16:9, 3-15 min (YouTube) | Bangla / English | "2D animation video banao <topic>" (also: "long 2D", "animated story") | skill `account-skills/2d-animation/` (skia, Python) |
+| **3D Animation** | `3d-animation/` | 9:16, 20-60 s (Reels/Shorts) | Bangla / English | "3D animation video banao <topic>" (also: "short 3D", "cartoon short") | skill `account-skills/3d-animation/` (three.js) |
+| Stickman Motivation | `stickman-motivation/` | 9:16 or 16:9 | Bangla | "stickman motivation video banao <topic>" | HyperFrames (`demo_build.py`) |
+| Documentary | `documentary/` | 16:9 (9:16 possible) | Bangla | "documentary video banao <topic>" | HyperFrames + three.js (`demo_build_v2.py`) |
 
-Notun category: notun folder + ei table e row + `CHANGELOG.md`.
+Removed (user decision, 2026-12-02): **Stickman Story** (didn't like it; still in git history). **Animated Story** was merged into **2D Animation**.
+
+Adding a category: new folder + `README.md` + a row in this table + a line in `../CHANGELOG.md`.

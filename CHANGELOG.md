@@ -4,6 +4,24 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.25 — 2026-12-02
+- Claude o (jr-motion v1.13, CLAUDE.md): **voice user upload koren**, final MP4 user ke file hishebe, **Drive e user nije rakhen**; Claude Drive e upload kore na. Claude voice banay shudhu user bolle.
+
+## v2.24 — 2026-12-02
+- Onno AI (AGENTS/GEMINI/QUICKSTART) ar 2d/3d-animation skill e default: **voice user upload korbe, final MP4 user ke file hishebe dibe, user nije Drive e rakhbe.** ElevenLabs shudhu user chaile.
+- Skill description e Banglish trigger ("2D animation banao", "3D animation banao", "3D short banao", "cartoon short banao"); skill v1.2.
+
+## v2.23 — 2026-12-02
+- Category naam: **2D Animation** (`categories/2d-animation/`, skill `account-skills/2d-animation/`, 16:9 long) ar **3D Animation** (`categories/3d-animation/`, skill `account-skills/3d-animation/`, 9:16 short). Purono trigger (long 2D, animated story, short 3D, cartoon short) o kaj kore. Skill v1.1, jr-motion v1.12.
+- Backup onno AI er jonno: `GEMINI.md` (Gemini CLI), `docs/QUICKSTART.md` (protita video type er command), `tools/tts_elevenlabs.py` (connector chara ElevenLabs voice, API key diye, word timestamp shoho), AGENTS.md e connector chara path.
+
+## v2.22 — 2026-12-02
+- Notun category **Long 2D** (`categories/long-2d/`, 16:9 long): ReachMora 2D kit + purono Animated Story (aivxer) **merge** kore ekta engine; Bangla + English (`"lang"`), Bangla lekha (HarfBuzz), Bangla digit, `।` diye sentence, mota haat-pa, `bridge` set. Skill: `account-skills/long-2d-video/` (+ zip, upload er jonno).
+- Notun category **Short 3D** (`categories/short-3d/`, 9:16 short): cartoon-short-kit; Bangla + English (`TEXT` table, `LANG_VIDEO=bn`), Bangla timing, `mix.py` (music voice er 50 %), linear-gain `finish.sh`, three.js + toon.ts vendored. Skill: `account-skills/short-3d-video/` (+ zip).
+- **Stickman Story** category bad (user er pochondo hoyni). **Animated Story** → Long 2D e merge (purono code `categories/long-2d/original-aivxer/`).
+- Explainer preset: **Chalk ar Khata bad**; thakbe 1 · Kagoj ar 2 · Rong (purono 4 · Rong). Style board update.
+- Repo map: `README.md` (manush), notun `AGENTS.md` (onno AI), `tools/zip_skills.sh`, `demo/` (9-style tulona). jr-motion v1.11.
+
 ## v2.21 — 2026-11-30
 - Notun category **Animated Story Video** (`categories/animated-story/`): user er aivxer "2D Animation Long Form" skill (skia gol-matha puppet, raater alo, polaroid ending) + business-story script guide PDF; Bangla lekha (skia textlayout), Bangla draft voice (Coqui VITS); demo build (`demo/`).
 - Character: haat ar pa mota (jamar hata/pant + juta), user er OK.

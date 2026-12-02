@@ -1,0 +1,32 @@
+# Category: 2D Animation (লম্বা 2D ভিডিও)
+
+**What:** long-form 2D animated YouTube video, **16:9**, 3-15 min, in **Bangla or English**. Flat ink-on-paper cartoon with round-head puppet characters, night lighting, pop-in labels, stamps, documents, charts, counters and a polaroid ending.
+**Trigger (user):** "2D animation video banao <topic>", "animated story video banao <topic>", "2D animation video", "business story video", "cartoon golpo" (long).
+**For shorts (Reels/Shorts, 9:16) use [`../3d-animation/`](../3d-animation/) instead.**
+
+## Where the code is
+The engine and the full workflow live in the uploadable skill **[`account-skills/2d-animation/`](../../account-skills/2d-animation/)**:
+- `SKILL.md`: the step-by-step workflow (topic → script → voiceover → storyboard → render → sound → MP4) and both languages.
+- `engine/`: the Python renderer (`python3 -m engine <command> <project>`).
+- `references/story-format.md`: every shot kind and field of `story.json`.
+- `examples/`: `marshmallow` (English, 2:20), `bridge-guard-bn` and `bridge-guard-en` (same story in Bangla and English).
+
+It is a **merge** of two kits that had almost the same look (user decision, 2026-12-02):
+| From | What we kept |
+|---|---|
+| ReachMora 2D Long-Form (uploaded kit) | the base: `story.json` storyboard (no drawing code per video), shot library, sets, props, timing, music + SFX, render |
+| aivxer "Claude 2D Animation Long Form" (the old `animated-story` category) | puppet look, **thick sleeves + trousers + shoes** (user's choice, see `legs_before_after.jpg`), **Bangla text** with HarfBuzz shaping (Atma / Galada fonts) |
+| New | `"lang": "bn"` / `"en"`, Bangla digits on counters, Bangla sentence split (`।`) and timing, a `bridge` set |
+
+Characters are free to add: every video gets its own cast (hair, outfit colour, glasses, beard, hat).
+
+## Our rules on top of the skill (JR channel)
+- Workflow and brand rules: [`.claude/skills/jr-motion/SKILL.md`](../../.claude/skills/jr-motion/SKILL.md) (topic comes from the user, JR watermark, Follow card). The finished MP4 goes to the user as a file; the user puts it in the Drive "YouTube" folder.
+- Voice: **the user uploads it** (made on ElevenLabs; good Bangla voices in jr-motion's voice table: Tazim / Nawwab / Shadhin). The free Coqui Bangla voice is only for timing tests (user: "audio bhalo na").
+- Script for business/story topics: `script_guide_business_story.pdf` (hook → setup → mechanism → conflict → turning point → payoff; never invent quotes, numbers or motives).
+- No brand logos or mascots (a generic "COLA" bottle, not a real brand).
+
+## Files here
+- `script_guide_business_story.pdf`: script guide for animated business-story videos.
+- `legs_before_after.jpg`: thin vs thick limbs (user picked thick).
+- `original-aivxer/`: the original aivxer skill (`source/`) and our first Bangla demo build (`demo/`, the Coke 5¢ teaser). Kept for credit and reference only; new videos use `account-skills/2d-animation/`.
