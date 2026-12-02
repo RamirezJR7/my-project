@@ -16,3 +16,4 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 | 1 | বৃষ্টির পর মাটির গন্ধ | | | | | | user banieche, number baki |
 | 5 | মোবাইল ডাটা কেন শেষ হয় | | | | | | user banieche, number baki |
 | 6 | ক্রিকেট বল বাতাসে বাঁক নেয় কেন? | FB + IG Reels | | 57.6 s | | | Chalk style, Nawwab voice, number baki |
+| - | জানালার জন্য ট্যাক্স দিতে হতো? (window-tax_v1, 3D Animation) | FB + IG Reels | - | 59.6 s | - | - | hook: অদ্ভুত আইন + টুইস্ট; vidIQ outlier "Window Tax" 8.5x |
