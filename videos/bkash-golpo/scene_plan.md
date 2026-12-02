@@ -1,6 +1,6 @@
 # বিকাশের গল্প — Script + Scene plan (v1, user এর OK লাগবে)
 
-- **Category:** Animated Story (`categories/animated-story/`) · **Format:** Long, YouTube 16:9 · **দৈর্ঘ্য (এই খসড়া):** ৫৯টা দৃশ্য, ~৫৩০ শব্দ → ~৪.৫-৫ মিনিট। long-এর নিয়ম (অন্তত ৮ মিনিট) পূরণ করতে নিচের "যোগ করার অংশ" লাগবে।
+- **Category:** Animated Story (`categories/2d-animation/`) · **Format:** Long, YouTube 16:9 · **দৈর্ঘ্য (এই খসড়া):** ৫৯টা দৃশ্য, ~৫৩০ শব্দ → ~৪.৫-৫ মিনিট। long-এর নিয়ম (অন্তত ৮ মিনিট) পূরণ করতে নিচের "যোগ করার অংশ" লাগবে।
 - **Title:** বাসের সুপারভাইজার থেকে ৮ কোটি মানুষের পকেটে: বিকাশ কীভাবে হলো? | Bangla Business Story
 - **বিকল্প:** "এক পরিবার দিল ফোন, তারপর দিল টাকা" / "মোড়ের দোকান কীভাবে ব্যাংক হয়ে গেল"
 - **Style:** animated-story kit (গোল-মাথা চরিত্র, মোটা হাত-পা, রাতের আলো, কাগজ-টেবিল, polaroid)। Unsplash ছবি polaroid বা পোস্টারের ভেতরে, পর্দায় photographer-এর নাম থাকবে না (credit থাকবে description-এ)।

@@ -1,6 +1,6 @@
 # Animated Story: ৩০টা ভিডিও আইডিয়া (vidIQ স্ক্যান, ২০২৬-১২-০১)
 
-> Category: `categories/animated-story/`. এগুলো গবেষণার প্রার্থী, view-এর গ্যারান্টি না। প্রতিটা ভিডিওর আগে তথ্য আবার যাচাই করতে হবে (তারিখ, সংখ্যা, উদ্ধৃতি)।
+> Category: `categories/2d-animation/`. এগুলো গবেষণার প্রার্থী, view-এর গ্যারান্টি না। প্রতিটা ভিডিওর আগে তথ্য আবার যাচাই করতে হবে (তারিখ, সংখ্যা, উদ্ধৃতি)।
 
 ## vidIQ থেকে যা পাওয়া গেল (প্রমাণ)
 - **"কীভাবে টাকা কামায় (যেটা ভাবছ সেটা না)"** ধরনের ভিডিও ছোট চ্যানেলে অনেক গুণ বেশি চলছে: "How Car Washes Make Money (It's Not the Washing)" (2.5K সাবস্ক্রাইবার, 182.7K ভিউ, 20x), "How Buffets Business Actually Makes Money" (42 সাবস্ক্রাইবার, 23x), "How Empty Restaurants Stay in Business" (2.8x)।
