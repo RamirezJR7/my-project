@@ -4,6 +4,12 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.33 — 2026-12-02
+- Niyom thik kora (user): **din/raat golpo onujayi** (raat hole raat, din hole din; jor kore mix na). Scene alada howar karon: bKash video ek template er moto dekhacchilo. Bangladesh set er list shuru matro: golpo te notun jayga lagle notun set banao.
+- **Scene er jinish e JR optional** (kono video te shob shomoy, kono te majhe majhe; badhyotamulok na).
+- **User idea chaile** vidIQ dekhe animation er upojogi 5-8 ta idea (CLAUDE.md, jr-motion, AGENTS/GEMINI/README, 2D/3D skill).
+- jr-motion v1.19, 2D skill v1.8, 3D skill v1.6, zip notun.
+
 ## v2.32 — 2026-12-02
 - Notun YouTube channel **@JR7WhatIf** (follow card, subscribe card, description). Follow card e user er chobi na, shudhu boro JR logo. jr-motion v1.18.
 

@@ -67,7 +67,7 @@ Give every main character a distinct silhouette and colour (hair shape plus outf
 | `props` | `[{"icon": "moneybag", "x": 1500, "y": 760, "s": 0.6, "at": "cash"}]`: world props that pop in (icons below). |
 | `bubble` | `{"who": "sam", "text": "What if...?", "icon": "bulb", "at": "idea", "thought": true}`: a thought or speech bubble. |
 | `time` | `night` (default, moody), `dusk`, `day`. |
-| `jr` | `true` puts the channel logo in the set, painted straight on a surface or filling a wall picture frame (no black box): shop sign board, bus side, factory boundary wall, framed picture in bank/office/home, village house wall, street wall. Light surfaces get the ink-coloured logo. 2-4 shots per video, at most one per minute. |
+| `jr` | `true` puts the channel logo in the set, painted straight on a surface or filling a wall picture frame (no black box): shop sign board, bus side, factory boundary wall, framed picture in bank/office/home, village house wall, street wall. Light surfaces get the ink-coloured logo. **Optional (user, 2026-12-02):** use it in some videos/shots where it fits naturally (0-4 per video, at most one per minute); not required. |
 | `cam` | `{"zoom": [1.0, 1.12], "focus": [[960, 545], [1100, 500]]}`: override the default slow push-in. Avoid `rot` on world shots: a rotated full-frame draw is about 3x slower to render (table shots drift-rotate only the papers, which is cheap). |
 | `whip` | `true`/`false`: force or stop a whip-pan out of this shot. By default whips happen only on a change of place between world shots. |
 | `sfx` | `[{"name": "ding", "at": "idea"}]`: extra sounds: `pop thud whoosh tick shutter scribble boom ding paper step sting`. |
@@ -119,7 +119,7 @@ Spoken (`s` given): the words type in with the voice, which suits punchlines lik
 
 ## Pacing rules that make long videos watchable
 
-- **Places and time of day change (user rule):** the story moves between real places (factory, shop, bank, village, office, bus stand...), each in the same flat style. Mix `day`, `dusk` and `night`: night is for night scenes only, not the default for every shot. Vary the framing with `cam` (push in, pull out, slow pan) so consecutive world shots never look like the same frame.
+- **Places and time of day change (user rule):** the story moves between real places (factory, shop, bank, village, office, bus stand...), each in the same flat style. `time` follows the story: `night` when the scene happens at night, `day` in the day, `dusk` in the evening (no forced mix, no default look). The set list is a start: add a new Bangladesh set when the story needs a new place. Vary the framing with `cam` (push in, pull out, slow pan) so consecutive world shots never look like the same frame.
 - **Dresses are plain:** the `dress` outfit is one straight shape from shoulder to knee. Avoid the `hold` pose (hands on the belly) for dress characters; use `present`, `explain`, `point`.
 
 - **Shot length:** 3-8 s. 3 min is about 30-40 shots, 5 min 50-65, 10 min 100-130, 15 min 150-190. If a sentence runs longer than about 9 s, give it two beats or labels.

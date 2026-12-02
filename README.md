@@ -17,7 +17,7 @@ This repository holds everything needed to make videos for the **JR** channel (B
 | A life-lesson stickman video | `stickman motivation video banao <topic>` | short or long | Bangla | [`categories/stickman-motivation`](categories/stickman-motivation/) |
 | A documentary / investigation | `documentary video banao <topic>` | 16:9 | Bangla | [`categories/documentary`](categories/documentary/) |
 
-The user always gives the topic; the AI never picks one. Every video: script + scene plan → user OK → **the user uploads the voiceover** → build → preview → render → **MP4 given to the user as a file** (the user puts it on Google Drive). Details and brand rules (JR watermark, Follow card, subtitles, safe zones, music levels) are in [`jr-motion`](.claude/skills/jr-motion/SKILL.md).
+The user gives the topic; the AI never picks one on its own (if the user asks for ideas, it gives 5-8 animation-friendly ideas researched on vidIQ). Every video: script + scene plan → user OK → **the user uploads the voiceover** → build → preview → render → **MP4 given to the user as a file** (the user puts it on Google Drive). Details and brand rules (JR watermark, Follow card, subtitles, safe zones, music levels) are in [`jr-motion`](.claude/skills/jr-motion/SKILL.md).
 
 ## Repository map
 

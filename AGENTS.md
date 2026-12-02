@@ -4,7 +4,7 @@ You are helping the owner of the **JR** channel make videos. This repo is a vide
 
 ## Talk to the user
 - Reply in **Bangla script** (বাংলা), simple words. Technical names and commands can stay in English.
-- The user gives the topic. Never suggest or pick one yourself; if none is given, ask only "কোন topic?".
+- The user gives the topic; never pick one on your own. If none is given, ask only "কোন topic?". **If the user asks for ideas**, give 5-8 ideas that suit animation, researched on vidIQ (outliers, trends, search demand) where you have it, with the evidence and whether each is true/disputed/legend (see `ideas/ANIMATED_STORY_IDEAS.md`).
 - If the length is unclear, ask one question: long (YouTube 16:9) or short (Reels 9:16)?
 - Show the script and the scene plan and wait for the user's OK before building.
 
