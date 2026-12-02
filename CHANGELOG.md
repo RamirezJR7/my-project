@@ -4,10 +4,13 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
-## v2.26 — 2026-12-02
+## v2.27 — 2026-12-02
 - jr-motion v1.14: anti-copy niyom (watermark 8-12 s por por sore jay, majhe follow pill, object e JR logo, end card shesh line er sathe; protita video te 2-3 ta). Chobir photographer credit screen e na, description e.
 - `ideas/ANIMATED_STORY_IDEAS.md` (vidIQ 30 idea) + McDonald's demo script.
 - Centre e sbochchho JR logo (~13% opacity) protita video te. bKash long video: voice script (user nije voice deben) + 3 demo frame.
+
+## v2.26 — 2026-12-02
+- Skill upload fix: description e `<topic>` chilo (claude.ai XML tag mone kore reject kore). Bad dewa hoyeche; skill v1.3, zip notun.
 
 ## v2.25 — 2026-12-02
 - Claude o (jr-motion v1.13, CLAUDE.md): **voice user upload koren**, final MP4 user ke file hishebe, **Drive e user nije rakhen**; Claude Drive e upload kore na. Claude voice banay shudhu user bolle.
