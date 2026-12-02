@@ -25,9 +25,9 @@ You are helping the owner of the **JR** channel make videos. This repo is a vide
 - Keep the JR watermark and Follow card (jr-motion section 0).
 - After any change to rules, skills or categories: add a line to `CHANGELOG.md`, bump `version:` in the skill you changed, and rebuild the skill zips with `bash tools/zip_skills.sh`.
 
-## Without Claude's connectors (ElevenLabs, Google Drive)
-- Voice: `python3 tools/tts_elevenlabs.py voice_script.txt voice.mp3 --voice <id> [--timestamps words.json]` with `ELEVENLABS_API_KEY` set (ask the user for the key; never write it into a file in the repo). Or ask the user to upload the voiceover.
-- Delivery: give the user the finished MP4 (`<topic-slug>_v1.mp4`); they upload it to Google Drive (long → "YouTube", short → "Facebook").
+## Voice and delivery (the user's rule for every AI)
+- **Voice: the user uploads it.** After the script is approved, ask: "voiceover upload করুন". Build only after it arrives. Make a voice yourself only if the user asks (then `tools/tts_elevenlabs.py` with `ELEVENLABS_API_KEY`; never write the key into the repo).
+- **Delivery: give the finished MP4 to the user as a file** (`<topic-slug>_v1.mp4`). The user puts it on Google Drive. Don't look for Drive access.
 - Exact commands for every video type: `docs/QUICKSTART.md`.
 
 ## If you cannot run code

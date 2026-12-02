@@ -5,7 +5,7 @@
 This repository holds everything needed to make videos for the **JR** channel (Bangla first, English possible): rules, brand, styles, code engines, references and history. It is not a software product. Any AI assistant (Claude, ChatGPT, Gemini, Codex...) or person can follow it:
 - [`AGENTS.md`](AGENTS.md): rules for every AI (Codex reads it automatically). [`GEMINI.md`](GEMINI.md) imports it for Gemini CLI. [`CLAUDE.md`](CLAUDE.md): Claude (Banglish).
 - [`docs/QUICKSTART.md`](docs/QUICKSTART.md): the exact commands for every video type.
-- Without Claude's connectors: make the voice with [`tools/tts_elevenlabs.py`](tools/tts_elevenlabs.py) (ElevenLabs API key) or upload it yourself, and upload the finished MP4 to Drive by hand.
+- Voice and delivery for other AIs: **the user uploads the voice, the AI gives back the MP4 file, the user puts it on Drive.** (Optional: [`tools/tts_elevenlabs.py`](tools/tts_elevenlabs.py) makes a voice with an ElevenLabs API key if asked.)
 
 ## What kind of video? (pick one)
 

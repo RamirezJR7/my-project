@@ -1,7 +1,7 @@
 ---
 name: 2d-animation
-version: 1.1
-description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / explainer / business / history / psychology video, a '2D animation video', 'animated story video' or 'faceless channel video', in Bangla (বাংলা) or English."
+version: 1.2
+description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / business / history / psychology video in Bangla (বাংলা) or English. Trigger when the user says '2D animation banao <topic>', '2d animation video banao', 'long 2D', 'animated story video banao' or asks for a long 2D animated video. Not for short vertical videos (use 3d-animation) or a plain 'video banao' explainer."
 ---
 
 # 2D Animation (Bangla + English)
@@ -43,7 +43,7 @@ Follow `references/ideas-and-scripts.md`: about 150 words/min in English (3 min 
 2. `python3 -m engine sentences <P>` prints the numbered sentences, word count and estimated length. Adjust to within ±5 % of the target.
 3. Reply with: the spoken script in one copyable block (without `#` lines), word count and length, chapter titles, a 3-5 line visual plan (characters, key scenes, ending), facts checked / not checked, recording tips, and **"Upload the voiceover when it's ready and I'll make the full video."**
 
-**Recording tips:** one voice, no music, read the script exactly, mp3/wav/m4a. ElevenLabs works well: English deep narrator, speed ~1.0-1.05, stability ~45-55 %. Bangla: a Bangla ElevenLabs voice (e.g. "Tazim" `yBrGXLW1RaXDUjUf3kQi`, "Nawwab", "Shadhin Bangla"; check `creative_list_voices` with `languages: ["bn"]`), model `eleven_multilingual_v2` or `eleven_v3`. If the user asks you to make the voice with an ElevenLabs connector, generate one take per part and say which voice.
+**Recording tips:** one voice, no music, read the script exactly, mp3/wav/m4a. ElevenLabs works well: English deep narrator, speed ~1.0-1.05, stability ~45-55 %. Bangla: a Bangla ElevenLabs voice (e.g. "Tazim" `yBrGXLW1RaXDUjUf3kQi`, "Nawwab", "Shadhin Bangla"; check `creative_list_voices` with `languages: ["bn"]`), model `eleven_multilingual_v2` or `eleven_v3`. **Default: the user records/makes the voice and uploads it.** Only if the user asks you to make it (ElevenLabs connector or `ELEVENLABS_API_KEY`), generate one take per part and say which voice.
 
 ## Step 3: Build (after the voiceover arrives) — work through without stopping
 ### 3.0 Setup (once per session)
@@ -80,7 +80,7 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 ### 3.7 Verify and deliver
 - `ffprobe`: 1920x1080, 30 fps, duration = voice + chapter cards + ~1 s.
 - Pull 6-8 frames at cue moments and look: label up, stamp landed, mouth moving, Bangla text joined correctly.
-- Deliver the MP4 with the length, a few lines on the shots, unchecked facts, and an offer of fixes by shot number. Ask the user to watch once for timing.
+- Deliver the MP4 **to the user as a file** (they keep it / upload it to Drive themselves) with the length, a few lines on the shots, unchecked facts, and an offer of fixes by shot number. Ask the user to watch once for timing.
 
 ## Engine map
 - `engine/kit.py`: colours, easing, ink shapes, **text (`label`, `text_w`, `draw_text`: Latin with skia fonts, Bangla with HarfBuzz)**, `num()` (Bangla digits), lighting (`night()`), grade + bloom, the puppet `draw_char()` (outfits, hair, hats, expressions, arm poses, walk cycle, **thick sleeves + trousers + shoes**; `RM_THIN_LIMBS=1` for thin ink limbs).

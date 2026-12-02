@@ -1,7 +1,7 @@
 ---
 name: 3d-animation
-version: 1.1
-description: "3D Animation: make a vertical (9:16) animated cartoon short, 20-60 s, in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short, Reels/Shorts story video or '3D animation video', in Bangla (বাংলা) or English."
+version: 1.2
+description: "3D Animation: make a vertical (9:16) animated cartoon short, 20-60 s, in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or Reels/Shorts story video in Bangla (বাংলা) or English. Trigger when the user says '3D animation banao <topic>', '3d animation video banao', '3D short banao', 'short 3D', 'cartoon short banao'. Not for long videos (use 2d-animation) or a plain 'video banao' explainer."
 ---
 
 # 3D Animation (Bangla + English): idea → script → voiceover → finished MP4
@@ -66,7 +66,7 @@ Use plain spoken English (or everyday Bangla, no full English sentences), short 
 Then reply with:
 - The script in a copyable block, with the word count and estimated length.
 - A one-paragraph visual plan (the shots you'll animate).
-- Recording tips: one steady, warm narrator voice; ElevenLabs works well (a deep narrator voice, speed about 1.05-1.1, stability about 45-55 %). Mp3 or wav is fine. Leave natural pauses at sentence ends. Export without music.
+- Recording tips (**the user makes and uploads the voice; you don't, unless they ask**): one steady, warm narrator voice; ElevenLabs works well (a deep narrator voice, speed about 1.05-1.1, stability about 45-55 %). Mp3 or wav is fine. Leave natural pauses at sentence ends. Export without music.
 - The ask: **"Upload the voiceover when it's ready and I'll make the full video."**
 Keep the final script text. It drives the timing in Stage 4, so no speech recognition is needed. If they recorded a changed version, ask for the final text.
 
@@ -144,7 +144,7 @@ Rewrite the cue table for the story; the synths stay. `audio.py` writes only ste
 ### 4.8 Render + finish
 - Run `node render.mjs frames "0-<N-1>"` (Bangla: `LANG_VIDEO=bn node render.mjs ...`) with Bash `run_in_background`, watched by a Monitor loop that reports progress and catches errors or process exit. `RESUME=1` continues after an interruption. Don't run heavy Python at the same time on small machines.
 - Run `bash finish.sh "Title"`. It measures the mix and applies one linear gain to about −14 LUFS plus a −1 dBFS peak limiter, encodes H.264 CRF 17 + AAC, runs freeze/black and loudness QA, and writes `out/qa_sheet.jpg`. Look at the sheet. Frozen spans ≥0.4 s or black frames need a fix.
-- Deliver the MP4 with SendUserFile and a few lines on what each shot shows. Offer captions, tweaks, or the next idea from the list.
+- Deliver the MP4 **to the user as a file** (SendUserFile or a download; they keep it / upload it to Drive themselves) and a few lines on what each shot shows. Offer captions, tweaks, or the next idea from the list.
 
 ## Engine gotchas (kept in the kit; keep them if rebuilding)
 - `#include <fog_vertex>` / `<fog_fragment>` go on their own lines.

@@ -7,19 +7,16 @@ The exact commands for each video type. The rules (what to write, how it must lo
 # system: Python 3.10+, Node 22+, ffmpeg, git (+ zip). Linux also: sudo apt-get install -y libegl1
 pip install numpy pillow skia-python scipy soundfile sherpa-onnx
 npm i -g playwright && npx playwright install chromium     # headless browser for HyperFrames and 3D Animation
-export ELEVENLABS_API_KEY=...                              # only if the AI makes the voice itself (never commit the key)
+# ELEVENLABS_API_KEY only if the user asks the AI to make the voice (never commit the key)
 ```
 Fonts used by the engines ship inside the repo (`account-skills/*/fonts`, `videos/*/hf/assets/fonts`).
 
 ## 1. Every video starts the same way
 1. The user gives the topic. Read `.claude/skills/jr-motion/SKILL.md` (brand, voice, sound, subtitles, safe zone).
 2. Write the script (`voice_script.txt` + `subtitle_script.txt` for explainers; `script.txt` for 2D/3D Animation) and a scene plan. **Wait for the user's OK.**
-3. Voice — pick one:
-   - Claude with the ElevenLabs connector: `creative_generate_speech` (jr-motion voice table).
-   - Any AI with an API key: `python3 tools/tts_elevenlabs.py voice_script.txt voice.mp3 --voice yBrGXLW1RaXDUjUf3kQi --timestamps words.json`
-   - No key: the user records or makes the voice and uploads it.
+3. Voice: **the user uploads it** (default). Only if the user asks you to make it: Claude → ElevenLabs connector; other AIs → `python3 tools/tts_elevenlabs.py voice_script.txt voice.mp3 --voice yBrGXLW1RaXDUjUf3kQi --timestamps words.json` (`ELEVENLABS_API_KEY`).
 4. Build → stills/preview → user OK → final render (below).
-5. Delivery — with the Google Drive connector: upload to "Claude video project/YouTube" (long) or ".../Facebook" (short). Without it: give the user the MP4 file; they upload it. Name: `<topic-slug>_v1.mp4`.
+5. Delivery: **give the MP4 to the user as a file** (`<topic-slug>_v1.mp4`); the user puts it on Google Drive.
 
 ## 2. Explainer — "video banao <topic>" (preset 1 · Kagoj or 2 · Rong)
 HyperFrames (HTML + GSAP compositions rendered by headless Chrome). Worked example: `videos/cricket-ball-swing/`.

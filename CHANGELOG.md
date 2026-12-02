@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.24 — 2026-12-02
+- Onno AI (AGENTS/GEMINI/QUICKSTART) ar 2d/3d-animation skill e default: **voice user upload korbe, final MP4 user ke file hishebe dibe, user nije Drive e rakhbe.** ElevenLabs shudhu user chaile.
+- Skill description e Banglish trigger ("2D animation banao", "3D animation banao", "3D short banao", "cartoon short banao"); skill v1.2.
+
 ## v2.23 — 2026-12-02
 - Category naam: **2D Animation** (`categories/2d-animation/`, skill `account-skills/2d-animation/`, 16:9 long) ar **3D Animation** (`categories/3d-animation/`, skill `account-skills/3d-animation/`, 9:16 short). Purono trigger (long 2D, animated story, short 3D, cartoon short) o kaj kore. Skill v1.1, jr-motion v1.12.
 - Backup onno AI er jonno: `GEMINI.md` (Gemini CLI), `docs/QUICKSTART.md` (protita video type er command), `tools/tts_elevenlabs.py` (connector chara ElevenLabs voice, API key diye, word timestamp shoho), AGENTS.md e connector chara path.
