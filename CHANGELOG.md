@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.40 — 2026-12-02
+- Niyom (user): kono update er age jiggesh koro **kothay hobe** (3D / 2D / shob / shudhu ei video). CLAUDE.md + jr-motion v1.24.
+
 ## v2.39 — 2026-12-02
 - Thik (user): ek-shobdo subtitle **shudhu 3D Animation e**. jr-motion (onno shob video) er subtitle aager moto (boro, 2 line, bola shobdo accent e). jr-motion v1.23, 3D skill v1.10.
 
