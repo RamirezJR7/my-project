@@ -1,0 +1,110 @@
+{
+ "title": "bridge-guard-reachmora",
+ "mood": "mystery",
+ "cast": {
+  "guard": {
+   "skin": "tan",
+   "outfit": "suit",
+   "color": "#A3241C",
+   "tie": "none",
+   "hair": "short",
+   "hair_col": "#2A1E16",
+   "hat": "cap",
+   "hat_col": "#8E95A3",
+   "beard": true
+  }
+ },
+ "shots": [
+  {
+   "kind": "wide",
+   "s": [
+    0
+   ],
+   "set": "street",
+   "time": "night",
+   "tag": "THE OLD BRIDGE",
+   "chars": [
+    {
+     "id": "guard",
+     "x": 960,
+     "emotion": "confident",
+     "pose": "arms_crossed",
+     "face": 0.3
+    }
+   ],
+   "labels": [
+    {
+     "text": "30 YEARS",
+     "at": "thirty",
+     "color": "lime"
+    }
+   ]
+  },
+  {
+   "kind": "crowd",
+   "s": [
+    1
+   ],
+   "count": 12,
+   "emotion": "happy",
+   "highlight": "guard",
+   "at": "crazy",
+   "labels": [
+    {
+     "text": "CRAZY?",
+     "at": "crazy",
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "kind": "closeup",
+   "s": [
+    2
+   ],
+   "who": "guard",
+   "set": "street",
+   "time": "night",
+   "emotion": "thinking",
+   "beats": [
+    {
+     "at": "safe",
+     "emotion": "shocked"
+    }
+   ],
+   "labels": [
+    {
+     "text": "NOT SAFE",
+     "at": "safe",
+     "color": "red"
+    }
+   ],
+   "stamp": {
+    "text": "WARNING",
+    "at": "safe",
+    "x": 1500,
+    "y": 860
+   },
+   "side": "left"
+  },
+  {
+   "kind": "table",
+   "s": [
+    3
+   ],
+   "items": [
+    {
+     "type": "photo",
+     "text": "ROTTING SUPPORTS",
+     "at": "wooden",
+     "ring_at": "rotting"
+    }
+   ],
+   "polaroid": {
+    "at": "rotting",
+    "who": "guard",
+    "caption": "HE WAS RIGHT"
+   }
+  }
+ ]
+}

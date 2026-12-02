@@ -1,0 +1,9 @@
+frames/
+stills/
+out/
+work/
+panels/
+node_modules
+*.log
+reachmora/work/
+reachmora/voice.wav
