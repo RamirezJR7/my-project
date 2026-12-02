@@ -171,6 +171,7 @@ def set_office(c, o):
     if o.get('era', 'modern') == 'old': old_phone(c, 1320, 770)
     else: monitor(c, 1440, 770)
     for k in range(3): rect(c, 1260 + k * 5, 752 - k * 6, 1380 + k * 5, 764 - k * 6, '#F7F3E8', LW * .6)
+    if o.get('jr'): jr_mark(c, 1075, 300, 130)
     plant(c, 60, 1000, .9); rug(c, 560, 930, 1360, 1070)
     spill = skia.Path.Polygon([(190, 700), (760, 700), (1040, 1090), (330, 1090)], True)
     return dict(floor=1024, ambient=AMBIENT[time],
@@ -202,6 +203,7 @@ def set_home(c, o):
     # floor lamp
     line(c, 1500, 1040, 1500, 640, 14, INK); line(c, 1500, 1040, 1500, 640, 7, '#D0A548'); oval(c, 1440, 1030, 1560, 1052, '#2B2D3C', LW * .7)
     poly(c, [(1430, 640), (1570, 640), (1540, 540), (1460, 540)], '#FFF0C8', LW)
+    if o.get('jr'): jr_mark(c, 900, 330, 140, rot=2)
     plant(c, 1800, 1010, 1.0); rug(c, 520, 980, 1420, 1120, '#3F6E8C')
     return dict(floor=1030, ambient=AMBIENT[time],
                 lights=[('pool', 1500, 640, 640, .95), ('pool', 960, 640, 520, .8), ('path', win, .8, 10), ('oval', 960, 1030, 520, 120, .6)],
@@ -232,6 +234,7 @@ def set_street(c, o):
         for kx in range(-6, 32):
             xx = kx * (wd + 10) + (row % 2) * wd / 2 - 100
             c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(xx, yy, xx + wd, yy + 24 + row * 2), 10, 10), fp(shade(road, 1.12) if r.random() < .7 else shade(road, 1.25)))
+    if o.get('jr'): jr_mark(c, 330, 640, 150, rot=-2)
     street_lamp(c, 560, 842, 330); cone = cone_path(560, 300, 80, 760, 780, lean=110)
     return dict(floor=1000, ambient=dict(night='#5A69B6', dusk=AMBIENT['dusk'], day=AMBIENT['day'])[time],
                 lights=[('path', cone, .92, 24), ('oval', 690, 1000, 520, 120, .85), ('pool', 1260, 640, 380, .9), ('pool', 960, 560, 420, .5)],
@@ -338,6 +341,19 @@ def set_bridge(c, o):
                 bulbs=[(1320, 470, 130, '#FFF0B4', 170), (1320, 520, 420, '#FFD98A', 44)], cone=cone, spots=[(560, 1000), (960, 1000), (1400, 1000)])
 
 
+
+# ---------------------------------------------------------------- JR logo inside scene objects (anti-copy, v1.6): shot field "jr": true
+_JR = None
+def jr_mark(c, x, y, w, panel=True, rot=0.0):
+    """Channel logo on a small dark sticker/poster at (x, y) centre, width w. Lives in the set, so it moves with the camera."""
+    global _JR
+    if _JR is None:
+        import os as _os
+        _JR = skia.Image.open(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "assets", "jr_logo.png"))
+    h = w * _JR.height() / _JR.width(); c.save(); c.translate(x, y); c.rotate(rot)
+    if panel: rect(c, -w / 2 - 16, -h / 2 - 14, w / 2 + 16, h / 2 + 14, '#1C1B22', LW * .6, r=10)
+    c.drawImageRect(_JR, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), skia.SamplingOptions(skia.FilterMode.kLinear)); c.restore()
+
 # ---------------------------------------------------------------- Bangladesh sets (v1.4): factory, shopfront, village, bank, busstand
 def tree(c, x, y, s=1.0, leaf='#3E9A56', trunk='#6B4428'):
     rect(c, x - 14 * s, y - 150 * s, x + 14 * s, y, trunk, LW * .8)
@@ -388,6 +404,7 @@ def set_factory(c, o):
     line(c, 1120, 650, 1540, 650, 12, '#2B2D3C'); line(c, 1120, 760, 1540, 760, 12, '#2B2D3C')
     ground(c, 840, dict(day='#A8A29A', dusk='#6A5E78', night='#30365A')[time])
     for k in range(-4, 24): c.drawRect(skia.Rect(k * 140, 950, k * 140 + 70, 962), fp('#F2EEE8', 120))
+    if o.get('jr'): jr_mark(c, 1330, 700, 150)
     street_lamp(c, 380, 842, 380); cone = cone_path(380, 350, 80, 700, 680, lean=80)
     return dict(floor=1000, ambient=AMBIENT[time], lights=[('path', cone, .9, 24), ('oval', 460, 1000, 500, 120, .8), ('pool', 810, 500, 700, .6)],
                 bulbs=[(380, 340, 130, '#FFF0B4', 170)], cone=cone, spots=[(560, 1000), (900, 1000), (1300, 1000)])
@@ -419,6 +436,7 @@ def set_shopfront(c, o):
         rect(c, 1240, 560, 1560, 690, '#FFF3C8', LW, r=8); label(c, poster, 1400, 645, fit_size(poster, 48, 280), '#C8242C', align='center', skew=0)
     ground(c, 840, dict(day='#B8B2A8', dusk='#6A5E78', night='#30365A')[time])
     for k in range(-4, 24): line(c, k * 160, 840, k * 160 - 220, H + 200, 3, shade(dict(day='#B8B2A8', dusk='#6A5E78', night='#30365A')[time], .85))
+    if o.get('jr'): jr_mark(c, 470, 625, 170, rot=-3)
     line(c, 960, 280, 960, 330, 4, INK); circ(c, 960, 344, 18, '#FFF0B4', LW * .6)
     return dict(floor=1000, ambient=dict(night='#5A69B6', dusk=AMBIENT['dusk'], day=AMBIENT['day'])[time],
                 lights=[('pool', 960, 560, 760, .95), ('oval', 960, 1000, 700, 140, .7)], bulbs=[(960, 344, 420, '#FFD98A', 60)],
@@ -442,6 +460,7 @@ def set_village(c, o):
     rect(c, 1060, 620, 1170, 720, '#2B2D3C' if time == 'night' else '#4A3A2A', LW); line(c, 1115, 620, 1115, 720, LW * .5)
     if time == 'night': c.drawRect(skia.Rect(1050, 610, 1180, 730), fp('#FFD98A', 60, blur=10)); rect(c, 1062, 622, 1168, 718, '#F2D88C', LW * .5)
     banana_tree(c, 820, 860, 1.0); tree(c, 260, 840, 1.25, dict(day='#3E9A56', dusk='#5A6A5A', night='#1E4A3A')[time]); tree(c, 1800, 820, 1.0, dict(day='#4FA84A', dusk='#5A6A5A', night='#1E4A3A')[time])
+    if o.get('jr'): jr_mark(c, 1500, 610, 120, rot=2)
     pond = dict(day='#5FA8D8', dusk='#6A5A8A', night='#1A2C5A')[time]; oval(c, -200, 900, 420, 1010, pond, LW)
     ground(c, 860, dict(day='#C9A46A', dusk='#8A7468', night='#3A3448')[time])
     return dict(floor=1000, ambient=AMBIENT[time], lights=[('pool', 1115, 670, 420, .9), ('oval', 960, 1000, 600, 140, .5), ('pool', 1600, 150, 300, .4)],
@@ -459,6 +478,7 @@ def set_bank(c, o):
         x0 = 190 + k * 400; rect(c, x0, 330, x0 + 330, 620, '#BFE3F2', LW * .7)
         c.drawLine(x0 + 40, 340, x0 + 120, 610, ink(10, '#FFFFFF', 90)); label(c, ["ক্যাশ", "জমা", "উত্তোলন", "তথ্য"][k], x0 + 165, 400, 40, '#1F4E79', align='center', skew=0)
     rect(c, 100, 640, 1820, 860, '#8E5C36', LW); rect(c, 80, 620, 1840, 660, '#A87A50', LW)
+    if o.get('jr'): jr_mark(c, 300, 200, 160)
     wall_clock(c, 1660, 200, 54)
     for k in range(5): circ(c, 260 + k * 350, 30, 30, '#FFF6D0', LW * .6)
     ground(c, 860, '#E8DFCF' if time != 'night' else '#4A4E6A')
@@ -475,6 +495,7 @@ def set_busstand(c, o):
     bc = o.get('bus', '#C8242C'); rect(c, -260, 420, 900, 860, bc, LW, r=40); rect(c, -260, 720, 900, 760, '#F4EFE2', LW * .6)
     for k in range(6): rect(c, -200 + k * 175, 470, -60 + k * 175, 600, '#BFE3F2' if time == 'day' else '#F2D88C', LW * .6, r=10)
     rect(c, 760, 470, 870, 760, '#2B2D3C', LW * .7, r=8)
+    if o.get('jr'): jr_mark(c, 330, 665, 230, panel=False)
     for wx in (40, 640): circ(c, wx, 870, 70, '#2B2D3C', LW); circ(c, wx, 870, 28, '#8A8A92', LW * .6)
     rect(c, 1180, 420, 1760, 840, '#2F6B4E', LW); rect(c, 1240, 520, 1700, 700, '#F6DE96' if time != 'day' else '#CFE6F0', LW * .7)
     sign = o.get('shop', 'বাস কাউন্টার'); rect(c, 1160, 340, 1780, 430, '#F4EFE2', LW, r=8); label(c, sign, 1470, 408, fit_size(sign, 60, 560), '#2F6B4E', align='center', skew=0)

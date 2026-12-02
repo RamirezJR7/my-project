@@ -67,6 +67,7 @@ Give every main character a distinct silhouette and colour (hair shape plus outf
 | `props` | `[{"icon": "moneybag", "x": 1500, "y": 760, "s": 0.6, "at": "cash"}]`: world props that pop in (icons below). |
 | `bubble` | `{"who": "sam", "text": "What if...?", "icon": "bulb", "at": "idea", "thought": true}`: a thought or speech bubble. |
 | `time` | `night` (default, moody), `dusk`, `day`. |
+| `jr` | `true` puts the channel logo on an object in the set (shop poster/shelf, bus side, factory gate, bank or office wall frame, village house wall, street wall, home wall). 2-4 shots per video, at most one per minute. |
 | `cam` | `{"zoom": [1.0, 1.12], "focus": [[960, 545], [1100, 500]]}`: override the default slow push-in. Avoid `rot` on world shots: a rotated full-frame draw is about 3x slower to render (table shots drift-rotate only the papers, which is cheap). |
 | `whip` | `true`/`false`: force or stop a whip-pan out of this shot. By default whips happen only on a change of place between world shots. |
 | `sfx` | `[{"name": "ding", "at": "idea"}]`: extra sounds: `pop thud whoosh tick shutter scribble boom ding paper step sting`. |

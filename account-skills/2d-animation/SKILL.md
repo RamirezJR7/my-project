@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-version: 1.5
+version: 1.6
 description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / business / history / psychology video in Bangla (বাংলা) or English. Trigger when the user says '2D animation banao', '2d animation video banao', 'long 2D', 'animated story video banao' or asks for a long 2D animated video. Not for short vertical videos (use 3d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -77,6 +77,8 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 ### 3.6 Sound + final
 - `python3 -m engine audio <P>`: original music from `mood`, SFX from the shot events, voice untouched, mastered to about -14 to -15 LUFS. Music should read about -18 to -21 dB under the voice (`--music-db -20` for quieter, `--mood calm` to change style).
 - `python3 -m engine final <P>` → `<P>/out/<title>.mp4`. Or `python3 -m engine all <P>` once the storyboard is written.
+
+- **JR channel (this repo):** instead of `final`, run `python3 tools/jr_brand/make_overlays.py <P>/brand "<comment question>"` and `python3 tools/jr_brand/finish.py <P> <P>/brand <P>/out/<slug>_v1.mp4` from the repo root: light centre logo, gliding watermark, subscribe card (long videos), follow card on the last line.
 
 ### 3.7 Verify and deliver
 - `ffprobe`: 1920x1080, 30 fps, duration = voice + chapter cards + ~1 s.
