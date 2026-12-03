@@ -1,6 +1,6 @@
 ---
 name: 3d-animation
-version: 1.11
+version: 1.12
 description: "3D Animation: make a vertical (9:16) animated cartoon short, 20 s to just under 3 min (length follows the topic), in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or Reels/Shorts story video in Bangla (বাংলা) or English. Trigger when the user says '3D animation banao', '3d animation video banao', '3D short banao', 'short 3D', 'cartoon short banao'. Not for long videos (use 2d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -144,6 +144,13 @@ Render stills at each shot's middle plus the transitions and key actions: `node 
 - **Labels and name tags never cover a face:** put them above the head (AI-town: "অপরাধ: ০" sat on Claude's face at y 1.34; fixed at 1.66 with a smaller scale) and below the top 14 % line. Long labels must fit their card (shrink the font when the text is wider than ~480 px) or break into two lines with `\n`; big words go in the y 920-1340 strip or above it, never in the bottom 30 %.
 - Extrude material groups: 0 = caps, 1 = sides+top.
 - Missing ink: debug the edge-only output. Ink radius ~2.5 px at 1080. The sky counts as far depth, not a card.
+- **Glitch check (user 2026-12-03, AI-town v1 shipped with 7 visible glitches):** make a sheet of every shot's start, middle and end frame (not only the middle) and check each of these before the render:
+  - **Nothing inside anything.** A character card standing inside a table, desk, bed or wall footprint is cut by it: keep every character at least 0.4 m outside the prop's footprint (AI-town: voters at z −12.45 inside a table spanning −13.6..−12.4). Give a table a front cloth when people stand behind it, so they read as *behind* it.
+  - **Random placement needs a spacing check.** Houses, crates or trees scattered with `rng()` must be rejection-sampled: no two closer than their radii, clear of landmarks, and clear of the paths that walking characters take in the shots where they are visible (AI-town mini town: houses inside houses).
+  - **Texture size matches the close-up.** A canvas seen full-frame needs ≥1024 px on its long side (draw with `g.scale(k, k)` and keep the coordinates). A 256 px calendar looked blurry at 00:21.
+  - **Symbols drawn by hand get their own look.** ✓, ❌, arrows and icons: render one still close and check the strokes (AI-town: a stray third stroke turned ❌ into ✱).
+  - **Speech bubbles, "?", "!" and name tags sit above the head or beside it, never on it**, and slightly nearer the camera (~0.3 m) with a higher `order`, so the two cards do not z-fight. If the head reaches the frame top, tilt the camera or put the bubble beside the head; a bubble half out of frame is also a glitch.
+  - **Devices and props are complete.** A laptop has keys and a touchpad, a phone has a screen, a door has a handle. A flat grey slab reads as missing.
 Send the sheet to the user with a one-line shot summary, then start the full render.
 
 ### 4.7 Sound (`audio.py` → stems → `mix.py`)
@@ -157,6 +164,7 @@ Rewrite the cue table for the story; the synths stay. `audio.py` writes only ste
 - Run `node render.mjs frames "0-<N-1>"` (Bangla: `LANG_VIDEO=bn node render.mjs ...`) with Bash `run_in_background`, watched by a Monitor loop that reports progress and catches errors or process exit. `RESUME=1` continues after an interruption. Don't run heavy Python at the same time on small machines.
 - **4 CPUs → 4 processes (AI-town: ~135 frames/min vs ~80 with 2):** `render.mjs` skips a frame that already exists at the moment it reaches it (with `RESUME=1`), so run two forward halves plus the same halves backwards, and they meet in the middle with no double work: `RESUME=1 node render.mjs frames "0-M"`, `RESUME=1 node render.mjs frames "M+1-<N-1>"`, `RESUME=1 node render.mjs frames "$(seq M -1 M/2 | paste -sd,)"`, `RESUME=1 node render.mjs frames "$(seq <N-1> -1 <N-1-M/2> | paste -sd,)"`. Check with `top` that the CPUs are busy before adding more.
 - Run `bash finish.sh "Title"`. It measures the mix and applies one linear gain to about −14 LUFS plus a −1 dBFS peak limiter, encodes H.264 CRF 17 + AAC, runs freeze/black and loudness QA, and writes `out/qa_sheet.jpg`. Look at the sheet. Frozen spans ≥0.4 s or black frames need a fix.
+- **Fixing glitches after delivery (partial re-render, `_v2`):** keep the old `frames/` and `frames_final/`. Fix the code, render 3 sample frames per shot (start, middle, end) and diff them against the old frames with PIL. Any shot whose samples differ is re-rendered **whole**, never half a shot. `cp -al frames frames_v2`, delete those shots' frames, then render them with `RESUME=1` (4 processes); the same for `frames_final_v2`, re-running only those ranges through the per-frame brand/subtitle compositor (AI-town: `brand.py frames_v2 frames_final_v2 a b`); then `FR=frames_final_v2 bash finish.sh "<slug>_v2"`. Delete before writing: the copies are hard links, so writing into an existing file would change v1 too. AI-town v2: 27 of 50 shots, 2780 frames, ~25 min.
 - Deliver the MP4 **to the user as a file** (SendUserFile or a download; they keep it / upload it to Drive themselves) and a few lines on what each shot shows. Offer captions, tweaks, or the next idea from the list.
 
 ## Engine gotchas (kept in the kit; keep them if rebuilding)

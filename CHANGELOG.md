@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.44 — 2026-12-03
+- 3D Animation skill v1.12: user AI-town v1 e 7 ta glitch dhorlen (bari bhetore bari, jhapsha calendar, bhul ❌, table er bhetore player, mathar upor "হ্যাঁ" bubble glitch, keyboard chhara laptop). Render er age **glitch check** list (protita shot er shuru/majh/shesh frame): kichu kichur bhetore na, random jinish e spacing check, close-up texture ≥1024 px, haate aka chinho alada dekha, bubble/"?"/label mathar upore ba pashe, device sompurno. Ar delivery er pore fix hole **ongshik re-render** (shot diff → shudhu bodlano shot puro abar, `cp -al`, v1 oksoto). Zip abar banano.
+
 ## v2.43 — 2026-12-03
 - AI-town video theke user er shob update repo te (user: "jate onno somoy vul na koro"), user er bachai "jeta jekhane manay":
   - jr-motion v1.27 (shob video): poshak **bhumika onujayi** (player/team → nijer rong er jersey + shohoj logo); build/render er **age character sheet** dekhiye user er OK.
