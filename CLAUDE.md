@@ -19,6 +19,8 @@ User jodi bolen "video banao / video banabo / video chai <topic>" (ba emon kichu
 
 User video na chaile (shudhu proshno, setup edit) video banano shuru korbe na.
 
+**Night mode** (scheduled task / Duet / user "night mode" bolle): `docs/AUTONOMOUS.md` pore nao. Topic prostab → user approve, ElevenLabs voice (credit na thakle user er kache chao), MP4 chat e file, sokaler report.
+
 ## Environment (cloud)
 - **Shob video (shob category) `my-project-video` environment e banao.** Etai default; alada environment lagbe na.
 - Eta allow kore: `elevenlabsusercontent.com` (voice/image), `commons.wikimedia.org` + `upload.wikimedia.org` (public-domain chobi), npm/pip package. Unsplash er chobi download korte `images.unsplash.com` o lagbe (user Settings e add korben).
