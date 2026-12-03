@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.41 — 2026-12-03
+- Niyom (user, shob video): character er **poshak golper juger** (itihash → sei amoler, ekhonkar ghotona → adhunik suit/shirt). Poshak er nich plain. jr-motion v1.25.
+
 ## v2.40 — 2026-12-02
 - Niyom (user): kono update er age jiggesh koro **kothay hobe** (3D / 2D / shob / shudhu ei video). CLAUDE.md + jr-motion v1.24.
 
