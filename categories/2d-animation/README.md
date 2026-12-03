@@ -32,3 +32,6 @@ Characters are free to add: every video gets its own cast (hair, outfit colour, 
 - `script_guide_business_story.pdf`: script guide for animated business-story videos.
 - `legs_before_after.jpg`: thin vs thick limbs (user picked thick).
 - `original-aivxer/`: the original aivxer skill (`source/`) and our first Bangla demo build (`demo/`, the Coke 5¢ teaser). Kept for credit and reference only; new videos use `account-skills/2d-animation/`.
+
+## Channel
+- 2D/3D Animation video upload hoy **notun YouTube channel @JR7WhatIf** e (explainer purono @AR_RAMIREZ7 e). Details: jr-motion section 0.

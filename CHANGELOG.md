@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.47 — 2026-12-04
+- Channel: **explainer → purono @AR_RAMIREZ7, 2D/3D Animation → notun @JR7WhatIf, main focus YouTube**; card handle channel onujayi (`JR_YT` env). jr-motion v1.28, category README duita.
+
 ## v2.46 — 2026-12-04
 - `ideas/PERFORMANCE.md`: bKash video (24 ghonta, 1.6k view, 7 like, 0 comment) ar "ki hobe jodi 24 ghonta bidyut na thake" video (1.9k view, 31 like, 2 comment) er number + prothom observation/hypothesis.
 

@@ -47,7 +47,7 @@ def lw(s, size): return skia.Font(baloo, size).measureText(s)
 surf = skia.Surface(W, H); c = surf.getCanvas(); c.clear(skia.Color(0, 0, 0, 255))
 for k, line in enumerate(QUESTION.split("|")): label(c, line.strip(), W / 2, 380 + k * 76, 58, "#E4E4E4", align="center", stroke=0, skew=0)
 logo_draw(c, W / 2, 700, 660)
-items = [("facebook", "Abdur Rahman"), ("instagram", "@ramirez.jr77"), ("youtube", "@JR7WhatIf")]
+items = [("facebook", "Abdur Rahman"), ("instagram", "@ramirez.jr77"), ("youtube", os.environ.get("JR_YT", "@JR7WhatIf"))]
 sz = 38; isz = 40
 for k, (name, t) in enumerate(items):
     tw = isz + 14 + lw(t, sz); x = W / 2 - tw / 2; y = 950 + k * 66
