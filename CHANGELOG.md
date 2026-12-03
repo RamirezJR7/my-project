@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.45 — 2026-12-03
+- Notun `docs/AUTONOMOUS.md` (**schedule mode**: user je shomoy den shei shomoy AI kaj shuru kore, user kaje/college e ba ghume thakle: ChatGPT dot + Codex, Claude scheduled task, Claude Duet). User er bachai: topic AI prostab kore (2-3 ta, evidence shoho) → user approve ba nijer topic, approve na hole build na; voice ElevenLabs, credit na thakle user er kache voice chay; MP4 chat/app e file (Drive na). Janano shudhu push notification (phone call na): result rat 11-sokal 7 (Asia/Dhaka) er moddhe hole sokal 7 tay, problem/siddhanto lagle shathe shathe je kono shomoy. Script/character sheet AI nije check kore result report e dey; kokhon theme report dibe; "shekhano" = protita bhul skill e niyom hishebe lekha. Copy-paste prompt (dot, Claude). AGENTS.md, CLAUDE.md, README e pointer. Normal chat er niyom aager motoi.
+
 ## v2.44 — 2026-12-03
 - 3D Animation skill v1.12: user AI-town v1 e 7 ta glitch dhorlen (bari bhetore bari, jhapsha calendar, bhul ❌, table er bhetore player, mathar upor "হ্যাঁ" bubble glitch, keyboard chhara laptop). Render er age **glitch check** list (protita shot er shuru/majh/shesh frame): kichu kichur bhetore na, random jinish e spacing check, close-up texture ≥1024 px, haate aka chinho alada dekha, bubble/"?"/label mathar upore ba pashe, device sompurno. Ar delivery er pore fix hole **ongshik re-render** (shot diff → shudhu bodlano shot puro abar, `cp -al`, v1 oksoto). Zip abar banano.
 
