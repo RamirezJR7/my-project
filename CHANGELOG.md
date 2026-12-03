@@ -4,6 +4,12 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.47 — 2026-12-04
+- Channel: **explainer → purono @AR_RAMIREZ7, 2D/3D Animation → notun @JR7WhatIf, main focus YouTube**; card handle channel onujayi (`JR_YT` env). jr-motion v1.28, category README duita.
+
+## v2.46 — 2026-12-04
+- `ideas/PERFORMANCE.md`: bKash video (24 ghonta, 1.6k view, 7 like, 0 comment) ar "ki hobe jodi 24 ghonta bidyut na thake" video (1.9k view, 31 like, 2 comment) er number + prothom observation/hypothesis.
+
 ## v2.45 — 2026-12-03
 - Notun `docs/AUTONOMOUS.md` (**schedule mode**: user je shomoy den shei shomoy AI kaj shuru kore, user kaje/college e ba ghume thakle: ChatGPT dot + Codex, Claude scheduled task, Claude Duet). User er bachai: topic AI prostab kore (2-3 ta, evidence shoho) → user approve ba nijer topic, approve na hole build na; voice ElevenLabs, credit na thakle user er kache voice chay; MP4 chat/app e file (Drive na). Janano shudhu push notification (phone call na): result rat 11-sokal 7 (Asia/Dhaka) er moddhe hole sokal 7 tay, problem/siddhanto lagle shathe shathe je kono shomoy. Script/character sheet AI nije check kore result report e dey; kokhon theme report dibe; "shekhano" = protita bhul skill e niyom hishebe lekha. Copy-paste prompt (dot, Claude). AGENTS.md, CLAUDE.md, README e pointer. Normal chat er niyom aager motoi.
 

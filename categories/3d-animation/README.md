@@ -26,3 +26,6 @@ All on-screen words live in the `TEXT` table of the project's `story.js` (`TEXT.
 ## Demos
 - `demo/soldier-short/`: the first full render of the example (English voice, time-warped to a new ElevenLabs voiceover).
 - `demo/style-demos/`: the 9-style comparison (3D Animation is clip 9).
+
+## Channel
+- 2D/3D Animation video upload hoy **notun YouTube channel @JR7WhatIf** e (explainer purono @AR_RAMIREZ7 e). Details: jr-motion section 0.
