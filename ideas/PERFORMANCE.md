@@ -18,3 +18,11 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 | 6 | ক্রিকেট বল বাতাসে বাঁক নেয় কেন? | FB + IG Reels | | 57.6 s | | | Chalk style, Nawwab voice, number baki |
 | - | জানালার জন্য ট্যাক্স দিতে হতো? (window-tax_v1, 3D Animation) | FB + IG Reels | - | 59.6 s | - | - | hook: অদ্ভুত আইন + টুইস্ট; vidIQ outlier "Window Tax" 8.5x |
 | - | AI-দের শহরে বন্দি করলে কী হয়? (ai-town-experiment_v1, 3D Animation) | FB + IG Reels | - | 174.6 s | - | - | hook: পুড়ছে শহর + "ভালো AI-ও চুরি করল"; বাস্তব গবেষণা (Emergence World); আধুনিক স্যুট; প্রথম ~৩ মিনিটের 3D short |
+| — (IDEAS e nai) | কি হবে যদি ২৪ ঘণ্টা বিদ্যুৎ না থাকে? | YouTube | ~২০২৬-১২-০১ | ? | ~২-৩ দিনে ১.৯k | | ১.৯k view, ৩১ like (~১.৬%), ২ comment (২০২৬-১২-০৪ screenshot) |
+| — | বিকাশের গল্প (bkash-golpo_v1, 2D long) | YouTube | ~২০২৬-১২-০৩ | ৬:২৯ | ২৪ ঘণ্টায় ১.৬k | | ১.৬k view, ৭ like (~০.৪%), ০ comment (২০২৬-১২-০৪ screenshot) |
+
+## Dekhe ki mone hocche (২০২৬-১২-০৪, matro ২ ta video, tai shudhu ধারণা, pakka siddhanto na)
+- **View prai ek:** bKash 1 din e 1.6k, bidyut video 2-3 din e 1.9k. Notun channel (@JR7WhatIf) er jonno duitai mota-muti shomaan shuru.
+- **Like/comment e parthokyo:** bidyut video te like 1.6% ar 2 ta comment; bKash e like 0.4% ar 0 comment. Bidyut video **"ki hobe jodi"** dhoroner, dorshoker nijer bhoy/obhiggota chhuye (comment: "২০২৪ er bonnay shomoy sobcheye beshi ter peyechi") ar dorshok nije bolchhe **"emon current video banabe"**.
+- **Hypothesis (porer video te parikkha):** (1) dorshoker nijer jibon chhuye jawa "ki hobe jodi" / durjog / bhoy topic e engagement beshi; (2) bKash er gollpo e shesh er comment proshno (6 sec er follow card) comment ante parenni: proshno **majh khane ba hook e** rakhle (ba pinned comment e) dekho; (3) bKash thumbnail **upload er por** banano hoyechhe ba pore bodlano hole 1st din er CTR dhrubo na.
+- **Porer step:** 7 din por (~২০২৬-১২-১০) ar 30 din por number nao; vidIQ te `vidiq_video_stats` diye CTR/retention (average view duration) dekhe long video te kothay dorshok chhere jay dekho.
