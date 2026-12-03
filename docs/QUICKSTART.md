@@ -43,7 +43,7 @@ python3 -m engine stills $P                             # look at $P/work/sheet_
 python3 -m engine all $P                                # render + music/SFX + mix → $P/out/<title>.mp4 (add --res 720 on slow machines)
 ```
 
-## 4. 3D Animation — "3D animation video banao <topic>" (9:16, 20-60 s, Bangla or English)
+## 4. 3D Animation — "3D animation video banao <topic>" (9:16, 20 s to under 3 min, Bangla or English)
 Rules: `account-skills/3d-animation/SKILL.md`.
 ```bash
 bash account-skills/3d-animation/kit/tools/setup.sh ~/shorts/<slug>   # copies the kit, no network needed

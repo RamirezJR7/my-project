@@ -4,6 +4,19 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.43 — 2026-12-03
+- AI-town video theke user er shob update repo te (user: "jate onno somoy vul na koro"), user er bachai "jeta jekhane manay":
+  - jr-motion v1.27 (shob video): poshak **bhumika onujayi** (player/team → nijer rong er jersey + shohoj logo); build/render er **age character sheet** dekhiye user er OK.
+  - 3D Animation skill v1.11: length **20 s - 3 min, topic onujayi** (1 min e chepe dhorbe na; "1min keno?" theke); voice 3 min er beshi hole age proshno (user abar record / Claude chhoto kore: biroti 0.4 s + 1.12x porjonto, kono shobdo kata na / line kata); Bangla 1.5-3 min script ~2.4 shobdo/s; brand logo shudhu topic oi brand niye hole + user chaile; character sheet + OK; label kokhono mukh dhakbe na; 4 process e render (2 shamne + 2 ulto, ~1.7x druto).
+  - 3D kit: `roman.js` e modern suit, team jersey + logo (claude/grok/gemini/gpt, je kono 1-3 okkhor, ba nijer function), meyeder chehara, 14 ta chuler style, `castLook()`; notun `tools/shot.mjs` (character sheet). Zip abar banano.
+  - README, categories, QUICKSTART: 3D length "20-60 s" → "20 s - 3 min".
+
+## v2.42 — 2026-12-03
+- Niyom (user, shob video): character er **chul nana style** (chhele 8 rokom, meye 6 rokom, alada rong); meye character er chul/chehara meyeder moto. jr-motion v1.26.
+
+## v2.41 — 2026-12-03
+- Niyom (user, shob video): character er **poshak golper juger** (itihash → sei amoler, ekhonkar ghotona → adhunik suit/shirt). Poshak er nich plain. jr-motion v1.25.
+
 ## v2.40 — 2026-12-02
 - Niyom (user): kono update er age jiggesh koro **kothay hobe** (3D / 2D / shob / shudhu ei video). CLAUDE.md + jr-motion v1.24.
 

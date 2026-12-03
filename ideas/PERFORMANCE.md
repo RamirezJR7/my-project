@@ -17,3 +17,4 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 | 5 | মোবাইল ডাটা কেন শেষ হয় | | | | | | user banieche, number baki |
 | 6 | ক্রিকেট বল বাতাসে বাঁক নেয় কেন? | FB + IG Reels | | 57.6 s | | | Chalk style, Nawwab voice, number baki |
 | - | জানালার জন্য ট্যাক্স দিতে হতো? (window-tax_v1, 3D Animation) | FB + IG Reels | - | 59.6 s | - | - | hook: অদ্ভুত আইন + টুইস্ট; vidIQ outlier "Window Tax" 8.5x |
+| - | AI-দের শহরে বন্দি করলে কী হয়? (ai-town-experiment_v1, 3D Animation) | FB + IG Reels | - | 174.6 s | - | - | hook: পুড়ছে শহর + "ভালো AI-ও চুরি করল"; বাস্তব গবেষণা (Emergence World); আধুনিক স্যুট; প্রথম ~৩ মিনিটের 3D short |
