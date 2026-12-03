@@ -1,14 +1,14 @@
 # Category: 3D Animation (ছোট 3D ভিডিও)
 
-**What:** vertical cartoon short, **9:16**, 20-60 s, in **Bangla or English**. Flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras, depth of field, painted textures, music and SFX at half the voice level.
+**What:** vertical cartoon short, **9:16**, 20 s to just under 3 min (length follows the topic; user 2026-12-03), in **Bangla or English**. Flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras, depth of field, painted textures, music and SFX at half the voice level.
 **Trigger (user):** "3D animation video banao <topic>", "3D short", "cartoon short", "Reels cartoon".
 **Shorts only.** It costs the most per second (each new 3D world is new code; CPU WebGL renders at ~3-5 s per frame, so 20 s ≈ 30-60 min). Long videos use [`../2d-animation/`](../2d-animation/).
 
 ## Where the code is
 The kit and the full workflow live in the uploadable skill **[`account-skills/3d-animation/`](../../account-skills/3d-animation/)**:
 - `SKILL.md`: intake → script → voiceover → timing → shot plan → world → cast → motion → look check → sound → render → finish, in Bangla and English.
-- `kit/engine/`: three.js renderer (`main.js`), painted textures (`paint.js`), cast (`roman.js` on the `toon.ts` Pen library), motion helpers, Bangla fonts.
-- `kit/tools/`: `setup.sh`, `timing.py`, `render.mjs`, `sheet.py`, `mix.py`, `finish.sh`.
+- `kit/engine/`: three.js renderer (`main.js`), painted textures (`paint.js`), cast (`roman.js` on the `toon.ts` Pen library: Roman outfits plus modern suits, team jerseys with logos, 14 hair styles, women's look, `castLook`), motion helpers, Bangla fonts.
+- `kit/tools/`: `setup.sh`, `timing.py`, `render.mjs`, `shot.mjs` (character sheets), `sheet.py`, `mix.py`, `finish.sh`.
 - `kit/example/soldier/`: "The Soldier Who Never Left" (19.7 s, 8 shots). `?lang=bn` (or `LANG_VIDEO=bn`) renders the Bangla text version.
 - `kit/vendor/`: three.js r160 and `toon.ts`, so setup needs no network.
 
@@ -19,7 +19,9 @@ All on-screen words live in the `TEXT` table of the project's `story.js` (`TEXT.
 - **JR anti-copy:** small light centre logo (~12 % width, 7 %), corner watermark that stays fixed top-left for the whole video (3D shorts only; user 2026-12-02), JR logo on scene objects when it fits (optional, 0-4 per video), follow card on the last line. Tools: `tools/jr_brand/` (9:16 follow card: `make_overlays_short.py <dir> "line 1|line 2"`).
 - **Every scene looks different (user rule, 2026-12-02):** each scene of the story happens in its own place or a clearly changed setting (different location, time of day day/dusk/night, weather, props, camera angle or distance). Never keep one backdrop or one frame for the whole video (e.g. the bKash video looked like one template); the art style stays the same throughout. **Time of day follows the story:** night if the scene happens at night, day if it happens in the day; no forced mix and no default.
 - Workflow and brand rules: [`.claude/skills/jr-motion/SKILL.md`](../../.claude/skills/jr-motion/SKILL.md) (topic from the user, JR watermark, Follow card, 9:16 safe zone). The user uploads the voice; the finished MP4 goes to the user as a file and the user puts it in the Drive "Facebook" folder.
-- Story and characters always original; no real living people, no brand logos.
+- Story and characters always original; no real living people; no brand logos unless the story is about those brands/teams and the user asks (simplified hand-drawn marks, e.g. AI models as players in their colour + logo; user 2026-12-03).
+- **Characters (user 2026-12-03):** clothes match the era and the role, plain hems; hair varies (never one style for all); women look like women. Show the character sheet and get the OK before rendering.
+- **Voice over 3 min:** ask first (re-record / Claude tightens pauses to 0.4 s + up to 1.12x / cut lines); details in the skill's Rules.
 
 ## Demos
 - `demo/soldier-short/`: the first full render of the example (English voice, time-warped to a new ElevenLabs voiceover).
