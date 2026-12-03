@@ -38,7 +38,7 @@ demo/                               experiments and comparisons (not part of the
 tools/zip_skills.sh                 rebuild the skill zips after editing account-skills/
 tools/tts_elevenlabs.py             ElevenLabs voice with an API key (no connector needed), optional word timestamps
 docs/QUICKSTART.md                  exact commands per video type
-docs/AUTONOMOUS.md                  night mode: rules for scheduled/unattended agents (dot, Duet, Claude tasks)
+docs/AUTONOMOUS.md                  schedule mode: rules for scheduled/unattended agents (dot, Duet, Claude tasks)
 AGENTS.md · GEMINI.md · CLAUDE.md   instructions for AIs
 CHANGELOG.md                        version history of this setup (update it on every change)
 ```

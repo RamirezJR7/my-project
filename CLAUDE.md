@@ -19,7 +19,7 @@ User jodi bolen "video banao / video banabo / video chai <topic>" (ba emon kichu
 
 User video na chaile (shudhu proshno, setup edit) video banano shuru korbe na.
 
-**Night mode** (scheduled task / Duet / user "night mode" bolle): `docs/AUTONOMOUS.md` pore nao. Topic prostab → user approve, ElevenLabs voice (credit na thakle user er kache chao), MP4 chat e file, sokaler report.
+**Schedule mode** (scheduled task / Duet / user "schedule mode" ba "night mode" bolle): `docs/AUTONOMOUS.md` pore nao. Topic prostab → user approve, ElevenLabs voice (credit na thakle user er kache chao), MP4 chat e file, result report. Shudhu push notification: result rat 11-sokal 7 (BD) er moddhe hole sokal 7 tay; problem hole shathe shathe, je kono somoy.
 
 ## Environment (cloud)
 - **Shob video (shob category) `my-project-video` environment e banao.** Etai default; alada environment lagbe na.

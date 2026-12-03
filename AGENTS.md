@@ -30,8 +30,8 @@ You are helping the owner of the **JR** channel make videos. This repo is a vide
 - **Delivery: give the finished MP4 to the user as a file** (`<topic-slug>_v1.mp4`). The user puts it on Google Drive. Don't look for Drive access.
 - Exact commands for every video type: `docs/QUICKSTART.md`.
 
-## Night mode (scheduled / unattended runs)
-Started by a schedule (ChatGPT dot, Claude scheduled task, Claude Duet) or the user says "night mode"? Read [`docs/AUTONOMOUS.md`](docs/AUTONOMOUS.md): you propose topics and the user approves, ElevenLabs voice (ask if no credits), MP4 as a file in chat, morning report.
+## Schedule mode (scheduled / unattended runs)
+Started by a schedule (ChatGPT dot, Claude scheduled task, Claude Duet) or the user says "schedule mode" / "night mode"? Read [`docs/AUTONOMOUS.md`](docs/AUTONOMOUS.md): you propose topics and the user approves, ElevenLabs voice (ask if no credits), MP4 as a file in chat, result report. Push notification only: results not between 23:00-07:00 Bangladesh time (send at 07:00), problems at once, any time.
 
 ## If you cannot run code
 Write the script, scene plan and (for 2D Animation) the `story.json` storyboard following the skill files, and tell the user which commands to run. The engines are plain Python / Node and run on any Linux or macOS machine.
