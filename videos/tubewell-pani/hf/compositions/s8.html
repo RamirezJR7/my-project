@@ -14,7 +14,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 </style>
 <div id="root" data-composition-id="s8" data-width="1080" data-height="1920">
-<div id="s8-wrap" class="wrap">
+<div id="s8-wrap" class="wrap"><div id="s8-drift" class="wrap">
 
 <svg class="full">
 <g id="s8-g"><path d="M120,900 L890,900 M120,900 L120,328" stroke="#14121A" stroke-width="5"/>
@@ -28,7 +28,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 <div class="t" style="left:540px;top:660px;transform:translate(-50%,-50%);font-size:230px" id="s8-numw"><span id="s8-num" class="r">০</span><span class="r">°</span></div>
 <div class="t " style="left:540px;top:470px;font-size:64px;font-weight:700;transform:translate(-50%,-50%);"><div id="s8-c">মোটামুটি</div></div>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -59,6 +59,7 @@ tl.to('#s8-c',{opacity:1,duration:0.2},3.977);
 tl.to('#s8-numw',{opacity:1,duration:0.2},4.176);
 (function(){ const o={v:0}; const bn='০১২৩৪৫৬৭৮৯'; tl.to(o,{v:25,duration:0.6,ease:'power2.out',onUpdate:()=>{ document.querySelector('#s8-num').textContent=String(Math.round(o.v)).split('').map(d=>bn[d]).join(''); }},4.176); })();
 
+tl.fromTo('#s8-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:6.4,ease:'none'},0);
 sceneOut(tl,'s8',6.4);
 window.__timelines["s8"] = tl;
 })();

@@ -14,7 +14,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 </style>
 <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
-<div id="s7-wrap" class="wrap">
+<div id="s7-wrap" class="wrap"><div id="s7-drift" class="wrap">
 
 <svg class="full"><defs>
 <linearGradient id="s7-metal" x1="0" x2="1"><stop offset="0" stop-color="#1F4A33"/><stop offset=".35" stop-color="#3F7D58"/><stop offset=".55" stop-color="#5E9C75"/><stop offset="1" stop-color="#17382A"/></linearGradient>
@@ -74,7 +74,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 <div class="t " style="left:720px;top:800px;font-size:56px;font-weight:800;transform:translate(-50%,-50%);color:#fff"><div id="s7-d">কয়েক মিটার</div></div>
 <div class="t r" style="left:540px;top:375px;font-size:96px;font-weight:800;transform:translate(-50%,-50%);"><div id="s7-e">সারা বছর প্রায় এক</div></div>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -119,6 +119,7 @@ tl.to('#s7-flat',{opacity:1,duration:0.3},13.125);
 draw(tl,'#s7-flatln',13.408,0.8);
 focus(tl,'#s7-e',13.408);
 
+tl.fromTo('#s7-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:15.0,ease:'none'},0);
 sceneOut(tl,'s7',15.0);
 window.__timelines["s7"] = tl;
 })();

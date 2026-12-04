@@ -14,7 +14,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 </style>
 <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
-<div id="s3-wrap" class="wrap">
+<div id="s3-wrap" class="wrap"><div id="s3-drift" class="wrap">
 
 <svg class="full"><defs>
 <linearGradient id="s3-metal" x1="0" x2="1"><stop offset="0" stop-color="#1F4A33"/><stop offset=".35" stop-color="#3F7D58"/><stop offset=".55" stop-color="#5E9C75"/><stop offset="1" stop-color="#17382A"/></linearGradient>
@@ -55,7 +55,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 <div class="t r" style="left:830px;top:880px;font-size:124px;font-weight:800;transform:translate(-50%,-50%);"><div id="s3-b">ঠান্ডা!</div></div>
 <div class="t " style="left:830px;top:770px;font-size:52px;font-weight:700;transform:translate(-50%,-50%);opacity:.85"><div id="s3-c">সেই একই পানি</div></div>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -83,6 +83,7 @@ rise(tl,'#s3-c',1.702);
 tl.fromTo('.s3-dr',{opacity:0,scale:0},{opacity:1,scale:1,duration:0.3,stagger:0.1,ease:'back.out(2)'},2.529);
 tl.fromTo('#s3-b',{opacity:0,scale:0.2},{opacity:1,scale:1,duration:0.35,ease:'back.out(2.5)'},2.942);
 
+tl.fromTo('#s3-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:3.8,ease:'none'},0);
 sceneOut(tl,'s3',3.8);
 window.__timelines["s3"] = tl;
 })();

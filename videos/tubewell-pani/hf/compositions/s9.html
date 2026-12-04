@@ -14,7 +14,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 </style>
 <div id="root" data-composition-id="s9" data-width="1080" data-height="1920">
-<div id="s9-wrap" class="wrap">
+<div id="s9-wrap" class="wrap"><div id="s9-drift" class="wrap">
 
 <svg class="full"><defs>
 <linearGradient id="s9-metal" x1="0" x2="1"><stop offset="0" stop-color="#1F4A33"/><stop offset=".35" stop-color="#3F7D58"/><stop offset=".55" stop-color="#5E9C75"/><stop offset="1" stop-color="#17382A"/></linearGradient>
@@ -67,7 +67,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 <div class="t r" style="left:820px;top:370px;font-size:84px;font-weight:800;transform:translate(-50%,-50%);"><div id="s9-b">২৫°</div></div>
 <div class="t r" style="left:540px;top:515px;font-size:58px;font-weight:800;transform:translate(-50%,-50%);"><div id="s9-c">হাতে লাগে গরম</div></div>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -98,6 +98,7 @@ tl.fromTo('#s9-k',{opacity:0,y:60},{opacity:1,y:0,duration:0.4,ease:'back.out(1.
 blink(tl,'#s9-k-eyes',6.337);
 focus(tl,'#s9-c',5.739);
 
+tl.fromTo('#s9-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:7.2,ease:'none'},0);
 sceneOut(tl,'s9',7.2);
 window.__timelines["s9"] = tl;
 })();

@@ -14,13 +14,13 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 </style>
 <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
-<div id="s11-wrap" class="wrap dark">
+<div id="s11-wrap" class="wrap dark"><div id="s11-drift" class="wrap">
 
 <div class="t " style="left:540px;top:520px;font-size:150px;font-weight:800;transform:translate(-50%,-50%);"><div id="s11-a">পানি একই</div></div>
 <div class="t " style="left:540px;top:720px;font-size:90px;font-weight:700;transform:translate(-50%,-50%);opacity:.8"><div id="s11-eq">২৫° = ২৫°</div></div>
 <div class="t r" style="left:540px;top:960px;font-size:96px;font-weight:800;transform:translate(-50%,-50%);"><div id="s11-b">তুলনাটা বদলেছে</div></div>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -43,6 +43,7 @@ focus(tl,'#s11-a',0.446);
 pop(tl,'#s11-eq',0.802);
 focus(tl,'#s11-b',1.425);
 
+tl.fromTo('#s11-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:3.1,ease:'none'},0);
 sceneOut(tl,'s11',3.1);
 window.__timelines["s11"] = tl;
 })();

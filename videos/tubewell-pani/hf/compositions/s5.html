@@ -14,7 +14,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 </style>
 <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
-<div id="s5-wrap" class="wrap">
+<div id="s5-wrap" class="wrap"><div id="s5-drift" class="wrap">
 
 <svg class="full">
 <path id="s5-line" d="M150,880 C300,876 420,884 560,878 C700,872 820,884 930,880" class="lr"/>
@@ -23,7 +23,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 <div class="t r" style="left:540px;top:520px;font-size:300px;font-weight:800;transform:translate(-50%,-50%);"><div id="s5-no">না।</div></div>
 <div class="t " style="left:540px;top:1010px;font-size:110px;font-weight:800;transform:translate(-50%,-50%);"><div id="s5-a">প্রায় একই</div></div>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -48,6 +48,7 @@ tl.fromTo('#s5-wave',{opacity:0},{opacity:.35,duration:0.3},1.108);
 draw(tl,'#s5-line',1.954,0.8);
 focus(tl,'#s5-a',1.954);
 
+tl.fromTo('#s5-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:3.2,ease:'none'},0);
 sceneOut(tl,'s5',3.2);
 window.__timelines["s5"] = tl;
 })();

@@ -14,7 +14,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 </style>
 <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
-<div id="s4-wrap" class="wrap dark">
+<div id="s4-wrap" class="wrap dark"><div id="s4-drift" class="wrap">
 
 <svg class="full">
 <g id="s4-th" transform="translate(0,40)">
@@ -27,7 +27,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 <div class="t r" style="left:380px;top:620px;font-size:200px;font-weight:800;transform:translate(-50%,-50%);"><div id="s4-q1">?</div></div>
 <div class="t r" style="left:720px;top:560px;font-size:150px;font-weight:800;transform:translate(-50%,-50%);"><div id="s4-q2">?</div></div>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -52,6 +52,7 @@ tl.to('#s4-fill',{attr:{y:540,height:330},duration:0.4,yoyo:true,repeat:3,ease:'
 pop(tl,'#s4-q1',1.374); pop(tl,'#s4-q2',1.769);
 focus(tl,'#s4-b',1.769);
 
+tl.fromTo('#s4-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:3.0,ease:'none'},0);
 sceneOut(tl,'s4',3.0);
 window.__timelines["s4"] = tl;
 })();

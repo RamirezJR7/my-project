@@ -643,9 +643,9 @@ for (id_, st, dur, body, js, css, dark) in scenes:
     html = f'''<template>
 <style>{FONT}{COMMON_CSS}{css}</style>
 <div id="root" data-composition-id="{id_}" data-width="{W}" data-height="{H}">
-<div id="{id_}-wrap" class="wrap{' dark' if dark else ''}">
+<div id="{id_}-wrap" class="wrap{' dark' if dark else ''}"><div id="{id_}-drift" class="wrap">
 {body}
-</div>
+</div></div>
 </div>
 <script>
 (function(){{
@@ -653,6 +653,7 @@ const tl = gsap.timeline({{paused:true}});
 {JS}
 {'' if id_=='s1' else f"sceneIn(tl,'{id_}');"}
 {js}
+tl.fromTo('#{id_}-drift',{{scale:1,y:0}},{{scale:1.06,y:-14,duration:{dur},ease:'none'}},0);
 {'' if id_=='follow' else f"sceneOut(tl,'{id_}',{dur});"}
 window.__timelines["{id_}"] = tl;
 }})();
@@ -712,6 +713,7 @@ const tl = gsap.timeline({{ paused:true }});
 tl.fromTo('#pilli', {{ opacity:0, y:-20 }}, {{ opacity:1, y:0, duration:0.3, ease:'back.out(2)' }}, {PILL});
 tl.to('#pilli', {{ opacity:0, duration:0.25 }}, {PILL + 2.7});
 tl.to('#wm', {{ opacity:0, duration:0.2 }}, {scenes[-1][1]});
+tl.fromTo('#bg', {{ backgroundPosition:'0px 0px' }}, {{ backgroundPosition:'0px 180px', duration:{TOTAL}, ease:'none' }}, 0);
 tl.fromTo('#progbar', {{ scaleX:0, transformOrigin:'0% 50%' }}, {{ scaleX:1, duration:{TOTAL}, ease:'none' }}, 0);
 window.__timelines["main"] = tl;
 </script>

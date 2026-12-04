@@ -14,7 +14,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 </style>
 <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
-<div id="s12-wrap" class="wrap">
+<div id="s12-wrap" class="wrap"><div id="s12-drift" class="wrap">
 
 <svg class="full">
 <defs><linearGradient id="s12-pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA8C9"/><stop offset="1" stop-color="#2E5E7E"/></linearGradient></defs>
@@ -29,7 +29,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 <div class="t " style="left:750px;top:1010px;font-size:56px;font-weight:800;transform:translate(-50%,-50%);color:#3E8ED0"><div id="s12-c">বাতাস ঠান্ডা</div></div>
 <div class="t r" style="left:540px;top:375px;font-size:100px;font-weight:800;transform:translate(-50%,-50%);"><div id="s12-b">বাষ্প জমে ধোঁয়া</div></div>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -57,6 +57,7 @@ tl.to('#s12-a',{opacity:0,duration:0.2},6.233);
 focus(tl,'#s12-b',6.333);
 tl.fromTo('.s12-dp',{opacity:0,scale:0},{opacity:1,scale:1,duration:0.3,stagger:0.08,ease:'back.out(2)'},7.953);
 
+tl.fromTo('#s12-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:10.4,ease:'none'},0);
 sceneOut(tl,'s12',10.4);
 window.__timelines["s12"] = tl;
 })();

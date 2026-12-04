@@ -14,7 +14,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 </style>
 <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
-<div id="s1-wrap" class="wrap">
+<div id="s1-wrap" class="wrap"><div id="s1-drift" class="wrap">
 
 <svg class="full"><defs>
 <linearGradient id="s1-metal" x1="0" x2="1"><stop offset="0" stop-color="#1F4A33"/><stop offset=".35" stop-color="#3F7D58"/><stop offset=".55" stop-color="#5E9C75"/><stop offset="1" stop-color="#17382A"/></linearGradient>
@@ -52,7 +52,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 <div class="t " style="left:540px;top:360px;font-size:120px;font-weight:800;transform:translate(-50%,-50%);"><div id="s1-a">শীতের সকাল</div></div>
 <div class="t r" style="left:830px;top:560px;font-size:110px;font-weight:800;transform:translate(-50%,-50%);rotate:-8deg"><div id="s1-b">ঠান্ডা!</div></div>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -81,6 +81,7 @@ blink(tl,'#s1-k-eyes',0.9); blink(tl,'#s1-k-eyes',2.5);
 focus(tl,'#s1-b',0.72);
 tl.to('#s1-a',{opacity:0,y:-30,duration:0.25},2.75);
 
+tl.fromTo('#s1-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:3.2,ease:'none'},0);
 sceneOut(tl,'s1',3.2);
 window.__timelines["s1"] = tl;
 })();

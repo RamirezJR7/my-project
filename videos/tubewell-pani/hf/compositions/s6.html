@@ -14,7 +14,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 </style>
 <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
-<div id="s6-wrap" class="wrap">
+<div id="s6-wrap" class="wrap"><div id="s6-drift" class="wrap">
 
 <svg class="full">
 <path class="s6-w" d="M120,540 C300,500 480,580 640,540 C720,520 760,460 700,450 C660,444 640,480 670,494" class="ln" fill="none" stroke="#3E8ED0" stroke-width="10" stroke-linecap="round"/><path class="s6-w" d="M120,620 C300,580 480,660 640,620 C720,600 760,540 700,530 C660,524 640,560 670,574" class="ln" fill="none" stroke="#3E8ED0" stroke-width="10" stroke-linecap="round"/><path class="s6-w" d="M120,700 C300,660 480,740 640,700 C720,680 760,620 700,610 C660,604 640,640 670,654" class="ln" fill="none" stroke="#3E8ED0" stroke-width="10" stroke-linecap="round"/>
@@ -29,7 +29,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 <div class="t r" style="left:540px;top:375px;font-size:110px;font-weight:800;transform:translate(-50%,-50%);"><div id="s6-a">বাইরের বাতাস</div></div>
 <div class="t " style="left:540px;top:990px;font-size:80px;font-weight:700;transform:translate(-50%,-50%);"><div id="s6-b">আমাদের অনুভূতি</div></div>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -55,6 +55,7 @@ tl.fromTo('#s6-hand',{opacity:0,y:80},{opacity:1,y:0,duration:0.4,ease:'back.out
 tl.fromTo('.s6-sense',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,stagger:0.08},3.067);
 focus(tl,'#s6-b',2.171);
 
+tl.fromTo('#s6-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:4.2,ease:'none'},0);
 sceneOut(tl,'s6',4.2);
 window.__timelines["s6"] = tl;
 })();

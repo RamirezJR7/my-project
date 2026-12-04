@@ -14,7 +14,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
 .ico{width:38px;height:38px;vertical-align:-8px;margin-right:8px}.idi{display:inline-block;margin:0 18px}</style>
 <div id="root" data-composition-id="follow" data-width="1080" data-height="1920">
-<div id="follow-wrap" class="wrap dark">
+<div id="follow-wrap" class="wrap dark"><div id="follow-drift" class="wrap">
 
 <div id="f-q" class="t" style="left:540px;top:350px;transform:translate(-50%,-50%);font-size:54px;line-height:1.3;white-space:normal;width:760px;color:#E9E9E9">কলসির পানি ঠান্ডা থাকে কেন?<br/><span class="r">কমেন্টে লেখো</span></div>
 <div id="f-logo" class="abs" style="left:290px;top:470px;width:500px;height:188px"><img src="assets/img/jr_logo.png" style="width:100%;height:100%"/></div>
@@ -29,7 +29,7 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 <div id="f-save" class="t" style="left:540px;top:1040px;transform:translate(-50%,-50%);font-size:50px;font-weight:700;color:#E9E9E9">সেভ করে রাখো</div>
 <svg id="f-cur" class="abs" viewBox="0 0 24 24" style="left:660px;top:920px;width:70px;height:70px"><path d="M3,2 L3,20 L8,15 L11.5,22 L14.5,20.5 L11,14 L18,14 Z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>
 
-</div>
+</div></div>
 </div>
 <script>
 (function(){
@@ -63,6 +63,7 @@ tl.to('#f-btn',{scale:0.92,duration:0.08,yoyo:true,repeat:1},2.597);
 tl.to('#f-btnin',{background:'#FFD7D8',duration:0.15},2.647);
 pop(tl,'#f-save',2.845);
 
+tl.fromTo('#follow-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:5.05,ease:'none'},0);
 
 window.__timelines["follow"] = tl;
 })();
