@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-version: 1.10
+version: 1.11
 description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / business / history / psychology video in Bangla (বাংলা) or English. Trigger when the user says '2D animation banao', '2d animation video banao', 'long 2D', 'animated story video banao' or asks for a long 2D animated video. Not for short vertical videos (use 3d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -84,6 +84,7 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 ### 3.7 Verify and deliver
 - `ffprobe`: 1920x1080, 30 fps, duration = voice + chapter cards + ~1 s. Still check: no 0.4 s window where (almost) nothing moves, apart from the end card (freezedetect is too coarse on flat paper; compare frames 0.4 s apart).
 - Pull 6-8 frames at cue moments and look: label up, stamp landed, mouth moving, Bangla text joined correctly.
+- **Thumbnail (user rule, 2026-12-04):** with the MP4, give 3 thumbnail prompts for ChatGPT (or another image AI) plus 4-6 reference frames pulled from the video (full 1920x1080 PNG: the strongest character close-up, the key object, a crowd or place, a split/versus idea). Each prompt: 16:9 1280x720, "flat 2D cartoon in the exact style of the reference images" (thick ink outline, round-head puppets), which refs to upload, one clear idea, big faces. **Put the Bangla text straight into the prompt** (ChatGPT writes Bangla well): 2-4 words per line, exact text in quotes, colour and position, "spelled correctly, thick bold Bangla letters with a black outline". Tell the user to check the spelling (ি/ী/ু-kar, conjuncts). No real people, logos or real banknote designs. Recommend one, and remind: make the thumbnail before upload.
 - Deliver the MP4 **to the user as a file** (they keep it / upload it to Drive themselves) with the length, a few lines on the shots, unchecked facts, and an offer of fixes by shot number. Ask the user to watch once for timing.
 
 ## Engine map

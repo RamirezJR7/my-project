@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.51 — 2026-12-04
+- **Thumbnail niyom (user):** shudhu long video (2D Animation, long explainer; short na): MP4 er shathe 3 ta thumbnail prompt + video theke 4-6 reference frame, **Bangla lekha sorasori prompt e** (ChatGPT Bangla bhalo lekhe), user banan milay. 2D skill v1.11 (3.7), jr-motion v1.29, AGENTS.md (onno AI/ChatGPT er jonno).
+- `ideas/PERFORMANCE.md` chhoto rakhar niyom (token): upore "Shikha" summary, table e shesh 30 ta video, purono row notun `ideas/PERFORMANCE_ARCHIVE.md` e (muchbe na). AGENTS.md e pointer.
+
 ## v2.50 — 2026-12-04
 - 2D Animation skill v1.10 (schedule-mode video "টাকা ছাপিয়ে সবাইকে কোটিপতি" / zimbabwe-taka): notun set `farm` (`dry` = shukno mathe), `press` (takar chhapakhana), `mango` (gram + gachhe am); notun icon `mango`, `bread`, `note` (generic note, Bangla digit), `bundle`. **Bangla timing `method=pauses`**: purono pause fallback 102 tar moddhe 63 ta sentence e voice theke sore jachchhilo; ekhon sentence er shesh voice er pause theke DP diye bachai (syllable, comma, pause er length). Chart er doshomik sonkha Bangla digit e. Counter e `dur`. Niyom: street shot e Bangla `shop` sign (default "CAFE"), JR follow card shesh proshno line theke puro kalo, tai polaroid tar age. Counter/icon/chart shot e camera push beshi ar shoman (graphics e freeze chhilo), icon float beshi. **Counter/icon/chart/table er prothom jinish line er prothom shobde** (na hole faka kagoj 3-7 s, video shuru te o). Zip abar banano.
 ## v2.49 — 2026-12-04

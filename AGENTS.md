@@ -28,6 +28,8 @@ You are helping the owner of the **JR** channel make videos. This repo is a vide
 ## Voice and delivery (the user's rule for every AI)
 - **Voice: the user uploads it.** After the script is approved, ask: "voiceover upload করুন". Build only after it arrives. Make a voice yourself only if the user asks (then `tools/tts_elevenlabs.py` with `ELEVENLABS_API_KEY`; never write the key into the repo).
 - **Delivery: give the finished MP4 to the user as a file** (`<topic-slug>_v1.mp4`). The user puts it on Google Drive. Don't look for Drive access.
+- **Thumbnail (long 16:9 YouTube videos only: 2D Animation and long explainers; not shorts):** with the MP4, give 3 thumbnail prompts for an image AI plus 4-6 reference frames from the video. Write the Bangla thumbnail text directly in the prompt (exact words in quotes, 2-4 words, colour and position); ChatGPT writes Bangla well. Ask the user to check the spelling. Details: `account-skills/2d-animation/SKILL.md` step 3.7.
+- **Performance log:** `ideas/PERFORMANCE.md` keeps a short lessons summary on top and only the last 30 videos; move older rows to `ideas/PERFORMANCE_ARCHIVE.md` (never delete). Read the summary before proposing topics.
 - Exact commands for every video type: `docs/QUICKSTART.md`.
 
 ## Schedule mode (scheduled / unattended runs)
