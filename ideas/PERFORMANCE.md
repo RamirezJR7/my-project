@@ -20,6 +20,7 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 | - | AI-দের শহরে বন্দি করলে কী হয়? (ai-town-experiment_v1, 3D Animation) | FB + IG Reels | - | 174.6 s | - | - | hook: পুড়ছে শহর + "ভালো AI-ও চুরি করল"; বাস্তব গবেষণা (Emergence World); আধুনিক স্যুট; প্রথম ~৩ মিনিটের 3D short |
 | — (IDEAS e nai) | কি হবে যদি ২৪ ঘণ্টা বিদ্যুৎ না থাকে? | YouTube | ~২০২৬-১২-০১ | ? | ~২-৩ দিনে ১.৯k | | ১.৯k view, ৩১ like (~১.৬%), ২ comment (২০২৬-১২-০৪ screenshot) |
 | — | বিকাশের গল্প (bkash-golpo_v1, 2D long) | YouTube | ~২০২৬-১২-০৩ | ৬:২৯ | ২৪ ঘণ্টায় ১.৬k | | ১.৬k view, ৭ like (~০.৪%), ০ comment (২০২৬-১২-০৪ screenshot) |
+| — | টিউবওয়েলের পানি শীতে গরম কেন? (tubewell-pani_v1, explainer Kagoj) | FB + IG Reels / YT Shorts (@AR_RAMIREZ7) | | 80.7 s | | | schedule run 2026-12-04; vidIQ: একই প্রশ্নের short 3 দিনে 23x outlier; user-এর নিজের voice |
 
 ## Dekhe ki mone hocche (২০২৬-১২-০৪, matro ২ ta video, tai shudhu ধারণা, pakka siddhanto na)
 - **View prai ek:** bKash 1 din e 1.6k, bidyut video 2-3 din e 1.9k. Notun channel (@JR7WhatIf) er jonno duitai mota-muti shomaan shuru.

@@ -258,7 +258,8 @@ body = f'''
 js = f'''
 tl.fromTo('#s5-no',{{opacity:0,scale:2.4,rotation:-12}},{{opacity:1,scale:1,rotation:-4,duration:0.25,ease:'power4.in'}},{R(T(5,2),s)});
 tl.to('#s5-no',{{scale:1.06,duration:0.1,yoyo:true,repeat:1}},{R(T(5,2)+0.25,s)});
-tl.fromTo('#s5-wave',{{opacity:0,x:-60}},{{opacity:.35,x:0,duration:0.5}},0.05);
+tl.fromTo('#s5-wave',{{opacity:0,x:-60}},{{opacity:.5,x:0,duration:0.5}},0.05);
+tl.fromTo('#s5-wave',{{strokeDashoffset:0}},{{strokeDashoffset:-320,duration:3.2,ease:'none'}},0);
 tl.to('#s5-wave',{{x:40,duration:3,ease:'sine.inOut'}},0.55);
 draw(tl,'#s5-line',{R(T(5,4),s)},0.8);
 focus(tl,'#s5-a',{R(T(5,4),s)});
