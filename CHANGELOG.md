@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.50 — 2026-12-04
+- Notun tool `tools/gemini_tts.py`: Google AI Studio (Gemini) TTS diye script theke .wav (key: `GEMINI_API_KEY` env, host `generativelanguage.googleapis.com`). Voice niyom ekhono bodlay ni (test stage).
+
 ## v2.49 — 2026-12-04
 - 2D Animation also gets the user rule **no empty areas in the frame**: big blank walls, floors or sky get props or background details that fit the place and the era, checked on every contact sheet. 2d-animation skill v1.9 (Hard rules + 3.4), category README.
 
