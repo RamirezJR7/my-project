@@ -1,0 +1,133 @@
+"""Animated JR cards for long 16:9 videos (user rule, 2026-12-04):
+  subscribe_anim.mov  (4 s, alpha): pops in with a bounce, cursor clicks the red button -> "সাবস্ক্রাইবড", bell rings, slides out.
+  follow_anim.mp4     (opaque 1920x1080, N s): question fades in, JR logo glitch-reveal, IDs pop in one by one,
+                      follow button pops, cursor clicks it, then the logo keeps breathing with a short glitch every 2 s.
+Usage: python3 tools/jr_brand/anim_cards.py <out_dir> "<comment question>" [follow_seconds]"""
+import os, sys, math, subprocess, re
+os.environ["RM_LANG"] = "bn"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "account-skills", "2d-animation"))
+import skia
+from engine.kit import label
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); SI = os.path.join(HERE, "icons")
+OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
+QUESTION = sys.argv[2] if len(sys.argv) > 2 else "কমেন্টে লেখো, আর ফলো করে রাখো"
+FOLLOW_S = float(sys.argv[3]) if len(sys.argv) > 3 else 7.0
+YT = os.environ.get("JR_YT", "@JR7WhatIf"); FPS = 30; W, H = 1920, 1080
+logo = skia.Image.open(os.path.join(HERE, "jr_logo.png"))
+baloo = skia.Typeface.MakeFromFile(f"{REPO}/account-skills/2d-animation/fonts/BalooDa2-Variable.ttf")
+def hexc(h, a=255): r, g, b = bytes.fromhex(h[1:]); return skia.Color(r, g, b, int(max(0, min(255, a))))
+def paint(h, a=255, style=None, w=0):
+    p = skia.Paint(AntiAlias=True, Color=hexc(h, a))
+    if style == "stroke": p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(w)
+    return p
+def K(t, t0, d): return min(max((t - t0) / d, 0.0), 1.0)
+def ease(u): return 1 - (1 - u) ** 3
+def back(u, k=1.7): u = min(max(u, 0), 1); return 1 + (k + 1) * (u - 1) ** 3 + k * (u - 1) ** 2
+def logo_draw(c, cx, cy, w, alpha=255, tint=None):
+    h = w * logo.height() / logo.width(); p = skia.Paint(AntiAlias=True); p.setAlphaf(alpha / 255)
+    if tint: p.setColorFilter(skia.ColorFilters.Blend(hexc(tint), skia.BlendMode.kSrcIn))
+    c.drawImageRect(logo, skia.Rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), skia.SamplingOptions(skia.FilterMode.kLinear), p)
+def svg_d(name): return re.search(r'd="([^"]+)"', open(f"{SI}/{name}.svg").read()).group(1)
+_ICON = {}
+def icon(c, name, x, y, s):
+    key = (name, s)
+    if key not in _ICON:
+        head = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="{s}" height="{s}">'
+        if name == "facebook": body = f'<circle cx="12" cy="12" r="11.6" fill="#FFFFFF"/><path fill="#0866FF" d="{svg_d("facebook")}"/>'
+        elif name == "youtube": body = f'<rect x="4" y="6" width="16" height="12" fill="#FFFFFF"/><path fill="#FF0000" d="{svg_d("youtube")}"/>'
+        else: body = ('<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/>'
+                      '<stop offset=".6" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs>'
+                      f'<path fill="url(#g)" d="{svg_d("instagram")}"/>')
+        tmp = OUT + "/_i.svg"; open(tmp, "w").write(head + body + "</svg>"); dom = skia.SVGDOM.MakeFromStream(skia.Stream.MakeFromFile(tmp)); dom.setContainerSize(skia.Size(s, s))
+        su = skia.Surface(s, s); su.getCanvas().clear(skia.Color(0, 0, 0, 0)); dom.render(su.getCanvas()); _ICON[key] = su.makeImageSnapshot()
+    c.drawImage(_ICON[key], x, y)
+def latin(c, s, x, y, size, col, a=255):
+    f = skia.Font(baloo, size); c.drawString(s, x, y, f, paint(col, a)); return f.measureText(s)
+def lw(s, size): return skia.Font(baloo, size).measureText(s)
+def cursor(c, px, py, sc=1.0):
+    cu = skia.Path()
+    for a, b in ((0, 0), (0, 52), (13, 40), (22, 60), (31, 56), (22, 37), (40, 37)): (cu.moveTo if (a, b) == (0, 0) else cu.lineTo)(px + a * sc, py + b * sc)
+    cu.close(); c.drawPath(cu, paint("#FFFFFF")); c.drawPath(cu, paint("#000000", style="stroke", w=3))
+def glitch_logo(c, cx, cy, w, amt, alpha=255):
+    if amt > .01:
+        logo_draw(c, cx - 18 * amt, cy, w, alpha * .8, "#FF2D55"); logo_draw(c, cx + 18 * amt, cy + 4 * amt, w, alpha * .8, "#22D3EE")
+    logo_draw(c, cx, cy, w, alpha)
+def encode(path, w, h, n, draw, alpha):
+    args = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-"]
+    args += (["-c:v", "qtrle"] if alpha else ["-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p"]) + [path]
+    p = subprocess.Popen(args, stdin=subprocess.PIPE)
+    for f in range(n):
+        s = skia.Surface(w, h); c = s.getCanvas(); c.clear(skia.Color(0, 0, 0, 0 if alpha else 255)); draw(c, f / FPS)
+        p.stdin.write(s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kUnpremul_AlphaType).tobytes())
+    p.stdin.close(); p.wait()
+
+# ---------------- subscribe card (4 s, alpha). Canvas 760x220; pill at (20,30)-(708,164)
+SW, SH = 760, 220
+def sub_frame(c, t):
+    tin = back(K(t, 0, .45)); tout = ease(K(t, 3.55, .45))
+    if t < 0.0: return
+    c.save(); c.translate(SW / 2, SH / 2 + 30 * (1 - min(1, tin)) + 0); s = .6 + .4 * tin; c.scale(s * (1 - .3 * tout), s * (1 - .3 * tout))
+    c.translate(-SW / 2 + 600 * tout, -SH / 2); a = 255 * min(1, K(t, 0, .2)) * (1 - tout)
+    x0, y0, x1, y1 = 20, 30, 708, 164
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0 + 6, y0 + 10, x1 + 6, y1 + 6), 60, 60), paint("#000000", .27 * a))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0, y0, x1, y1), 60, 60), paint("#16161C", .92 * a))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0, y0, x1, y1), 60, 60), paint("#FFFFFF", .16 * a, style="stroke", w=3))
+    # avatar: spins in, glitch ring
+    av = back(K(t, .2, .5)); cx, cy = x0 + 68, y0 + 67
+    c.drawCircle(cx - 3, cy, 50 * av, paint("#FF2D55", a)); c.drawCircle(cx + 3, cy, 50 * av, paint("#22D3EE", a)); c.drawCircle(cx, cy, 48 * av, paint("#0B0B10", a))
+    glitch_logo(c, cx, cy, 78 * av, max(0, 1 - K(t, .25, .5)), a)
+    tx = K(t, .35, .35); icon(c, "youtube", int(x0 + 140 - 30 * (1 - ease(tx))), y0 + 28, 34)
+    latin(c, YT, x0 + 184 - 30 * (1 - ease(tx)), y0 + 56, 32, "#FFFFFF", a * tx)
+    label(c, "আরও গল্পের জন্য", x0 + 140, y0 + 106, 30, "#BDBDC6", stroke=0, skew=0, alpha=a / 255 * K(t, .5, .3))
+    # button: pops, pulses until the click at 1.75 s, then turns grey "সাবস্ক্রাইবড"
+    bp = back(K(t, .55, .4)); clicked = t >= 1.75; press = 1 - .12 * math.sin(math.pi * K(t, 1.7, .25))
+    pulse = 1 + (.05 * math.sin((t - .95) * 9) if .95 < t < 1.7 else 0)
+    bx0, by0, bx1, by1 = x0 + 450, y0 + 34, x0 + 668, y0 + 100; bcx, bcy = (bx0 + bx1) / 2, (by0 + by1) / 2
+    c.save(); c.translate(bcx, bcy); k = bp * press * pulse; c.scale(k, k); c.translate(-bcx, -bcy)
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(bx0, by0, bx1, by1), 33, 33), paint("#3A3A44" if clicked else "#FF0000", a))
+    label(c, "সাবস্ক্রাইবড" if clicked else "সাবস্ক্রাইব", bcx + 12, by1 - 20, 30 if clicked else 34, "#E0E0E0" if clicked else "#FFFFFF", align="center", stroke=0, skew=0, alpha=a / 255)
+    # bell: rings after the click
+    ang = 22 * math.sin((t - 1.85) * 28) * (1 - K(t, 1.85, .8)) if t > 1.85 else 0
+    c.save(); c.translate(bx0 + 34, by0 + 14); c.rotate(ang)
+    bell = skia.Path(); bell.moveTo(-12, 32); bell.quadTo(-12, 2, 0, 0); bell.quadTo(12, 2, 12, 32); bell.close(); c.drawPath(bell, paint("#FFFFFF", a)); c.drawCircle(0, 36, 4, paint("#FFFFFF", a))
+    c.restore(); c.restore()
+    if clicked and t < 2.3:  # ripple
+        r = 30 + 90 * K(t, 1.75, .5); c.drawCircle(bcx, bcy, r, paint("#FFFFFF", 160 * (1 - K(t, 1.75, .5)) * a / 255, style="stroke", w=4))
+    # cursor glides in from the bottom right, clicks, leaves
+    if .9 < t < 2.6:
+        u = ease(K(t, .9, .75)); px = 760 + (bcx + 40 - 760) * u + 120 * ease(K(t, 2.1, .5)); py = 230 + (bcy - 4 - 230) * u + 80 * ease(K(t, 2.1, .5))
+        cursor(c, px, py, .9 * (1 - .12 * math.sin(math.pi * K(t, 1.7, .25))))
+    c.restore()
+encode(f"{OUT}/subscribe_anim.mov", SW, SH, 4 * FPS, sub_frame, True)
+
+# ---------------- follow card (opaque, FOLLOW_S s)
+items = [("facebook", "Abdur Rahman"), ("instagram", "@ramirez.jr77"), ("youtube", YT)]
+sz, isz, gap = 30, 32, 56; tw = sum(isz + 12 + lw(t, sz) for _, t in items) + gap * 2
+def fol_frame(c, t):
+    c.clear(skia.Color(0, 0, 0, 255))
+    qa = K(t, 0, .35); label(c, QUESTION, W / 2, 150 - 20 * (1 - ease(qa)), 54, "#E4E4E4", align="center", stroke=0, skew=0, alpha=qa)
+    # logo: glitch reveal, then breathe with a short glitch every 2 s
+    rv = K(t, .15, .55); br = 1 + .015 * math.sin(t * 2.4)
+    g = (1 - rv) if t < .7 else (max(0, 1 - abs(((t - .7) % 2.0) - 1.0) / .08) * .6)
+    if rv > 0: glitch_logo(c, W / 2, 430, 560 * (1.15 - .15 * ease(rv)) * br, g, 255 * min(1, rv * 2))
+    x = W / 2 - tw / 2; y = 705
+    for i, (name, txt) in enumerate(items):
+        u = back(K(t, .8 + i * .15, .35)); a = 255 * K(t, .8 + i * .15, .15)
+        c.save(); c.translate(x + isz / 2, y - 10); c.scale(u, u); c.translate(-(x + isz / 2), -(y - 10))
+        icon(c, name, int(x), int(y - isz + 6), isz); latin(c, txt, x + isz + 12, y, sz, "#D6D6D6", a); c.restore()
+        x += isz + 12 + lw(txt, sz) + gap
+    bw, bh, by = 380, 96, 830; bu = back(K(t, 1.35, .45)); press = 1 - .1 * math.sin(math.pi * K(t, 2.35, .25))
+    pulse = 1 + .03 * math.sin((t - 2.8) * 5) if t > 2.8 else 1
+    if bu > 0:
+        c.save(); c.translate(W / 2, by); k = bu * press * pulse; c.scale(k, k); c.translate(-W / 2, -by)
+        for dx, col in ((-7, "#FF2D55"), (7, "#22D3EE")):
+            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(W / 2 - bw / 2 + dx, by - bh / 2, W / 2 + bw / 2 + dx, by + bh / 2), bh / 2, bh / 2), paint(col))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(W / 2 - bw / 2, by - bh / 2, W / 2 + bw / 2, by + bh / 2), bh / 2, bh / 2), paint("#FFFFFF"))
+        label(c, "+ ফলো করো", W / 2, by + 20, 56, "#111111", align="center", stroke=0, skew=0); c.restore()
+    if t > 2.4:
+        r = 40 + 160 * K(t, 2.4, .6); c.drawCircle(W / 2 + bw / 2 - 40, by + 10, r, paint("#FFFFFF", 150 * (1 - K(t, 2.4, .6)), style="stroke", w=5))
+    if t > 1.6:
+        u = ease(K(t, 1.6, .7)); px = W + 40 + (W / 2 + bw / 2 - 40 - W - 40) * u; py = H + 40 + (by + 5 - H - 40) * u
+        cursor(c, px, py, 1 - .12 * math.sin(math.pi * K(t, 2.35, .25)))
+encode(f"{OUT}/follow_anim.mp4", W, H, int(FOLLOW_S * FPS), fol_frame, False)
+print("anim cards ok:", OUT)

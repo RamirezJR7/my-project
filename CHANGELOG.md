@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.52 — 2026-12-04
+- JR brand (user, 2D Animation + long explainer): kone JR watermark ar jayga bodlay na, **upore-bame theke dhire upor-niche bhashe** ar fire ashe. **Subscribe card animation** (pop-in, cursor click → "সাবস্ক্রাইবড", bell, slide out) ar **end/follow card animation** (glitch reveal, ID pop, button pop + click, logo nishwash). Notun `tools/jr_brand/anim_cards.py`; `finish.py` nije chalay (`make_overlays.py` er `question.txt` diye), `--png-cards` = purono. jr-motion v1.30, 2D skill v1.12, 2D category README, AGENTS.md. 3D short aager moto (sthir watermark).
+
 ## v2.51 — 2026-12-04
 - **Thumbnail niyom (user):** shudhu long video (2D Animation, long explainer; short na): MP4 er shathe 3 ta thumbnail prompt + video theke 4-6 reference frame, **Bangla lekha sorasori prompt e** (ChatGPT Bangla bhalo lekhe), user banan milay. 2D skill v1.11 (3.7), jr-motion v1.29, AGENTS.md (onno AI/ChatGPT er jonno).
 - `ideas/PERFORMANCE.md` chhoto rakhar niyom (token): upore "Shikha" summary, table e shesh 30 ta video, purono row notun `ideas/PERFORMANCE_ARCHIVE.md` e (muchbe na). AGENTS.md e pointer.

@@ -22,7 +22,7 @@ You are helping the owner of the **JR** channel make videos. This repo is a vide
 - Original characters only; no real living people as characters, no brand logos or mascots.
 - Never edit or re-time the user's voice; the picture follows the voice.
 - Look at stills/contact sheets before every long render.
-- Keep the JR watermark and Follow card (jr-motion section 0).
+- Keep the JR watermark and Follow card (jr-motion section 0). Long 16:9 videos (2D Animation, long explainers): the corner JR logo stays top-left and floats slowly up and down (it does not jump around); the subscribe card and the end/follow card are animated (`tools/jr_brand/make_overlays.py` then `finish.py`, which calls `anim_cards.py`).
 - After any change to rules, skills or categories: add a line to `CHANGELOG.md`, bump `version:` in the skill you changed, and rebuild the skill zips with `bash tools/zip_skills.sh`.
 
 ## Voice and delivery (the user's rule for every AI)
