@@ -86,8 +86,9 @@ function flow(tl, sel, at, dur){ tl.fromTo(sel,{opacity:0,scaleY:0,transformOrig
 
 sceneIn(tl,'s9');
 
-tl.set('#s9-k,#s9-air,#s9-wat,#s9-la,#s9-lw,#s9-sn',{opacity:0},0);
-tl.to('#s9-sn',{opacity:1,duration:0.3},0.685);
+tl.set('#s9-k,#s9-sn',{opacity:0},0);
+tl.to('#s9-sn',{opacity:1,duration:0.3},0.05);
+tl.fromTo('#s9-sn',{rotation:0,svgOrigin:'110 375'},{rotation:180,svgOrigin:'110 375',duration:7,ease:'none'},0.05);
 tl.to('#s9-air,#s9-la',{opacity:1,duration:0.3},1.356);
 tl.fromTo('#s9-air-fill',{scaleY:0,transformOrigin:'50% 100%'},{scaleY:1,duration:0.8,ease:'power2.out'},1.356);
 focus(tl,'#s9-a',2.229);

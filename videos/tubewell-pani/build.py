@@ -258,7 +258,8 @@ body = f'''
 js = f'''
 tl.fromTo('#s5-no',{{opacity:0,scale:2.4,rotation:-12}},{{opacity:1,scale:1,rotation:-4,duration:0.25,ease:'power4.in'}},{R(T(5,2),s)});
 tl.to('#s5-no',{{scale:1.06,duration:0.1,yoyo:true,repeat:1}},{R(T(5,2)+0.25,s)});
-tl.fromTo('#s5-wave',{{opacity:0}},{{opacity:.35,duration:0.3}},{R(T(5,3),s)});
+tl.fromTo('#s5-wave',{{opacity:0,x:-60}},{{opacity:.35,x:0,duration:0.5}},0.05);
+tl.to('#s5-wave',{{x:40,duration:3,ease:'sine.inOut'}},0.55);
 draw(tl,'#s5-line',{R(T(5,4),s)},0.8);
 focus(tl,'#s5-a',{R(T(5,4),s)});
 '''
@@ -426,8 +427,9 @@ body = f'''
 {text("s9-c", "হাতে লাগে গরম", 540, 515, 58, "r")}
 '''
 js = f'''
-tl.set('#s9-k,#s9-air,#s9-wat,#s9-la,#s9-lw,#s9-sn',{{opacity:0}},0);
-tl.to('#s9-sn',{{opacity:1,duration:0.3}},{R(T(13,1),s)});
+tl.set('#s9-k,#s9-sn',{{opacity:0}},0);
+tl.to('#s9-sn',{{opacity:1,duration:0.3}},0.05);
+tl.fromTo('#s9-sn',{{rotation:0,svgOrigin:'110 375'}},{{rotation:180,svgOrigin:'110 375',duration:7,ease:'none'}},0.05);
 tl.to('#s9-air,#s9-la',{{opacity:1,duration:0.3}},{R(T(13,3),s)});
 tl.fromTo('#s9-air-fill',{{scaleY:0,transformOrigin:'50% 100%'}},{{scaleY:1,duration:0.8,ease:'power2.out'}},{R(T(13,3),s)});
 focus(tl,'#s9-a',{R(T(13,6),s)});
@@ -454,8 +456,8 @@ body = f'''
 {text("s10-c", "লাগে ঠান্ডা", 540, 515, 64, "r")}
 '''
 js = f'''
-tl.set('#s10-k,#s10-air,#s10-wat,#s10-la,#s10-lw,#s10-sun',{{opacity:0}},0);
-tl.fromTo('#s10-sun',{{opacity:0,scale:0.4,transformOrigin:'110px 375px'}},{{opacity:1,scale:1,duration:0.35,ease:'back.out(2)'}},{R(T(15,1),s)});
+tl.set('#s10-k,#s10-sun',{{opacity:0}},0);
+tl.fromTo('#s10-sun',{{opacity:0,scale:0.4,transformOrigin:'110px 375px'}},{{opacity:1,scale:1,duration:0.35,ease:'back.out(2)'}},0.05);
 tl.to('#s10-air,#s10-la',{{opacity:1,duration:0.3}},{R(T(15,3),s)});
 tl.fromTo('#s10-air-fill',{{scaleY:0,transformOrigin:'50% 100%'}},{{scaleY:1,duration:0.9,ease:'power2.out'}},{R(T(15,3),s)});
 focus(tl,'#s10-a',{R(T(15,4),s)});
@@ -502,7 +504,7 @@ body = f'''
 '''
 js = f'''
 focus(tl,'#s12-a',{R(T(18,2),s)});
-steam(tl,'.s12-st',{R(T(18,4),s)},{R(e,T(18,4))});
+steam(tl,'.s12-st',0.1,{R(e,s)});
 tl.set('#s12-w,#s12-c,#s12-b',{{opacity:0}},0);
 pop(tl,'#s12-w',{R(T(19,0),s)});
 pop(tl,'#s12-c',{R(T(19,2),s)});
@@ -532,8 +534,10 @@ body = f'''
 '''
 js = f'''
 tl.set('#s13-fr',{{opacity:0}},0);
-pop(tl,'#s13-fr',{R(T(20,3),s)});
-tl.fromTo('#s13-pot',{{opacity:0,y:80,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.45,ease:'back.out(1.6)'}},{R(T(20,5),s)});
+pop(tl,'#s13-fr',0.08);
+tl.fromTo('#s13-pot',{{opacity:0,y:80,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.45,ease:'back.out(1.6)'}},0.1);
+tl.to('#s13-fr',{{rotation:6,duration:0.5,yoyo:true,repeat:5,ease:'sine.inOut'}},0.4);
+tl.to('#s13-pot',{{scale:1.06,duration:0.25,yoyo:true,repeat:1,transformOrigin:'50% 100%'}},{R(T(20,5),s)});
 focus(tl,'#s13-a',{R(T(20,6),s)});
 focus(tl,'#s13-b',{R(T(20,8),s)});
 tl.to('#s13-b',{{scale:1.08,duration:0.18,yoyo:true,repeat:1}},{R(T(20,10),s)});
