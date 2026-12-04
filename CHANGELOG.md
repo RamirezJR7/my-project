@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.48 — 2026-12-04
+- 3D Animation (user rule): **no empty areas in the frame**. Big blank walls, floors, grass or sky get set dressing that fits the place, and every still is checked for this before the render. Comes from the dhaka-bhumikompo v1 feedback. 3d-animation skill v1.13 (Rules + 4.6 check), category README.
+
 ## v2.47 — 2026-12-04
 - Channel: **explainer → purono @AR_RAMIREZ7, 2D/3D Animation → notun @JR7WhatIf, main focus YouTube**; card handle channel onujayi (`JR_YT` env). jr-motion v1.28, category README duita.
 

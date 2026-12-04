@@ -1,6 +1,6 @@
 ---
 name: 3d-animation
-version: 1.12
+version: 1.13
 description: "3D Animation: make a vertical (9:16) animated cartoon short, 20 s to just under 3 min (length follows the topic), in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or Reels/Shorts story video in Bangla (বাংলা) or English. Trigger when the user says '3D animation banao', '3d animation video banao', '3D short banao', 'short 3D', 'cartoon short banao'. Not for long videos (use 2d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -25,6 +25,7 @@ The look: flat 2D bean-head cartoon characters (canvas-drawn "cards" with plum o
 
 ## Rules
 - **Every scene looks different (user rule, 2026-12-02):** each scene of the story happens in its own place or a clearly changed setting (different location, time of day day/dusk/night, weather, props, camera angle or distance). Never keep one backdrop or one frame for the whole video (e.g. the bKash video looked like one template); the art style stays the same throughout. **Time of day follows the story:** night if the scene happens at night, day if it happens in the day; no forced mix and no default.
+- **No empty areas in the frame (user rule, 2026-12-04):** big blank parts of the frame (a bare wall, flat grass, empty sky or floor) look unfinished. Fill them with things that fit the place: posters, shelves, plants, people in the background, vehicles, birds, wires, shop signs, furniture. Keep the subject clear and the subtitle strip (y 920-1340) readable. dhaka-bhumikompo v1 had bare walls in the lift and stove shots, flat grass around the map, and empty sky and field in the street shot.
 - **JR logo in the scene (JR channel):** in 2-4 shots put the channel logo (`tools/jr_brand/jr_logo.png`) on a real object (a sign, poster, crate, bus or wall) as a textured plane; paint it straight on the surface or fill a picture frame with it (no black box needed); keep the centre watermark small and light (~12 % width, 7 % opacity); the corner JR watermark stays fixed top-left for the whole short (it does not move).
 - Stories, characters and shots are always original. Never recreate another creator's video shot for shot. Offer an original take on the same idea instead.
 - No real, named living people as characters, and no brand mascots or logos, **except** when the story is about those brands or teams and the user asks (user 2026-12-03: AI models as "players" wear jerseys in their own colour with their logo, e.g. Claude orange + Claude mark). Draw a simplified mark yourself (`teamLogo` in `roman.js`), never paste official artwork, and add "the animation is a dramatisation" to the post text.
@@ -150,6 +151,7 @@ Render stills at each shot's middle plus the transitions and key actions: `node 
   - **Texture size matches the close-up.** A canvas seen full-frame needs ≥1024 px on its long side (draw with `g.scale(k, k)` and keep the coordinates). A 256 px calendar looked blurry at 00:21.
   - **Symbols drawn by hand get their own look.** ✓, ❌, arrows and icons: render one still close and check the strokes (AI-town: a stray third stroke turned ❌ into ✱).
   - **Speech bubbles, "?", "!" and name tags sit above the head or beside it, never on it**, and slightly nearer the camera (~0.3 m) with a higher `order`, so the two cards do not z-fight. If the head reaches the frame top, tilt the camera or put the bubble beside the head; a bubble half out of frame is also a glitch.
+  - **No empty areas (user 2026-12-04).** On every still, look for big blank parts of the frame (bare wall, flat floor, empty sky or grass) and add fitting set dressing before the render.
   - **Devices and props are complete.** A laptop has keys and a touchpad, a phone has a screen, a door has a handle. A flat grey slab reads as missing.
 Send the sheet to the user with a one-line shot summary, then start the full render.
 
