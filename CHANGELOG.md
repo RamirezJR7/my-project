@@ -4,8 +4,13 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.50 — 2026-12-04
+- 2D Animation skill v1.10 (schedule-mode video "টাকা ছাপিয়ে সবাইকে কোটিপতি" / zimbabwe-taka): notun set `farm` (`dry` = shukno mathe), `press` (takar chhapakhana), `mango` (gram + gachhe am); notun icon `mango`, `bread`, `note` (generic note, Bangla digit), `bundle`. **Bangla timing `method=pauses`**: purono pause fallback 102 tar moddhe 63 ta sentence e voice theke sore jachchhilo; ekhon sentence er shesh voice er pause theke DP diye bachai (syllable, comma, pause er length). Chart er doshomik sonkha Bangla digit e. Counter e `dur`. Niyom: street shot e Bangla `shop` sign (default "CAFE"), JR follow card shesh proshno line theke puro kalo, tai polaroid tar age. Counter/icon/chart shot e camera push beshi ar shoman (graphics e freeze chhilo), icon float beshi. **Counter/icon/chart/table er prothom jinish line er prothom shobde** (na hole faka kagoj 3-7 s, video shuru te o). Zip abar banano.
+## v2.49 — 2026-12-04
+- 2D Animation also gets the user rule **no empty areas in the frame**: big blank walls, floors or sky get props or background details that fit the place and the era, checked on every contact sheet. 2d-animation skill v1.9 (Hard rules + 3.4), category README.
+
 ## v2.48 — 2026-12-04
-- 2D Animation skill v1.9 (schedule-mode video "টাকা ছাপিয়ে সবাইকে কোটিপতি" / zimbabwe-taka): notun set `farm` (`dry` = shukno mathe), `press` (takar chhapakhana), `mango` (gram + gachhe am); notun icon `mango`, `bread`, `note` (generic note, Bangla digit), `bundle`. **Bangla timing `method=pauses`**: purono pause fallback 102 tar moddhe 63 ta sentence e voice theke sore jachchhilo; ekhon sentence er shesh voice er pause theke DP diye bachai (syllable, comma, pause er length). Chart er doshomik sonkha Bangla digit e. Counter e `dur`. Niyom: street shot e Bangla `shop` sign (default "CAFE"), JR follow card shesh proshno line theke puro kalo, tai polaroid tar age. Counter/icon/chart shot e camera push beshi ar shoman (graphics e freeze chhilo), icon float beshi. **Counter/icon/chart/table er prothom jinish line er prothom shobde** (na hole faka kagoj 3-7 s, video shuru te o). Zip abar banano.
+- 3D Animation (user rule): **no empty areas in the frame**. Big blank walls, floors, grass or sky get set dressing that fits the place, and every still is checked for this before the render. Comes from the dhaka-bhumikompo v1 feedback. 3d-animation skill v1.13 (Rules + 4.6 check), category README.
 
 ## v2.47 — 2026-12-04
 - Channel: **explainer → purono @AR_RAMIREZ7, 2D/3D Animation → notun @JR7WhatIf, main focus YouTube**; card handle channel onujayi (`JR_YT` env). jr-motion v1.28, category README duita.

@@ -20,6 +20,7 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 | - | AI-দের শহরে বন্দি করলে কী হয়? (ai-town-experiment_v1, 3D Animation) | FB + IG Reels | - | 174.6 s | - | - | hook: পুড়ছে শহর + "ভালো AI-ও চুরি করল"; বাস্তব গবেষণা (Emergence World); আধুনিক স্যুট; প্রথম ~৩ মিনিটের 3D short |
 | — (IDEAS e nai) | কি হবে যদি ২৪ ঘণ্টা বিদ্যুৎ না থাকে? | YouTube | ~২০২৬-১২-০১ | ? | ~২-৩ দিনে ১.৯k | | ১.৯k view, ৩১ like (~১.৬%), ২ comment (২০২৬-১২-০৪ screenshot) |
 | — | বিকাশের গল্প (bkash-golpo_v1, 2D long) | YouTube | ~২০২৬-১২-০৩ | ৬:২৯ | ২৪ ঘণ্টায় ১.৬k | | ১.৬k view, ৭ like (~০.৪%), ০ comment (২০২৬-১২-০৪ screenshot) |
+| — | কী হবে যদি ঢাকায় বড় ভূমিকম্প হয়? (dhaka-bhumikompo_v1, 3D Animation) | YouTube @JR7WhatIf + FB/IG Reels | - | 127.5 s | - | - | schedule mode (2026-12-04); hook: ২১ নভেম্বর ২০২৫-এর ভূমিকম্প + "কী হবে যদি"; নিরাপত্তা-টিপস দিয়ে শেষ; comment প্রশ্ন "সেদিন আপনি কোথায় ছিলেন?" |
 | 13 (long) | টাকা ছাপিয়ে সবাইকে কোটিপতি বানালে কী হয়? (zimbabwe-taka_v1, 2D long) | YouTube @JR7WhatIf | - | 6:40 | - | - | schedule mode; "কি হবে যদি" hook + সত্যি ঘটনা (জিম্বাবুয়ে); comment প্রশ্ন মাঝে (৩:৫৫) আর শেষে |
 
 ## Dekhe ki mone hocche (২০২৬-১২-০৪, matro ২ ta video, tai shudhu ধারণা, pakka siddhanto na)
