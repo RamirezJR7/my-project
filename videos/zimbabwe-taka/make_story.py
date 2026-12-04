@@ -121,7 +121,8 @@ sh(kind="closeup", s=[82], who="you", side="right", set="home", time="night", wa
 sh(kind="wide", s=[83], set="street", time="dusk", shop="বেকারি", tag="জার্মানি · ১৯২৩", chars=[ch("german", 700, emotion="shocked", pose="hold", face=.5)], labels=[L("$১ = ৪ ট্রিলিয়ন মার্ক", "চার", color="lime", x=1350, y=300)])
 sh(kind="wide", s=[84], set="street", time="day", shop="", chars=[ch("kid1", 760, s=.8, emotion="happy", pose="celebrate", face=.5), ch("kid2", 1150, s=.8, emotion="happy", pose="present", face=-.5)],
    props=[{"icon": "bundle", "x": 960, "y": 930, "s": .45, "at": "বান্ডিল"}], labels=[L("নোটের বান্ডিল দিয়ে খেলা", "খেলছে", color="cream", x=960, y=300)])
-sh(kind="counter", s=[85, 86], value={"from": 0, "to": 15, "suffix": " ঘণ্টা", "at": "প্রতি", "dur": .8}, caption="দাম দ্বিগুণ হতে লাগত", icon="clock", compare={"text": "হাঙ্গেরি · ১৯৪৬", "at": "উনিশশো"})
+sh(kind="wide", s=[85], set="street", shop="বাজার", time="dusk", tag="হাঙ্গেরি · ১৯৪৬", chars=[ch("german", 900, emotion="worried", pose="stressed", face=.3)], labels=[L("সবচেয়ে খারাপ রেকর্ড", "খারাপ", color="red", x=1400, y=300)])
+sh(kind="counter", s=[86], value={"from": 0, "to": 15, "suffix": " ঘণ্টা", "at": "প্রতি", "dur": .8}, caption="দাম দ্বিগুণ হতে লাগত", icon="clock", compare={"text": "হাঙ্গেরি · ১৯৪৬", "at": "উনিশশো"})
 sh(kind="icon", s=[87], icons=[{"name": "clock", "label": "সকাল", "at": "সকালের"}, {"name": "chart_up", "label": "রাতের আগেই দ্বিগুণ", "at": "দ্বিগুণ"}], color="#E8DCF0")
 sh(kind="chart", s=[88], board="white", chart={"type": "bar", "values": [15, 24.7], "labels": ["হাঙ্গেরি ১৯৪৬", "জিম্বাবুয়ে ২০০৮"], "title": "দাম দ্বিগুণ হতে কত ঘণ্টা", "show_values": True, "highlight": 1, "at": "তালিকায়"},
    labels=[L("দুই নম্বর", "দুই", color="red", x=1500, y=980)])
@@ -137,8 +138,24 @@ sh(kind="wide", s=[96], set="shopfront", time="day", shop="বাজার", cha
 sh(kind="chart", s=[97], board="chalk", chart={"type": "line", "values": [10, 7, 5, 3, 2], "title": "প্রতিটা টিকিটের দাম", "show_values": False, "trend": "down", "at": "টিকিট"})
 sh(kind="crowd", s=[98], count=21, set="street", shop="মুদি দোকান", time="day", emotion="excited", labels=[L("কোটিপতি: হ্যাঁ", "কোটিপতি", color="lime")])
 sh(kind="closeup", s=[99, 100], who="you", side="right", set="street", shop="বাজার", time="dusk", emotion="smile", stamp={"text": "বড়লোক: না", "at": "বড়লোক", "x": 620, "y": 420},
-   polaroid={"at": "পালা", "who": "you", "caption": "কোটিপতি, কিন্তু বড়লোক না"})
+   polaroid={"at": "পারে", "who": "you", "caption": "কোটিপতি, কিন্তু বড়লোক না"})
 sh(kind="closeup", s=[101, 102], who="you", side="left", set="village", time="dusk", emotion="happy", pose="present", talk=True, labels=[L("দাদা-দাদির এক টাকা", "দাদা", color="cream"), L("কমেন্টে লেখো", "কমেন্টে", color="lime", x=1400, y=940)])
+
+import sys, os
+sys.path.insert(0, "/home/user/my-project/account-skills/2d-animation")
+from engine.timing import sentences
+SENT = sentences(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "script.txt")).read())
+for d in S:
+    if d.get("kind") not in ("counter", "icon", "chart", "table") or "s" not in d: continue
+    w0 = SENT[d["s"][0]].split()[0].strip(",।?!")
+    if d["kind"] == "counter":
+        d["value"]["at"] = w0; d["value"]["dur"] = max(d["value"].get("dur", 1.3), 1.8)
+    elif d["kind"] == "icon":
+        d["icons"][0]["at"] = w0
+    elif d["kind"] == "table":
+        d["items"][0]["at"] = w0
+    else:
+        d["chart"]["at"] = w0
 
 story = {"title": "zimbabwe-taka", "lang": "bn", "mood": "mystery", "cast": cast, "shots": S}
 json.dump(story, open(__file__.replace("make_story.py", "story.json"), "w"), ensure_ascii=False, indent=1)

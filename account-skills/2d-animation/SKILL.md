@@ -69,7 +69,7 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 `python3 -m engine plan <P>` prints the shot table and warnings (uncovered sentences, cue words not found, shots under 6 frames). Fix every warning. Split shots longer than ~10 s; merge fragments under 1.5 s.
 
 ### 3.4 Look check
-`python3 -m engine stills <P>` → `<P>/work/sheet_N.jpg` (24 shots per sheet; closer look: `--shots 3,8 --fracs .2,.6,.95`). Look at every sheet: labels over faces (move `x`/`y`), text too long, characters off frame (`x` 250-1670), the same kind twice in a row, empty graphics. Send the sheet(s) with a one-line summary, then render without waiting.
+`python3 -m engine stills <P>` → `<P>/work/sheet_N.jpg` (24 shots per sheet; closer look: `--shots 3,8 --fracs .2,.6,.95`). Look at every sheet (`--fracs .2,.9` to see both the start and the end of each shot): an empty paper/table at the start of a counter, icon, chart or table shot (cue its first item on the first word of the line; the opening shot too), labels over faces (move `x`/`y`), text too long, characters off frame (`x` 250-1670), the same kind twice in a row, empty graphics. Send the sheet(s) with a one-line summary, then render without waiting.
 
 ### 3.5 Render
 `python3 -m engine render <P>` **in the background**; check progress every few minutes (`[done/total] ... ETA`). It uses all cores but one, renders shots in parallel and resumes after an interruption. 1080p ≈ 3-4 min of rendering per minute of video on 8 cores; 3-4x that on 2 cores. If 1080p would take over ~60-90 min, offer `--res 720` (pass the same `--res` to `render`, `audio`, `final`). Fix a few shots later: `render <P> --shots 12,13`.
@@ -81,7 +81,7 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 - **JR channel (this repo):** the follow card is a full black card from the last question line to the end: cue the `polaroid` on an earlier line so it is seen. Instead of `final`, run `python3 tools/jr_brand/make_overlays.py <P>/brand "<comment question>"` and `python3 tools/jr_brand/finish.py <P> <P>/brand <P>/out/<slug>_v1.mp4` from the repo root: light centre logo, gliding watermark, subscribe card (long videos), follow card on the last line.
 
 ### 3.7 Verify and deliver
-- `ffprobe`: 1920x1080, 30 fps, duration = voice + chapter cards + ~1 s.
+- `ffprobe`: 1920x1080, 30 fps, duration = voice + chapter cards + ~1 s. Still check: no 0.4 s window where (almost) nothing moves, apart from the end card (freezedetect is too coarse on flat paper; compare frames 0.4 s apart).
 - Pull 6-8 frames at cue moments and look: label up, stamp landed, mouth moving, Bangla text joined correctly.
 - Deliver the MP4 **to the user as a file** (they keep it / upload it to Drive themselves) with the length, a few lines on the shots, unchecked facts, and an offer of fixes by shot number. Ask the user to watch once for timing.
 
