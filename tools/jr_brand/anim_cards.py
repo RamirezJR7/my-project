@@ -1,7 +1,8 @@
 """Animated JR cards for long 16:9 videos (user rule, 2026-12-04):
   subscribe_anim.mov  (4 s, alpha): pops in with a bounce, cursor clicks the red button -> "সাবস্ক্রাইবড", bell rings, slides out.
   follow_anim.mp4     (opaque 1920x1080, N s): question fades in, JR logo glitch-reveal, IDs pop in one by one,
-                      follow button pops, cursor clicks it, then the logo keeps breathing with a short glitch every 2 s.
+                      follow button pops, cursor clicks it -> dark button "ফলো করা হয়েছে", then the logo keeps breathing with a glitch every 2 s.
+  wm_intro.mov / wm_ident.mov (alpha, top-left 480x240): corner logo intro (spins in, settles) and a 1.8 s TV-style ident.
 Usage: python3 tools/jr_brand/anim_cards.py <out_dir> "<comment question>" [follow_seconds]"""
 import os, sys, math, subprocess, re
 os.environ["RM_LANG"] = "bn"
@@ -117,17 +118,42 @@ def fol_frame(c, t):
         icon(c, name, int(x), int(y - isz + 6), isz); latin(c, txt, x + isz + 12, y, sz, "#D6D6D6", a); c.restore()
         x += isz + 12 + lw(txt, sz) + gap
     bw, bh, by = 380, 96, 830; bu = back(K(t, 1.35, .45)); press = 1 - .1 * math.sin(math.pi * K(t, 2.35, .25))
-    pulse = 1 + .03 * math.sin((t - 2.8) * 5) if t > 2.8 else 1
+    pulse = 1 + .05 * math.sin((t - 1.8) * 9) if 1.8 < t < 2.35 else 1
     if bu > 0:
         c.save(); c.translate(W / 2, by); k = bu * press * pulse; c.scale(k, k); c.translate(-W / 2, -by)
+        done = t >= 2.45  # after the click: wider dark button, tick + "ফলো করা হয়েছে"
+        if done: bw = 380 + 120 * ease(K(t, 2.45, .25))
         for dx, col in ((-7, "#FF2D55"), (7, "#22D3EE")):
             c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(W / 2 - bw / 2 + dx, by - bh / 2, W / 2 + bw / 2 + dx, by + bh / 2), bh / 2, bh / 2), paint(col))
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(W / 2 - bw / 2, by - bh / 2, W / 2 + bw / 2, by + bh / 2), bh / 2, bh / 2), paint("#FFFFFF"))
-        label(c, "+ ফলো করো", W / 2, by + 20, 56, "#111111", align="center", stroke=0, skew=0); c.restore()
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(W / 2 - bw / 2, by - bh / 2, W / 2 + bw / 2, by + bh / 2), bh / 2, bh / 2), paint("#2A2A33" if done else "#FFFFFF"))
+        if done:
+            tk = skia.Path(); tx0 = W / 2 - bw / 2 + 66; tk.moveTo(tx0, by + 2); tk.lineTo(tx0 + 16, by + 18); tk.lineTo(tx0 + 44, by - 16)
+            pt = paint("#5FCB72", style="stroke", w=9); pt.setStrokeCap(skia.Paint.kRound_Cap); pt.setStrokeJoin(skia.Paint.kRound_Join); c.drawPath(tk, pt)
+            label(c, "ফলো করা হয়েছে", W / 2 + 32, by + 16, 44, "#FFFFFF", align="center", stroke=0, skew=0)
+        else:
+            label(c, "+ ফলো করো", W / 2, by + 20, 56, "#111111", align="center", stroke=0, skew=0)
+        c.restore()
     if t > 2.4:
         r = 40 + 160 * K(t, 2.4, .6); c.drawCircle(W / 2 + bw / 2 - 40, by + 10, r, paint("#FFFFFF", 150 * (1 - K(t, 2.4, .6)), style="stroke", w=5))
     if t > 1.6:
-        u = ease(K(t, 1.6, .7)); px = W + 40 + (W / 2 + bw / 2 - 40 - W - 40) * u; py = H + 40 + (by + 5 - H - 40) * u
+        u = ease(K(t, 1.6, .7)); lv = ease(K(t, 2.7, .6)); bx_ = W / 2 + 380 / 2 - 40
+        px = W + 40 + (bx_ - W - 40) * u + 420 * lv; py = H + 40 + (by + 5 - H - 40) * u + 300 * lv
         cursor(c, px, py, 1 - .12 * math.sin(math.pi * K(t, 2.35, .25)))
 encode(f"{OUT}/follow_anim.mp4", W, H, int(FOLLOW_S * FPS), fol_frame, False)
+# ---------------- corner JR logo (user rule, 2026-12-04): intro (spins in and settles) + 3 short TV-style idents; still in between.
+# Canvas = top-left 480x240 of the frame; the logo rests at the same spot as the still watermark (x 48, y 40, 180 px wide, 55 %).
+CW, CH = 480, 240; LWD = 180; LHT = LWD * logo.height() / logo.width(); RX, RY = 48 + LWD / 2, 40 + LHT / 2; WA = 140
+def wm_intro(c, t):  # 2.4 s: flies in from the top-left corner spinning, overshoots, glitch, settles
+    u = K(t, 0, 1.1); e = ease(u); sc = back(K(t, 0, 1.1), 2.2) * (1 + .25 * (1 - e)); rot = -540 * (1 - e)
+    x = RX - 260 * (1 - e); y = RY - 160 * (1 - e) + 30 * math.sin(math.pi * e)
+    g = max(1 - K(t, .9, .5), max(0, 1 - abs(t - 1.7) / .07) * .8)
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(max(.05, sc), max(.05, sc)); glitch_logo(c, 0, 0, LWD, g, WA * min(1, u * 3)); c.restore()
+    if 1.0 < t < 1.6:  # flash ring when it lands
+        r = 60 + 120 * K(t, 1.0, .6); c.drawCircle(RX, RY, r, paint("#FFFFFF", 90 * (1 - K(t, 1.0, .6)), style="stroke", w=4))
+def wm_ident(c, t):  # 1.8 s: lifts, flips around (card-flip), glitch flash, drops back into place
+    lift = math.sin(math.pi * K(t, 0, 1.6)); flip = math.cos(2 * math.pi * ease(K(t, .25, 1.0)))
+    sc = 1 + .22 * lift; g = max(0, 1 - abs(t - .9) / .12) * .9 + max(0, 1 - abs(t - 1.45) / .06) * .6
+    c.save(); c.translate(RX, RY - 22 * lift); c.scale(sc * (abs(flip) * .9 + .1), sc); glitch_logo(c, 0, 0, LWD, g, WA); c.restore()
+encode(f"{OUT}/wm_intro.mov", CW, CH, int(2.4 * FPS), wm_intro, True)
+encode(f"{OUT}/wm_ident.mov", CW, CH, int(1.8 * FPS), wm_ident, True)
 print("anim cards ok:", OUT)
