@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-version: 1.8
+version: 1.9
 description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / business / history / psychology video in Bangla (বাংলা) or English. Trigger when the user says '2D animation banao', '2d animation video banao', 'long 2D', 'animated story video banao' or asks for a long 2D animated video. Not for short vertical videos (use 3d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -16,7 +16,7 @@ One skill, two languages. Everything is the same except the text:
 | Fonts | Atma Bold (labels), Galada (typed cards, polaroid), Baloo Da 2 (fallback) | Kalam, Permanent Marker, Caveat Brush |
 | Numbers on screen | Bangla digits (৩০, ১২,০০০) automatically | 30, 12,000 |
 | Script | `script.txt` in Bangla; sentences end with `।` `?` `!` | English; `.` `?` `!` |
-| Timing | pause-based alignment (the offline ASR model is English-only) | ASR word timing (sherpa-onnx Parakeet), pause fallback |
+| Timing | pause alignment: sentences matched to the voice's pauses by dynamic programming (the offline ASR model is English-only) | ASR word timing (sherpa-onnx Parakeet), pause fallback |
 | Voice | ElevenLabs Bangla voice (see below) | any English narrator voice |
 
 Ask once which language if the user didn't say. Default: the language the user writes in.
@@ -54,7 +54,7 @@ Follow `references/ideas-and-scripts.md`: about 150 words/min in English (3 min 
 
 ### 3.1 Voiceover → timing
 - Copy the upload to `<P>/voice.<ext>`. Several parts: `python3 -m engine join <P> part1.mp3 part2.mp3 ...` → `voice.wav`.
-- `python3 -m engine align <P>` → `timing.json`. English reports `method=asr matched=NN%` (85 %+ is normal; below 70 % the recording differs from `script.txt`: ask for the final text). Bangla reports `method=fallback`: check the plan carefully, cues land within a few tenths of a second.
+- `python3 -m engine align <P>` → `timing.json`. English reports `method=asr matched=NN%` (85 %+ is normal; below 70 % the recording differs from `script.txt`: ask for the final text). Bangla reports `method=pauses` (v1.9: sentence ends are chosen among the voice's pauses by syllables, commas and pause length; the old `fallback` drifted by whole sentences). Check the plan; if you can, spot-check a few lines with a Bangla speech-to-text. A counter's count takes `dur` (1.3 s) from its cue: cue a word *before* the number (or set `dur` ~0.8) so the number is complete when it is spoken.
 
 ### 3.2 Storyboard (`<P>/story.json`)
 Read `references/story-format.md` fully and look at `examples/marshmallow/story.json` (English) and `examples/bridge-guard-bn/story.json` (Bangla). Run `python3 -m engine sentences <P>`, then write `story.json`:
@@ -78,7 +78,7 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 - `python3 -m engine audio <P>`: original music from `mood`, SFX from the shot events, voice untouched, mastered to about -14 to -15 LUFS. Music should read about -18 to -21 dB under the voice (`--music-db -20` for quieter, `--mood calm` to change style).
 - `python3 -m engine final <P>` → `<P>/out/<title>.mp4`. Or `python3 -m engine all <P>` once the storyboard is written.
 
-- **JR channel (this repo):** instead of `final`, run `python3 tools/jr_brand/make_overlays.py <P>/brand "<comment question>"` and `python3 tools/jr_brand/finish.py <P> <P>/brand <P>/out/<slug>_v1.mp4` from the repo root: light centre logo, gliding watermark, subscribe card (long videos), follow card on the last line.
+- **JR channel (this repo):** the follow card is a full black card from the last question line to the end: cue the `polaroid` on an earlier line so it is seen. Instead of `final`, run `python3 tools/jr_brand/make_overlays.py <P>/brand "<comment question>"` and `python3 tools/jr_brand/finish.py <P> <P>/brand <P>/out/<slug>_v1.mp4` from the repo root: light centre logo, gliding watermark, subscribe card (long videos), follow card on the last line.
 
 ### 3.7 Verify and deliver
 - `ffprobe`: 1920x1080, 30 fps, duration = voice + chapter cards + ~1 s.
@@ -87,7 +87,7 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 
 ## Engine map
 - `engine/kit.py`: colours, easing, ink shapes, **text (`label`, `text_w`, `draw_text`: Latin with skia fonts, Bangla with HarfBuzz)**, `num()` (Bangla digits), lighting (`night()`), grade + bloom, the puppet `draw_char()` (outfits, hair, hats, expressions, arm poses, walk cycle, **thick sleeves + trousers + shoes**; `RM_THIN_LIMBS=1` for thin ink limbs).
-- `engine/sets.py`: `bridge`, office, home, street, skyline, board, table, void, black, map, and the Bangladesh sets factory, shopfront, village, bank, busstand (night/dusk/day). Add a set as `set_<name>(c, o)` returning `floor`, `ambient`, `lights`, `bulbs`, `spots`, and register it in `SETS`.
+- `engine/sets.py`: `bridge`, office, home, street, skyline, board, table, void, black, map, and the Bangladesh sets factory, shopfront, village, bank, busstand, and farm, press (money printing), mango (night/dusk/day). Add a set as `set_<name>(c, o)` returning `floor`, `ambient`, `lights`, `bulbs`, `spots`, and register it in `SETS`.
 - `engine/props.py`: documents and icons (`ic_name(c, t, o)`, register in `ICONS`). `engine/fx.py`: labels, stamps, tags, lower thirds, typed cards, bubbles, badges.
 - `engine/shots.py`: shot kinds (`KINDS`); a new kind subclasses `Shot` (`world()`, `over()`, `screen()`).
 - `engine/timing.py`: sentence split (`.?!।`), ASR alignment, pause fallback, Bangla syllable estimate. `engine/timeline.py`, `engine/render.py`, `engine/audio.py`.

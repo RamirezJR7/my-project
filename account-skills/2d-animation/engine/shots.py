@@ -378,7 +378,7 @@ def fmt(v):
     if abs(v) >= 1e6: return f"{v / 1e6:.1f}M".replace(".0M", "M")
     if abs(v) >= 1e4: return f"{v / 1e3:.0f}K"
     if abs(v - round(v)) < 1e-6 or abs(v) >= 100: return num(f"{round(v):,}")
-    return f"{v:.1f}"
+    return num(f"{v:.1f}")
 
 
 class Counter(Shot):

@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.48 — 2026-12-04
+- 2D Animation skill v1.9 (schedule-mode video "টাকা ছাপিয়ে সবাইকে কোটিপতি" / zimbabwe-taka): notun set `farm` (`dry` = shukno mathe), `press` (takar chhapakhana), `mango` (gram + gachhe am); notun icon `mango`, `bread`, `note` (generic note, Bangla digit), `bundle`. **Bangla timing `method=pauses`**: purono pause fallback 102 tar moddhe 63 ta sentence e voice theke sore jachchhilo; ekhon sentence er shesh voice er pause theke DP diye bachai (syllable, comma, pause er length). Chart er doshomik sonkha Bangla digit e. Counter e `dur`. Niyom: street shot e Bangla `shop` sign (default "CAFE"), JR follow card shesh proshno line theke puro kalo, tai polaroid tar age. Zip abar banano.
+
 ## v2.47 — 2026-12-04
 - Channel: **explainer → purono @AR_RAMIREZ7, 2D/3D Animation → notun @JR7WhatIf, main focus YouTube**; card handle channel onujayi (`JR_YT` env). jr-motion v1.28, category README duita.
 
