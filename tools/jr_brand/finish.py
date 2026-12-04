@@ -26,14 +26,14 @@ if os.path.exists(f"{OV}/question.txt") and "--png-cards" not in sys.argv:  # an
                     open(f"{OV}/question.txt").read(), f"{dur - TFC + 0.5:.2f}"], check=True)
 SUBA = os.path.exists(f"{OV}/subscribe_anim.mov") and "--png-cards" not in sys.argv; FOLA = os.path.exists(f"{OV}/follow_anim.mp4") and "--png-cards" not in sys.argv
 WMA = os.path.exists(f"{OV}/wm_intro.mov") and "--png-cards" not in sys.argv
-WIN = ([(0.0, 2.4)] + [(round(dur * f, 2), 1.8) for f in (.25, .5, .75) if dur * f + 2 < TFC]) if WMA else []
+WIN = ([(0.0, 2.8)] + [(round(dur * f, 2), 2.6) for f in (.25, .5, .75) if dur * f + 3 < TFC]) if WMA else []
 still_on = f"lt(t,{TFC})" + "".join(f"*not(between(t,{a},{a + d}))" for a, d in WIN)
 fc = (f"[1]format=rgba,colorchannelmixer=aa=0.07[c];[2]format=rgba,colorchannelmixer=aa=0.55[s];"
       + (f"[3]setpts=PTS-STARTPTS+{TFC}/TB[f];" if FOLA else f"[3]format=rgba,fade=in:st={TFC}:d=0.4:alpha=1[f];")
       + f"[0][c]overlay=(W-w)/2:(H-h)/2:enable='lt(t,{TFC})'[a];[a][s]overlay=x='{xe}':y='{ye}':enable='{still_on}'[b]")
 last = "b"
 if WMA:
-    fc += f";[6]setpts=PTS-STARTPTS,format=rgba,colorchannelmixer=aa=1[wi];[b][wi]overlay=0:0:eof_action=pass:enable='lt(t,2.4)'[b0]"
+    fc += f";[6]setpts=PTS-STARTPTS,format=rgba,colorchannelmixer=aa=1[wi];[b][wi]overlay=0:0:eof_action=pass:enable='lt(t,2.8)'[b0]"
     idents = WIN[1:]
     if idents: fc += f";[7]split={len(idents)}" + "".join(f"[wd{k}]" for k in range(len(idents)))
     last = "b0"

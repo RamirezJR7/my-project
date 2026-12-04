@@ -2,7 +2,7 @@
   subscribe_anim.mov  (4 s, alpha): pops in with a bounce, cursor clicks the red button -> "সাবস্ক্রাইবড", bell rings, slides out.
   follow_anim.mp4     (opaque 1920x1080, N s): question fades in, JR logo glitch-reveal, IDs pop in one by one,
                       follow button pops, cursor clicks it -> dark button "ফলো করা হয়েছে", then the logo keeps breathing with a glitch every 2 s.
-  wm_intro.mov / wm_ident.mov (alpha, top-left 480x240): corner logo intro (spins in, settles) and a 1.8 s TV-style ident.
+  wm_intro.mov (2.8 s) / wm_ident.mov (2.6 s) (alpha, top-left 720x240): corner logo intro and TV-style ident (glitch slices, shine, handle bar).
 Usage: python3 tools/jr_brand/anim_cards.py <out_dir> "<comment question>" [follow_seconds]"""
 import os, sys, math, subprocess, re
 os.environ["RM_LANG"] = "bn"
@@ -140,20 +140,61 @@ def fol_frame(c, t):
         px = W + 40 + (bx_ - W - 40) * u + 420 * lv; py = H + 40 + (by + 5 - H - 40) * u + 300 * lv
         cursor(c, px, py, 1 - .12 * math.sin(math.pi * K(t, 2.35, .25)))
 encode(f"{OUT}/follow_anim.mp4", W, H, int(FOLLOW_S * FPS), fol_frame, False)
-# ---------------- corner JR logo (user rule, 2026-12-04): intro (spins in and settles) + 3 short TV-style idents; still in between.
-# Canvas = top-left 480x240 of the frame; the logo rests at the same spot as the still watermark (x 48, y 40, 180 px wide, 55 %).
-CW, CH = 480, 240; LWD = 180; LHT = LWD * logo.height() / logo.width(); RX, RY = 48 + LWD / 2, 40 + LHT / 2; WA = 140
-def wm_intro(c, t):  # 2.4 s: flies in from the top-left corner spinning, overshoots, glitch, settles
-    u = K(t, 0, 1.1); e = ease(u); sc = back(K(t, 0, 1.1), 2.2) * (1 + .25 * (1 - e)); rot = -540 * (1 - e)
-    x = RX - 260 * (1 - e); y = RY - 160 * (1 - e) + 30 * math.sin(math.pi * e)
-    g = max(1 - K(t, .9, .5), max(0, 1 - abs(t - 1.7) / .07) * .8)
-    c.save(); c.translate(x, y); c.rotate(rot); c.scale(max(.05, sc), max(.05, sc)); glitch_logo(c, 0, 0, LWD, g, WA * min(1, u * 3)); c.restore()
-    if 1.0 < t < 1.6:  # flash ring when it lands
-        r = 60 + 120 * K(t, 1.0, .6); c.drawCircle(RX, RY, r, paint("#FFFFFF", 90 * (1 - K(t, 1.0, .6)), style="stroke", w=4))
-def wm_ident(c, t):  # 1.8 s: lifts, flips around (card-flip), glitch flash, drops back into place
-    lift = math.sin(math.pi * K(t, 0, 1.6)); flip = math.cos(2 * math.pi * ease(K(t, .25, 1.0)))
-    sc = 1 + .22 * lift; g = max(0, 1 - abs(t - .9) / .12) * .9 + max(0, 1 - abs(t - 1.45) / .06) * .6
-    c.save(); c.translate(RX, RY - 22 * lift); c.scale(sc * (abs(flip) * .9 + .1), sc); glitch_logo(c, 0, 0, LWD, g, WA); c.restore()
-encode(f"{OUT}/wm_intro.mov", CW, CH, int(2.4 * FPS), wm_intro, True)
-encode(f"{OUT}/wm_ident.mov", CW, CH, int(1.8 * FPS), wm_ident, True)
+# ---------------- corner JR logo (user rule, 2026-12-04): TV-style intro + 3 short idents; still in between.
+# Canvas = top-left 720x240 of the frame; the logo rests at the still watermark's spot (x 48, y 40, 180 px wide, 55 %).
+# Look: logo builds from glitch slices, a light sweep (shine) runs across it, a thin red/cyan bar slides out with the
+# channel handle and slides back; during the animation the logo is brighter, then it settles to the still opacity.
+CW, CH = 720, 240; LWD = 180; LHT = LWD * logo.height() / logo.width(); RX, RY = 48 + LWD / 2, 40 + LHT / 2; WA = 140
+def logo_layer(c, cx, cy, w, alpha, shine=None, slices=0.0, seed=0):
+    """Logo with optional glitch slices (horizontal strips shifted) and a diagonal shine band (shine = 0..1 position)."""
+    h = w * logo.height() / logo.width(); c.saveLayer(skia.Rect(cx - w, cy - h * 2, cx + w, cy + h * 2), None)
+    if slices > .01:
+        import random as _r; r = _r.Random(seed); n = 7
+        for i in range(n):
+            y0 = cy - h / 2 + i * h / n; dx = r.uniform(-1, 1) * 38 * slices
+            c.save(); c.clipRect(skia.Rect(cx - w, y0, cx + w, y0 + h / n + 1))
+            if i % 2: logo_draw(c, cx + dx - 6 * slices, cy, w, alpha * .7, "#FF2D55"); logo_draw(c, cx + dx + 6 * slices, cy, w, alpha * .7, "#22D3EE")
+            logo_draw(c, cx + dx, cy, w, alpha); c.restore()
+    else:
+        logo_draw(c, cx, cy, w, alpha)
+    if shine is not None and 0 < shine < 1:
+        x = cx - w * .9 + w * 1.8 * shine; pt = skia.Paint(AntiAlias=True)
+        pt.setShader(skia.GradientShader.MakeLinear([(x - 50, cy - h), (x + 50, cy + h)],
+                     [hexc("#FFFFFF", 0), hexc("#FFFFFF", 235), hexc("#FFFFFF", 0)], [0, .5, 1]))
+        pt.setBlendMode(skia.BlendMode.kSrcATop); c.drawRect(skia.Rect(cx - w, cy - h, cx + w, cy + h), pt)
+    c.restore()
+def handle_bar(c, t0, t, dur):
+    """Thin red/cyan bar right of the logo; the handle slides out of it and back (open t0..t0+.35, close dur-.4..dur)."""
+    op = ease(K(t, t0, .35)) * (1 - ease(K(t, dur - .45, .35)))
+    if op <= 0: return
+    x0 = RX + LWD / 2 + 10; full = lw(YT, 34) + 46; wdt = full * op; y = RY - 26
+    c.drawRect(skia.Rect(x0, y, x0 + 5, y + 52), paint("#FF2D55", 220 * min(1, op * 3)))
+    c.save(); c.clipRect(skia.Rect(x0 + 5, y - 4, x0 + 5 + wdt, y + 58))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0 + 5, y, x0 + 5 + full, y + 52), 8, 8), paint("#0B0B10", 225))
+    c.drawRect(skia.Rect(x0 + 5, y + 48, x0 + 5 + full, y + 52), paint("#22D3EE", 230))
+    icon(c, "youtube", int(x0 + 16 - (1 - op) * 30), int(y + 10), 30); latin(c, YT, x0 + 52 - (1 - op) * 30, y + 37, 30, "#FFFFFF", 255 * op)
+    c.restore()
+def wm_intro(c, t):  # 2.8 s
+    u = K(t, 0, .9); e = ease(u)
+    # streak: a light line sweeps in from the left and "drops" the logo
+    if t < .55:
+        sx = -200 + (RX + 40) * ease(K(t, 0, .5)); c.drawRect(skia.Rect(sx - 220, RY - 2, sx, RY + 2), paint("#FFFFFF", 200 * (1 - K(t, .35, .2))))
+        c.drawRect(skia.Rect(sx - 120, RY - 7, sx, RY - 4), paint("#FF2D55", 160)); c.drawRect(skia.Rect(sx - 120, RY + 4, sx, RY + 7), paint("#22D3EE", 160))
+    if t >= .3:
+        k = K(t, .3, .55); sc = 1.5 - .5 * ease(k) + .06 * math.sin(math.pi * K(t, .85, .3)); a = 235 * min(1, k * 2.5)
+        if t > 2.2: a = 235 + (WA - 235) * ease(K(t, 2.2, .6))
+        sl = (1 - ease(k)) + max(0, 1 - abs(t - 1.95) / .07) * .7
+        c.save(); c.translate(RX, RY); c.scale(sc, sc); c.translate(-RX, -RY)
+        logo_layer(c, RX, RY, LWD, a, shine=K(t, 1.0, .55), slices=sl, seed=int(t * 30) % 5); c.restore()
+    if .85 < t < 1.45:
+        r = 40 + 140 * ease(K(t, .85, .6)); c.drawCircle(RX, RY, r, paint("#FFFFFF", 110 * (1 - K(t, .85, .6)), style="stroke", w=3))
+    handle_bar(c, 1.1, t, 2.8)
+def wm_ident(c, t):  # 2.6 s: pop + glitch, shine, handle bar out and back, settle
+    pop = math.sin(math.pi * K(t, 0, .5)) * .12; a = 235 * min(1, .6 + K(t, 0, .2)) if t < 2.0 else 235 + (WA - 235) * ease(K(t, 2.0, .55))
+    sl = max(0, 1 - abs(t - .12) / .12) * .9 + max(0, 1 - abs(t - 1.7) / .06) * .6
+    c.save(); c.translate(RX, RY); c.scale(1 + pop, 1 + pop); c.translate(-RX, -RY)
+    logo_layer(c, RX, RY, LWD, a, shine=K(t, .3, .6), slices=sl, seed=int(t * 30) % 5); c.restore()
+    handle_bar(c, .45, t, 2.6)
+encode(f"{OUT}/wm_intro.mov", CW, CH, int(2.8 * FPS), wm_intro, True)
+encode(f"{OUT}/wm_ident.mov", CW, CH, int(2.6 * FPS), wm_ident, True)
 print("anim cards ok:", OUT)
