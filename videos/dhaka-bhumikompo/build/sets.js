@@ -230,8 +230,8 @@ export function buildSets(K) {
       g2.lineWidth = 9; g2.beginPath(); g2.moveTo(230, 170); g2.lineTo(150, 230); g2.lineTo(110, 320); g2.moveTo(300, 260); g2.lineTo(400, 300); g2.stroke();
       plane(1.05, 1.05, new THREE.MeshBasicMaterial({ map: T(c), transparent: true, alphaTest: 0.4 }), 0.05, 0.52, -4.06, g); }
     add(new THREE.CylinderGeometry(0.8, 0.8, 1.5, 14), MAT.tank, 4.6, 0.75, 2.5, g);
-    const p1 = [-5, 1.8, 2], p2 = [3.5, 1.8, 2]; add(box(0.06, 1.8, 0.06), MAT.steel, p1[0], 0.9, p1[2], g); add(box(0.06, 1.8, 0.06), MAT.steel, p2[0], 0.9, p2[2], g); wire(g, p1, p2, 0.15, 0.012);
-    const cl = ['#d94b4b', '#3d7bd9', '#f2c14e', '#7fb2d9']; ST.cloth = []; for (let i = 0; i < 4; i++) ST.cloth.push(add(box(0.7, 0.8, 0.02), col(cl[i]), -3.8 + i * 1.8, 1.3, 2, g));
+    const p1 = [-6.2, 1.8, -0.6], p2 = [-2.6, 1.8, -0.6]; add(box(0.06, 1.8, 0.06), MAT.steel, p1[0], 0.9, p1[2], g); add(box(0.06, 1.8, 0.06), MAT.steel, p2[0], 0.9, p2[2], g); wire(g, p1, p2, 0.15, 0.012);
+    const cl = ['#d94b4b', '#3d7bd9', '#f2c14e', '#7fb2d9']; ST.cloth = []; for (let i = 0; i < 4; i++) ST.cloth.push(add(box(0.7, 0.8, 0.02), col(cl[i]), -5.8 + i * 0.85, 1.3, -0.6, g));
     for (let i = 0; i < 3; i++) { add(new THREE.CylinderGeometry(0.25, 0.18, 0.4, 10), col('#b5653a'), -5.5 + i * 0.7, 0.2, -3.5, g); add(new THREE.SphereGeometry(0.32, 10, 8), MAT.leaf, -5.5 + i * 0.7, 0.62, -3.5, g); }
     const r = P.rng(12), bases = ['#e8c9a0', '#d9e2cf', '#f0d7c4', '#cfd8e6', '#e9e0b8'];
     for (let i = 0; i < 26; i++) { const x = (r() - 0.5) * 120, z = -12 - r() * 90, w = 7 + r() * 8, h = -2 + r() * 20; if (Math.abs(x) < 9 && z > -20) continue; building(g, x, z, w, 8, Math.max(3, h + 14) , 70 + i, bases[i % 5], { tank: r() < 0.5 }).position.y -= 14; }
