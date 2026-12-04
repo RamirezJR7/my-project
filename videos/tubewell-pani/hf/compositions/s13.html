@@ -1,0 +1,65 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#14121A;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.1;font-weight:800;text-align:center}
+.r{color:#F00E14}
+.dark{background:#000}
+.dark .t{color:#fff}
+.dark .r{color:#F00E14;text-shadow:0 0 28px rgba(240,14,20,.75),0 0 60px rgba(240,14,20,.45)}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ln{fill:none;stroke:#14121A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lr{fill:none;stroke:#F00E14;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
+</style>
+<div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+<div id="s13-wrap" class="wrap">
+
+<svg class="full">
+<defs><radialGradient id="s13-clay" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#E08A52"/><stop offset=".6" stop-color="#B85C2B"/><stop offset="1" stop-color="#7A3714"/></radialGradient></defs>
+<g transform="translate(540,820) scale(.85) translate(-540,-820)"><g id="s13-pot" filter="drop-shadow(0 18px 14px rgba(0,0,0,.25))">
+ <ellipse cx="540" cy="1010" rx="170" ry="26" fill="#000" opacity=".12"/>
+ <path d="M470,560 L610,560 L600,610 C760,650 800,800 740,900 C700,970 620,1000 540,1000 C460,1000 380,970 340,900 C280,800 320,650 480,610 Z" fill="url(#s13-clay)"/>
+ <ellipse cx="540" cy="560" rx="80" ry="18" fill="#7A3714"/>
+ <path d="M360,760 C440,790 640,790 720,760" stroke="#F2C9A0" stroke-width="6" fill="none" opacity=".7"/>
+ <path d="M370,800 C450,830 630,830 710,800" stroke="#5E2A0E" stroke-width="5" fill="none" opacity=".5"/>
+</g></g>
+<g transform="translate(880,760)"><g id="s13-fr"><rect x="-60" y="-110" width="120" height="220" rx="14" fill="#fff" stroke="#14121A" stroke-width="6"/><path d="M-60,-30 L60,-30" stroke="#14121A" stroke-width="5"/><path d="M-80,-130 L80,130" stroke="#F00E14" stroke-width="12" stroke-linecap="round"/></g></g>
+</svg>
+<div class="t " style="left:540px;top:375px;font-size:110px;font-weight:800;transform:translate(-50%,-50%);"><div id="s13-a">কলসির পানি</div></div>
+<div class="t r" style="left:540px;top:500px;font-size:110px;font-weight:800;transform:translate(-50%,-50%);"><div id="s13-b">ঠান্ডা কেন?</div></div>
+<div class="t r" style="left:540px;top:1065px;font-size:80px;font-weight:800;transform:translate(-50%,-50%);"><div id="s13-c">কমেন্টে লেখো</div></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.18},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function rise(tl, sel, at){ tl.fromTo(sel,{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.22); }
+function blink(tl, sel, at){ tl.to(sel,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(sel,{scaleY:1,duration:0.08},at+0.08); }
+function steam(tl, sel, at, dur){ document.querySelectorAll(sel).forEach((p,i)=>{ const st=at+i*0.35; let t=st; while(t<at+dur){ tl.fromTo(p,{opacity:0,y:0,scaleX:1},{opacity:0.85,y:-60,duration:0.6,ease:'sine.out'},t); tl.to(p,{opacity:0,y:-150,scaleX:1.4,duration:0.9,ease:'sine.in'},t+0.6); t+=1.5; } }); }
+function flow(tl, sel, at, dur){ tl.fromTo(sel,{opacity:0,scaleY:0,transformOrigin:'50% 0%'},{opacity:1,scaleY:1,duration:0.25,ease:'power2.out'},at); tl.fromTo(sel+' .drip',{y:0},{y:40,duration:0.25,ease:'none',repeat:Math.max(1,Math.floor(dur/0.25)-1)},at); }
+
+sceneIn(tl,'s13');
+
+tl.set('#s13-fr',{opacity:0},0);
+pop(tl,'#s13-fr',0.978);
+tl.fromTo('#s13-pot',{opacity:0,y:80,scale:0.9},{opacity:1,y:0,scale:1,duration:0.45,ease:'back.out(1.6)'},2.087);
+focus(tl,'#s13-a',2.458);
+focus(tl,'#s13-b',3.125);
+tl.to('#s13-b',{scale:1.08,duration:0.18,yoyo:true,repeat:1},3.867);
+pop(tl,'#s13-c',4.09);
+
+sceneOut(tl,'s13',5.8);
+window.__timelines["s13"] = tl;
+})();
+</script>
+</template>

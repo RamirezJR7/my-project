@@ -1,0 +1,64 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#14121A;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.1;font-weight:800;text-align:center}
+.r{color:#F00E14}
+.dark{background:#000}
+.dark .t{color:#fff}
+.dark .r{color:#F00E14;text-shadow:0 0 28px rgba(240,14,20,.75),0 0 60px rgba(240,14,20,.45)}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ln{fill:none;stroke:#14121A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lr{fill:none;stroke:#F00E14;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
+</style>
+<div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+<div id="s12-wrap" class="wrap">
+
+<svg class="full">
+<defs><linearGradient id="s12-pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA8C9"/><stop offset="1" stop-color="#2E5E7E"/></linearGradient></defs>
+<path d="M80,830 C200,780 880,780 1000,830 L1000,960 C880,1010 200,1010 80,960 Z" fill="#6B8F4E"/>
+<ellipse cx="540" cy="880" rx="420" ry="80" fill="url(#s12-pw)"/>
+<path d="M200,880 q40,-10 80,0 M480,900 q50,-12 100,0 M700,870 q40,-10 80,0" stroke="#BFE3FA" stroke-width="5" fill="none" opacity=".7"/>
+<path class="steam s12-st" d="M240,800 c-30,-50 30,-100 0,-150 c-30,-50 30,-100 0,-150" style="stroke:#BFB8AE;stroke-width:22"/><path class="steam s12-st" d="M380,800 c-30,-50 30,-100 0,-150 c-30,-50 30,-100 0,-150" style="stroke:#BFB8AE;stroke-width:22"/><path class="steam s12-st" d="M520,800 c-30,-50 30,-100 0,-150 c-30,-50 30,-100 0,-150" style="stroke:#BFB8AE;stroke-width:22"/><path class="steam s12-st" d="M660,800 c-30,-50 30,-100 0,-150 c-30,-50 30,-100 0,-150" style="stroke:#BFB8AE;stroke-width:22"/><path class="steam s12-st" d="M800,800 c-30,-50 30,-100 0,-150 c-30,-50 30,-100 0,-150" style="stroke:#BFB8AE;stroke-width:22"/>
+<circle class="s12-dp" cx="300" cy="520" r="9" fill="#9FD3F5" stroke="#3E8ED0" stroke-width="3"/><circle class="s12-dp" cx="450" cy="480" r="9" fill="#9FD3F5" stroke="#3E8ED0" stroke-width="3"/><circle class="s12-dp" cx="600" cy="510" r="9" fill="#9FD3F5" stroke="#3E8ED0" stroke-width="3"/><circle class="s12-dp" cx="720" cy="470" r="9" fill="#9FD3F5" stroke="#3E8ED0" stroke-width="3"/><circle class="s12-dp" cx="380" cy="430" r="9" fill="#9FD3F5" stroke="#3E8ED0" stroke-width="3"/><circle class="s12-dp" cx="540" cy="420" r="9" fill="#9FD3F5" stroke="#3E8ED0" stroke-width="3"/>
+</svg>
+<div class="t " style="left:540px;top:375px;font-size:104px;font-weight:800;transform:translate(-50%,-50%);"><div id="s12-a">পুকুরে ধোঁয়া?</div></div>
+<div class="t " style="left:300px;top:1010px;font-size:56px;font-weight:800;transform:translate(-50%,-50%);color:#F08A24"><div id="s12-w">পানি গরম</div></div>
+<div class="t " style="left:750px;top:1010px;font-size:56px;font-weight:800;transform:translate(-50%,-50%);color:#3E8ED0"><div id="s12-c">বাতাস ঠান্ডা</div></div>
+<div class="t r" style="left:540px;top:375px;font-size:100px;font-weight:800;transform:translate(-50%,-50%);"><div id="s12-b">বাষ্প জমে ধোঁয়া</div></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.18},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function rise(tl, sel, at){ tl.fromTo(sel,{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.22); }
+function blink(tl, sel, at){ tl.to(sel,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(sel,{scaleY:1,duration:0.08},at+0.08); }
+function steam(tl, sel, at, dur){ document.querySelectorAll(sel).forEach((p,i)=>{ const st=at+i*0.35; let t=st; while(t<at+dur){ tl.fromTo(p,{opacity:0,y:0,scaleX:1},{opacity:0.85,y:-60,duration:0.6,ease:'sine.out'},t); tl.to(p,{opacity:0,y:-150,scaleX:1.4,duration:0.9,ease:'sine.in'},t+0.6); t+=1.5; } }); }
+function flow(tl, sel, at, dur){ tl.fromTo(sel,{opacity:0,scaleY:0,transformOrigin:'50% 0%'},{opacity:1,scaleY:1,duration:0.25,ease:'power2.out'},at); tl.fromTo(sel+' .drip',{y:0},{y:40,duration:0.25,ease:'none',repeat:Math.max(1,Math.floor(dur/0.25)-1)},at); }
+
+sceneIn(tl,'s12');
+
+focus(tl,'#s12-a',1.037);
+steam(tl,'.s12-st',2.159,8.241);
+tl.set('#s12-w,#s12-c,#s12-b',{opacity:0},0);
+pop(tl,'#s12-w',4.429);
+pop(tl,'#s12-c',5.381);
+tl.to('#s12-a',{opacity:0,duration:0.2},6.233);
+focus(tl,'#s12-b',6.333);
+tl.fromTo('.s12-dp',{opacity:0,scale:0},{opacity:1,scale:1,duration:0.3,stagger:0.08,ease:'back.out(2)'},7.953);
+
+sceneOut(tl,'s12',10.4);
+window.__timelines["s12"] = tl;
+})();
+</script>
+</template>
