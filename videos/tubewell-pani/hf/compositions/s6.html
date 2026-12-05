@@ -1,0 +1,63 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#14121A;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.1;font-weight:800;text-align:center}
+.r{color:#F00E14}
+.dark{background:#000}
+.dark .t{color:#fff}
+.dark .r{color:#F00E14;text-shadow:0 0 28px rgba(240,14,20,.75),0 0 60px rgba(240,14,20,.45)}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ln{fill:none;stroke:#14121A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lr{fill:none;stroke:#F00E14;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
+</style>
+<div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+<div id="s6-wrap" class="wrap"><div id="s6-drift" class="wrap">
+
+<svg class="full">
+<path class="s6-w" d="M120,540 C300,500 480,580 640,540 C720,520 760,460 700,450 C660,444 640,480 670,494" class="ln" fill="none" stroke="#3E8ED0" stroke-width="10" stroke-linecap="round"/><path class="s6-w" d="M120,620 C300,580 480,660 640,620 C720,600 760,540 700,530 C660,524 640,560 670,574" class="ln" fill="none" stroke="#3E8ED0" stroke-width="10" stroke-linecap="round"/><path class="s6-w" d="M120,700 C300,660 480,740 640,700 C720,680 760,620 700,610 C660,604 640,640 670,654" class="ln" fill="none" stroke="#3E8ED0" stroke-width="10" stroke-linecap="round"/>
+<g transform="translate(540,800)"><g id="s6-hand">
+ <path d="M-120,120 L-120,-10 C-120,-40 -86,-44 -80,-14 L-80,-110 C-80,-142 -40,-142 -40,-110 L-40,-130 C-40,-162 0,-162 0,-130 L0,-118 C0,-150 40,-150 40,-118 L40,-80 C40,-110 80,-110 80,-80 L80,40 C80,100 40,120 0,120 Z" fill="#D9A17A" stroke="#6B3E22" stroke-width="6" stroke-linejoin="round"/>
+ <path class="s6-sense" d="M-170,-60 q-26,30 0,60" class="ln" fill="none" stroke="#F00E14" stroke-width="8" stroke-linecap="round"/>
+ <path class="s6-sense" d="M130,-60 q26,30 0,60" fill="none" stroke="#F00E14" stroke-width="8" stroke-linecap="round"/>
+ <path class="s6-sense" d="M-200,-90 q-40,60 0,120" fill="none" stroke="#F00E14" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+ <path class="s6-sense" d="M160,-90 q40,60 0,120" fill="none" stroke="#F00E14" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+</g></g>
+</svg>
+<div class="t r" style="left:540px;top:375px;font-size:110px;font-weight:800;transform:translate(-50%,-50%);"><div id="s6-a">বাইরের বাতাস</div></div>
+<div class="t " style="left:540px;top:990px;font-size:80px;font-weight:700;transform:translate(-50%,-50%);"><div id="s6-b">আমাদের অনুভূতি</div></div>
+
+</div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.18},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function rise(tl, sel, at){ tl.fromTo(sel,{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.22); }
+function blink(tl, sel, at){ tl.to(sel,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(sel,{scaleY:1,duration:0.08},at+0.08); }
+function steam(tl, sel, at, dur){ document.querySelectorAll(sel).forEach((p,i)=>{ const st=at+i*0.35; let t=st; while(t<at+dur){ tl.fromTo(p,{opacity:0,y:0,scaleX:1},{opacity:0.85,y:-60,duration:0.6,ease:'sine.out'},t); tl.to(p,{opacity:0,y:-150,scaleX:1.4,duration:0.9,ease:'sine.in'},t+0.6); t+=1.5; } }); }
+function flow(tl, sel, at, dur){ tl.fromTo(sel,{opacity:0,scaleY:0,transformOrigin:'50% 0%'},{opacity:1,scaleY:1,duration:0.25,ease:'power2.out'},at); tl.fromTo(sel+' .drip',{y:0},{y:40,duration:0.25,ease:'none',repeat:Math.max(1,Math.floor(dur/0.25)-1)},at); }
+
+sceneIn(tl,'s6');
+
+focus(tl,'#s6-a',0.969);
+draw(tl,'.s6-w',0.969,0.7);
+tl.to('.s6-w',{x:40,duration:1.2,yoyo:true,repeat:1,ease:'sine.inOut'},1.684);
+tl.fromTo('#s6-hand',{opacity:0,y:80},{opacity:1,y:0,duration:0.4,ease:'back.out(1.6)'},2.171);
+tl.fromTo('.s6-sense',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.25,stagger:0.08},3.067);
+focus(tl,'#s6-b',2.171);
+
+tl.fromTo('#s6-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:4.2,ease:'none'},0);
+sceneOut(tl,'s6',4.2);
+window.__timelines["s6"] = tl;
+})();
+</script>
+</template>

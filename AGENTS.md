@@ -22,12 +22,14 @@ You are helping the owner of the **JR** channel make videos. This repo is a vide
 - Original characters only; no real living people as characters, no brand logos or mascots.
 - Never edit or re-time the user's voice; the picture follows the voice.
 - Look at stills/contact sheets before every long render.
-- Keep the JR watermark and Follow card (jr-motion section 0).
+- Keep the JR watermark and Follow card (jr-motion section 0). Long 16:9 videos (2D Animation, long explainers): the corner JR logo stays top-left; it plays a TV-channel-style intro at the start and 3 short idents (~25/50/75 %), and is still in between (it does not jump around); the subscribe card and the end/follow card are animated (`tools/jr_brand/make_overlays.py` then `finish.py`, which calls `anim_cards.py`).
 - After any change to rules, skills or categories: add a line to `CHANGELOG.md`, bump `version:` in the skill you changed, and rebuild the skill zips with `bash tools/zip_skills.sh`.
 
 ## Voice and delivery (the user's rule for every AI)
 - **Voice: the user uploads it.** After the script is approved, ask: "voiceover upload করুন". Build only after it arrives. Make a voice yourself only if the user asks (then `tools/tts_elevenlabs.py` with `ELEVENLABS_API_KEY`; never write the key into the repo).
 - **Delivery: give the finished MP4 to the user as a file** (`<topic-slug>_v1.mp4`). The user puts it on Google Drive. Don't look for Drive access.
+- **Thumbnail (long 16:9 YouTube videos only: 2D Animation and long explainers; not shorts):** with the MP4, give 3 thumbnail prompts for an image AI plus 4-6 reference frames from the video. Write the Bangla thumbnail text directly in the prompt (exact words in quotes, 2-4 words, colour and position); ChatGPT writes Bangla well. Ask the user to check the spelling. Details: `account-skills/2d-animation/SKILL.md` step 3.7.
+- **Performance log:** `ideas/PERFORMANCE.md` keeps a short lessons summary on top and only the last 30 videos; move older rows to `ideas/PERFORMANCE_ARCHIVE.md` (never delete). Read the summary before proposing topics.
 - Exact commands for every video type: `docs/QUICKSTART.md`.
 
 ## Schedule mode (scheduled / unattended runs)

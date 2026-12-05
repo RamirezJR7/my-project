@@ -1,7 +1,7 @@
 """Script -> sentences, and voiceover -> per-word / per-sentence timing.
 Primary: sherpa-onnx Parakeet word timestamps aligned to the script text.
 Fallback (no model): energy-based speech detection + syllable-proportional placement snapped to pauses."""
-import json, os, re, subprocess, difflib
+import json, math, os, re, subprocess, difflib
 import numpy as np
 
 SPLIT = re.compile(r"(?<=[.!?…।])[\"”’)]*\s+")  # "।" = Bangla full stop
@@ -102,6 +102,38 @@ def asr_words(x, sr, model):
     return [(norm(w), t) for w, t in words if norm(w)]
 
 
+def pause_dp(on, hop, script_sents, min_gap=0.18, max_runs=10):
+    """Bangla/no-ASR timing: cut the voice into speech runs at pauses, then pick which pauses are sentence ends with
+    dynamic programming. Cost per sentence: speech length vs its syllables (global rate), internal pauses vs commas,
+    and a reward for ending on a long pause. Returns [(t0, t1, [(run_start, run_end), ...])] per sentence, or None."""
+    idx = np.where(on)[0]
+    if not len(idx): return None
+    runs = []; s0 = idx[0]; prev = idx[0]
+    for j in idx[1:]:
+        if (j - prev) * hop >= min_gap: runs.append((s0 * hop, (prev + 1) * hop)); s0 = j
+        prev = j
+    runs.append((s0 * hop, (prev + 1) * hop))
+    n = len(script_sents); R = len(runs)
+    if R < n: return None
+    syl = [max(1, sum(syllables(w) for w in words_of(s))) for s in script_sents]
+    com = [s.count(',') + s.count('،') for s in script_sents]
+    dur = [b - a for a, b in runs]; gap = [runs[k + 1][0] - runs[k][1] for k in range(R - 1)] + [1.0]
+    cs = np.concatenate([[0], np.cumsum(dur)]); rate = cs[-1] / sum(syl)
+    INF = 1e18; D = np.full((n + 1, R + 1), INF); B = np.zeros((n + 1, R + 1), int); D[0, 0] = 0
+    for i in range(n):
+        lo = i; hi = R - (n - i - 1)
+        for a in range(lo, hi):
+            if D[i, a] >= INF: continue
+            for b in range(a + 1, min(hi, a + max_runs) + 1):
+                sp = cs[b] - cs[a]; c = 4.0 * math.log(sp / (rate * syl[i])) ** 2 + .25 * ((b - a - 1) - com[i]) ** 2 - .8 * math.log(max(.05, gap[b - 1]) / .3)
+                if D[i, a] + c < D[i + 1, b]: D[i + 1, b] = D[i, a] + c; B[i + 1, b] = a
+    if D[n, R] >= INF: return None
+    out = []; b = R
+    for i in range(n, 0, -1):
+        a = B[i, b]; out.append((runs[a][0], runs[b - 1][1], runs[a:b])); b = a
+    return out[::-1]
+
+
 def align(script_sents, audio_path):
     x = load_audio(audio_path); sr = 16000; L = len(x) / sr
     on, hop = speech_mask(x, sr)
@@ -120,7 +152,18 @@ def align(script_sents, audio_path):
         if matched < 0.35: method = "fallback"; times = [None] * len(sw)
     else:
         method = "fallback"; matched = 0.0
-    if method == "fallback":
+    spans = pause_dp(on, hop, script_sents) if method == "fallback" else None
+    if spans:  # sentence = chosen speech runs; words spread over the runs' speech time by syllables
+        method = "pauses"
+        for i, (t0, t1, rr) in enumerate(spans):
+            ks = [k for k, (si, _) in enumerate(sw) if si == i]; sy = np.cumsum([0] + [syllables(sw[k][1]) for k in ks]); tot = sy[-1] or 1
+            sp = sum(b - a for a, b in rr)
+            for q, k in enumerate(ks):
+                need = sy[q] / tot * sp; acc = 0.0
+                for a, b in rr:
+                    if acc + (b - a) >= need - 1e-6: times[k] = a + (need - acc); break
+                    acc += b - a
+    elif method == "fallback":
         # place words on speech time proportionally to syllables
         st = np.where(on)[0] * hop; syl = np.cumsum([0] + [syllables(w) for _, w in sw]); tot = syl[-1]
         for k in range(len(sw)):
