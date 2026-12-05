@@ -517,6 +517,111 @@ def set_busstand(c, o):
                 bulbs=[(1470, 610, 360, '#FFD98A', 50)], spots=[(560, 1000), (960, 1000), (1400, 1000)])
 
 
+def _leafy(c, x, y, s, leaf, dry=False):
+    """One crop plant (tobacco/maize-like broad leaves); dry=True droops and browns it."""
+    col = '#B89A5A' if dry else leaf
+    for a_ in ((-150, -30), (-30, -150)) if not dry else ((-170, -10), (-10, -170)):
+        for k, h in enumerate((70, 110)):
+            ang = math.radians(a_[k % 2]); ex, ey = x + 70 * s * math.cos(ang), y - h * s + (40 * s if dry else 0) + 46 * s * math.sin(ang)
+            lf = skia.Path(); lf.moveTo(x, y - h * s * .6); lf.quadTo((x + ex) / 2, ey - 26 * s, ex, ey); lf.quadTo((x + ex) / 2, ey + 16 * s, x, y - h * s * .6); lf.close()
+            shape(c, lf, col, LW * .45)
+    line(c, x, y, x, y - 120 * s * (.7 if dry else 1), 7 * s, INK); line(c, x, y, x, y - 120 * s * (.7 if dry else 1), 3.5 * s, shade(col, .8))
+
+
+def set_farm(c, o):
+    """Farmland: rolling hills, rows of broad-leaf crops, red barn + farmhouse, fence. o['dry']=True: withered, cracked field."""
+    time = o.get('time', 'day'); dry = bool(o.get('dry')); sky(c, time, 640); _sky_dressing(c, time, 1650)
+    hills = dict(day=('#8CBF63', '#76AD52'), dusk=('#7A7A6A', '#6A6A5E'), night=('#22403A', '#1C3632'))[time]
+    if dry: hills = dict(day=('#C9B27A', '#B89E66'), dusk=('#8A7468', '#7A665C'), night=('#3A3448', '#30293E'))[time]
+    for k, (base, amp, v) in enumerate(((560, 60, hills[0]), (620, 40, hills[1]))):
+        p = skia.Path(); p.moveTo(-900, base)
+        for i in range(-8, 32): p.quadTo(i * 120 + 60, base - amp * (1 + (i + k) % 3 * .4), i * 120 + 120, base)
+        p.lineTo(W + 900, 900); p.lineTo(-900, 900); p.close(); c.drawPath(p, fp(v)); c.drawPath(p, ink(LW * .6))
+    # barn + farmhouse on the hill
+    barn = '#B23A2E' if time == 'day' else shade('#B23A2E', .6 if time == 'dusk' else .4)
+    rect(c, 1240, 420, 1480, 640, barn, LW); poly(c, [(1220, 430), (1360, 320), (1500, 430)], shade(barn, .75), LW)
+    rect(c, 1320, 520, 1400, 640, '#F4EFE2' if time != 'night' else '#6A6A80', LW * .7); line(c, 1320, 520, 1400, 640, LW * .5); line(c, 1400, 520, 1320, 640, LW * .5)
+    rect(c, 1520, 500, 1700, 640, '#E8DCC0' if time != 'night' else '#4A4A66', LW); poly(c, [(1505, 505), (1610, 430), (1715, 505)], '#5A4A3A', LW)
+    win = '#F2D88C' if time != 'day' else '#9FC6DE'; rect(c, 1560, 540, 1610, 590, win, LW * .5)
+    if time != 'day': c.drawRect(skia.Rect(1550, 530, 1620, 600), fp('#FFD98A', 50, blur=8))
+    tree(c, 300, 620, .9, dict(day='#3E9A56', dusk='#5A6A5A', night='#1E4A3A')[time] if not dry else '#8A7A4A')
+    # field
+    soil = dict(day='#9A6A42', dusk='#6A4E4A', night='#2E2838')[time]
+    if dry: soil = dict(day='#C4A070', dusk='#8A6E5E', night='#3A3040')[time]
+    c.drawRect(skia.Rect(-900, 660, W + 900, H + 600), fp(soil)); line(c, -900, 660, W + 900, 660, LW)
+    leaf = dict(day='#4FA84A', dusk='#5E7A52', night='#24503E')[time]
+    r = random.Random(21)
+    for j, y in enumerate((700, 760, 830, 910, 1000, 1100)):
+        s_ = .45 + j * .2; gap = 70 + j * 46
+        c.drawLine(-900, y + 6, W + 900, y + 6, ink(4 + j, shade(soil, .8)))
+        x = -60 + (j % 2) * gap / 2
+        while x < W + 80:
+            if dry and r.random() < .35: x += gap; continue
+            _leafy(c, x, y, s_, leaf, dry); x += gap
+    if dry:
+        for k in range(14):
+            x0 = r.uniform(0, W); y0 = r.uniform(700, 1060); cr = skia.Path(); cr.moveTo(x0, y0)
+            for _ in range(4): x0 += r.uniform(-40, 40); y0 += r.uniform(6, 26); cr.lineTo(x0, y0)
+            c.drawPath(cr, ink(3, shade(soil, .6)))
+    # fence
+    for k in range(9): rect(c, 40 + k * 120, 600, 54 + k * 120, 680, '#8A6A42', LW * .6)
+    line(c, 30, 620, 1030, 620, 8, '#8A6A42'); line(c, 30, 650, 1030, 650, 8, '#8A6A42')
+    if o.get('jr'): jr_mark(c, 1360, 380, 110)
+    return dict(floor=1010, ambient=AMBIENT[time], lights=[('pool', 1580, 560, 300, .8), ('oval', 960, 1000, 800, 160, .6)],
+                bulbs=[(1585, 565, 120, '#FFD98A', 60)] if time != 'day' else [], spots=[(560, 1010), (960, 1010), (1400, 1010)])
+
+
+def _note(c, x, y, w, rot=0, v='#6FA36A', text=None):
+    h = w * .48; c.save(); c.translate(x, y); c.rotate(rot)
+    rect(c, -w / 2, -h / 2, w / 2, h / 2, v, LW * .6); rect(c, -w / 2 + w * .08, -h / 2 + h * .14, w / 2 - w * .08, h / 2 - h * .14, shade(v, 1.15), LW * .3)
+    circ(c, 0, 0, h * .26, v, LW * .3)
+    if text: label(c, text, 0, h * .12, fit_size(text, h * .36, w * .5), shade(v, .45), align='center', skew=0)
+    c.restore()
+
+
+def set_press(c, o):
+    """Money printing hall: a big two-roller press spitting out sheets of notes, stacked bundles, hanging lamps (sign = o['shop'])."""
+    time = o.get('time', 'night'); wall = dict(day='#5E6E68', dusk='#55506A', night='#2F3A4E')[time]
+    c.drawRect(skia.Rect(-900, -600, W + 900, 860), fp(wall))
+    for i in range(-10, 40): c.drawLine(i * 120, -600, i * 120, 860, ink(4, shade(wall, .9)))
+    sign = o.get('shop', 'টাকার ছাপাখানা'); sw = min(900, text_w(sign, 66) + 120)
+    rect(c, 960 - sw / 2, 70, 960 + sw / 2, 160, '#C8242C', LW, r=8); label(c, sign, 960, 140, fit_size(sign, 66, sw - 60), CREAM, align='center', skew=0)
+    # press body
+    rect(c, 520, 300, 1400, 820, '#3A4A5C', LW, r=24); rect(c, 560, 340, 1360, 470, '#4A5E74', LW * .7, r=14)
+    for k in range(6): circ(c, 610 + k * 140, 405, 26, '#C9A04A', LW * .5)
+    for cx_ in (760, 1160):
+        circ(c, cx_, 600, 120, '#8A96A6', LW); circ(c, cx_, 600, 70, '#5E6A7A', LW * .7); circ(c, cx_, 600, 18, INK, 0)
+        for a_ in range(0, 360, 60): a = math.radians(a_); line(c, cx_ + 22 * math.cos(a), 600 + 22 * math.sin(a), cx_ + 66 * math.cos(a), 600 + 66 * math.sin(a), 8, '#3E4A58')
+    rect(c, 860, 520, 1060, 680, '#2A3440', LW * .7)
+    # sheet coming out + output tray
+    poly(c, [(1360, 640), (1720, 700), (1720, 760), (1360, 700)], '#DCE8D4', LW * .6)
+    for k in range(4): _note(c, 1430 + k * 75, 690 + k * 11, 66, 9, text='$')
+    rect(c, 1560, 760, 1860, 800, '#5A4A3A', LW * .7)
+    # stacks of bundles on the left
+    for k in range(4):
+        for j in range(5 - k % 2):
+            bx = 90 + k * 110; by = 800 - j * 38; rect(c, bx, by - 34, bx + 100, by, '#6FA36A', LW * .5); rect(c, bx + 40, by - 34, bx + 58, by, '#F4EFE2', LW * .3)
+    for lx in (300, 1620): line(c, lx, -40, lx, 200, 4, INK); poly(c, [(lx - 40, 200), (lx + 40, 200), (lx + 20, 170), (lx - 20, 170)], "#2B2D3C", LW * .6)
+    if o.get('jr'): jr_framed(c, 1640, 330, 170)
+    ground(c, 840, dict(day='#6A6A6A', dusk='#4A4460', night='#262A40')[time])
+    for i in range(-8, 30): c.drawLine(i * 160, 840, i * 160 - 260, H + 300, ink(3, '#3A3A4A'))
+    return dict(floor=1010, ambient=dict(day='#C8CCD4', dusk=AMBIENT['dusk'], night='#4C5CA0')[time],
+                lights=[('pool', 360, 260, 420, .9), ('pool', 960, 260, 520, 1.0), ('pool', 1560, 260, 420, .9), ('oval', 960, 1000, 900, 160, .6)],
+                bulbs=[(360, 200, 140, '#FFE6A0', 120), (960, 200, 160, '#FFE6A0', 120), (1560, 200, 140, '#FFE6A0', 120)],
+                spots=[(400, 1010), (960, 1010), (1500, 1010)])
+
+
+def set_village_mango(c, o):
+    """The village set with ripe mangoes hanging in the round trees (o['mangoes'] = how many, default 10)."""
+    info = set_village(c, o); n = int(o.get('mangoes', 10)); r = random.Random(4)
+    spots = [(260 + r.uniform(-120, 120), 840 - 1.25 * r.uniform(150, 280)) for _ in range(max(0, n - n // 3))] + \
+            [(1800 + r.uniform(-80, 80), 820 - r.uniform(150, 280)) for _ in range(n // 3)]
+    for (x, y) in spots:
+        line(c, x, y - 34, x, y - 18, 4, INK); oval(c, x - 17, y - 22, x + 17, y + 22, '#F2B233', LW * .5); c.drawCircle(x - 6, y - 8, 5, fp('#FFE9A0'))
+    return info
+
+
 SETS = dict(bridge=set_bridge, office=set_office, home=set_home, street=set_street, skyline=set_skyline, board=set_board, table=set_table,
             void=set_void, black=set_black, map=set_map,
-            factory=set_factory, shopfront=set_shopfront, village=set_village, bank=set_bank, busstand=set_busstand)
+            factory=set_factory, shopfront=set_shopfront, village=set_village, bank=set_bank, busstand=set_busstand,
+            farm=set_farm, press=set_press, mango=set_village_mango)

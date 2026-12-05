@@ -11,6 +11,21 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 2. **Hit video abar kaje lagao:** beshi view pawa video er long version (8-12 min, YouTube) ba improve kora `_v2` banao. Notun idea hishebe `IDEAS.md` e add koro ("#N long version of #M").
 - Kom view hole karon likho (hook durbol? length beshi? topic?), `SKILL.md` er Shikha te niyom add koro.
 
+**File chhoto rakho (user er niyom, 2026-12-04; token bachate) — for every AI:**
+- Upore **"Shikha"** (5-10 line): kon hook / length / category / style bhalo chole. Notun number ashle eta update koro, purono line jog na kore **bodle** dao. Topic bachar shomoy eta-i age poro.
+- Table e shudhu **shesh 30 ta video**. 31 tom row ashle shobcheye purono row `ideas/PERFORMANCE_ARCHIVE.md` e sorao (kichu muchbe na). Archive sadharonoto porbe na, shudhu dorkar hole khujbe.
+- Protita row er Note ek line (~25 shobdo er moddhe).
+- *English:* keep a short "Shikha" (lessons) summary on top and only the last 30 videos in the table; move older rows to `ideas/PERFORMANCE_ARCHIVE.md` (never delete). Read the summary first when proposing topics; open the archive only when needed.
+
+## Shikha (summary, 2026-12-05: matro 4 ta video er number, tai shudhu ধারণা, pakka siddhanto na)
+- **Number:** bKash (2D long, deshi company) 24 ghontay 1.6k; bidyut ("ki hobe jodi", explainer) 2-3 dine 1.9k; tubewell-pani (explainer short, deshi rojkar proshno) 15 ghontay 1.1k; **zimbabwe-taka (2D long, "ki hobe jodi" + bideshi orthoniti) 14 ghontay matro 12**.
+- **Ja dekha jachchhe:** tin ta video te dorshoker **nijer desh/jibon** chhilo (bKash, load-shedding, tubewell) ar tin tai cholechhe; zimbabwe golpo bideshi, dorshok nijeke khuje payni hoyto. "Ki hobe jodi" hook ekai jothesto na, **topic ta Bangladesh er dorshoker kachhe chena** hote hobe.
+- **Like/comment:** bidyut 1.6% like + 2 comment; tubewell 1.5% + 0; bKash 0.4% + 0. **Shesher comment proshno (follow card) comment ane na** (bKash, tubewell): proshno **hook e ba majhe** rakho, ar pinned comment e. Zimbabwe te majhe proshno chhilo — fol ekhono jana nai. Bidyut video te dorshok nije bolechhe "emon current video banabe".
+- **Porer topic prostab e (hypothesis):** (1) deshi/chena bishoy age (BD company, BD dhurjog, rojkar jibon); bideshi golpo dile BD-r shathe shorasori jog (jemon "Bangladesh e jodi..."). (2) Kom view hole **YouTube Studio er impressions ar CTR** dekho: impressions kom = algorithm dekhay ni (topic/notun channel); impressions beshi kintu CTR kom = thumbnail/title durbol.
+- **Porer step:** zimbabwe er 24 ghonta, 7 din number + impressions/CTR nao; bKash/bidyut/tubewell er 7 din ar 30 din number (~২০২৬-১২-১০); vidIQ `vidiq_video_stats` diye CTR/retention (long video te kothay dorshok chhere jay).
+
+## Video list (shesh 30 ta)
+
 | # (IDEAS) | Video | Platform | Post date | Length | 7 din views | 30 din views | Note |
 |---|---|---|---|---|---|---|---|
 | 1 | বৃষ্টির পর মাটির গন্ধ | | | | | | user banieche, number baki |
@@ -22,10 +37,4 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 | — | বিকাশের গল্প (bkash-golpo_v1, 2D long) | YouTube | ~২০২৬-১২-০৩ | ৬:২৯ | ২৪ ঘণ্টায় ১.৬k | | ১.৬k view, ৭ like (~০.৪%), ০ comment (২০২৬-১২-০৪ screenshot) |
 | — | টিউবওয়েলের পানি শীতে গরম কেন? (tubewell-pani_v1, explainer Kagoj) | FB + IG Reels / YT Shorts (@AR_RAMIREZ7) | | 80.7 s | ১৫ ঘণ্টায় ১.১k | | ১.১k view, ১৭ like (~১.৫%), ০ comment (২০২৬-১২-০৫); schedule run 2026-12-04; vidIQ: একই প্রশ্নের short 3 দিনে 23x outlier; user-এর নিজের voice |
 | — | কী হবে যদি ঢাকায় বড় ভূমিকম্প হয়? (dhaka-bhumikompo_v1, 3D Animation) | YouTube @JR7WhatIf + FB/IG Reels | - | 127.5 s | - | - | schedule mode (2026-12-04); hook: ২১ নভেম্বর ২০২৫-এর ভূমিকম্প + "কী হবে যদি"; নিরাপত্তা-টিপস দিয়ে শেষ; comment প্রশ্ন "সেদিন আপনি কোথায় ছিলেন?" |
-
-## Dekhe ki mone hocche (২০২৬-১২-০৪, matro ২ ta video, tai shudhu ধারণা, pakka siddhanto na)
-- **View prai ek:** bKash 1 din e 1.6k, bidyut video 2-3 din e 1.9k. Notun channel (@JR7WhatIf) er jonno duitai mota-muti shomaan shuru.
-- **Like/comment e parthokyo:** bidyut video te like 1.6% ar 2 ta comment; bKash e like 0.4% ar 0 comment. Bidyut video **"ki hobe jodi"** dhoroner, dorshoker nijer bhoy/obhiggota chhuye (comment: "২০২৪ er bonnay shomoy sobcheye beshi ter peyechi") ar dorshok nije bolchhe **"emon current video banabe"**.
-- **Hypothesis (porer video te parikkha):** (1) dorshoker nijer jibon chhuye jawa "ki hobe jodi" / durjog / bhoy topic e engagement beshi; (2) bKash er gollpo e shesh er comment proshno (6 sec er follow card) comment ante parenni: proshno **majh khane ba hook e** rakhle (ba pinned comment e) dekho; (3) bKash thumbnail **upload er por** banano hoyechhe ba pore bodlano hole 1st din er CTR dhrubo na.
-- **Tubewell short (২০২৬-১২-০৫):** ১৫ ঘণ্টায় ১.১k view, like ~১.৫% (বিদ্যুৎ ভিডিওর কাছাকাছি, bKash এর চেয়ে বেশি), কিন্তু comment ০। শেষে comment proshno (কলসি) থাকা সত্ত্বেও comment আসেনি: hypothesis (2) আরও জোরালো, porer video te proshno hook/majhe ba pinned comment e rakho.
-- **Porer step:** 7 din por (~২০২৬-১২-১০) ar 30 din por number nao; vidIQ te `vidiq_video_stats` diye CTR/retention (average view duration) dekhe long video te kothay dorshok chhere jay dekho.
+| 13 (long) | টাকা ছাপিয়ে সবাইকে কোটিপতি বানালে কী হয়? (zimbabwe-taka_v1, 2D long) | YouTube @JR7WhatIf | ~২০২৬-১২-০৪ সন্ধ্যা | 6:40 | ১৪ ঘণ্টায় ১২ | | খুব কম; বিদেশি অর্থনীতির গল্প, ChatGPT thumbnail (split, "১ কোটি টাকা / ১টা রুটি"); impressions/CTR বাকি |

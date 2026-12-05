@@ -77,7 +77,7 @@ Give every main character a distinct silhouette and colour (hair shape plus outf
 
 ### `wide`: a set with full-body characters
 `set`: `bridge` (wooden footbridge over a river), `office` (`era`: `modern`/`old`, `wall`, `calendar: "MAY 1925"`), `home` (living room, `wall`), `street` (`shop: "CAFE"`, `awning`), `board`, `void`.
-Bangladesh sets (v1.4): `factory` (garment factory with sign board and iron gate, `shop` = sign text), `shopfront` (mudi dokan: shelves, hanging packets, counter; `shop` = sign, `poster` = small poster), `village` (tin-roof house, banana tree, pond, yard), `bank` (teller counter with glass windows; `shop` = sign), `busstand` (parked bus + ticket counter; `shop` = sign, `bus` = colour). All sets work in `day`, `dusk` and `night`, and as the blurred background of a `closeup`.
+Bangladesh sets (v1.4): `factory` (garment factory with sign board and iron gate, `shop` = sign text), `shopfront` (mudi dokan: shelves, hanging packets, counter; `shop` = sign, `poster` = small poster), `village` (tin-roof house, banana tree, pond, yard), `bank` (teller counter with glass windows; `shop` = sign), `busstand` (parked bus + ticket counter; `shop` = sign, `bus` = colour). More sets (v1.9): `farm` (crop rows, red barn, farmhouse, fence; `dry: true` = withered, cracked field), `press` (money printing hall: two-roller press, sheets of notes, stacked bundles; `shop` = sign), `mango` (the `village` set with mangoes in the trees; `mangoes` = how many, default 10). All sets work in `day`, `dusk` and `night`, and as the blurred background of a `closeup`. Street shots: always give `shop` a Bangla sign (the default is "CAFE").
 `wall` colours: `green blue plum teal sand grey cream brick`. 1-3 characters (default positions spread out). `dialogue` is an alias.
 
 ### `closeup`: one character, big, over the blurred set
@@ -103,10 +103,10 @@ Types: `newspaper`, `letter` (`title`, `text`), `contract`, `receipt` (`rows: [[
 `board`: `chalk`/`white`. `chart`: `{"type": "bar" | "line", "values": [..], "labels": [..], "title": "..", "unit": "$", "suffix": "%", "highlight": 1, "trend": "down", "show_values": true, "at": "word"}`. `who` adds a presenter pointing at it. Use real numbers or no numbers (`show_values: false`). Never invent data.
 
 ### `counter`: a big number counting up
-`value: {"from": 0, "to": 244000, "prefix": "$", "suffix": "", "at": "word", "short": false}`, `caption`, `icon` (left), `compare: {"text": "THAT'S 6 YEARS OF RENT", "icon": "house", "at": "word"}`. Every big number in the script gets a counter or a label, ideally with an everyday comparison.
+`value: {"from": 0, "to": 244000, "prefix": "$", "suffix": "", "at": "word", "short": false, "dur": 1.3}`, `caption`, `icon` (left), `compare: {"text": "THAT'S 6 YEARS OF RENT", "icon": "house", "at": "word"}`. Every big number in the script gets a counter or a label, ideally with an everyday comparison.
 
 ### `icon`: 1-3 big icons popping in on paper
-`icons: [{"name": "bulb", "label": "THE IDEA", "at": "idea"}]`, optional small `chars` (one character at the side). Icons: `bulb brain clock moneybag coins house trophy heart lock hourglass warning laptop gift book phone chart_up chart_down calendar (top, text) target car money marshmallow shopping (text)`. Icons that take text (`calendar`, `laptop`, `book`, `shopping`) take `text` and `top`.
+`icons: [{"name": "bulb", "label": "THE IDEA", "at": "idea"}]`, optional small `chars` (one character at the side). Icons: `bulb brain clock moneybag coins house trophy heart lock hourglass warning laptop gift book phone chart_up chart_down calendar (top, text) target car money marshmallow shopping (text) mango (n) bread note (text, top, color) bundle (n)`. Icons that take text (`calendar`, `laptop`, `book`, `shopping`, `note`) take `text` and `top`. `note` is a generic banknote (no real currency design); its digits turn Bangla in `bn`. Inside a `counter` or a `bubble` an icon gets no `text`, so use one without text there (not `shopping`/`note`).
 
 ### `list`: numbered point for listicles
 `number`, `text` (2-6 words), `who`, `emotion`, `badge` colour. One per list item, then show the item with other kinds.

@@ -9,6 +9,7 @@ from engine.kit import label, text_w
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 SI = os.path.join(HERE, "icons")
 QUESTION = sys.argv[2] if len(sys.argv) > 2 else "কমেন্টে লেখো, আর ফলো করে রাখো"
+open(os.path.join(OUT, "question.txt"), "w").write(QUESTION)  # finish.py builds the animated cards with it
 W, H = 1920, 1080
 logo = skia.Image.open(os.path.join(HERE, "jr_logo.png"))  # JR logo with alpha (837x314)
 baloo = skia.Typeface.MakeFromFile(f"{REPO}/account-skills/2d-animation/fonts/BalooDa2-Variable.ttf")
