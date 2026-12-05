@@ -4,6 +4,12 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.56 — 2026-12-05
+- JR corner logo animation: intro-r ring ar frame er kinaray kata pore na (radius logo theke frame/canvas er kinara porjonto simito; user: mosha-na-thakle_v2 e bam dike kata chhilo). 9:16 e `JR_WM_TOP=80` (canvas y 196); 16:9 e o ring ar upore kata porbe na. jr-motion v1.32, 3d-animation v1.15.
+
+## v2.55 — 2026-12-05
+- JR brand (user): kone JR logo-r TV-style animation **puro brand e (shob video)**; **3D Animation short e shudhu 1-2 bar** (shurute intro; 60 s+ hole majhe 1 ident). Notun `tools/jr_brand/brand_short.py` (3D short er per-frame brand + subtitle + follow card + corner animation); `anim_cards.py` e `JR_WM_ONLY` / `JR_WM_W` (9:16 er jonno shudhu corner clip). jr-motion v1.31, 3d-animation v1.14. Prothom use: mosha-na-thakle_v2.
+
 ## v2.54 — 2026-12-05
 - `ideas/PERFORMANCE.md`: zimbabwe-taka 14 ghontay 12 view; Shikha update (deshi/chena topic e view, bideshi orthoniti golpo e na; kom view hole impressions/CTR dekho).
 

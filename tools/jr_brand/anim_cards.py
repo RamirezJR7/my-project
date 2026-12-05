@@ -3,7 +3,8 @@
   follow_anim.mp4     (opaque 1920x1080, N s): question fades in, JR logo glitch-reveal, IDs pop in one by one,
                       follow button pops, cursor clicks it -> dark button "ফলো করা হয়েছে", then the logo keeps breathing with a glitch every 2 s.
   wm_intro.mov (2.8 s) / wm_ident.mov (2.6 s) (alpha, top-left 720x240): corner logo intro and TV-style ident (glitch slices, shine, handle bar).
-Usage: python3 tools/jr_brand/anim_cards.py <out_dir> "<comment question>" [follow_seconds]"""
+Usage: python3 tools/jr_brand/anim_cards.py <out_dir> "<comment question>" [follow_seconds]
+9:16 shorts (corner logo only): JR_WM_ONLY=1 JR_WM_W=108 JR_WM_TOP=80 python3 tools/jr_brand/anim_cards.py <out_dir>  (paste the 720x240 canvas at x 0, y 196)"""
 import os, sys, math, subprocess, re
 os.environ["RM_LANG"] = "bn"
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "account-skills", "2d-animation"))
@@ -14,6 +15,7 @@ OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 QUESTION = sys.argv[2] if len(sys.argv) > 2 else "কমেন্টে লেখো, আর ফলো করে রাখো"
 FOLLOW_S = float(sys.argv[3]) if len(sys.argv) > 3 else 7.0
 YT = os.environ.get("JR_YT", "@JR7WhatIf"); FPS = 30; W, H = 1920, 1080
+WM_ONLY = bool(os.environ.get("JR_WM_ONLY"))  # 9:16 shorts: only the corner-logo clips (JR_WM_W=108 = the short's still watermark width)
 logo = skia.Image.open(os.path.join(HERE, "jr_logo.png"))
 baloo = skia.Typeface.MakeFromFile(f"{REPO}/account-skills/2d-animation/fonts/BalooDa2-Variable.ttf")
 def hexc(h, a=255): r, g, b = bytes.fromhex(h[1:]); return skia.Color(r, g, b, int(max(0, min(255, a))))
@@ -99,7 +101,7 @@ def sub_frame(c, t):
         u = ease(K(t, .9, .75)); px = 760 + (bcx + 40 - 760) * u + 120 * ease(K(t, 2.1, .5)); py = 230 + (bcy - 4 - 230) * u + 80 * ease(K(t, 2.1, .5))
         cursor(c, px, py, .9 * (1 - .12 * math.sin(math.pi * K(t, 1.7, .25))))
     c.restore()
-encode(f"{OUT}/subscribe_anim.mov", SW, SH, 4 * FPS, sub_frame, True)
+if not WM_ONLY: encode(f"{OUT}/subscribe_anim.mov", SW, SH, 4 * FPS, sub_frame, True)
 
 # ---------------- follow card (opaque, FOLLOW_S s)
 items = [("facebook", "Abdur Rahman"), ("instagram", "@ramirez.jr77"), ("youtube", YT)]
@@ -139,12 +141,12 @@ def fol_frame(c, t):
         u = ease(K(t, 1.6, .7)); lv = ease(K(t, 2.7, .6)); bx_ = W / 2 + 380 / 2 - 40
         px = W + 40 + (bx_ - W - 40) * u + 420 * lv; py = H + 40 + (by + 5 - H - 40) * u + 300 * lv
         cursor(c, px, py, 1 - .12 * math.sin(math.pi * K(t, 2.35, .25)))
-encode(f"{OUT}/follow_anim.mp4", W, H, int(FOLLOW_S * FPS), fol_frame, False)
+if not WM_ONLY: encode(f"{OUT}/follow_anim.mp4", W, H, int(FOLLOW_S * FPS), fol_frame, False)
 # ---------------- corner JR logo (user rule, 2026-12-04): TV-style intro + 3 short idents; still in between.
 # Canvas = top-left 720x240 of the frame; the logo rests at the still watermark's spot (x 48, y 40, 180 px wide, 55 %).
 # Look: logo builds from glitch slices, a light sweep (shine) runs across it, a thin red/cyan bar slides out with the
 # channel handle and slides back; during the animation the logo is brighter, then it settles to the still opacity.
-CW, CH = 720, 240; LWD = 180; LHT = LWD * logo.height() / logo.width(); RX, RY = 48 + LWD / 2, 40 + LHT / 2; WA = 140
+CW, CH = 720, 240; LWD = int(os.environ.get("JR_WM_W", "180")); LHT = LWD * logo.height() / logo.width(); RX, RY = 48 + LWD / 2, int(os.environ.get("JR_WM_TOP", "40")) + LHT / 2; WA = 140
 def logo_layer(c, cx, cy, w, alpha, shine=None, slices=0.0, seed=0):
     """Logo with optional glitch slices (horizontal strips shifted) and a diagonal shine band (shine = 0..1 position)."""
     h = w * logo.height() / logo.width(); c.saveLayer(skia.Rect(cx - w, cy - h * 2, cx + w, cy + h * 2), None)
@@ -187,7 +189,8 @@ def wm_intro(c, t):  # 2.8 s
         c.save(); c.translate(RX, RY); c.scale(sc, sc); c.translate(-RX, -RY)
         logo_layer(c, RX, RY, LWD, a, shine=K(t, 1.0, .55), slices=sl, seed=int(t * 30) % 5); c.restore()
     if .85 < t < 1.45:
-        r = 40 + 140 * ease(K(t, .85, .6)); c.drawCircle(RX, RY, r, paint("#FFFFFF", 110 * (1 - K(t, .85, .6)), style="stroke", w=3))
+        r1 = min(RX, RY) - 8; r0 = min(LWD * .5 + 6, r1 * .6)  # ring never leaves the frame/canvas (user 2026-12-05: it was cut at the edge)
+        r = r0 + (r1 - r0) * ease(K(t, .85, .6)); c.drawCircle(RX, RY, r, paint("#FFFFFF", 110 * (1 - K(t, .85, .6)), style="stroke", w=3))
     handle_bar(c, 1.1, t, 2.8)
 def wm_ident(c, t):  # 2.6 s: pop + glitch, shine, handle bar out and back, settle
     pop = math.sin(math.pi * K(t, 0, .5)) * .12; a = 235 * min(1, .6 + K(t, 0, .2)) if t < 2.0 else 235 + (WA - 235) * ease(K(t, 2.0, .55))
