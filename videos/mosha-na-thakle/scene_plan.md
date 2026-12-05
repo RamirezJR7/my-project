@@ -20,5 +20,5 @@ Every scene in its own place; time of day follows the story.
 | 13 | 2086-2236 | সব মশা না, কয়েকটা প্রজাতি | Research lab, day | Cages এডিস / অ্যানোফিলিস / কিউলেক্স / অন্যান্য; ✕ on "সব মশা মারা?", target rings on two cages |
 | 14 | 2237-2505 | এক কাপ পানি | Dhaka balcony, afternoon | Girl waters plants, camera finds a forgotten cup with larvae: "জমা পানি = মশার বাসা"; follow card in the outro |
 
-JR brand: corner watermark top-left whole video (v2: TV-style intro at 0:00 + one ident at 0:41.8 via `tools/jr_brand/brand_short.py frames frames_final_v2 2506 80.3`; v1 used `build/brand.py`, still logo only), centre logo ~12 % 7 %, JR logo on 4 objects (ward notice, clinic wall, museum wall, lab wall, balcony wall). One-word captions. No real people, no brand logos.
+JR brand: corner watermark top-left whole video (v3: ring inside the frame, `JR_WM_TOP=80`; v2: TV-style intro at 0:00 + one ident at 0:41.8 via `tools/jr_brand/brand_short.py frames frames_final_v2 2506 80.3`; v1 used `build/brand.py`, still logo only), centre logo ~12 % 7 %, JR logo on 4 objects (ward notice, clinic wall, museum wall, lab wall, balcony wall). One-word captions. No real people, no brand logos.
 Build: `build/` (copy into a 3D kit project's `web/`; `audio_mosha.py`, `brand.py` at the project root).

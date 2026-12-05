@@ -3,7 +3,7 @@ usage (run in the 3D project dir): python3 brand_short.py <frames_in> <frames_ou
 Needs (made by the tools in this folder):
   brand/wm_center.png, brand/wm_small.png, brand/layers/*  <- make_overlays_short.py brand "<question line 1>|<line 2>"
   brand/subs/subs.json + PNGs                              <- subtitles_short.py work/phrases.json script.txt subtitle_script.txt brand/subs
-  brand/wmanim/wm_intro/*.png, wm_ident/*.png              <- JR_WM_ONLY=1 JR_WM_W=108 python3 anim_cards.py brand/wmanim, then
+  brand/wmanim/wm_intro/*.png, wm_ident/*.png              <- JR_WM_ONLY=1 JR_WM_W=108 JR_WM_TOP=80 python3 anim_cards.py brand/wmanim, then
                                                               ffmpeg -i brand/wmanim/wm_intro.mov brand/wmanim/wm_intro/%03d.png (same for wm_ident)
 Look (jr-motion section 0, user rules):
 - centre JR logo (~12 % width, 7 %); corner JR watermark fixed top-left (x 48, y 276, 55 %) for the whole short.
@@ -23,7 +23,7 @@ def alpha(im, a):
     im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a))); return im
 WC = alpha(L("brand/wm_center.png"), 0.07)
 WS = alpha(L("brand/wm_small.png"), 0.55)
-WMDIR = "brand/wmanim"; WM_Y = 236                       # 720x240 canvas; its logo rests at (48, 276) like the still
+WMDIR = "brand/wmanim"; WM_Y = 196                       # 720x240 canvas (logo 80 px from its top, room for the ring); logo rests at (48, 276) like the still
 WIN = [(0.0, "wm_intro")] + ([(round(DUR * 0.5, 2), "wm_ident")] if DUR >= 60 else [])
 WIN = [(a, n, sorted(os.listdir(f"{WMDIR}/{n}"))) for a, n in WIN if os.path.isdir(f"{WMDIR}/{n}")]
 SUB = json.load(open("brand/subs/subs.json")); TOP = SUB["top"]
