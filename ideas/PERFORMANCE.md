@@ -21,6 +21,7 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 | — (IDEAS e nai) | কি হবে যদি ২৪ ঘণ্টা বিদ্যুৎ না থাকে? | YouTube | ~২০২৬-১২-০১ | ? | ~২-৩ দিনে ১.৯k | | ১.৯k view, ৩১ like (~১.৬%), ২ comment (২০২৬-১২-০৪ screenshot) |
 | — | বিকাশের গল্প (bkash-golpo_v1, 2D long) | YouTube | ~২০২৬-১২-০৩ | ৬:২৯ | ২৪ ঘণ্টায় ১.৬k | | ১.৬k view, ৭ like (~০.৪%), ০ comment (২০২৬-১২-০৪ screenshot) |
 | — | কী হবে যদি ঢাকায় বড় ভূমিকম্প হয়? (dhaka-bhumikompo_v1, 3D Animation) | YouTube @JR7WhatIf + FB/IG Reels | - | 127.5 s | - | - | schedule mode (2026-12-04); hook: ২১ নভেম্বর ২০২৫-এর ভূমিকম্প + "কী হবে যদি"; নিরাপত্তা-টিপস দিয়ে শেষ; comment প্রশ্ন "সেদিন আপনি কোথায় ছিলেন?" |
+| — | কী হবে যদি পৃথিবীর সব মশা হারিয়ে যায়? (mosha-na-thakle_v1, 3D Animation) | YouTube @JR7WhatIf + FB/IG Reels | - | 83.5 s | - | - | schedule mode (2026-12-05); hook: এ বছর ডেঙ্গুতে ৫৩৩ মৃত্যু + "কী হবে যদি"; শেষে টুইস্ট: "এক কাপ জমা পানি"; প্রথম Gemini voice (ElevenLabs credit শেষ) |
 
 ## Dekhe ki mone hocche (২০২৬-১২-০৪, matro ২ ta video, tai shudhu ধারণা, pakka siddhanto na)
 - **View prai ek:** bKash 1 din e 1.6k, bidyut video 2-3 din e 1.9k. Notun channel (@JR7WhatIf) er jonno duitai mota-muti shomaan shuru.
