@@ -1,1 +1,7 @@
 __pycache__/
+# media never goes in the repo
+*.mp4
+*.wav
+*.mp3
+videos/*/hf/.hyperframes/
+videos/*/hf/renders/
