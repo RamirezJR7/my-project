@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-version: 1.8
+version: 1.9
 description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / business / history / psychology video in Bangla (বাংলা) or English. Trigger when the user says '2D animation banao', '2d animation video banao', 'long 2D', 'animated story video banao' or asks for a long 2D animated video. Not for short vertical videos (use 3d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -23,6 +23,7 @@ Ask once which language if the user didn't say. Default: the language the user w
 
 ## Hard rules
 - **Every scene looks different (user rule, 2026-12-02):** each scene of the story happens in its own place or a clearly changed setting (different location, time of day day/dusk/night, weather, props, camera angle or distance). Never keep one backdrop or one frame for the whole video (e.g. the bKash video looked like one template); the art style stays the same throughout. **Time of day follows the story:** night if the scene happens at night, day if it happens in the day; no forced mix and no default. Pick the place the story needs: Bangladesh sets (`factory`, `shopfront`, `village`, `bank`, `busstand`), office/home/street/bridge, and **add a new set when the story needs a place that doesn't exist yet** (school, hospital, bazar, rice field, river ghat, tea stall, rickshaw road...). Use `cam` for framing.
+- **No empty areas in the frame (user rule, 2026-12-04):** big blank parts of the frame (a bare wall, empty floor, empty sky, a plain background around a small character) look unfinished. Fill them with things that fit the place and the era: furniture, posters, shelves, plants, windows, background people, vehicles, shop signs, street details. Keep the subject clear and the labels and subtitles readable.
 - **Original characters only.** Copy the *style*, never another channel's characters, logos or videos. Real people are generic puppets with a name card, never a likeness. No brand mascots or logos.
 - **Facts:** check every fact, date and number you add with a web search. Never invent statistics for charts or counters. Say which facts you could not check. Claims about companies: "the company says"; allegations are not proof.
 - **Never edit the voice.** The picture follows the voiceover. Silent chapter cards shift it later; they never cut it.
@@ -69,7 +70,7 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 `python3 -m engine plan <P>` prints the shot table and warnings (uncovered sentences, cue words not found, shots under 6 frames). Fix every warning. Split shots longer than ~10 s; merge fragments under 1.5 s.
 
 ### 3.4 Look check
-`python3 -m engine stills <P>` → `<P>/work/sheet_N.jpg` (24 shots per sheet; closer look: `--shots 3,8 --fracs .2,.6,.95`). Look at every sheet: labels over faces (move `x`/`y`), text too long, characters off frame (`x` 250-1670), the same kind twice in a row, empty graphics. Send the sheet(s) with a one-line summary, then render without waiting.
+`python3 -m engine stills <P>` → `<P>/work/sheet_N.jpg` (24 shots per sheet; closer look: `--shots 3,8 --fracs .2,.6,.95`). Look at every sheet: labels over faces (move `x`/`y`), text too long, characters off frame (`x` 250-1670), the same kind twice in a row, empty graphics, big empty areas in the frame (bare wall, floor or sky: add fitting props or background details). Send the sheet(s) with a one-line summary, then render without waiting.
 
 ### 3.5 Render
 `python3 -m engine render <P>` **in the background**; check progress every few minutes (`[done/total] ... ETA`). It uses all cores but one, renders shots in parallel and resumes after an interruption. 1080p ≈ 3-4 min of rendering per minute of video on 8 cores; 3-4x that on 2 cores. If 1080p would take over ~60-90 min, offer `--res 720` (pass the same `--res` to `render`, `audio`, `final`). Fix a few shots later: `render <P> --shots 12,13`.
