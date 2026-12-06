@@ -215,3 +215,29 @@ def person(p, skin="#C98B62", hair="#2A1D16", shirt=BLUE, style="short", mood="o
             f'<circle cx="-27" cy="5" r="8" fill="#20140C"/><circle cx="33" cy="5" r="8" fill="#20140C"/><circle cx="-24" cy="1" r="3" fill="#fff"/><circle cx="36" cy="1" r="3" fill="#fff"/></g>'
             f'<ellipse cx="-50" cy="30" rx="13" ry="7" fill="#E07A6A" opacity=".35"/><ellipse cx="50" cy="30" rx="13" ry="7" fill="#E07A6A" opacity=".35"/>'
             f'{mouths[mood]}</g>')
+
+
+def sleeper(p, skin="#C98B62", hair="#2A1D16", blanket="#E07A2F"):
+    """man lying in bed (side view of bed, face turned to camera). Bed centre (0,0), ~760 wide.
+    ids: {p}-eyes (closing), {p}-sw (sweat drops), {p}-chest (breathing)"""
+    return f'''
+<rect x="-400" y="-170" width="40" height="290" rx="12" fill="#8B6B4A" stroke="{INK}" stroke-width="6"/>
+<rect x="360" y="-60" width="40" height="180" rx="12" fill="#8B6B4A" stroke="{INK}" stroke-width="6"/>
+<rect x="-380" y="20" width="760" height="70" rx="14" fill="#A57D55" stroke="{INK}" stroke-width="6"/>
+<rect x="-370" y="-20" width="740" height="50" rx="20" fill="#F4F8F7" stroke="{INK}" stroke-width="5"/>
+<path d="M-345,-30 C-345,-95 -200,-95 -200,-30 Z" fill="#FFFFFF" stroke="{INK}" stroke-width="5"/>
+<g id="{p}-head" transform="translate(-265,-82) rotate(-12)">
+  <circle r="62" fill="{skin}" stroke="#6B3E22" stroke-width="5"/>
+  <path d="M-60,-12 C-60,-62 -10,-76 20,-70 C50,-64 64,-40 62,-10 C48,-34 20,-42 -6,-40 C-32,-38 -48,-28 -60,-12 Z" fill="{hair}"/>
+  <g id="{p}-eyes"><ellipse cx="-20" cy="4" rx="10" ry="13" fill="#fff"/><ellipse cx="22" cy="4" rx="10" ry="13" fill="#fff"/>
+  <circle cx="-18" cy="7" r="6" fill="#20140C"/><circle cx="24" cy="7" r="6" fill="#20140C"/></g>
+  <path d="M-12,34 Q4,44 18,34" fill="none" stroke="#5B2A1E" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-36" cy="24" rx="9" ry="5" fill="#E07A6A" opacity=".4"/><ellipse cx="38" cy="24" rx="9" ry="5" fill="#E07A6A" opacity=".4"/>
+  <g id="{p}-sw"><path d="M44,-40 c6,10 8,16 0,20 c-8,-4 -6,-10 0,-20 Z" fill="{WATER}" stroke="{INK}" stroke-width="2"/>
+  <path d="M-48,-30 c5,8 7,13 0,17 c-7,-4 -5,-9 0,-17 Z" fill="{WATER}" stroke="{INK}" stroke-width="2"/></g>
+</g>
+<g id="{p}-chest"><path d="M-205,-20 C-205,-95 -120,-110 -40,-100 C80,-92 250,-90 330,-70 C356,-62 360,-40 352,-20 Z" fill="{blanket}" stroke="{INK}" stroke-width="6"/>
+<path d="M-120,-96 C-80,-60 -40,-50 0,-48 M80,-90 C110,-60 150,-50 200,-48" fill="none" stroke="#B85C1E" stroke-width="5" opacity=".7"/>
+<path d="M-200,-62 C-160,-80 -110,-82 -60,-70" fill="none" stroke="{skin}" stroke-width="22" stroke-linecap="round"/>
+<path d="M-200,-62 C-160,-80 -110,-82 -60,-70" fill="none" stroke="#6B3E22" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>
+<rect x="-360" y="90" width="22" height="50" fill="#6E5236"/><rect x="338" y="90" width="22" height="50" fill="#6E5236"/>'''

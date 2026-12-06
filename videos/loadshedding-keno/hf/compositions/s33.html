@@ -1,0 +1,47 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#16302D;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.15;font-weight:800;text-align:center;color:#fff}
+.ink{color:#16302D} .or{color:#FF6A2B} .y{color:#FFD166}
+.card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 16px 0 #083F3B}
+.chip{position:absolute;background:#16302D;color:#fff;border-radius:40px;padding:8px 34px 2px;font-weight:800;white-space:nowrap}
+svg.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.dk{background:#083F3B}
+</style>
+<div id="root" data-composition-id="s33" data-width="1920" data-height="1080">
+<div id="s33-wrap" class="wrap"><div id="s33-drift" class="wrap">
+<svg class="full" viewBox="0 0 1920 1080"><rect x="300" y="260" width="300" height="260" rx="20" fill="#E9F3F2" stroke="#16302D" stroke-width="8"/><rect x="304" y="330" width="292" height="186" fill="#7CC6F2"/>
+<path id="s33-big" d="M600,460 L1000,460" stroke="#3E8ED0" stroke-width="60"/>
+<path id="s33-thin" d="M1000,460 L1500,460" stroke="#3E8ED0" stroke-width="14"/><g transform="translate(1620,460) scale(0.9)"><g ><path d="M-85,-10 L0,-90 L85,-10 Z" fill="#FF6A2B" stroke="#16302D" stroke-width="6" stroke-linejoin="round"/><rect x="-70" y="-14" width="140" height="104" fill="#F4E3C9" stroke="#16302D" stroke-width="6"/><rect id="s33-h-win" x="-50" y="8" width="46" height="40" rx="4" fill="#FFD166" stroke="#16302D" stroke-width="5"/><rect x="16" y="22" width="36" height="68" rx="4" fill="#B5753F" stroke="#16302D" stroke-width="5"/></g></g></svg><div class="t" style="left:960px;top:140px;transform:translate(-50%,-50%)"><div id="s33-a" class="chip" style="position:relative;font-size:62px;background:#FF6A2B;color:#fff">এবার পাইপের কথা</div></div><div class="t" style="left:1250px;top:590px;transform:translate(-50%,-50%)"><div id="s33-b" class="chip" style="position:relative;font-size:54px;background:#FFD166;color:#16302D">সরু পাইপ</div></div><div class="t y" style="left:960px;top:800px;font-size:90px;transform:translate(-50%,-50%);"><div id="s33-c">বিদ্যুতেও তাই</div></div>
+</div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function pop(tl,s,at){ tl.fromTo(s,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.34,ease:'back.out(2.2)',transformOrigin:'50% 50%'},at); }
+function focus(tl,s,at){ tl.fromTo(s,{opacity:0,filter:'blur(14px)',scale:1.15},{opacity:1,filter:'blur(0px)',scale:1,duration:0.32,ease:'power3.out'},at); }
+function rise(tl,s,at){ tl.fromTo(s,{opacity:0,y:50},{opacity:1,y:0,duration:0.38,ease:'power3.out'},at); }
+function fade(tl,s,at,d){ tl.fromTo(s,{opacity:0},{opacity:1,duration:d||0.3},at); }
+function out(tl,s,at){ tl.to(s,{opacity:0,scale:0.9,duration:0.22,ease:'power2.in'},at); }
+function grow(tl,s,at,d){ tl.fromTo(s,{scaleX:0},{scaleX:1,duration:d||0.8,ease:'power2.out',transformOrigin:'0% 50%'},at); }
+function growY(tl,s,at,d){ tl.fromTo(s,{scaleY:0},{scaleY:1,duration:d||0.8,ease:'power2.out',transformOrigin:'50% 100%'},at); }
+function count(tl,id,to,at,d,fmt){ const o={v:0}; tl.to(o,{v:to,duration:d||1,ease:'power1.out',onUpdate:()=>{const e=document.getElementById(id); if(e) e.textContent=fmt(Math.round(o.v));}},at); }
+function bn(n){ return String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function bnc(n){ const s=String(n); let r=''; const l=s.length; for(let i=0;i<l;i++){ r+='০১২৩৪৫৬৭৮৯'[s[i]]; const k=l-1-i; if(k===3||(k>3&&(k-3)%2===0)) r+=','; } return r; }
+function spin(tl,s,at,d,turns){ tl.fromTo(s,{rotation:0},{rotation:360*(turns||d*2),duration:d,ease:'none',svgOrigin:'0 0'},at); }
+function blink(tl,s,at){ tl.to(s,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(s,{scaleY:1,duration:0.08},at+0.08); }
+function shake(tl,s,at,n){ tl.to(s,{x:8,duration:0.05,yoyo:true,repeat:(n||6),ease:'none'},at); }
+function sceneIn(tl,id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.05,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.3,ease:'power3.out'},0); }
+function sceneOut(tl,id,dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.97,filter:'blur(8px)',duration:0.22,ease:'power2.in'},dur-0.24); }
+
+sceneIn(tl,'s33');
+pop(tl,'#s33-a',0.25);tl.fromTo('#s33-big',{strokeDasharray:'60 30',strokeDashoffset:0},{strokeDashoffset:-600,duration:6.566,ease:'none'},0);pop(tl,'#s33-b',4.788);tl.fromTo('#s33-thin',{scaleY:1},{scaleY:1.6,duration:0.2,yoyo:true,repeat:5,svgOrigin:'1250 460'},4.788);focus(tl,'#s33-c',5.825);
+tl.fromTo('#s33-drift',{scale:1},{scale:1.04,duration:6.566,ease:'none'},0);
+sceneOut(tl,'s33',6.566);
+window.__timelines["s33"] = tl;
+})();
+</script>
+</template>

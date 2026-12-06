@@ -1,0 +1,11 @@
+লোডশেডিং কেন হয়? — YouTube thumbnail prompt (ChatGPT / অন্য image AI). ১৬:৯, 1280x720।
+সাথে ভিডিও থেকে নেওয়া reference frame গুলো দিন। বাংলা বানান মিলিয়ে নিন।
+
+১) (আমার পছন্দ) অন্ধকার ঘর বনাম জ্বলন্ত বিদ্যুৎকেন্দ্র
+Flat 2D cartoon thumbnail, 16:9. Left half: a dark Bangladeshi bedroom at night, a ceiling fan stopped, a young man sitting up in bed sweating, lit only by a small candle. Right half: a big bright power station with glowing windows and a lightning bolt, but its gas pipe is cut with a red X. Strong teal (#0F8F86) background, thick dark outlines, bold shadows. Big Bangla text at the top centre, exactly: "কেন্দ্র আছে, কারেন্ট নেই কেন?" in thick bold yellow (#FFD166) Bangla letters with a black outline, spelled correctly. No real logos, no real people.
+
+২) পানির ট্যাংক উদাহরণ
+Flat 2D cartoon thumbnail, 16:9: a water tank labelled with a lightning bolt, pipes going to four small houses; two houses are dark with a red X, two are lit. Evening orange sky, teal ground. Bold Bangla text on the right, exactly: "লোডশেডিং কেন?" in thick white Bangla letters with a black outline, and a smaller orange tag below, exactly: "সহজ উত্তর". Spelled correctly. Clean, high contrast.
+
+৩) বড় সংখ্যা
+Flat 2D cartoon thumbnail, 16:9, teal background. Two horizontal bars: a long yellow bar with the Bangla number "২৯,০০০" and a shorter white bar with "১৭,০০০ ?". A surprised cartoon man with a candle at the bottom left. Big Bangla text at the top, exactly: "তবু কারেন্ট যায়?" in thick bold yellow Bangla letters with a black outline, spelled correctly. No real logos.
