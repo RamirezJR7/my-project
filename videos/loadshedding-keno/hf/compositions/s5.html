@@ -37,7 +37,7 @@ function sceneOut(tl,id,dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.97,filter:
 
 sceneIn(tl,'s5');
 pop(tl,'#s5-b',0.05);focus(tl,'#s5-a',0.25);tl.set('#s5-glass',{fill:'#9FB3B0'},0.53);tl.set('#s5-glow',{opacity:0},0.53);tl.set('#s5-glass',{fill:'#FFD166'},0.65);tl.set('#s5-glow',{opacity:0.35},0.65);tl.set('#s5-glass',{fill:'#9FB3B0'},0.77);tl.set('#s5-glow',{opacity:0},0.77);tl.set('#s5-glass',{fill:'#FFD166'},0.89);tl.set('#s5-glow',{opacity:0.35},0.89);tl.set('#s5-glass',{fill:'#9FB3B0'},1.01);tl.set('#s5-glow',{opacity:0},1.01);tl.set('#s5-glass',{fill:'#FFD166'},1.13);tl.set('#s5-glow',{opacity:0.35},1.13);tl.set('#s5-glass',{fill:'#9FB3B0'},1.25);tl.set('#s5-glow',{opacity:0},1.25);tl.set('#s5-glass',{fill:'#9FB3B0'},1.4300000000000002);tl.set('#s5-glow',{opacity:0},1.4300000000000002);
-tl.fromTo('#s5-drift',{scale:1},{scale:1.04,duration:2.14,ease:'none'},0);
+tl.fromTo('#s5-drift',{scale:1,x:-10},{scale:1.08,x:10,duration:2.14,ease:'none'},0);
 sceneOut(tl,'s5',2.14);
 window.__timelines["s5"] = tl;
 })();

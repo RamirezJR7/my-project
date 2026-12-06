@@ -38,7 +38,7 @@ function sceneOut(tl,id,dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.97,filter:
 
 sceneIn(tl,'s3');
 tl.fromTo('#s3-st',{opacity:0,scale:2.4},{opacity:1,scale:1,duration:0.25,ease:'power4.in'},0.537);tl.to('#s3-fl',{scaleX:.4,duration:0.25,yoyo:true,repeat:3,ease:'sine.inOut'},0);
-tl.fromTo('#s3-drift',{scale:1},{scale:1.04,duration:1.883,ease:'none'},0);
+tl.fromTo('#s3-drift',{scale:1,x:-10},{scale:1.08,x:10,duration:1.883,ease:'none'},0);
 sceneOut(tl,'s3',1.883);
 window.__timelines["s3"] = tl;
 })();

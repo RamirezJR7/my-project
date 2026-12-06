@@ -37,7 +37,7 @@ function sceneOut(tl,id,dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.97,filter:
 
 sceneIn(tl,'s12');
 pop(tl,'#s12-a',0.843);rise(tl,'#s12-per',0.1);tl.fromTo('#s12-g0',{strokeDasharray:'400 400',strokeDashoffset:400},{strokeDashoffset:0,duration:1.2},0.2);tl.fromTo('#s12-g1',{strokeDasharray:'400 400',strokeDashoffset:400},{strokeDashoffset:0,duration:1.2},0.5);tl.fromTo('#s12-g2',{strokeDasharray:'400 400',strokeDashoffset:400},{strokeDashoffset:0,duration:1.2},0.8);blink(tl,'#s12-op-eyes',1.674);
-tl.fromTo('#s12-drift',{scale:1},{scale:1.04,duration:3.433,ease:'none'},0);
+tl.fromTo('#s12-drift',{scale:1,x:-10},{scale:1.08,x:10,duration:3.433,ease:'none'},0);
 sceneOut(tl,'s12',3.433);
 window.__timelines["s12"] = tl;
 })();

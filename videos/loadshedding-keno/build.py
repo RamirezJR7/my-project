@@ -423,7 +423,7 @@ def _(c):
     p = c.sid
     body = svg(g(960, 400, 1.6, flame(p + "-fl"), p + "-f"))
     body += text(p + "-a", "জ্বালানি", 960, 730, 160, "y")
-    js = (f"pop(tl,'#{p}-f',{c.f(38,0.5)});focus(tl,'#{p}-a',{c.find(38,'জ্বালানি')});"
+    js = (f"pop(tl,'#{p}-f',0.1);focus(tl,'#{p}-a',{c.find(38,'জ্বালানি')});"
           f"tl.to('#{p}-fl',{{scaleX:0.9,scaleY:1.06,duration:0.3,yoyo:true,repeat:{int(c.dur*3)},transformOrigin:'50% 100%'}},0);")
     return body, js
 
@@ -519,10 +519,11 @@ def _(c):
              f'<path id="{p}-ln" d="M0,-80 L200,-90 L360,-85 L420,-300 L560,-330 L700,-260 L900,-280" fill="none" stroke="{ORANGE}" stroke-width="12" stroke-linejoin="round"/>'
              f'<text x="0" y="-380" font-size="44" font-weight="700" fill="#fff" font-family="Baloo Da 2">গ্যাসের দাম</text>')
     body = chip(p + "-y", "২০২৬", 960, 120, 72, ORANGE)
+    body += text(p + "-jolt", "বড় ধাক্কা!", 960, 470, 170, "y")
     body += card(p + "-c1", 560, 440, 640, 300, f'<div style="text-align:center;padding-top:44px"><div style="font-size:60px;font-weight:800;color:{ORANGE}">মার্চ</div><div style="font-size:52px;font-weight:800;line-height:1.25">যুদ্ধের কারণে<br/>এলএনজি সরবরাহ বন্ধ</div></div>')
     body += svg(g(980, 760, .9, chart, p + "-ch"))
     body += svg(g(560, 790, .7, ship(p + "s"), p + "-sh") + f'<path id="{p}-x" d="M440,700 l240,180 m0,-180 l-240,180" stroke="{RED}" stroke-width="18" stroke-linecap="round" opacity="0"/>')
-    js = (f"pop(tl,'#{p}-y',{c.t(50,0)});pop(tl,'#{p}-c1',{c.t(51,0)});pop(tl,'#{p}-sh',{c.find(51,'এল-এন-জি') if False else c.f(51,0.55)});"
+    js = (f"pop(tl,'#{p}-y',{c.t(50,0)});pop(tl,'#{p}-jolt',{c.find(50,'ধাক্কা')-0.1});shake(tl,'#{p}-jolt',{c.find(50,'ধাক্কা')+0.25},6);out(tl,'#{p}-jolt',{c.t(51,0)-0.25});pop(tl,'#{p}-c1',{c.t(51,0)});pop(tl,'#{p}-sh',{c.find(51,'এল-এন-জি') if False else c.f(51,0.55)});"
           f"tl.to('#{p}-x',{{opacity:1,duration:0.2}},{c.find(51,'বন্ধ')});"
           f"fade(tl,'#{p}-ch',{c.t(52,0)});tl.fromTo('#{p}-ln',{{strokeDasharray:'1200 1200',strokeDashoffset:1200}},{{strokeDashoffset:0,duration:1.3}},{c.t(52,0)});")
     return body, js
@@ -728,9 +729,9 @@ def _(c):
                + f'<path id="{p}-x1" d="M560,380 l280,160 m0,-160 l-280,160" stroke="{RED}" stroke-width="16" stroke-linecap="round" opacity="0"/>'
                + f'<path id="{p}-x2" d="M1100,300 l240,240 m0,-240 l-240,240" stroke="{RED}" stroke-width="16" stroke-linecap="round" opacity="0"/>')
     body += text(p + "-q", "শীতে কারেন্ট কম যায় কেন?", 960, 150, 80, "y")
-    js = (f"tl.fromTo('.{p}-sn',{{y:-100,opacity:0}},{{y:140,opacity:1,duration:{c.dur},stagger:0.2,ease:'none'}},0);focus(tl,'#{p}-q',{c.find(82,'শীতে')});"
+    js = (f"tl.fromTo('.{p}-sn',{{y:-100,opacity:0}},{{y:140,opacity:1,duration:{c.dur},stagger:0.2,ease:'none'}},0);focus(tl,'#{p}-q',{c.t(82,0)});"
           f"pop(tl,'#{p}-ac',{c.find(83,'এসি')-0.2});tl.to('#{p}-x1',{{opacity:1,duration:0.2}},{c.find(83,'বন্ধ,')});"
-          f"pop(tl,'#{p}-fn',{c.find(83,'ফ্যানও')-0.2});spin(tl,'#{p}-ff-rot' ,0,0.1,0);tl.to('#{p}-x2',{{opacity:1,duration:0.2}},{c.find(83,'প্রায়')});")
+          f"pop(tl,'#{p}-fn',{c.find(83,'ফ্যানও')-0.2});tl.to('#{p}-x2',{{opacity:1,duration:0.2}},{c.find(83,'প্রায়')});")
     return body, js
 
 
@@ -881,7 +882,7 @@ const tl = gsap.timeline({{paused:true}});
 {JS}
 {'' if sid=='s1' else f"sceneIn(tl,'{sid}');"}
 {js}
-tl.fromTo('#{sid}-drift',{{scale:1}},{{scale:1.04,duration:{dur},ease:'none'}},0);
+tl.fromTo('#{sid}-drift',{{scale:1,x:-10}},{{scale:1.08,x:10,duration:{dur},ease:'none'}},0);
 sceneOut(tl,'{sid}',{dur});
 window.__timelines["{sid}"] = tl;
 }})();
@@ -943,7 +944,7 @@ index = f'''<!doctype html>
 html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:{TEAL}; }}
 #root {{ width:100%; height:100%; position:relative; font-family:'Baloo Da 2',sans-serif; }}
 #bg {{ position:absolute; inset:0; background-color:{TEAL};
-  background-image: radial-gradient(rgba(255,255,255,.07) 3px, transparent 3px); background-size: 56px 56px; z-index:0; }}
+  background-image: radial-gradient(rgba(255,255,255,.10) 5px, transparent 5.5px); background-size: 64px 64px; z-index:0; }}
 #pill {{ position:absolute; left:{W//2}px; top:40px; z-index:21; }}
 #pilli {{ transform:translateX(-50%); display:flex; align-items:center; gap:14px; background:#000; color:#fff; border-radius:50px; padding:8px 26px 4px 18px; font-size:34px; font-weight:700; white-space:nowrap }}
 #pilli img {{ width:80px; height:30px }}
@@ -964,7 +965,7 @@ html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:{TEAL}; }}
 const tl = gsap.timeline({{ paused:true }});
 tl.fromTo('#pilli', {{ opacity:0, y:-20 }}, {{ opacity:1, y:0, duration:0.3, ease:'back.out(2)' }}, {PILL});
 tl.to('#pilli', {{ opacity:0, duration:0.25 }}, {PILL + 2.7});
-tl.fromTo('#bg', {{ backgroundPosition:'0px 0px' }}, {{ backgroundPosition:'0px 168px', duration:{TOTAL}, ease:'none' }}, 0);
+tl.fromTo('#bg', {{ backgroundPosition:'0px 0px' }}, {{ backgroundPosition:'{round(TOTAL*36)}px {round(TOTAL*48)}px', duration:{TOTAL}, ease:'none' }}, 0);
 tl.fromTo('#progbar', {{ scaleX:0, transformOrigin:'0% 50%' }}, {{ scaleX:1, duration:{TOTAL}, ease:'none' }}, 0);
 window.__timelines["main"] = tl;
 </script>

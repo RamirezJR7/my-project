@@ -37,7 +37,7 @@ function sceneOut(tl,id,dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.97,filter:
 
 sceneIn(tl,'s9');
 pop(tl,'#s9-c1',0.25);pop(tl,'#s9-c2',1.207);
-tl.fromTo('#s9-drift',{scale:1},{scale:1.04,duration:3.747,ease:'none'},0);
+tl.fromTo('#s9-drift',{scale:1,x:-10},{scale:1.08,x:10,duration:3.747,ease:'none'},0);
 sceneOut(tl,'s9',3.747);
 window.__timelines["s9"] = tl;
 })();
