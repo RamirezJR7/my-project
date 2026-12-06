@@ -1,0 +1,45 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#16302D;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.15;font-weight:800;text-align:center;color:#fff}
+.ink{color:#16302D} .or{color:#FF6A2B} .y{color:#FFD166}
+.card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 16px 0 #083F3B}
+.chip{position:absolute;background:#16302D;color:#fff;border-radius:40px;padding:8px 34px 2px;font-weight:800;white-space:nowrap}
+svg.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.dk{background:#083F3B}
+</style>
+<div id="root" data-composition-id="s30" data-width="1920" data-height="1080">
+<div id="s30-wrap" class="wrap"><div id="s30-drift" class="wrap">
+<div class="t" style="left:960px;top:130px;transform:translate(-50%,-50%)"><div id="s30-t" class="chip" style="position:relative;font-size:64px;background:#FF6A2B;color:#fff">টাকার হিসাব</div></div><div id="s30-buy" class="card" style="left:280.0px;top:265.0px;width:560px;height:330px;"><div style="text-align:center;padding-top:40px"><div style="font-size:60px;font-weight:800">কেনে</div><div style="font-size:120px;font-weight:800;color:#E5484D">▲ বেশি</div></div></div><div id="s30-sell" class="card" style="left:1080.0px;top:265.0px;width:560px;height:330px;"><div style="text-align:center;padding-top:40px"><div style="font-size:60px;font-weight:800">বেচে</div><div style="font-size:120px;font-weight:800;color:#3BB273">▼ কম</div></div></div><svg class="full" viewBox="0 0 1920 1080"><g transform="translate(960,760) scale(0.9)"><g id="s30-mo" ><g class="s30-note" transform="translate(0,0)"><rect x="-110" y="-30" width="220" height="60" rx="8" fill="#9BD3A0" stroke="#16302D" stroke-width="5"/><circle cx="0" cy="0" r="18" fill="none" stroke="#3E7D47" stroke-width="5"/><text x="-80" y="12" font-size="34" font-weight="800" fill="#3E7D47" font-family="Baloo Da 2">৳</text></g><g class="s30-note" transform="translate(0,-22)"><rect x="-110" y="-30" width="220" height="60" rx="8" fill="#9BD3A0" stroke="#16302D" stroke-width="5"/><circle cx="0" cy="0" r="18" fill="none" stroke="#3E7D47" stroke-width="5"/><text x="-80" y="12" font-size="34" font-weight="800" fill="#3E7D47" font-family="Baloo Da 2">৳</text></g><g class="s30-note" transform="translate(0,-44)"><rect x="-110" y="-30" width="220" height="60" rx="8" fill="#9BD3A0" stroke="#16302D" stroke-width="5"/><circle cx="0" cy="0" r="18" fill="none" stroke="#3E7D47" stroke-width="5"/><text x="-80" y="12" font-size="34" font-weight="800" fill="#3E7D47" font-family="Baloo Da 2">৳</text></g><g class="s30-note" transform="translate(0,-66)"><rect x="-110" y="-30" width="220" height="60" rx="8" fill="#9BD3A0" stroke="#16302D" stroke-width="5"/><circle cx="0" cy="0" r="18" fill="none" stroke="#3E7D47" stroke-width="5"/><text x="-80" y="12" font-size="34" font-weight="800" fill="#3E7D47" font-family="Baloo Da 2">৳</text></g><g class="s30-note" transform="translate(0,-88)"><rect x="-110" y="-30" width="220" height="60" rx="8" fill="#9BD3A0" stroke="#16302D" stroke-width="5"/><circle cx="0" cy="0" r="18" fill="none" stroke="#3E7D47" stroke-width="5"/><text x="-80" y="12" font-size="34" font-weight="800" fill="#3E7D47" font-family="Baloo Da 2">৳</text></g></g></g></svg><div class="t" style="left:1350px;top:780px;transform:translate(-50%,-50%)"><div id="s30-d" class="chip" style="position:relative;font-size:56px;background:#E5484D;color:#fff">বকেয়া জমে</div></div>
+</div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function pop(tl,s,at){ tl.fromTo(s,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.34,ease:'back.out(2.2)',transformOrigin:'50% 50%'},at); }
+function focus(tl,s,at){ tl.fromTo(s,{opacity:0,filter:'blur(14px)',scale:1.15},{opacity:1,filter:'blur(0px)',scale:1,duration:0.32,ease:'power3.out'},at); }
+function rise(tl,s,at){ tl.fromTo(s,{opacity:0,y:50},{opacity:1,y:0,duration:0.38,ease:'power3.out'},at); }
+function fade(tl,s,at,d){ tl.fromTo(s,{opacity:0},{opacity:1,duration:d||0.3},at); }
+function out(tl,s,at){ tl.to(s,{opacity:0,scale:0.9,duration:0.22,ease:'power2.in'},at); }
+function grow(tl,s,at,d){ tl.fromTo(s,{scaleX:0},{scaleX:1,duration:d||0.8,ease:'power2.out',transformOrigin:'0% 50%'},at); }
+function growY(tl,s,at,d){ tl.fromTo(s,{scaleY:0},{scaleY:1,duration:d||0.8,ease:'power2.out',transformOrigin:'50% 100%'},at); }
+function count(tl,id,to,at,d,fmt){ const o={v:0}; tl.to(o,{v:to,duration:d||1,ease:'power1.out',onUpdate:()=>{const e=document.getElementById(id); if(e) e.textContent=fmt(Math.round(o.v));}},at); }
+function bn(n){ return String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function bnc(n){ const s=String(n); let r=''; const l=s.length; for(let i=0;i<l;i++){ r+='০১২৩৪৫৬৭৮৯'[s[i]]; const k=l-1-i; if(k===3||(k>3&&(k-3)%2===0)) r+=','; } return r; }
+function spin(tl,s,at,d,turns){ tl.fromTo(s,{rotation:0},{rotation:360*(turns||d*2),duration:d,ease:'none',svgOrigin:'0 0'},at); }
+function blink(tl,s,at){ tl.to(s,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(s,{scaleY:1,duration:0.08},at+0.08); }
+function shake(tl,s,at,n){ tl.to(s,{x:8,duration:0.05,yoyo:true,repeat:(n||6),ease:'none'},at); }
+function sceneIn(tl,id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.05,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.3,ease:'power3.out'},0); }
+function sceneOut(tl,id,dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.97,filter:'blur(8px)',duration:0.22,ease:'power2.in'},dur-0.24); }
+
+sceneIn(tl,'s30');
+pop(tl,'#s30-t',0.25);pop(tl,'#s30-buy',5.508);pop(tl,'#s30-sell',7.028);tl.fromTo('.s30-note',{opacity:0},{opacity:1,duration:0.2,stagger:0.18},8.172);pop(tl,'#s30-d',8.339);
+tl.fromTo('#s30-drift',{scale:1,x:-10},{scale:1.08,x:10,duration:9.927,ease:'none'},0);
+sceneOut(tl,'s30',9.927);
+window.__timelines["s30"] = tl;
+})();
+</script>
+</template>
