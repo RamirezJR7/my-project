@@ -32,7 +32,7 @@ if WMA:
 if SUBA and subs: fc += f";[4]split={len(subs)}" + "".join(f"[sa{k}]" for k in range(len(subs)))
 for k, t0 in enumerate(subs):
     if SUBA:  # animated clip, placed bottom-right
-        fc += f";[sa{k}]setpts=PTS-STARTPTS+{t0}/TB[sb{k}];[{last}][sb{k}]overlay=x=W-w-20:y=H-h-20:eof_action=pass:enable='between(t,{t0},{t0 + 4})'[u{k}]"
+        fc += f";[sa{k}]setpts=PTS-STARTPTS+{t0}/TB[sb{k}];[{last}][sb{k}]overlay=x=W-w-20:y=H-h-160:eof_action=pass:enable='between(t,{t0},{t0 + 4})'[u{k}]"
     else:  # slide in from the right over 0.35 s, hold, slide out
         sx = f"W-w-40+if(lt(t,{t0}+0.35),(1-(t-{t0})/0.35)*(w+60),if(gt(t,{t0}+3.65),((t-{t0}-3.65)/0.35)*(w+60),0))"
         fc += f";[{last}][4]overlay=x='{sx}':y=H-h-50:eval=frame:enable='between(t,{t0},{t0 + 4})'[u{k}]"

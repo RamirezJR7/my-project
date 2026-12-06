@@ -10,7 +10,7 @@ html, body { width:1920px; height:1080px; overflow:hidden; background:#0F8F86; }
 #root { width:100%; height:100%; position:relative; font-family:'Baloo Da 2',sans-serif; }
 #bg { position:absolute; inset:0; background-color:#0F8F86;
   background-image: radial-gradient(rgba(255,255,255,.10) 5px, transparent 5.5px); background-size: 64px 64px; z-index:0; }
-#pill { position:absolute; left:960px; top:40px; z-index:21; }
+#pill { position:absolute; left:1590px; top:40px; z-index:21; }
 #pilli { transform:translateX(-50%); display:flex; align-items:center; gap:14px; background:#000; color:#fff; border-radius:50px; padding:8px 26px 4px 18px; font-size:34px; font-weight:700; white-space:nowrap }
 #pilli img { width:80px; height:30px }
 #pilli b { background:#F00E14; border-radius:30px; padding:2px 18px 0; font-weight:800 }
@@ -69,14 +69,14 @@ html, body { width:1920px; height:1080px; overflow:hidden; background:#0F8F86; }
 <div id="s47" data-composition-id="s47" data-composition-src="compositions/s47.html" data-start="418.809" data-duration="4.361" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
 <div id="s48" data-composition-id="s48" data-composition-src="compositions/s48.html" data-start="423.17" data-duration="11.13" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
 <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="434.3" data-track-index="5" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index:10"></div>
-<div id="pill" class="clip" data-start="217.15" data-duration="3" data-track-index="7"><div id="pilli"><img src="assets/img/jr_logo.png"/>@AR_RAMIREZ7 <b>ফলো</b></div></div>
+<div id="pill" class="clip" data-start="195.44" data-duration="3" data-track-index="7"><div id="pilli"><img src="assets/img/jr_logo.png"/>@AR_RAMIREZ7 <b>ফলো</b></div></div>
 <div id="progbar" class="clip" data-start="0" data-duration="434.3" data-track-index="6"></div>
 <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-track-index="10" data-volume="1"></audio>
 </div>
 <script>
 const tl = gsap.timeline({ paused:true });
-tl.fromTo('#pilli', { opacity:0, y:-20 }, { opacity:1, y:0, duration:0.3, ease:'back.out(2)' }, 217.15);
-tl.to('#pilli', { opacity:0, duration:0.25 }, 219.85);
+tl.fromTo('#pilli', { opacity:0, y:-20 }, { opacity:1, y:0, duration:0.3, ease:'back.out(2)' }, 195.44);
+tl.to('#pilli', { opacity:0, duration:0.25 }, 198.14);
 tl.fromTo('#bg', { backgroundPosition:'0px 0px' }, { backgroundPosition:'15635px 20846px', duration:434.3, ease:'none' }, 0);
 tl.fromTo('#progbar', { scaleX:0, transformOrigin:'0% 50%' }, { scaleX:1, duration:434.3, ease:'none' }, 0);
 window.__timelines["main"] = tl;

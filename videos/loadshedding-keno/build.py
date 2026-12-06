@@ -932,7 +932,7 @@ hosts = "\n".join(
     f'<div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{st}" data-duration="{dur}" data-track-index="{2 + (i % 2)}" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index:2"></div>'
     for i, (sid, st, dur, *_) in enumerate(scenes))
 
-PILL = round(TOTAL * 0.5, 2)
+PILL = round(TOTAL * 0.45, 2)
 index = f'''<!doctype html>
 <html lang="bn">
 <head>
@@ -945,7 +945,7 @@ html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:{TEAL}; }}
 #root {{ width:100%; height:100%; position:relative; font-family:'Baloo Da 2',sans-serif; }}
 #bg {{ position:absolute; inset:0; background-color:{TEAL};
   background-image: radial-gradient(rgba(255,255,255,.10) 5px, transparent 5.5px); background-size: 64px 64px; z-index:0; }}
-#pill {{ position:absolute; left:{W//2}px; top:40px; z-index:21; }}
+#pill {{ position:absolute; left:{W-330}px; top:40px; z-index:21; }}
 #pilli {{ transform:translateX(-50%); display:flex; align-items:center; gap:14px; background:#000; color:#fff; border-radius:50px; padding:8px 26px 4px 18px; font-size:34px; font-weight:700; white-space:nowrap }}
 #pilli img {{ width:80px; height:30px }}
 #pilli b {{ background:#F00E14; border-radius:30px; padding:2px 18px 0; font-weight:800 }}
