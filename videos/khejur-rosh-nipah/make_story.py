@@ -16,10 +16,8 @@ L = lambda text, at, color="lime", **k: dict(text=text, at=at, color=color, **k)
 
 shots = [
     # ---------------- hook
-    {"kind": "wide", "s": [0], "set": "palm", "time": "dusk", "tag": "গ্রামের পথ", "chars": [],
-     "cam": {"zoom": [1.0, 1.14], "focus": [[960, 545], [1000, 600]]}, "labels": [L("শীতের ভোর", "শীতের", "cream", x=960, y=300)]},
-    {"kind": "walk", "s": [1], "set": "palm", "time": "dusk", "chars": [{"id": "gachhi", "emotion": "smile", "pose": "idle"}],
-     "labels": [L("গাছি", "গাছি", x=1500, y=330)]},
+    {"kind": "walk", "s": [0, 1], "set": "palm", "time": "dusk", "tag": "গ্রামের পথ", "chars": [{"id": "gachhi", "emotion": "smile", "pose": "idle"}],
+     "labels": [L("শীতের ভোর", "শীতের", "cream", x=960, y=300), L("গাছি", "গাছি", x=1500, y=470)]},
     {"kind": "icon", "s": [2], "icons": [{"name": "pot", "label": "হাঁড়িভর্তি", "at": "হাঁড়িভর্তি"}, {"name": "glass", "label": "খেজুরের রস", "at": "খেজুরের"}]},
     {"kind": "closeup", "s": [3], "who": "you", "side": "left", "set": "village", "time": "dusk", "emotion": "happy", "pose": "idle",
      "beats": [{"at": "শীতটাই", "pose": "celebrate", "emotion": "excited"}], "bubble": {"who": "you", "icon": "glass", "at": "গ্লাস", "thought": True}},
