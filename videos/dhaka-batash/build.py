@@ -299,7 +299,7 @@ body = f'''
 </g>
 {"".join(f'<circle class="s7-p" cx="{x}" cy="{y}" r="10" fill="#4E4A45"/>' for x, y in lp)}</g>
 </svg>
-{text("s7-a", "নিঃশ্বাসের সাথে", 540, 340, 80)}
+{text("s7-a", "নিঃশ্বাসের সাথে", 540, 395, 80)}
 {text("s7-b", "ফুসফুসের গভীরে", 540, 1010, 90, "pillo")}
 '''
 js = f'''
@@ -862,8 +862,12 @@ for t in [T(1, 4), T(2, 3), T(2, 8), T(2, 10), T(3, 5), T(3, 9), T(4, 6), T(4, 8
 sfx += [("tick", round(FOLLOW_AT + CL, 3), 0.8), ("splash", round(T(9, 0), 3), 0.3), ("splash", round(T(13, 1), 3), 0.3)]
 json.dump(sorted(sfx, key=lambda x: x[1]), open(os.path.join(BASE, "sfx.json"), "w"))
 
-PILL = round(TOTAL * 0.44, 2)
+PILL = round(B(14) + 0.3, 2)  # ~51 %, in the comment-card scene (free band y 880-930)
 WMH = round(108 * 314 / 837, 1)
+import random
+_r = random.Random(5)
+SPECKS = "".join(f'<circle class="spk" cx="{_r.uniform(40,1040):.0f}" cy="{_r.uniform(200,1700):.0f}" r="{_r.uniform(4,9):.1f}" fill="#E8F4F2" opacity="{_r.uniform(.12,.25):.2f}"/>' for _ in range(28))
+SPECK_JS = "document.querySelectorAll('.spk').forEach((p,i)=>{ const d=5+(i%7); tl.fromTo(p,{x:0,y:0},{x:(i%2?1:-1)*(30+i%5*12),y:-(40+i%4*15),duration:d,ease:'sine.inOut',yoyo:true,repeat:Math.ceil(TOTAL_S/d)},0); });".replace('TOTAL_S', str(TOTAL))
 index = f'''<!doctype html>
 <html lang="bn">
 <head>
@@ -879,7 +883,7 @@ html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:{TEAL}; }}
   background:url('assets/img/jr_logo.png') center/contain no-repeat; }}
 #wmc {{ position:absolute; left:{(W-130)//2}px; top:{(H-49)//2}px; width:130px; height:49px; z-index:20; opacity:.07;
   background:url('assets/img/jr_logo.png') center/contain no-repeat; }}
-#pill {{ position:absolute; left:{W//2}px; top:330px; z-index:21; }}
+#pill {{ position:absolute; left:{W//2}px; top:878px; z-index:21; }}
 #pilli {{ transform:translateX(-50%); display:flex; align-items:center; gap:14px; background:#000; color:#fff; border-radius:50px; padding:10px 26px 6px 18px; font-size:38px; font-weight:700; white-space:nowrap; box-shadow:0 8px 20px rgba(0,0,0,.25) }}
 #pilli img {{ width:84px; height:32px }}
 #pilli b {{ background:{OR}; border-radius:30px; padding:2px 18px 0; font-weight:800 }}
@@ -888,7 +892,7 @@ html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:{TEAL}; }}
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
-<div id="bg" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="0"></div>
+<div id="bg" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="0"><svg width="{W}" height="{H}" style="position:absolute;inset:0">{SPECKS}</svg></div>
 {hosts}
 <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="{TOTAL}" data-track-index="3" data-track-kind="captions" data-width="{W}" data-height="{H}" style="z-index:10"></div>
 <div id="wm" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="4"></div>
@@ -903,6 +907,7 @@ tl.fromTo('#pilli', {{ opacity:0, y:-20 }}, {{ opacity:1, y:0, duration:0.3, eas
 tl.to('#pilli', {{ opacity:0, duration:0.25 }}, {PILL + 2.7});
 {wm_js}
 tl.to('#wm', {{ opacity:0, duration:0.2 }}, {FOLLOW_AT});
+{SPECK_JS}
 tl.fromTo('#progbar', {{ scaleX:0, transformOrigin:'0% 50%' }}, {{ scaleX:1, duration:{TOTAL}, ease:'none' }}, 0);
 window.__timelines["main"] = tl;
 </script>
