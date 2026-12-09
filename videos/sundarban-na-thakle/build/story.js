@@ -42,24 +42,24 @@ const smooth = E.smooth;
 // ---------- lights ----------
 const base = { waterDeep: '#3d6f78', waterShal: '#7aa8a0', glint: '#e8f2e0', vig: 0.2 };
 export const LIGHTS = {
-  dawn: { ...base, az: 70, el: 9, sky: '#f2c8b0', ground: '#5a4a40', hemi: 1.15, sun: '#ffc890', sunI: 2.2, fog: '#e8c0a8', fogNear: 40, fogFar: 260, skyTop: '#6a80b8', skyHor: '#ffc8a0', sunDisc: '#fff0c8', sunSize: 0.005, sat: 1.1, waterDeep: '#3a5a7a', waterShal: '#7a90a8', glint: '#ffe0c8', vig: 0.24, shadowExt: 16 },
-  stormNight: { ...base, az: -40, el: 40, sky: '#6a7a9a', ground: '#2a2a30', hemi: 1.05, sun: '#9fb4d8', sunI: 1.3, fog: '#1d2238', fogNear: 14, fogFar: 70, skyTop: '#0b0f22', skyHor: '#2a3354', sat: 0.95, gain: '#dfe8ff', waterDeep: '#1f2f40', waterShal: '#3f5a6a', glint: '#9fb8d0', vig: 0.4, shadowExt: 10 },
-  office: { ...base, az: 120, el: 60, sky: '#cfe0ff', ground: '#4a5060', hemi: 1.35, sun: '#eaf2ff', sunI: 1.2, fog: '#1a2440', fogNear: 30, fogFar: 120, skyTop: '#0e1430', skyHor: '#26365e', sat: 1.04, gain: '#eef4ff', vig: 0.3, shadowExt: 6 },
-  greyMorning: { ...base, az: 150, el: 35, sky: '#c8ccd2', ground: '#6a645a', hemi: 1.3, sun: '#f0ece4', sunI: 1.2, fog: '#c4c8cc', fogNear: 20, fogFar: 120, skyTop: '#8a96a6', skyHor: '#d0d4d8', sat: 0.9, vig: 0.28, waterDeep: '#5a6a70', waterShal: '#8a9aa0', shadowExt: 10 },
+  dawn: { ...base, cloud: '#f4dcd0', az: 70, el: 9, sky: '#f2c8b0', ground: '#5a4a40', hemi: 1.15, sun: '#ffc890', sunI: 2.2, fog: '#e8c0a8', fogNear: 40, fogFar: 260, skyTop: '#6a80b8', skyHor: '#ffc8a0', sunDisc: '#fff0c8', sunSize: 0.005, sat: 1.1, waterDeep: '#3a5a7a', waterShal: '#7a90a8', glint: '#ffe0c8', vig: 0.24, shadowExt: 16 },
+  stormNight: { ...base, cloud: '#3a4260', az: -40, el: 40, sky: '#6a7a9a', ground: '#2a2a30', hemi: 1.05, sun: '#9fb4d8', sunI: 1.3, fog: '#1d2238', fogNear: 14, fogFar: 70, skyTop: '#0b0f22', skyHor: '#2a3354', sat: 0.95, gain: '#dfe8ff', waterDeep: '#1f2f40', waterShal: '#3f5a6a', glint: '#9fb8d0', vig: 0.4, shadowExt: 10 },
+  office: { ...base, cloud: '#3a4260', az: 120, el: 60, sky: '#cfe0ff', ground: '#4a5060', hemi: 1.35, sun: '#eaf2ff', sunI: 1.2, fog: '#1a2440', fogNear: 30, fogFar: 120, skyTop: '#0e1430', skyHor: '#26365e', sat: 1.04, gain: '#eef4ff', vig: 0.3, shadowExt: 6 },
+  greyMorning: { ...base, cloud: '#c8ccd2', az: 150, el: 35, sky: '#c8ccd2', ground: '#6a645a', hemi: 1.3, sun: '#f0ece4', sunI: 1.2, fog: '#c4c8cc', fogNear: 20, fogFar: 120, skyTop: '#8a96a6', skyHor: '#d0d4d8', sat: 0.9, vig: 0.28, waterDeep: '#5a6a70', waterShal: '#8a9aa0', shadowExt: 10 },
   day: { ...base, az: 140, el: 52, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.15, sun: '#fff1dc', sunI: 2.4, fog: '#cadcf0', fogNear: 50, fogFar: 300, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, waterDeep: '#4a7a7a', waterShal: '#8ab8a8', shadowExt: 12 },
-  stormGrey: { ...base, az: 200, el: 30, sky: '#9aa4b2', ground: '#4a4a44', hemi: 1.2, sun: '#d8dce4', sunI: 1.1, fog: '#7a8490', fogNear: 30, fogFar: 170, skyTop: '#3a4454', skyHor: '#8a94a2', sat: 0.95, vig: 0.34, waterDeep: '#2f5a70', waterShal: '#6a9ab0', glint: '#d8e4ea', shadowExt: 14 },
+  stormGrey: { ...base, cloud: '#7a8490', az: 200, el: 30, sky: '#9aa4b2', ground: '#4a4a44', hemi: 1.2, sun: '#d8dce4', sunI: 1.1, fog: '#7a8490', fogNear: 30, fogFar: 170, skyTop: '#3a4454', skyHor: '#8a94a2', sat: 0.95, vig: 0.34, waterDeep: '#2f5a70', waterShal: '#6a9ab0', glint: '#d8e4ea', shadowExt: 14 },
   lowTide: { ...base, az: 120, el: 45, sky: '#d0e2f0', ground: '#6a5a48', hemi: 1.2, sun: '#fff0d8', sunI: 2.2, fog: '#b8ccb0', fogNear: 25, fogFar: 130, skyTop: '#4a88d0', skyHor: '#d8e8e0', sat: 1.08, waterDeep: '#5a6a5a', waterShal: '#9aa890', shadowExt: 6 },
   lab: { ...base, az: 120, el: 55, sky: '#eef4fa', ground: '#8a8a8a', hemi: 1.45, sun: '#ffffff', sunI: 1.4, fog: '#d8e2ee', fogNear: 40, fogFar: 200, skyTop: '#5a8fd0', skyHor: '#d8e6f2', sat: 1.04, waterDeep: '#2f7fa8', waterShal: '#7fc8e0', shadowExt: 6 },
-  dusk: { ...base, az: 250, el: 7, sky: '#9a88c0', ground: '#4a3a40', hemi: 1.1, sun: '#ffa060', sunI: 2.1, fog: '#c99088', fogNear: 30, fogFar: 200, skyTop: '#3b3f7a', skyHor: '#ff9e6e', sunDisc: '#ffe0b0', sunSize: 0.004, sat: 1.12, waterDeep: '#4a4a7a', waterShal: '#e89a7a', glint: '#ffe8c8', vig: 0.26, shadowExt: 8 },
+  dusk: { ...base, cloud: '#e8c0c8', az: 250, el: 7, sky: '#9a88c0', ground: '#4a3a40', hemi: 1.1, sun: '#ffa060', sunI: 2.1, fog: '#c99088', fogNear: 30, fogFar: 200, skyTop: '#3b3f7a', skyHor: '#ff9e6e', sunDisc: '#ffe0b0', sunSize: 0.004, sat: 1.12, waterDeep: '#4a4a7a', waterShal: '#e89a7a', glint: '#ffe8c8', vig: 0.26, shadowExt: 8 },
   classDay: { ...base, az: 60, el: 40, sky: '#fff0d8', ground: '#7a6a52', hemi: 1.4, sun: '#fff0d8', sunI: 1.7, fog: '#e8e0d0', fogNear: 40, fogFar: 200, skyTop: '#5a8fd0', skyHor: '#e8f0f8', sat: 1.06, shadowExt: 7 },
-  golden: { ...base, az: 230, el: 14, sky: '#e8b088', ground: '#5a4030', hemi: 1.05, sun: '#ffb060', sunI: 2.5, fog: '#d8a080', fogNear: 30, fogFar: 220, skyTop: '#5a5a8a', skyHor: '#ffb880', sunDisc: '#ffe0a0', sunSize: 0.004, sat: 1.12, waterDeep: '#3a5a6a', waterShal: '#c8906a', glint: '#ffe0b0', vig: 0.32, shadowExt: 18 },
+  golden: { ...base, cloud: '#f0c8a8', az: 230, el: 14, sky: '#e8b088', ground: '#5a4030', hemi: 1.05, sun: '#ffb060', sunI: 2.5, fog: '#d8a080', fogNear: 30, fogFar: 220, skyTop: '#5a5a8a', skyHor: '#ffb880', sunDisc: '#ffe0a0', sunSize: 0.004, sat: 1.12, waterDeep: '#3a5a6a', waterShal: '#c8906a', glint: '#ffe0b0', vig: 0.32, shadowExt: 18 },
   afternoon: { ...base, az: 230, el: 32, sky: '#d0dcf0', ground: '#7a6a52', hemi: 1.2, sun: '#ffe6c0', sunI: 2.3, fog: '#c8d4c0', fogNear: 30, fogFar: 200, skyTop: '#4f88d0', skyHor: '#e8e4d0', sat: 1.1, waterDeep: '#4a6a5a', waterShal: '#8aa888', shadowExt: 10 },
   sunny: { ...base, az: 140, el: 55, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.15, sun: '#fff4e0', sunI: 2.5, fog: '#cadcf0', fogNear: 50, fogFar: 320, skyTop: '#3a7ad8', skyHor: '#c8e0f4', sat: 1.14, waterDeep: '#3a7a8a', waterShal: '#7ab8b8', shadowExt: 10 },
-  stormNight2: { ...base, az: -40, el: 40, sky: '#6a7a9a', ground: '#2a2a30', hemi: 1.05, sun: '#9fb4d8', sunI: 1.3, fog: '#1d2238', fogNear: 20, fogFar: 110, skyTop: '#0b0f22', skyHor: '#2a3354', sat: 0.95, gain: '#dfe8ff', waterDeep: '#1f2f40', waterShal: '#3f5a6a', glint: '#9fb8d0', vig: 0.4, shadowExt: 16 },
-  stormDusk: { ...base, az: 240, el: 8, sky: '#a88a9a', ground: '#4a3a40', hemi: 1.05, sun: '#ff9a60', sunI: 1.9, fog: '#8a6a70', fogNear: 20, fogFar: 140, skyTop: '#3a3060', skyHor: '#e8806a', sunDisc: '#ffd0a0', sunSize: 0.004, sat: 1.05, waterDeep: '#3a3a5a', waterShal: '#a8706a', vig: 0.34, shadowExt: 16 },
-  stormRain: { ...base, az: 200, el: 30, sky: '#8a94a2', ground: '#3a3a36', hemi: 1.15, sun: '#c8ccd4', sunI: 1.0, fog: '#5a6470', fogNear: 14, fogFar: 90, skyTop: '#2a3240', skyHor: '#6a7482', sat: 0.88, vig: 0.36, waterDeep: '#2a3a4a', waterShal: '#4a6070', shadowExt: 16 },
+  stormNight2: { ...base, cloud: '#3a4260', az: -40, el: 40, sky: '#6a7a9a', ground: '#2a2a30', hemi: 1.05, sun: '#9fb4d8', sunI: 1.3, fog: '#1d2238', fogNear: 20, fogFar: 110, skyTop: '#0b0f22', skyHor: '#2a3354', sat: 0.95, gain: '#dfe8ff', waterDeep: '#1f2f40', waterShal: '#3f5a6a', glint: '#9fb8d0', vig: 0.4, shadowExt: 16 },
+  stormDusk: { ...base, cloud: '#a88a9a', az: 240, el: 8, sky: '#a88a9a', ground: '#4a3a40', hemi: 1.05, sun: '#ff9a60', sunI: 1.9, fog: '#8a6a70', fogNear: 20, fogFar: 140, skyTop: '#3a3060', skyHor: '#e8806a', sunDisc: '#ffd0a0', sunSize: 0.004, sat: 1.05, waterDeep: '#3a3a5a', waterShal: '#a8706a', vig: 0.34, shadowExt: 16 },
+  stormRain: { ...base, cloud: '#6a7482', az: 200, el: 30, sky: '#8a94a2', ground: '#3a3a36', hemi: 1.15, sun: '#c8ccd4', sunI: 1.0, fog: '#5a6470', fogNear: 14, fogFar: 90, skyTop: '#2a3240', skyHor: '#6a7482', sat: 0.88, vig: 0.36, waterDeep: '#2a3a4a', waterShal: '#4a6070', shadowExt: 16 },
   morning: { ...base, az: 40, el: 22, sky: '#ffe8c8', ground: '#7a6a52', hemi: 1.3, sun: '#ffd8a0', sunI: 2.2, fog: '#e8dcc0', fogNear: 40, fogFar: 220, skyTop: '#7ab0e8', skyHor: '#ffe2b0', sat: 1.1, gain: '#fff6e8', shadowExt: 14 },
-  sunset: { ...base, az: 260, el: 6, sky: '#e8a888', ground: '#4a3a38', hemi: 1.05, sun: '#ff9a50', sunI: 2.4, fog: '#e0a088', fogNear: 40, fogFar: 260, skyTop: '#4a4a8a', skyHor: '#ff9a60', sunDisc: '#ffe0a0', sunSize: 0.006, sat: 1.14, waterDeep: '#4a4a7a', waterShal: '#c8826a', glint: '#f0b898', vig: 0.28, shadowExt: 10 },
+  sunset: { ...base, cloud: '#f0c0a8', az: 260, el: 6, sky: '#e8a888', ground: '#4a3a38', hemi: 1.05, sun: '#ff9a50', sunI: 2.4, fog: '#e0a088', fogNear: 40, fogFar: 260, skyTop: '#4a4a8a', skyHor: '#ff9a60', sunDisc: '#ffe0a0', sunSize: 0.006, sat: 1.14, waterDeep: '#4a4a7a', waterShal: '#c8826a', glint: '#f0b898', vig: 0.28, shadowExt: 10 },
 };
 export const lightFor = (S, f) => {
   if (S.id === 'storms') { const k = f < 2833 ? 'stormNight2' : f < 2865 ? 'stormDusk' : 'stormRain'; return { ...LIGHTS[k] }; }
@@ -70,11 +70,11 @@ export const lightFor = (S, f) => {
 const P = (pos, look, fov, f, x = {}) => ({ f, pos, look, fov, ...x });
 const CAMS = {
   dawn: [P([0, 1.4, 2.2], [0.3, 2.2, -16], 46, 0), P([0.1, 2.0, 1.4], [0.5, 1.9, -14], 46, 75), P([0.2, 2.8, 1.0], [0.7, 1.0, -12], 48, 151)],
-  village: [P([0.2, 1.7, 4.2], [0, 2.0, -4], 48, 152), P([-2.05, 1.65, -1.3], [-2.34, 1.6, -3.14], 36, 222), P([-2.06, 1.64, -1.4], [-2.34, 1.6, -3.14], 35, 246),
-            P([0.6, 2.2, 4.8], [0.6, 2.6, -4], 50, 268, { ease: 'easeOut' }), P([0.6, 2.1, 4.0], [0.6, 2.7, -4], 47, 412)],
+  village: [P([0.2, 1.6, 4.4], [0, 0.55, -4], 50, 152), P([-2.05, 1.65, -1.3], [-2.34, 1.6, -3.14], 36, 222), P([-2.06, 1.64, -1.4], [-2.34, 1.6, -3.14], 35, 246),
+            P([0.6, 1.8, 5.0], [0.6, 0.35, -4], 52, 268, { ease: 'easeOut' }), P([0.6, 1.75, 4.3], [0.6, 0.4, -4], 50, 412)],
   office: [P([0.1, 2.6, 1.3], [0.1, 0.95, -2.3], 50, 413), P([-0.2, 2.25, 0.5], [-0.3, 0.9, -1.7], 44, 526)],
-  shelter: [P([0.6, 1.8, 5.2], [0.4, 3.0, -6], 50, 527), P([-1.4, 1.75, 2.0], [-2.4, 1.75, -2.6], 40, 600), P([-1.6, 1.75, 1.2], [-2.4, 1.75, -2.6], 38, 683)],
-  station: [P([0.8, 1.7, 4.6], [0, 1.9, -5], 48, 684), P([0.7, 1.65, 3.2], [0.5, 1.7, -2], 44, 800), P([0.8, 1.6, 2.8], [0.6, 1.75, -2], 42, 915)],
+  shelter: [P([0.6, 1.6, 5.2], [0.4, 0.2, -6], 54, 527), P([-1.4, 1.75, 2.0], [-2.4, 1.75, -2.6], 40, 600), P([-1.6, 1.75, 1.2], [-2.4, 1.75, -2.6], 38, 683)],
+  station: [P([0.8, 1.7, 4.6], [0, 0.6, -5], 50, 684), P([0.7, 1.65, 3.2], [0.5, 0.85, -2], 46, 800), P([0.8, 1.6, 2.8], [0.6, 0.95, -2], 44, 915)],
   edge: [P([-6.5, 3.2, 7], [1.5, 1.2, -3], 50, 916), P([-4.5, 2.6, 5.5], [1.8, 1.2, -2], 48, 1000), P([-4.0, 2.5, 5.0], [2.2, 1.4, -2], 46, 1086, { roll: 2 })],
   roots: [P([0.1, 0.5, 0.9], [0.0, 0.3, -2.0], 42, 1087), P([0.3, 0.6, 0.6], [0.9, 0.7, -2.4], 40, 1170), P([0.4, 0.9, 0.9], [0.7, 3.0, -2.8], 46, 1205), P([0.2, 3.2, 7.5], [0.2, 2.0, -9], 50, 1270), P([0.2, 3.3, 7.2], [0.2, 2.1, -9], 49, 1326)],
   lab: [P([0, 1.9, 3.2], [0, 1.25, -2.6], 50, 1327), P([0.1, 1.75, 2.3], [0.1, 1.35, -2.8], 46, 1460), P([0.2, 1.8, 2.5], [0.1, 1.5, -3.0], 47, 1558)],
@@ -83,10 +83,10 @@ const CAMS = {
   nocoast: [P([0, 5.0, 9], [0, 1.0, -14], 50, 1994), P([0.3, 3.6, 7.0], [0.3, 1.2, -12], 52, 2070), P([0.3, 2.2, 4.6], [0.3, 1.5, -8], 56, 2125), P([0.3, 2.1, 4.0], [0.3, 1.4, -8], 54, 2215), P([0.3, 2.1, 4.0], [0.3, 1.4, -8], 54, 2227),
             P([0.3, 4.4, -4.6], [-0.4, 0.5, 6], 54, 2228), P([0.2, 4.6, -5.0], [-0.4, 0.5, 6], 52, 2375)],
   creek: [P([0.0, 1.7, 4.6], [-2.6, 1.1, -4], 44, 2376), P([0.6, 1.7, 4.4], [-1.2, 1.1, -4.5], 46, 2470), P([1.0, 1.8, 4.6], [2.6, 0.9, -5], 46, 2510), P([0.6, 2.4, 5.6], [0.6, 1.2, -6], 50, 2643)],
-  launch: [P([1.8, 2.0, 5.2], [1.8, 1.9, -2.6], 46, 2644), P([1.8, 2.1, 4.2], [1.8, 2.0, -2.6], 42, 2773)],
+  launch: [P([1.8, 2.1, 5.4], [1.8, 1.05, -2.6], 48, 2644), P([1.8, 2.2, 4.6], [1.8, 1.15, -2.6], 44, 2773)],
   storms: [P([0, 2.6, 9], [0, 3.0, -10], 50, 2774), P([0.5, 2.4, 7.5], [0.3, 3.0, -10], 48, 2860), P([0.0, 2.2, 6.4], [0, 2.8, -10], 46, 3005, { roll: -2 })],
   regrow: [P([0, 2.2, 6], [0, 2.0, -10], 48, 3006), P([0.2, 2.8, 5.0], [0, 2.6, -11], 48, 3110), P([0.0, 3.6, 4.2], [0, 3.2, -12], 50, 3233)],
-  sunset: [P([0.3, 1.3, 2.8], [0.3, 0.9, -1.6], 46, 3234), P([0.3, 1.2, 2.2], [0.4, 0.8, -1.7], 42, 3300), P([0.2, 4.6, 2.4], [0, 2.4, -26], 50, 3468), P([0.2, 4.8, 2.2], [0, 2.4, -26], 50, 3563)],
+  sunset: [P([0.3, 1.3, 2.8], [0.3, 0.9, -1.6], 46, 3234), P([0.3, 1.2, 2.2], [0.4, 0.8, -1.7], 42, 3300), P([0.3, 1.18, 2.0], [0.4, 0.78, -1.7], 41, 3399), P([0.2, 4.2, 2.6], [0, 2.4, -26], 50, 3400), P([0.2, 4.8, 2.0], [0, 2.4, -26], 48, 3563)],
 };
 const KICKS = [{ f: 1001, a: 0.03 }, { f: 2120, a: 0.03 }, { f: 2790, a: 0.03 }];
 const CUTS = SHOTS.slice(1).map((s) => s.a);
@@ -97,6 +97,7 @@ export const camAt = (f) => {
   { const d = f - 84; if (d >= 0 && d < 8) c.flash = Math.max(c.flash, 0.8 * (1 - d / 8)); }            // the forest vanishes
   for (const k of [2790, 2803]) { const d = f - k; if (d >= 0 && d < 4) c.flash = Math.max(c.flash, 0.55 * (1 - d / 4)); } // lightning
   if (S.id === 'village' && f >= 160 && f < 166) c.flash = Math.max(c.flash, 0.4);
+  { const d = f - 3400; if (d >= 0 && d < 5) c.flash = Math.max(c.flash, 0.3 * (1 - d / 5)); }
   { const d = f - 2228; if (d >= 0 && d < 5) c.flash = Math.max(c.flash, 0.3 * (1 - d / 5)); } // cut to the village
   const SA = { dawn: [0, 0, -10], village: [0, 0, -4], office: [0, 0.9, -1.9], shelter: [0, 0, -3], station: [0, 0, -3], edge: [2, 0, -2], roots: [0.6, 0, -2.6], lab: [0, 0.8, -2.4], gauge: [-0.5, 0, -1],
     class: [0, 0, -2.5], nocoast: [0, 0, -3], creek: [0.6, 0, -4.5], launch: [1.8, 0.9, -2.6], storms: [0, 0, -8], regrow: [0, 0, -8], sunset: [0.3, 0, -1.6] };
@@ -118,7 +119,7 @@ export const dofAt = (f) => {
     case 'gauge': return { focus: dist(C.pos, [-0.4, 1.0, -0.8]), cinf: 9 };
     case 'class': return { focus: dist(C.pos, f < 1830 ? [0.6, 1.75, -4.06] : [-0.2, 1.6, -3.2]), cinf: 7 };
     case 'launch': return { focus: dist(C.pos, [1.8, 2.2, -2.4]), cinf: 7 };
-    case 'sunset': return f < 3320 ? { focus: dist(C.pos, [0.5, 0.8, -1.5]), cinf: 10 } : { focus: 10, cinf: 0 };
+    case 'sunset': return f < 3400 ? { focus: dist(C.pos, [0.5, 0.8, -1.5]), cinf: 10 } : { focus: 10, cinf: 0 };
   }
   return { focus: 10, cinf: 0 };
 };
@@ -182,9 +183,7 @@ export const actorsAt = (f, T) => {
       add('rakib', { expr: f < 1490 ? 'neutral' : 'grin', L: 'hang', R: f >= 1366 && f < 1500 ? 'point' : f >= 1500 ? 'thumb' : 'hang', look: -0.5 }, [1.3, 0, -1.1], 13);
       break; }
     case 'class': {
-      add('mita', { expr: f < 1880 ? 'smile' : 'grin', L: 'hang', R: f >= 1745 ? 'point' : 'hang', look: 0.5 }, [-0.75, 0, -3.25], 15);
-      add('pupilB', { expr: f < 1786 ? 'neutral' : 'shock', L: 'hang', R: f >= 1950 ? 'up' : 'hang', look: 0.3 }, [-2.4, 0, -1.2], 17);
-      add('pupilG', { expr: f < 1786 ? 'smile' : 'grin', L: 'hang', R: f >= 1882 ? 'wave' : 'hang', wv: q(Math.sin(f * 0.3), 1), look: -0.3 }, [2.35, 0, -1.2], 19);
+      add('mita', { expr: f < 1880 ? 'smile' : 'grin', L: 'hang', R: f >= 1745 ? 'point' : 'hang', look: 0.5 }, [-0.65, 0.35, -3.3], 15, { ground: 0.35 });
       break; }
     case 'launch': {
       const b = q(worldAt(f).launchBob + 0.88, 3);
@@ -195,7 +194,7 @@ export const actorsAt = (f, T) => {
     case 'sunset': {
       const plant = f < 3300;
       add('nusrat', { expr: f < 3300 ? 'smile' : f < 3420 ? 'neutral' : 'stern', L: 'hang', R: plant ? 'reach' : 'hang', lift: plant ? q(-0.7 + 0.1 * Math.sin(f * 0.15), 2) : 0, look: f >= 3300 ? 0 : 0.4 }, [0.45, 0, -1.45], 25);
-      add('karim', { expr: f < 3330 ? 'smile' : 'neutral', L: 'hip', R: f >= 3304 && f < 3380 ? 'point' : 'hang', look: 0.4 }, [-0.3, 0, -1.65], 3);
+      add('karim', { expr: f < 3330 ? 'smile' : 'neutral', L: 'hip', R: f >= 3304 && f < 3380 ? 'point' : 'hang', look: 0.4 }, [-0.1, 0, -1.7], 3);
       break; }
   }
   return out;

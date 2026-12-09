@@ -40,9 +40,9 @@ function logoPlaque(img, bg = '#fbf5e6') { const [c, g] = cv(1024, 420); g.fillS
 function floorTiles(a = '#d9cdb8', b = '#c9bba3') { const [c, g] = cv(512, 512); for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.fillStyle = (x + y) % 2 ? a : b; g.fillRect(x * 128, y * 128, 128, 128); } g.strokeStyle = 'rgba(36,23,38,.35)'; g.lineWidth = 4; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke(); } return c; }
 function wallpaper(col = '#e9d8b8', seed = 4) { const [c, g] = cv(512, 512), r = P.rng(seed); g.fillStyle = col; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(0,0,0,.04)'; g.fillRect(r() * 512, r() * 512, 40 + r() * 80, 4); } return c; }
 function mud(seed = 3, base = [118, 98, 78]) { const [c, g] = cv(512, 512), r = P.rng(seed); g.fillStyle = `rgb(${base})`; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 220; i++) { const k = 0.8 + r() * 0.35; g.fillStyle = `rgba(${base.map((v) => Math.min(255, v * k | 0))},.7)`; g.beginPath(); g.ellipse(r() * 512, r() * 512, 10 + r() * 50, 4 + r() * 14, 0, 0, 7); g.fill(); }
-  g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 3; for (let i = 0; i < 30; i++) { const x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 30, y - 6, x + 60 + r() * 40, y + 2); g.stroke(); }
-  g.fillStyle = 'rgba(40,28,20,.4)'; for (let i = 0; i < 70; i++) { g.beginPath(); g.arc(r() * 512, r() * 512, 2 + r() * 4, 0, 7); g.fill(); } return c; }
+  for (let i = 0; i < 260; i++) { const k = 0.88 + r() * 0.22, rr = 6 + r() * 26; g.fillStyle = `rgba(${base.map((v) => Math.min(255, v * k | 0))},.55)`; g.beginPath(); g.ellipse(r() * 512, r() * 512, rr, rr * (0.6 + r() * 0.4), r() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,.07)'; g.beginPath(); g.ellipse(r() * 512, r() * 512, 10 + r() * 20, 6 + r() * 10, r() * 3, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(40,28,20,.35)'; for (let i = 0; i < 90; i++) { g.beginPath(); g.arc(r() * 512, r() * 512, 1.5 + r() * 3, 0, 7); g.fill(); } return c; }
 function paddy(seed = 5) { const [c, g] = cv(512, 512), r = P.rng(seed); g.fillStyle = '#7cb04a'; g.fillRect(0, 0, 512, 512);
   for (let y = 0; y < 512; y += 16) for (let x = (y / 16 % 2) * 8; x < 512; x += 16) { g.strokeStyle = r() < 0.5 ? '#5c9a3a' : '#9cc65a'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y + 12); g.lineTo(x - 4 + r() * 8, y - 4); g.stroke(); }
   g.fillStyle = '#8a6a4a'; g.fillRect(0, 0, 512, 10); g.fillRect(0, 0, 10, 512); return c; }
@@ -95,7 +95,7 @@ export function buildSets(K) {
   const glow = (c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
   const MAT = {
     mud: mat(mud(3), 8, 8), mudWet: mat(mud(9, [96, 84, 70]), 8, 8), mudNear: mat(mud(12), 2, 2), grass: M.grass, dirt: M.dirt,
-    trunk: col('#5a4030'), trunkL: col('#7a5a40'), root: col('#6a4a34'), leafA: col('#3f6b36'), leafB: col('#4f7d3a'), leafC: col('#5f8f3f'), leafD: col('#2f5a30'),
+    trunk: col('#5a4030'), trunkL: col('#5e4838'), root: col('#6a4a34'), leafA: col('#3f6b36'), leafB: col('#4f7d3a'), leafC: col('#5f8f3f'), leafD: col('#2f5a30'),
     wood: col('#8a5a34'), woodL: col('#b98a58'), woodD: col('#5a3a24'), white: col('#f4f1ea'), red: col('#c0392b'), steel: col('#9aa3ad'), black: col('#2a2630'),
     concrete: col('#c9c2b4'), concreteD: col('#8e8a82'), tin: mat(tin(), 2, 2), tinR: mat(tin(5, '#a86a4a'), 2, 2), bamboo: mat(bamboo(), 1, 1), thatch: col('#c9a050'),
     paddy: mat(paddy(), 3, 3), glass: ghost('#bfe6f2', 0.35), wallA: mat(wallpaper('#efdcb6'), 2, 2), wallB: mat(wallpaper('#d6e4e0', 7), 2, 2), wallC: mat(wallpaper('#f0e6d6', 9), 2, 2),
@@ -105,7 +105,7 @@ export function buildSets(K) {
 
   // --- mangrove trees (shared geometry) ---
   const G = {
-    trunk: new THREE.CylinderGeometry(0.1, 0.17, 1, 7), crown: new THREE.SphereGeometry(1, 10, 8), cone: new THREE.ConeGeometry(0.035, 0.36, 5),
+    trunk: new THREE.CylinderGeometry(0.1, 0.17, 1, 7), crown: new THREE.SphereGeometry(1, 10, 8), cone: new THREE.ConeGeometry(0.018, 0.24, 5), flare: new THREE.ConeGeometry(0.34, 0.5, 8, 1, true),
     root: (() => { const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 1.0, 0), new THREE.Vector3(0.55, 0.95, 0), new THREE.Vector3(0.95, -0.05, 0)); return new THREE.TubeGeometry(c, 8, 0.045, 5); })(),
     stump: new THREE.CylinderGeometry(0.14, 0.18, 1, 7),
   };
@@ -113,14 +113,15 @@ export function buildSets(K) {
   /** kind 0 sundari (tall, narrow), 1 keora (droopy, wide), 2 goran (short bush). Returns { g, crown } (crown group can be scaled for regrowth). */
   const mangrove = (parent, x, z, s = 1, kind = 0, o = {}) => {
     const g = new THREE.Group(); g.position.set(x, o.y || 0, z); g.rotation.y = (x * 7.3 + z * 3.1) % 6.28; parent.add(g);
-    const h = [4.2, 3.4, 1.8][kind] * s, rootH = o.roots === false ? 0 : 0.85 * s;
-    const t = add(G.trunk, MAT.trunk, 0, rootH + h / 2, 0, g, { cast: !o.simple }); t.scale.set(s * (kind === 2 ? 0.7 : 1), h, s * (kind === 2 ? 0.7 : 1));
-    if (o.roots !== false && !o.simple) for (let k = 0; k < (kind === 2 ? 4 : 6); k++) { const r = add(G.root, MAT.root, 0, 0, 0, g, { cast: false }); r.rotation.y = k * 6.28 / (kind === 2 ? 4 : 6) + 0.3; r.scale.setScalar(s * 0.95); }
+    const h = [4.2, 3.4, 1.8][kind] * s, rootH = o.roots === false ? 0 : 0.85 * s, stilt = o.roots !== false && !o.simple && (kind === 1 || o.stilt);
+    const t = add(G.trunk, MAT.trunk, 0, (rootH + h) / 2, 0, g, { cast: !o.simple }); t.scale.set(s * (kind === 2 ? 0.7 : 1), rootH + h, s * (kind === 2 ? 0.7 : 1));
+    if (!o.simple) { const fl = add(G.flare, MAT.trunk, 0, 0.2 * s, 0, g, { cast: false }); fl.scale.setScalar(s * (kind === 2 ? 0.6 : 1)); fl.material = MAT.trunk; }
+    if (stilt) for (let k = 0; k < 5; k++) { const r = add(G.root, MAT.root, 0, 0, 0, g, { cast: false }); r.rotation.y = k * 6.28 / 5 + 0.3; r.scale.setScalar(s * (o.stilt ? 0.95 : 0.7)); }
     const crown = new THREE.Group(); crown.position.y = rootH + h; g.add(crown);
     const lm = LEAF[(o.leaf ?? (kind + Math.abs(Math.round(x * 3 + z))) ) % 4];
     const blobs = kind === 0 ? [[0, 0, 0, 1.1, 1.5], [0.5, -0.6, 0.2, 0.8, 0.9], [-0.5, -0.4, -0.3, 0.8, 0.9]] : kind === 1 ? [[0, 0, 0, 1.7, 0.9], [0.9, -0.4, 0.3, 1.0, 0.7], [-0.9, -0.3, -0.3, 1.0, 0.7]] : [[0, 0, 0, 1.0, 0.8], [0.5, -0.2, 0.3, 0.7, 0.6]];
     for (const [bx, by, bz, r, sy] of blobs) { const b = add(G.crown, lm, bx * s, by * s, bz * s, crown, { cast: !o.simple }); b.scale.set(r * s, r * s * sy, r * s); }
-    if (o.pneu) { const rr = P.rng(Math.abs(x * 100 + z * 37) | 0); for (let k = 0; k < o.pneu; k++) { const a = rr() * 6.28, d = 1.1 + rr() * 1.6; const p = add(G.cone, MAT.trunkL, Math.cos(a) * d, 0.16, Math.sin(a) * d, g, { cast: false }); p.scale.setScalar(0.8 + rr() * 0.6); } }
+    if (o.pneu) { const rr = P.rng(Math.abs(x * 100 + z * 37) | 0); for (let k = 0; k < o.pneu; k++) { const a = rr() * 6.28, d = 1.1 + rr() * 1.6; const p = add(G.cone, MAT.trunkL, Math.cos(a) * d, 0.1, Math.sin(a) * d, g, { cast: false }); p.scale.setScalar(0.8 + rr() * 0.6); } }
     return { g, crown, h, rootH };
   };
   /** scatter trees in a rectangle with spacing (rejection sampling), clear of `avoid` circles [[x,z,r]] */
@@ -270,9 +271,9 @@ export function buildSets(K) {
   // ================= 7 roots: low-tide mud, roots close-up =================
   { const g = set('roots');
     add(box(40, 0.4, 40), MAT.mudNear, 0, -0.2, -12, g, { cast: false });
-    const big = mangrove(g, 0.6, -2.8, 1.25, 1, { pneu: 26 });
+    const big = mangrove(g, 0.6, -2.8, 1.25, 1, { pneu: 26, stilt: true });
     ST.rootTrees = forest(g, -18, 18, -30, -5, 50, 71, { simpleZ: -16, pneu: 8 }, [[0.6, -2.8, 2]]);
-    const r = P.rng(77); for (let k = 0; k < 90; k++) { const x = -3 + r() * 6, z = -3.5 + r() * 3.6; if (Math.hypot(x - 0.6, z + 2.8) < 0.5 || (Math.abs(x) < 0.5 && z > -1.0)) continue; const p = add(G.cone, MAT.trunkL, x, 0.15, z, g, { cast: false }); p.scale.setScalar(0.7 + r() * 0.7); }
+    const r = P.rng(77); for (let k = 0; k < 90; k++) { const x = -3 + r() * 6, z = -3.5 + r() * 3.6; if (Math.hypot(x - 0.6, z + 2.8) < 0.5 || (Math.abs(x) < 0.5 && z > -1.0)) continue; const p = add(G.cone, MAT.trunkL, x, 0.1, z, g, { cast: false }); p.scale.setScalar(0.8 + r() * 0.6); }
     for (const [x, z, s] of [[-1.8, -1.6, 0.8], [2.4, -1.0, 0.6], [-0.8, 0.4, 0.5]]) waterPlane(g, s, s * 0.5, x, 0.01, z);
     treeline(g, -36, -40, 40, 0, 2, 6);
   }
@@ -321,8 +322,9 @@ export function buildSets(K) {
     plane(1.1, 0.46, signM(logoPlaque(logoImg, '#fff3d6')), 3.2, 2.5, -4.07, g);
     plane(1.3, 1.1, flatM(winTex('#8fc0ec', '#e8f4ff', treesOnWin)), 3.2, 1.55, -4.07, g);
     for (const [x, z] of [[-2.6, -0.4], [2.6, -0.4], [-2.6, 1.2], [2.6, 1.2]]) { add(box(1.6, 0.06, 0.5), MAT.woodL, x, 0.7, z, g); for (const sx of [-0.7, 0.7]) add(box(0.06, 0.7, 0.45), MAT.woodD, x + sx, 0.35, z, g); add(box(1.6, 0.05, 0.3), MAT.woodD, x, 0.42, z + 0.45, g); }
-    table(g, -1.2, -2.6, 1.3, 0.6, 0.78, MAT.wood); books(g, -1.7, 0.81, -2.6, 0.6, 12);
-    add(new THREE.SphereGeometry(0.18, 14, 10), col('#3f86c6'), -0.8, 1.05, -2.6, g);
+    add(box(3.6, 0.35, 1.6), mat(P.planks(9), 2, 1), -0.4, 0.175, -3.4, g);
+    table(g, -2.1, -2.0, 1.3, 0.6, 0.78, MAT.wood); books(g, -2.6, 0.81, -2.0, 0.6, 12);
+    add(new THREE.SphereGeometry(0.18, 14, 10), col('#3f86c6'), -1.7, 1.05, -2.0, g);
     const f1 = fan(g, 0, 3.05, -1.5); ST.classFan = f1;
   }
   // ================= 11 nocoast: the same coast without the forest; the surge reaches the villages =================
@@ -334,7 +336,14 @@ export function buildSets(K) {
     // villages, paddy, pond (near side, behind the camera's look line)
     for (const [x, z, w, d] of [[-2.4, 3.8, 3.4, 2.6], [-5.5, 6.5, 4, 3], [4.6, 6.2, 4, 3]]) plane(w, d, MAT.paddy, x, 0.06, z, g, -Math.PI / 2);
     hut(g, -0.6, 9.0, Math.PI + 0.2); hut(g, 2.8, 10.0, Math.PI - 0.3, MAT.bamboo, MAT.tinR); hut(g, -4.0, 10.4, Math.PI + 0.4, MAT.bamboo, col('#b88a4a'));
-    waterPlane(g, 2.2, 1.4, 1.7, 0.07, 3.4); palm(g, -5.5, 12, 6.2, 8); palm(g, 5.5, 12, 6.6, 9); palm(g, 7.5, -2.6, 6.4, 10);
+    plane(26, 14, M.grass, 0, 0.055, 8, g, -Math.PI / 2);
+    { const pr = add(new THREE.TorusGeometry(1.0, 0.16, 6, 24), MAT.mud, 1.7, 0.06, 3.4, g, { cast: false }); pr.rotation.x = -Math.PI / 2; pr.scale.set(1.25, 0.8, 1); const pw = add(new THREE.CircleGeometry(1.0, 24), col('#4f86a8'), 1.7, 0.075, 3.4, g, { cast: false }); pw.rotation.x = -Math.PI / 2; pw.scale.set(1.25, 0.8, 1); for (const [lx, lz] of [[1.3, 3.2], [2.1, 3.6], [1.8, 3.0]]) { const lp = add(new THREE.CircleGeometry(0.16, 10), MAT.leafB, lx, 0.085, lz, g, { cast: false }); lp.rotation.x = -Math.PI / 2; } }
+    { const r2 = P.rng(31); for (const [px, pz, w, d] of [[-2.4, 3.8, 3.4, 2.6], [-5.5, 6.5, 4, 3], [4.6, 6.2, 4, 3]]) for (let i = 0; i < 35; i++) { const tf = add(G.crown, col('#8cc05a'), px - w / 2 + 0.3 + (i % 7) * (w - 0.6) / 6, 0.16, pz - d / 2 + 0.3 + Math.floor(i / 7) * (d - 0.6) / 4, g, { cast: false }); tf.scale.set(0.16, 0.2, 0.16); } }
+    { const hs = add(new THREE.ConeGeometry(0.9, 1.8, 12), col('#d8b860'), -3.6, 0.95, 5.6, g); add(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 6), MAT.woodD, -3.6, 1.1, 5.6, g); }
+    { const tw = new THREE.Group(); tw.position.set(0.2, 0, 5.6); g.add(tw); add(new THREE.CylinderGeometry(0.06, 0.06, 0.9, 8), col('#4a6a8a'), 0, 0.45, 0, tw); add(box(0.5, 0.08, 0.12), col('#4a6a8a'), 0.15, 0.85, 0, tw); add(box(0.6, 0.05, 0.6), MAT.concrete, 0, 0.03, 0, tw); }
+    for (const sx of [2.2, 4.6]) add(new THREE.CylinderGeometry(0.04, 0.04, 1.8, 6), MAT.woodD, sx, 0.9, 7.2, g);
+    { const cl = add(box(2.4, 0.015, 0.015), MAT.black, 3.4, 1.7, 7.2, g); [['#c0392b', 2.6], ['#f2c14e', 3.2], ['#3d7bd9', 3.9]].forEach(([c, x]) => add(box(0.45, 0.6, 0.02), col(c), x, 1.38, 7.2, g)); }
+    palm(g, -5.5, 12, 6.2, 8); palm(g, 5.5, 12, 6.6, 9); palm(g, 7.5, -2.6, 6.4, 10);
     ST.distSigns = [signPost(g, -1.25, -1.6, [TEXT.khulna], '#fbf5e6', '#241726', 1.2, 0.45, 0.2, 1.6), signPost(g, 0.3, -2.1, [TEXT.bagerhat], '#fbf5e6', '#241726', 1.3, 0.45, 0, 1.6), signPost(g, 1.85, -1.6, [TEXT.satkhira], '#fbf5e6', '#241726', 1.4, 0.45, -0.2, 1.6)];
     for (let i = 0; i < 5; i++) bird(g, -4 + i * 2.2, 6.5 + (i % 2) * 0.8, -14, 1.6);
     ST.flood = waterPlane(g, 80, 34, 0, -0.4, -2); ST.flood.userData.nd = waterNd;
@@ -348,7 +357,7 @@ export function buildSets(K) {
     ST.creekTrees = [...forest(g, -18, -3.2, -40, -3.5, 36, 81, { simpleZ: -18 }), ...forest(g, 5.0, 20, -40, -4, 36, 82, { simpleZ: -18 })];
     treeline(g, -60, -40, 40, 0, 6, 7);
     { const r = P.rng(55); for (let i = 0; i < 12; i++) { const h = add(G.crown, MAT.leafC, -1.5 + r() * 4.5, 0.02, 1.5 - r() * 4, g, { cast: false }); h.scale.set(0.18 + r() * 0.15, 0.05, 0.15 + r() * 0.12); } } boat(g, 2.6, 0.8, 0.5, 0.6, '#5a3a24');
-    for (let k = 0; k < 40; k++) { const r = P.rng(k + 3); const x = (k % 2 ? -1 : 1) * (2.2 + r() * 2.5) + 0.6, z = -1 - r() * 10; add(G.cone, MAT.trunkL, x, 0.15, z, g, { cast: false }).scale.setScalar(0.8 + r() * 0.6); }
+    for (let k = 0; k < 40; k++) { const r = P.rng(k + 3); const x = (k % 2 ? -1 : 1) * (2.2 + r() * 2.5) + 0.6, z = -1 - r() * 10; add(G.cone, MAT.trunkL, x, 0.1, z, g, { cast: false }).scale.setScalar(0.8 + r() * 0.6); }
   }
   // ================= 13 launch: tourists on a launch, sunny river =================
   { const g = set('launch');
