@@ -1,6 +1,6 @@
 ---
 name: 3d-animation
-version: 1.15
+version: 1.16
 description: "3D Animation: make a vertical (9:16) animated cartoon short, 20 s to just under 3 min (length follows the topic), in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or Reels/Shorts story video in Bangla (বাংলা) or English. Trigger when the user says '3D animation banao', '3d animation video banao', '3D short banao', 'short 3D', 'cartoon short banao'. Not for long videos (use 2d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -17,7 +17,7 @@ Everything is identical except the words:
 | Diegetic text (signs, carved messages) | Bangla via the `TEXT` table in `story.js`, font BnSerif (Noto Serif Bengali) / BnSans (Baloo Da 2); drawn word by word so letters stay joined | English, DejaVu Serif |
 | Render | `LANG_VIDEO=bn node render.mjs ...` (page gets `?lang=bn`) | `node render.mjs ...` |
 | Timing | `timing.py` splits at `।` and counts Bangla syllables (pause-based alignment) | whisper if installed, else pause-based |
-| Voice | ElevenLabs Bangla voice (e.g. Tazim `yBrGXLW1RaXDUjUf3kQi`; check `creative_list_voices` with `languages: ["bn"]`), `eleven_multilingual_v2` | deep English narrator |
+| Voice | Gemini male voice (`tools/gemini_tts.py`) | Gemini male voice |
 
 Ask once which language if the user didn't say (default: the language they write in). The same project can be rendered in both languages if the voice and `TEXT` are given for each.
 
@@ -39,8 +39,8 @@ The look: flat 2D bean-head cartoon characters (canvas-drawn "cards" with plum o
 ## Stage 1: Intake (always first)
 If an audio file is already attached, skip to Stage 4. If a script was also given, use it for the timing.
 Otherwise ask one AskUserQuestion (or plain text if that tool is missing): **"Where are you starting from?"**
-- **Voiceover ready**: ask them to upload it, plus the script text if they have it (the script makes the timing exact). Go to Stage 4 when it arrives.
-- **I have a script, need the voiceover**: tighten the script per Stage 3 if needed, give it back with recording tips, ask for the upload, then go to Stage 4.
+- **Voiceover ready** (they uploaded one): use it, plus the script text if they have it (the script makes the timing exact). Go to Stage 4 when it arrives.
+- **I have a script, need the voiceover**: tighten the script per Stage 3 if needed, make the voice yourself with Gemini (see Stage 3), then go to Stage 4.
 - **Need video ideas and a script**: go to Stage 2.
 Also ask the target length if they haven't said. The default is 20-30 s; anything up to just under 3 min is allowed when the topic needs it (see "Length follows the topic").
 
@@ -72,11 +72,11 @@ Use plain spoken English (or everyday Bangla, no full English sentences), short 
 Then reply with:
 - The script in a copyable block, with the word count and estimated length.
 - A one-paragraph visual plan (the shots you'll animate).
-- Recording tips (**the user makes and uploads the voice; you don't, unless they ask**): one steady, warm narrator voice; ElevenLabs works well (a deep narrator voice, speed about 1.05-1.1, stability about 45-55 %). Mp3 or wav is fine. Leave natural pauses at sentence ends. Export without music.
-- The ask: **"Upload the voiceover when it's ready and I'll make the full video."**
+- **Voice (user rule, 2026-12-11, every video, every category): you make it yourself with Gemini** (`python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav`). Model always `gemini-3.8-flash-tts`, a male voice (default Bodi, the user's choice), the user's storyteller style (use this full style or no style at all, never a shortened or changed one; the tool drops the style by itself if the full style fails, never ask the user). Do not ask the user to upload a voice and do not check ElevenLabs for the voice. Only if Gemini cannot make it (tool exit code 3: daily quota or error) give the user `voice_script.txt` and ask for an upload. **Script wording (user rule, 2026-12-11): write `voice_script.txt` the way people speak on social media, not pure/textbook Bangla and not invented dialect.** Colloquial verb forms: হইছে, করছে, দিছে, গেছে, বলছে (not হয়েছে, করেছে, দিয়েছে, গিয়েছে, বলেছে); plain everyday words, short lines, questions and surprise like a friend talking. No archaic or regional forms such as গিয়া, বদলাইয়া, হইল, হইছিল. The tool writes `voice.wav` and `voice.lines.json`. If the user uploads a voice anyway, use theirs.
+- Then go on to the build; do not ask the user for a voiceover.
 Keep the final script text. It drives the timing in Stage 4, so no speech recognition is needed. If they recorded a changed version, ask for the final text.
 
-## Stage 4: Build the video (after the voiceover is uploaded)
+## Stage 4: Build the video (after the voice exists)
 Do everything from here without stopping, except one stop for the character sheet OK (4.4). Ask otherwise only if the timing cannot be resolved.
 
 ### 4.0 Get the kit

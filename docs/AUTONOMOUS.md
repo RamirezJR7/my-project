@@ -11,10 +11,9 @@ All normal rules still apply (`AGENTS.md`, `.claude/skills/jr-motion/SKILL.md`, 
    - If the schedule prompt already names a topic, that is the approval: build it.
    - Otherwise research first (vidIQ outliers/trends/search, web; `ideas/IDEAS.md`, `ideas/ANIMATED_STORY_IDEAS.md`, `ideas/PERFORMANCE.md`), then notify the user (section 2) with **2-3 topics**. For each: one line why it can work, the evidence, true/disputed/legend, and the format you suggest (category + long 16:9 / short 9:16 + rough length).
    - The user approves one or names their own topic. **No answer → do not build.** End with a short note and stop.
-2. **Voice: ElevenLabs, and if there are no credits, ask.**
-   - Before writing the voice, check the remaining ElevenLabs credits (Claude: ElevenLabs connector `account_get_usage`; others: the API with `ELEVENLABS_API_KEY`) against the script's character count.
-   - Enough → make it with a voice from the voice table in jr-motion Step 3 (the one the user used last; command: `docs/QUICKSTART.md`, `tools/tts_elevenlabs.py ... --timestamps`). Never write the key into the repo.
-   - Not enough → notify the user at once: "ElevenLabs-এ credit নেই, voice দিন (অন্য AI দিয়ে বানিয়ে upload করুন)।" Wait. No voice → stop and report.
+2. **Voice: Gemini, and if Gemini cannot, give the script to the user.**
+   - Make it with `python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav` (model `gemini-3.8-flash-tts`, male voice, the user's style; details in jr-motion Step 3). Do not check ElevenLabs.
+   - Exit code 3 (daily quota or error) → notify the user at once: "Gemini voice হয়নি, script দিলাম, voice দিন।" Attach `voice_script.txt`. Wait. No voice → stop and report.
 3. **Delivery: the MP4 goes to the user as a file in the app/chat** (`<topic-slug>_v1.mp4`). Never upload to Drive. Remind the user to download it the same day, because cloud sessions are cleared later.
 
 ## 2. Notify the user (user's rules, 2026-12-03)
@@ -22,7 +21,7 @@ All normal rules still apply (`AGENTS.md`, `.claude/skills/jr-motion/SKILL.md`, 
 - **Quiet hours: 23:00-07:00 Bangladesh time (Asia/Dhaka).**
   - **Results** (video ready, topic proposals) that come up in quiet hours wait until **07:00**. Keep the file and the report ready (Claude: `send_later` at 07:00 Asia/Dhaka, then notify).
   - **Problems or a decision you need: notify at once, any time**, quiet hours too. Examples: no voice or no credits, a fact that cannot be verified, the same step failed twice, something on screen you cannot judge.
-- Keep a notification short (under 200 characters, Bangla), leading with what the user has to do: "ভিডিও তৈরি: ilish-padma_v1.mp4, ২টা জায়গা দেখে নিন" / "voice লাগবে: ElevenLabs credit শেষ".
+- Keep a notification short (under 200 characters, Bangla), leading with what the user has to do: "ভিডিও তৈরি: ilish-padma_v1.mp4, ২টা জায়গা দেখে নিন" / "voice লাগবে: Gemini limit শেষ".
 
 ## 3. Approvals you check yourself
 In a normal chat the user OKs the script, the scene plan and the character sheet. In schedule mode, check them yourself and put them in the result report instead of waiting:
@@ -46,7 +45,7 @@ Stop safely, keep all files, say exactly what is missing, and notify at once (se
 - File name, length, format (16:9 / 9:16).
 - What you checked and the results (facts, glitch check, finish QA).
 - **Doubts:** time code + what to look at ("01:12-এ হাতটা টেবিলের কাছে, দেখে নিন").
-- Time taken, ElevenLabs credits used.
+- Time taken, Gemini voice requests used.
 - Reminder: "ফাইলটা আজই নামিয়ে নিন।"
 
 ## 7. How the agent "learns"
