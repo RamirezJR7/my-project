@@ -26,12 +26,12 @@ You are helping the owner of the **JR** channel make videos. This repo is a vide
 - After any change to rules, skills or categories: add a line to `CHANGELOG.md`, bump `version:` in the skill you changed, and rebuild the skill zips with `bash tools/zip_skills.sh`.
 
 ## Voice and delivery (the user's rule for every AI)
-- **Voice: the user uploads it.** After the script is approved, ask: "voiceover upload করুন". Build only after it arrives. Make a voice yourself only if the user asks (then `tools/tts_elevenlabs.py` with `ELEVENLABS_API_KEY`; never write the key into the repo).
+- **Voice (user rule, 2026-12-11, every video, every category): you make it yourself with Gemini** (`python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav`). Model always `gemini-3.8-flash-tts`, a male voice (default Puck), the user's storyteller style (the tool falls back to a shorter style by itself; never ask the user). Do not ask the user to upload a voice and do not check ElevenLabs for the voice. Only if Gemini cannot make it (tool exit code 3: daily quota or error) give the user `voice_script.txt` and ask for an upload.
 - **Delivery: give the finished MP4 to the user as a file** (`<topic-slug>_v1.mp4`). The user puts it on Google Drive. Don't look for Drive access.
 - Exact commands for every video type: `docs/QUICKSTART.md`.
 
 ## Schedule mode (scheduled / unattended runs)
-Started by a schedule (ChatGPT dot, Claude scheduled task, Claude Duet) or the user says "schedule mode" / "night mode"? Read [`docs/AUTONOMOUS.md`](docs/AUTONOMOUS.md): you propose topics and the user approves, ElevenLabs voice (ask if no credits), MP4 as a file in chat, result report. Push notification only: results not between 23:00-07:00 Bangladesh time (send at 07:00), problems at once, any time.
+Started by a schedule (ChatGPT dot, Claude scheduled task, Claude Duet) or the user says "schedule mode" / "night mode"? Read [`docs/AUTONOMOUS.md`](docs/AUTONOMOUS.md): you propose topics and the user approves, Gemini voice (if Gemini cannot, give the script to the user), MP4 as a file in chat, result report. Push notification only: results not between 23:00-07:00 Bangladesh time (send at 07:00), problems at once, any time.
 
 ## If you cannot run code
 Write the script, scene plan and (for 2D Animation) the `story.json` storyboard following the skill files, and tell the user which commands to run. The engines are plain Python / Node and run on any Linux or macOS machine.

@@ -4,6 +4,11 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.51 — 2026-12-11
+- **Voice niyom (user, prottek video, shob category): Claude nije Gemini diye voice banay** (`tools/gemini_tts.py`): model shobshomoy `gemini-3.8-flash-tts`, male voice (default Puck), user er style ("Speak like a real Bangladeshi storyteller... Pause 1 second after every line and 2 seconds between paragraphs") Director's Notes + Transcript format e (style text er age dile model seta pore felto; systemInstruction e 400). 1 s / 2 s pause tool nije silence, `voice.lines.json` e line timing. Style kaj na korle choto style, tarpor style chara, tobuo Gemini male voice; user ke bolte hobe na. **ElevenLabs voice check/user upload ar na.** Shudhu Gemini na parle (exit 3: roj-er limit/error) `voice_script.txt` user ke dao.
+- Free tier e `gemini-3.8-flash-tts` e din e 10 request (`--chunk paragraph` e kom request).
+- jr-motion v1.29, 2d-animation v1.10, 3d-animation v1.14 (zip abar), CLAUDE/AGENTS/GEMINI/README/QUICKSTART/AUTONOMOUS, category README duita.
+
 ## v2.50 — 2026-12-04
 - Notun tool `tools/gemini_tts.py`: Google AI Studio (Gemini) TTS diye script theke .wav (key: `GEMINI_API_KEY` env, host `generativelanguage.googleapis.com`). Voice niyom ekhono bodlay ni (test stage).
 

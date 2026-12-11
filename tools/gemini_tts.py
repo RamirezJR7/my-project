@@ -1,91 +1,136 @@
 #!/usr/bin/env python3
-"""Gemini (Google AI Studio) text-to-speech -> .wav
+"""Gemini (Google AI Studio) text-to-speech -> .wav   (default voice engine for every video)
 
-Key: environment variable GEMINI_API_KEY (my-project-video environment).
+Key: environment variable GEMINI_API_KEY (my-project-video environment). Standard library only.
+Model: ALWAYS gemini-3.8-flash-tts (user rule, 2026-12-11). Voice: male (default Puck).
+
 Usage:
-  python3 tools/gemini_tts.py --text "নমস্কার" -o out.wav
-  python3 tools/gemini_tts.py --file script.txt -o voice.wav --voice Kore --style "calm storytelling"
-  python3 tools/gemini_tts.py --list-models
-No extra packages needed (standard library only).
+  python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav            # full style, per line
+  python3 tools/gemini_tts.py --text "নমস্কার" -o out.wav --voice Charon
+  python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav --chunk paragraph   # fewer requests
+
+voice_script.txt: one spoken line per line, a blank line between paragraphs.
+Pauses are real silence added here: 1 s after every line, 2 s between paragraphs.
+Also writes <out>.lines.json (start/end second of every line, for scene timing).
+
+Style is sent as "Director's Notes" + "Transcript". Putting the style in front of the text
+directly makes the model READ it aloud, and systemInstruction is rejected by this model.
+Fallback ladder if a clip looks like the style was read aloud or the full style is refused:
+full style -> short style -> no style. Exit codes: 0 ok, 3 Gemini could not make the voice
+(quota/error: then give the script to the user, see CLAUDE.md), 2 bad usage.
 """
-import argparse, base64, json, os, sys, urllib.request, urllib.error, wave
+import argparse, array, base64, hashlib, json, os, sys, time, urllib.request, urllib.error, wave
 
 API = "https://generativelanguage.googleapis.com/v1beta"
+MODEL = "gemini-3.8-flash-tts"
+RATE = 24000
+DEFAULT_VOICE = "Puck"  # male
+FULL_STYLE = ("Speak like a real Bangladeshi storyteller talking to a friend, not reading. "
+              "Conversational Dhaka Bangla, slightly slow pace, natural rise and fall in pitch, "
+              "curious tone on questions, excited on surprising facts. "
+              "Pause 1 second after every line and 2 seconds between paragraphs.")
+SHORT_STYLE = "Conversational Dhaka Bangla storyteller, slightly slow, warm."
+STYLES = [("full", FULL_STYLE), ("short", SHORT_STYLE), ("none", "")]
+MAX_SEC_PER_CHAR = 0.45  # above this the style was probably read aloud
 
 
-def call(path, body=None):
+class QuotaDay(Exception):
+    pass
+
+
+def request(text, voice):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
-        sys.exit("GEMINI_API_KEY nai: environment variables e add kore notun session kholo.")
-    req = urllib.request.Request(
-        f"{API}/{path}",
-        data=json.dumps(body).encode() if body is not None else None,
-        headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=300) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        sys.exit(f"Gemini error {e.code}: {e.read().decode()[:500]}")
+        sys.exit("GEMINI_API_KEY nai (environment variables e add kore notun session kholo).")
+    body = {"contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    for attempt in range(8):
+        req = urllib.request.Request(f"{API}/models/{MODEL}:generateContent", data=json.dumps(body).encode(),
+                                     headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                res = json.load(r)
+            for p in res.get("candidates", [{}])[0].get("content", {}).get("parts", []):
+                if p.get("inlineData"):
+                    return base64.b64decode(p["inlineData"]["data"])
+            return None
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode()
+            if e.code == 429:
+                if "per day" in msg.lower() or "PerDay" in msg:
+                    raise QuotaDay(msg[msg.find("Please retry"):][:80] or "daily quota")
+                time.sleep(25)  # per-minute limit: wait and retry
+                continue
+            print(f"Gemini error {e.code}: {msg[:200]}", file=sys.stderr)
+            return None
+    return None
 
 
-def tts_models():
-    models = call("models?pageSize=1000").get("models", [])
-    return [m["name"].split("/", 1)[1] for m in models if "tts" in m["name"]]
+def trim(pcm, thr=300, keep=0.08):
+    s = array.array("h"); s.frombytes(pcm)
+    idx = [i for i, v in enumerate(s) if abs(v) > thr]
+    if not idx:
+        return pcm
+    pad = int(RATE * keep)
+    a, b = max(0, idx[0] - pad), min(len(s), idx[-1] + pad)
+    return s[a:b].tobytes()
 
 
-def pick_model():
-    names = tts_models()
-    if not names:
-        sys.exit("Kono TTS model pawa jayni.")
-    # prefer flash, newest-looking name
-    flash = [n for n in names if "flash" in n] or names
-    return sorted(flash)[-1]
+def synth(text, voice, cache):
+    """One request (with style fallback ladder), cached on disk."""
+    chars = max(3, len(text))
+    for name, style in STYLES:
+        prompt = f"### DIRECTOR'S NOTES\nStyle: {style}\n\n### TRANSCRIPT\n{text}" if style else text
+        cp = os.path.join(cache, hashlib.md5(f"{MODEL}|{voice}|{prompt}".encode()).hexdigest() + ".pcm")
+        if os.path.exists(cp):
+            return trim(open(cp, "rb").read()), name
+        pcm = request(prompt, voice)
+        if pcm and len(pcm) / (2 * RATE) / chars <= MAX_SEC_PER_CHAR:
+            open(cp, "wb").write(pcm)
+            return trim(pcm), name
+        print(f"  style '{name}' kaj kore ni (error ba style pora hoyeche), porerta try korchi", file=sys.stderr)
+    raise SystemExit(3)
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--text")
-    p.add_argument("--file")
+    p.add_argument("--text"); p.add_argument("--file")
     p.add_argument("-o", "--out", default="voice.wav")
-    p.add_argument("--voice", default="Kore")
-    p.add_argument("--style", default="", help="e.g. 'warm, calm storytelling, in Bangla'")
-    p.add_argument("--model", default="auto")
+    p.add_argument("--voice", default=DEFAULT_VOICE)
+    p.add_argument("--chunk", choices=["line", "paragraph"], default="line")
     p.add_argument("--list-models", action="store_true")
     a = p.parse_args()
-
     if a.list_models:
-        print("\n".join(tts_models()))
-        return
-    text = a.text if a.text else open(a.file, encoding="utf-8").read() if a.file else None
-    if not text:
-        sys.exit("--text ba --file dao")
-    if a.style:
-        text = f"Say in a {a.style} voice: {text}"
-    model = pick_model() if a.model == "auto" else a.model
-
-    body = {
-        "contents": [{"parts": [{"text": text}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": a.voice}}},
-        },
-    }
-    res = call(f"models/{model}:generateContent", body)
-    for part in res.get("candidates", [{}])[0].get("content", {}).get("parts", []):
-        data = part.get("inlineData")
-        if data:
-            pcm = base64.b64decode(data["data"])
-            rate = 24000
-            mime = data.get("mimeType", "")
-            if "rate=" in mime:
-                rate = int(mime.split("rate=")[1].split(";")[0])
-            os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-            with wave.open(a.out, "wb") as w:
-                w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
-            print(f"OK model={model} voice={a.voice} -> {a.out} ({len(pcm)/(2*rate):.1f}s)")
-            return
-    sys.exit("Audio pawa jayni: " + json.dumps(res)[:500])
+        print(MODEL); return
+    raw = a.text if a.text else open(a.file, encoding="utf-8").read() if a.file else None
+    if not raw or not raw.strip():
+        print("--text ba --file dao", file=sys.stderr); sys.exit(2)
+    paras = [[l.strip() for l in para.split("\n") if l.strip()] for para in raw.replace("\r", "").split("\n\n")]
+    paras = [x for x in paras if x]
+    cache = os.path.join(os.path.dirname(os.path.abspath(a.out)), ".gemini_cache")
+    os.makedirs(cache, exist_ok=True)
+    sil = lambda s: b"\x00\x00" * int(RATE * s)
+    pcm, lines, used, n_req = b"", [], set(), 0
+    try:
+        for pi, para in enumerate(paras):
+            units = para if a.chunk == "line" else [" ".join(para)]
+            for ui, unit in enumerate(units):
+                clip, st = synth(unit, a.voice, cache); used.add(st); n_req += 1
+                t0 = len(pcm) / (2 * RATE)
+                pcm += clip
+                lines.append({"text": unit, "start": round(t0, 2), "end": round(len(pcm) / (2 * RATE), 2)})
+                if ui < len(units) - 1:
+                    pcm += sil(1.0)
+            if pi < len(paras) - 1:
+                pcm += sil(2.0)
+    except QuotaDay as e:
+        print(f"Gemini roj-er limit shesh ({MODEL}): {e}. Script user ke dao.", file=sys.stderr); sys.exit(3)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    with wave.open(a.out, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(pcm)
+    json.dump(lines, open(os.path.splitext(a.out)[0] + ".lines.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"OK model={MODEL} voice={a.voice} style={'/'.join(sorted(used))} -> {a.out} ({len(pcm)/(2*RATE):.1f}s, {len(lines)} clips)")
 
 
 if __name__ == "__main__":
