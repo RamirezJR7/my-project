@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-version: 1.13
+version: 1.14
 description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / business / history / psychology video in Bangla (বাংলা) or English. Trigger when the user says '2D animation banao', '2d animation video banao', 'long 2D', 'animated story video banao' or asks for a long 2D animated video. Not for short vertical videos (use 3d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -89,7 +89,7 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 
 ## Engine map
 - `engine/kit.py`: colours, easing, ink shapes, **text (`label`, `text_w`, `draw_text`: Latin with skia fonts, Bangla with HarfBuzz)**, `num()` (Bangla digits), lighting (`night()`), grade + bloom, the puppet `draw_char()` (outfits, hair, hats, expressions, arm poses, walk cycle, **thick sleeves + trousers + shoes**; `RM_THIN_LIMBS=1` for thin ink limbs).
-- `engine/sets.py`: `bridge`, office, home, street, skyline, board, table, void, black, map, and the Bangladesh sets factory, shopfront, village, bank, busstand, and farm, press (money printing), mango (night/dusk/day). Add a set as `set_<name>(c, o)` returning `floor`, `ambient`, `lights`, `bulbs`, `spots`, and register it in `SETS`.
+- `engine/sets.py`: `bridge`, office, home, street, skyline, board, table, void, black, map, and the Bangladesh sets factory, shopfront, village, bank, busstand, and farm, press (money printing), mango, and (v1.13) palm (khejur grove with sap pots; `skirt`), palmtop (one palm crown close up), hospital, pigfarm, kitchen (clay chula) (night/dusk/day). Add a set as `set_<name>(c, o)` returning `floor`, `ambient`, `lights`, `bulbs`, `spots`, and register it in `SETS`.
 - `engine/props.py`: documents and icons (`ic_name(c, t, o)`, register in `ICONS`). `engine/fx.py`: labels, stamps, tags, lower thirds, typed cards, bubbles, badges.
 - `engine/shots.py`: shot kinds (`KINDS`); a new kind subclasses `Shot` (`world()`, `over()`, `screen()`).
 - `engine/timing.py`: sentence split (`.?!।`), ASR alignment, pause fallback, Bangla syllable estimate. `engine/timeline.py`, `engine/render.py`, `engine/audio.py`.

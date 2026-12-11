@@ -285,3 +285,135 @@ def draw_prop(c, name, x, y, s, t, rot=0, **o):
     if name not in ICONS: raise ValueError(f"unknown icon '{name}'. Options: {', '.join(sorted(ICONS))}")
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
     c.drawOval(skia.Rect(-170, 150, 170, 200), fp((0, 0, 0), 40, blur=12)); ICONS[name](c, t, o); c.restore()
+
+
+# ---------------------------------------------------------------- v1.13 icons: bat, virus, pot, glass, pig, boil, camera, fruit, soap, thermo, syringe, pitha, palm
+def ic_bat(c, t, o):
+    """Fruit bat (flying fox) with flapping wings; o['flap']=False folds the wings (hanging/drinking)."""
+    body = '#4A3A3A'; wing = '#6A4E4A'; fl = o.get('flap', True)
+    a = (math.sin(t * 11) * .5 + .3) if fl else -.9
+    for sgn in (-1, 1):
+        w = skia.Path(); w.moveTo(sgn * 30, -10)
+        tipx, tipy = sgn * 230, -40 - 120 * a
+        w.lineTo(tipx, tipy)
+        for k in range(4, 0, -1):
+            px = sgn * (30 + 50 * k) ; py = 50 - 40 * a * k / 4
+            w.quadTo((tipx + px) / 2 if k == 4 else px + sgn * 25, py - 30, px, py); tipx, tipy = px, py
+        w.lineTo(sgn * 30, 40); w.close()
+        if fl or True: shape(c, w, wing, LW * .8)
+        c.drawLine(sgn * 30, -10, sgn * 230, -40 - 120 * a, ink(4, shade(wing, .6)))
+    oval(c, -42, -60, 42, 90, body, LW)
+    circ(c, 0, -80, 44, body, LW)
+    for sgn in (-1, 1): poly(c, [(sgn * 14, -112), (sgn * 34, -150), (sgn * 38, -100)], body, LW * .6)
+    oval(c, -16, -72, 16, -46, '#6A4E4A', LW * .5)
+    for sgn in (-1, 1): c.drawCircle(sgn * 18, -90, 8, fp('#FFE9A0')); c.drawCircle(sgn * 18, -90, 3.5, fp(INK))
+
+
+def ic_virus(c, t, o):
+    v = o.get('color', '#D8485A'); c.save(); c.rotate(t * 12)
+    for k in range(12):
+        a = k * math.pi / 6; x0, y0 = 110 * math.cos(a), 110 * math.sin(a); x1, y1 = 170 * math.cos(a), 170 * math.sin(a)
+        line(c, x0, y0, x1, y1, LW * 1.6, INK); line(c, x0, y0, x1, y1, LW * .7, shade(v, .8)); circ(c, x1, y1, 20, '#F2B233', LW * .6)
+    circ(c, 0, 0, 120, v, LW * 1.1)
+    for (x, y, r) in ((-40, -30, 22), (36, 10, 26), (-10, 50, 16), (50, -50, 12)): circ(c, x, y, r, shade(v, .78), LW * .4)
+    c.restore()
+
+
+def ic_pot(c, t, o):
+    """Clay sap pot (hanri); o['drip']=True: drops fall into it."""
+    from .sets import hanri
+    hanri(c, 0, -60, 2.0, o.get('color', '#B5652E'), rope=o.get('rope', False))
+    if o.get('drip', True):
+        for k in range(3):
+            y = -200 + ((t * 120 + k * 50) % 150); c.drawCircle(0, y, 12, fp('#F6EED6', 240)); c.drawCircle(0, y, 12, ink(3))
+
+
+def ic_glass(c, t, o):
+    """A glass of fresh date palm sap with froth."""
+    p = skia.Path(); p.moveTo(-90, -150); p.lineTo(90, -150); p.lineTo(70, 150); p.lineTo(-70, 150); p.close()
+    c.drawPath(p, fp('#DDEFF6', 140)); f = skia.Path(); f.moveTo(-82, -90); f.lineTo(82, -90); f.lineTo(70, 150); f.lineTo(-70, 150); f.close()
+    c.drawPath(f, fp(o.get('color', '#F3E2B0')))
+    for k in range(6): circ(c, -70 + k * 28, -96, 18, '#FFFDF2', LW * .3)
+    c.drawPath(p, ink(LW)); c.drawLine(-50, -120, -40, 120, ink(8, '#FFFFFF', 140))
+
+
+def ic_pig(c, t, o):
+    from .sets import pig
+    pig(c, 0, 120, 1.7, o.get('face', 1))
+
+
+def ic_boil(c, t, o):
+    """A pot of sap boiling on a clay stove, flames and rising steam."""
+    rect(c, -170, 40, 170, 170, '#B8724A', LW, r=24); oval(c, -80, 80, 80, 160, '#2B1A14', LW * .5)
+    for k, v in enumerate(('#F2B233', '#E8662A', '#FFE27A')):
+        fx = -40 + k * 40; h = 60 + 18 * math.sin(t * 9 + k); fl = skia.Path(); fl.moveTo(fx - 22, 150); fl.quadTo(fx, 150 - h * 1.4, fx + 4, 150 - h * 1.6); fl.quadTo(fx + 14, 120, fx + 22, 150); fl.close(); shape(c, fl, v, LW * .3)
+    oval(c, -150, -60, 150, 60, '#3A3A44', LW); oval(c, -126, -54, 126, -6, '#F2D79A', LW * .5)
+    for k in range(3):
+        u = (t * .6 + k / 3) % 1; y = -70 - u * 200; x = -60 + k * 60 + 18 * math.sin(u * 7)
+        c.drawCircle(x, y, 26 + u * 20, fp('#FFFFFF', int(200 * (1 - u))))
+    for k in range(4): u = (t * 1.5 + k / 4) % 1; c.drawCircle(-70 + k * 46, -30 - u * 10, 8, fp('#FFFDF2', int(255 * (1 - u))))
+
+
+def ic_camera(c, t, o):
+    """Night-vision (infrared) camera on a tripod, red light blinking."""
+    for dx in (-90, 0, 90): line(c, 0, 40, dx, 170, LW * 1.2)
+    rect(c, -130, -110, 110, 40, '#3A3E4A', LW, r=18); rect(c, 110, -80, 170, 10, '#2B2D3C', LW * .8)
+    circ(c, -10, -35, 56, '#1C1E26', LW); circ(c, -10, -35, 30, '#6A2A3A', LW * .5); c.drawCircle(-22, -48, 9, fp('#FFFFFF', 160))
+    if math.sin(t * 6) > 0: c.drawCircle(80, -86, 12, fp('#FF3040')); c.drawCircle(80, -86, 30, fp('#FF3040', 60))
+    else: c.drawCircle(80, -86, 12, fp('#6A2A2A'))
+
+
+def ic_fruit(c, t, o):
+    """A guava with bite marks (fruit half eaten by bats)."""
+    p = skia.Path(); p.addCircle(0, 0, 140); bite = skia.Path()
+    for (x, y, r) in ((110, -70, 46), (140, -10, 40), (120, 50, 36)): bite.addCircle(x, y, r)
+    p = skia.Op(p, bite, skia.PathOp.kDifference_PathOp); shape(c, p, '#9ACB5A', LW)
+    c.save(); c.clipPath(p, doAntiAlias=True)
+    for (x, y, r) in ((110, -70, 66), (140, -10, 60), (120, 50, 56)): c.drawCircle(x, y, r, fp('#F6C8C0'))
+    c.restore(); shape(c, p, (0, 0, 0, 0) if False else '#00000000', LW) if False else c.drawPath(p, ink(LW))
+    for (x, y) in ((70, -30), (60, 20), (80, 10)): c.drawCircle(x, y, 6, fp('#C8A060'))
+    line(c, -20, -140, -10, -180, LW); lf = skia.Path(); lf.moveTo(-12, -170); lf.quadTo(-80, -220, -130, -180); lf.quadTo(-70, -150, -12, -170); lf.close(); shape(c, lf, '#4FA84A', LW * .7)
+
+
+def ic_soap(c, t, o):
+    """Soap bar, bubbles and a water drop: hand washing."""
+    rect(c, -150, 40, 150, 140, '#7FC8F8', LW, r=40); label(c, o.get('text', ''), 0, 110, 60, '#FFFFFF', align='center', skew=0) if o.get('text') else None
+    for k, (x, y, r) in enumerate(((-80, -20, 40), (10, -70, 56), (100, -10, 34), (-30, -150, 30), (80, -150, 22))):
+        rr = r * (1 + .06 * math.sin(t * 5 + k)); c.drawCircle(x, y, rr, fp('#E8F6FF', 150)); c.drawCircle(x, y, rr, ink(4, '#6AA8D8')); c.drawCircle(x - rr * .35, y - rr * .35, rr * .2, fp('#FFFFFF'))
+
+
+def ic_thermo(c, t, o):
+    """Thermometer with a rising red line (fever)."""
+    rect(c, -36, -170, 36, 100, '#F4F4F0', LW, r=36); circ(c, 0, 120, 60, '#E8485A', LW)
+    h = 60 + 160 * min(1, t % 3 / 1.5 if o.get('rise', True) else 1); rect(c, -14, 100 - h, 14, 110, '#E8485A', 0, r=10)
+    for k in range(6): c.drawLine(36, -140 + k * 40, 60, -140 + k * 40, ink(4))
+
+
+def ic_syringe(c, t, o):
+    """A vaccine syringe; o['cross']=True puts a red X over it (no vaccine)."""
+    c.save(); c.rotate(-35)
+    rect(c, -200, -40, 120, 40, '#E8F4FF', LW); rect(c, -190, -30, 30, 30, '#7FC8F8', 0); rect(c, 120, -12, 230, 12, '#A0A8B4', LW * .6)
+    rect(c, -250, -60, -200, 60, '#A0A8B4', LW * .8); rect(c, -330, -10, -250, 10, '#A0A8B4', LW * .6); rect(c, -350, -50, -330, 50, '#A0A8B4', LW * .6)
+    for k in range(5): c.drawLine(-160 + k * 50, -40, -160 + k * 50, -10, ink(3))
+    c.restore()
+    if o.get('cross'):
+        for a, b in (((-200, -200), (200, 200)), ((200, -200), (-200, 200))): line(c, a[0], a[1], b[0], b[1], 46, INK); line(c, a[0], a[1], b[0], b[1], 30, RED)
+
+
+def ic_pitha(c, t, o):
+    """A bowl of payesh with a few pithas beside it (sweets made from boiled sap / gur)."""
+    oval(c, -170, -20, 170, 60, '#F3E2B0', LW); p = skia.Path(); p.moveTo(-170, 20); p.quadTo(-160, 170, 0, 170); p.quadTo(160, 170, 170, 20); p.close(); shape(c, p, '#C8A06A', LW)
+    for (x, y) in ((-60, 10), (30, 0), (90, 20)): c.drawCircle(x, y, 7, fp('#8A5A2A'))
+    for k in range(3): oval(c, -120 + k * 90, -150 + (k % 2) * 20, -40 + k * 90, -90 + (k % 2) * 20, '#E8C27A', LW * .7); c.drawLine(-100 + k * 90, -120 + (k % 2) * 20, -60 + k * 90, -120 + (k % 2) * 20, ink(3, '#B8864A'))
+    for k in range(2):
+        u = (t * .5 + k / 2) % 1; c.drawCircle(-30 + k * 60, -20 - u * 110, 16 + u * 10, fp('#FFFFFF', int(170 * (1 - u))))
+
+
+def ic_palm(c, t, o):
+    """A small date palm with its pot (o['skirt'] wraps it in a bamboo skirt)."""
+    from .sets import date_palm
+    date_palm(c, 0, 170, 280, .62, o.get('time', 'day'), pot=True, skirt=bool(o.get('skirt')), seed=5)
+
+
+ICONS.update(bat=ic_bat, virus=ic_virus, pot=ic_pot, glass=ic_glass, pig=ic_pig, boil=ic_boil, camera=ic_camera, fruit=ic_fruit,
+             soap=ic_soap, thermo=ic_thermo, syringe=ic_syringe, pitha=ic_pitha, palm=ic_palm)

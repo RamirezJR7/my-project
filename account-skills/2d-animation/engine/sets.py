@@ -625,3 +625,229 @@ SETS = dict(bridge=set_bridge, office=set_office, home=set_home, street=set_stre
             void=set_void, black=set_black, map=set_map,
             factory=set_factory, shopfront=set_shopfront, village=set_village, bank=set_bank, busstand=set_busstand,
             farm=set_farm, press=set_press, mango=set_village_mango)
+
+
+# ---------------------------------------------------------------- v1.13: date palm sap (khejur rosh) sets: palm, palmtop, hospital, pigfarm, kitchen
+def _frond(c, x, y, ang, ln, s, leaf, lw):
+    """One date palm frond: a curved rib with narrow leaflets on both sides."""
+    a = math.radians(ang); ex, ey = x + ln * s * math.cos(a), y + ln * s * math.sin(a) + ln * s * .35
+    mx, my = x + ln * s * .55 * math.cos(a), y + ln * s * .55 * math.sin(a) - 30 * s
+    rib = skia.Path(); rib.moveTo(x, y); rib.quadTo(mx, my, ex, ey)
+    meas = skia.PathMeasure(rib, False); L = meas.getLength(); n = max(9, int(ln * s / 26))
+    for k in range(1, n + 1):
+        pos, tan = meas.getPosTan(L * k / (n + 1)); px, py = pos.x(), pos.y(); tx, ty = tan.x(), tan.y()
+        for sgn in (-1, 1):
+            nx, ny = -ty * sgn, tx * sgn; l2 = ln * s * (.26 - .14 * k / n)
+            fw = l2 * .16; lf = skia.Path(); lf.moveTo(px, py); lf.quadTo(px + nx * l2 * .5 + tx * fw, py + ny * l2 * .5 + ty * fw, px + nx * l2 + tx * l2 * .45, py + ny * l2 + ty * l2 * .45)
+            lf.quadTo(px + nx * l2 * .5 - tx * fw * .2, py + ny * l2 * .5 - ty * fw * .2, px, py); lf.close(); shape(c, lf, leaf, max(2.2, lw * .32 * min(1, s * 1.6)))
+    c.drawPath(rib, ink(lw * 1.1)); c.drawPath(rib, ink(lw * .45, shade(leaf, .7)))
+
+
+def hanri(c, x, y, s=1.0, v='#B5652E', rope=True):
+    """Clay sap pot (hanri) hanging with its mouth at x,y."""
+    if rope: line(c, x - 30 * s, y + 4 * s, x - 10 * s, y - 40 * s, 4 * s, '#C9A46A'); line(c, x + 30 * s, y + 4 * s, x + 10 * s, y - 40 * s, 4 * s, '#C9A46A')
+    oval(c, x - 58 * s, y + 6 * s, x + 58 * s, y + 116 * s, v, LW * .8 * max(s, .6))
+    rect(c, x - 30 * s, y - 6 * s, x + 30 * s, y + 16 * s, shade(v, .85), LW * .6 * max(s, .6), r=6 * s)
+    c.drawLine(x - 50 * s, y + 52 * s, x + 50 * s, y + 52 * s, ink(3 * s, shade(v, .7))); c.drawCircle(x - 26 * s, y + 40 * s, 10 * s, fp('#FFFFFF', 60))
+
+
+def date_palm(c, x, base, h, s, time, pot=True, skirt=False, cut=True, seed=1):
+    """A tall date palm (khejur gach): leaning trunk with leaf-base pattern, a crown of fronds, the V-cut, pipe and clay pot."""
+    r = random.Random(seed); lean = r.uniform(-40, 40) * s; tx, ty = x + lean, base - h
+    trunk = dict(day='#8A6A48', dusk='#6E5A5A', night='#3E3646')[time]
+    leaf = dict(day='#4E9A48', dusk='#5E7A58', night='#23473C')[time]
+    w0, w1 = 34 * s, 26 * s; p = skia.Path(); p.moveTo(x - w0, base); p.quadTo(x - w0 + lean * .3, base - h * .5, tx - w1, ty); p.lineTo(tx + w1, ty); p.quadTo(x + w0 + lean * .3, base - h * .5, x + w0, base); p.close()
+    shape(c, p, trunk, LW * .9)
+    c.save(); c.clipPath(p, doAntiAlias=True)
+    for k in range(int(h / (26 * s))):
+        yy = base - k * 26 * s; xx = x + lean * (k * 26 * s / h) ** 1.2
+        c.drawLine(xx - 40 * s, yy, xx + 40 * s, yy - 18 * s, ink(3.5, shade(trunk, .75))); c.drawLine(xx - 40 * s, yy - 18 * s, xx + 40 * s, yy, ink(3.5, shade(trunk, .75)))
+    c.restore()
+    for ang in (-170, -150, -128, -105, -80, -55, -32, -12, 8, 150 + 30, 200 - 25):
+        _frond(c, tx, ty, ang, r.uniform(170, 220), s, leaf, LW)
+    for ang in (60, 100, 130):  # a few drooping old fronds
+        _frond(c, tx, ty + 8 * s, ang - 90 + 90, r.uniform(120, 150), s * .9, shade(leaf, .75), LW)
+    circ(c, tx, ty, 22 * s, shade(trunk, .9), LW * .7)
+    if cut:
+        cy = ty + 60 * s; oval(c, tx - 24 * s, cy - 26 * s, tx + 24 * s, cy + 26 * s, '#F2E2B8' if time != 'night' else '#B8A88A', LW * .6)
+        line(c, tx, cy + 10 * s, tx + 30 * s, cy + 34 * s, 9 * s, INK); line(c, tx, cy + 10 * s, tx + 30 * s, cy + 34 * s, 5 * s, '#D8C27A')
+        if pot: hanri(c, tx + 34 * s, cy + 44 * s, .55 * s, '#B5652E' if time != 'night' else '#7A4A32')
+        if skirt:
+            sk = '#C9A46A' if time != 'night' else '#8A7458'; rect(c, tx - 70 * s, cy - 44 * s, tx + 90 * s, cy + 120 * s, sk, LW * .8, r=10 * s)
+            for k in range(1, 10): c.drawLine(tx - 70 * s + k * 16 * s, cy - 44 * s, tx - 70 * s + k * 16 * s, cy + 120 * s, ink(3, shade(sk, .75)))
+            for yy in (cy, cy + 70 * s): c.drawLine(tx - 70 * s, yy, tx + 90 * s, yy, ink(4, shade(sk, .6)))
+    return tx, ty
+
+
+def _mist(c, y, a=70, v='#F4EFE2'):
+    for k in range(6): c.drawOval(skia.Rect(-300 + k * 420, y - 40, 300 + k * 420, y + 40), fp(v, a, blur=26))
+
+
+def set_palm(c, o):
+    """Date palm grove at the village edge: palms with V-cuts and hanging clay pots, a hut, a straw stack, foreground grass.
+    o['skirt']=True wraps each sap cut in a bamboo skirt; o['pots']=False hides the pots; dusk reads as a misty dawn."""
+    time = o.get('time', 'dusk'); sky(c, time, 760); _sky_dressing(c, time, 1500)
+    far = dict(day='#6FAE5C', dusk='#6E6A80', night='#1C3438')[time]
+    p = skia.Path(); p.moveTo(-900, 650)
+    for k in range(-6, 30): p.quadTo(k * 110 + 55, 590 + (k % 3) * 16, k * 110 + 110, 650)
+    p.lineTo(W + 900, 720); p.lineTo(-900, 720); p.close(); c.drawPath(p, fp(far))
+    if time == 'dusk': _mist(c, 640, 90)
+    ground(c, 700, dict(day='#A9C56E', dusk='#8A8270', night='#2A4038')[time])
+    # hut + straw stack in the middle distance
+    wallc = dict(day='#C9A27A', dusk='#8E6E72', night='#4A3E50')[time]; roof = dict(day='#C9A04A', dusk='#9A7A5A', night='#4A4236')[time]
+    rect(c, 820, 560, 1120, 720, wallc, LW * .8); poly(c, [(790, 575), (1150, 575), (1060, 470), (880, 470)], roof, LW * .8)
+    for k in range(1, 10): line(c, 800 + k * 34, 575, 888 + k * 18, 472, 3, shade(roof, .8))
+    rect(c, 940, 620, 1000, 720, '#5A3A22', LW * .6)
+    if time != 'day': c.drawRect(skia.Rect(930, 610, 1010, 730), fp('#FFD98A', 50, blur=10)); rect(c, 944, 624, 996, 716, '#F2D88C', LW * .4)
+    hay = dict(day='#E2C060', dusk='#A8906A', night='#5A5038')[time]; line(c, 1255, 470, 1255, 520, 8, '#6B4428')
+    hp = skia.Path(); hp.moveTo(1170, 725); hp.quadTo(1175, 560, 1255, 505); hp.quadTo(1335, 560, 1340, 725); hp.close(); shape(c, hp, hay, LW * .7)
+    for k in range(6): c.drawLine(1190 + k * 28, 720, 1220 + k * 14, 560, ink(3, shade(hay, .8)))
+    for k in range(3): hanri(c, 860 + k * 56, 676, .42, '#B5652E' if time != 'night' else '#6A4030', rope=False)
+    if o.get('jr'): jr_mark(c, 1030, 650, 70, dark=time != 'night')
+    sk = bool(o.get('skirt')); pots = o.get('pots', True)
+    for i, (x, h, s) in enumerate(((150, 560, 1.0), (470, 470, .85), (1480, 520, .95), (1790, 600, 1.05))):
+        date_palm(c, x, 900 - (i % 2) * 30, h, s, time, pot=pots, skirt=sk, seed=i + 3)
+    if time == 'dusk': _mist(c, 820, 60)
+    ground(c, 880, dict(day='#8FB25A', dusk='#7A7468', night='#22362E')[time])
+    road = dict(day='#C9A46A', dusk='#9A8274', night='#3A3640')[time]
+    rp = skia.Path(); rp.moveTo(700, 880); rp.lineTo(1220, 880); rp.lineTo(1500, H + 10); rp.lineTo(420, H + 10); rp.close(); shape(c, rp, road, LW * .6)
+    fc = dict(day='#B89A62', dusk='#8A7A66', night='#3E3A40')[time]
+    for k in range(9): rect(c, 1560 + k * 44, 800, 1572 + k * 44, 900, fc, LW * .4)
+    line(c, 1550, 830, 1940, 830, 7, fc); line(c, 1550, 865, 1940, 865, 7, fc)
+    for k in range(7): rect(c, 0 + k * 44, 800, 12 + k * 44, 900, fc, LW * .4)
+    line(c, -10, 830, 300, 830, 7, fc); line(c, -10, 865, 300, 865, 7, fc)
+    banana_tree(c, 360, 900, .8, dict(day='#4FA84A', dusk='#5E7A52', night='#24503E')[time])
+    r = random.Random(9); gc = dict(day='#5E9A3E', dusk='#5E6A52', night='#1E3A30')[time]
+    for k in range(60):
+        gx = r.uniform(-100, W + 100); gy = r.uniform(900, 1080)
+        for d in (-12, 0, 12): c.drawLine(gx, gy, gx + d, gy - r.uniform(20, 38), ink(4, gc))
+    return dict(floor=1000, ambient=AMBIENT[time], lights=[('pool', 970, 670, 380, .8), ('oval', 960, 1000, 700, 140, .55), ('pool', 1500, 150, 400, .35)],
+                bulbs=[(970, 670, 200, '#FFD98A', 40)] if time != 'day' else [], spots=[(560, 1000), (960, 1000), (1400, 1000)])
+
+
+def set_palmtop(c, o):
+    """Close view of one date palm crown at night: big trunk, the scraped V-cut, bamboo pipe, clay pot catching drops.
+    o['skirt']=True covers the cut with a bamboo skirt; o['bg_palms'] small palms in the back."""
+    time = o.get('time', 'night'); sky(c, time, 1100); _sky_dressing(c, time, 1650)
+    leaf = dict(day='#4E9A48', dusk='#5E7A58', night='#2A5444')[time]; trunk = dict(day='#8A6A48', dusk='#6E5A5A', night='#4A3E52')[time]
+    blur_begin(c, 3.0)
+    for i, x in enumerate((180, 1500, 1820)): date_palm(c, x, 1200, 560 - i * 40, .7, time, pot=True, skirt=bool(o.get('skirt')), seed=i + 11)
+    c.restore()
+    x0 = 780; p = skia.Path(); p.moveTo(x0 - 120, 1200); p.quadTo(x0 - 110, 700, x0 - 95, 250); p.lineTo(x0 + 95, 250); p.quadTo(x0 + 110, 700, x0 + 120, 1200); p.close()
+    shape(c, p, trunk, LW * 1.2)
+    c.save(); c.clipPath(p, doAntiAlias=True)
+    for k in range(40):
+        yy = 1220 - k * 48; c.drawLine(x0 - 140, yy, x0 + 140, yy - 52, ink(5, shade(trunk, .72))); c.drawLine(x0 - 140, yy - 52, x0 + 140, yy, ink(5, shade(trunk, .72)))
+    c.restore()
+    for ang, ln in ((-175, 520), (-150, 560), (-122, 520), (-95, 470), (-68, 520), (-40, 560), (-12, 540), (12, 480), (170, 440)):
+        _frond(c, x0, 250, ang, ln, 1.0, leaf, LW * 1.2)
+    circ(c, x0, 262, 44, shade(trunk, .9), LW * .8)
+    oval(c, x0 - 80, 380, x0 + 80, 560, '#E8D6A8' if time != 'night' else '#C9B48E', LW)  # scraped cut
+    for k in range(5): c.drawLine(x0 - 60 + k * 30, 400, x0 - 50 + k * 30, 540, ink(3, '#B89A6A'))
+    line(c, x0, 520, x0 + 150, 610, 26, INK); line(c, x0, 520, x0 + 150, 610, 16, '#D8C27A')  # bamboo pipe
+    for k in range(3): c.drawCircle(x0 + 160, 640 + k * 34, 9 - k * 2, fp('#F6EED6', 230))  # drops
+    hanri(c, x0 + 170, 700, 1.5, '#B5652E' if time != 'night' else '#8A5236')
+    if o.get('skirt'):
+        sk = '#C9A46A' if time != 'night' else '#A08A68'; rect(c, x0 - 190, 330, x0 + 330, 900, sk, LW * 1.2, r=24)
+        for k in range(1, 26): c.drawLine(x0 - 190 + k * 20, 330, x0 - 190 + k * 20, 900, ink(4, shade(sk, .75)))
+        for yy in (450, 640, 820): c.drawLine(x0 - 190, yy, x0 + 330, yy, ink(7, shade(sk, .55)))
+    return dict(floor=1060, ambient=AMBIENT[time], lights=[('pool', 1650, 150, 600, .7), ('pool', x0, 600, 700, .6)],
+                bulbs=[], spots=[(1300, 1000)])
+
+
+def set_hospital(c, o):
+    """Hospital ward: pale wall, windows, three beds with blankets, IV stand, curtain rail, sign (o['shop'])."""
+    time = o.get('time', 'day'); wall = dict(day='#D8E8DE', dusk='#9AA8A8', night='#4A5A6E')[time]
+    c.drawRect(skia.Rect(-900, -600, W + 900, 860), fp(wall)); c.drawRect(skia.Rect(-900, 600, W + 900, 860), fp(shade(wall, .9))); line(c, -900, 600, W + 900, 600, LW * .6)
+    for k, x in enumerate((140, 1460)):
+        rect(c, x, 170, x + 320, 470, '#7A8A96', LW); city_view(c, x + 14, 184, x + 306, 456, time, seed=k + 4); line(c, x + 160, 170, x + 160, 470, LW * .7)
+    sign = o.get('shop', 'হাসপাতাল'); rect(c, 700, 90, 1220, 190, '#FFFFFF', LW, r=10)
+    rect(c, 730, 112, 790, 172, '#C8242C', 0); rect(c, 750, 112, 770, 172, '#FFFFFF', 0); rect(c, 730, 132, 790, 152, '#FFFFFF', 0)
+    label(c, sign, 1000, 168, fit_size(sign, 64, 380), '#1F5E8A', align='center', skew=0)
+    line(c, -100, 230, W + 100, 230, 6, '#8A96A6')
+    for x0, x1 in ((40, 240), (1700, 1900)):
+        p = skia.Path(); p.moveTo(x0, 232)
+        for k in range(6): p.quadTo(x0 + k * 34 + 17, 560, x0 + k * 34 + 34, 232)
+        rect(c, x0, 232, x1, 820, '#9CC7C2', LW * .6)
+        for k in range(1, 6): c.drawLine(x0 + k * 34, 232, x0 + k * 34, 820, ink(3, '#7AA8A2'))
+    for bx in (420, 1060):
+        rect(c, bx, 640, bx + 440, 760, '#F4F4F0', LW); rect(c, bx + 10, 600, bx + 140, 650, '#FFFFFF', LW * .7, r=20)
+        rect(c, bx + 150, 620, bx + 440, 700, '#7FA8D8', LW * .8, r=12); rect(c, bx - 16, 560, bx + 8, 860, '#A0A8B4', LW * .7)
+        for lx in (bx + 20, bx + 420): rect(c, lx, 760, lx + 14, 860, '#A0A8B4', LW * .5)
+    line(c, 940, 380, 940, 860, 8, '#8A96A6'); rect(c, 900, 380, 980, 480, '#E8F4FF', LW * .6, r=10); line(c, 940, 480, 1000, 640, 3, '#8A96A6')
+    if o.get('jr'): jr_framed(c, 1290, 330, 150)
+    wall_clock(c, 620, 330, 48)
+    ground(c, 860, dict(day='#E2E6E0', dusk='#9A9EA0', night='#3E4660')[time])
+    for i in range(-8, 30): c.drawLine(i * 160, 860, i * 160 - 260, H + 300, ink(3, shade(dict(day='#E2E6E0', dusk='#9A9EA0', night='#3E4660')[time], .88)))
+    return dict(floor=1010, ambient=dict(day='#E8EEF0', dusk=AMBIENT['dusk'], night='#5A6AA8')[time],
+                lights=[('pool', 960, 300, 900, .95), ('oval', 960, 1000, 800, 150, .6)], bulbs=[(960, 60, 260, '#F4FFF8', 70)] if time == 'night' else [],
+                spots=[(420, 1010), (960, 1010), (1500, 1010)])
+
+
+def pig(c, x, y, s=1.0, face=1):
+    """A round cartoon pig standing with its feet at y."""
+    pk = '#F2A6B4'
+    for dx in (-50, -20, 26, 54): rect(c, x + dx * s, y - 40 * s, x + (dx + 16) * s, y, shade(pk, .85), LW * .5)
+    oval(c, x - 80 * s, y - 120 * s, x + 80 * s, y - 30 * s, pk, LW * .7)
+    hx_ = x + 78 * s * face; circ(c, hx_, y - 92 * s, 40 * s, pk, LW * .7)
+    poly(c, [(hx_ - 24 * s, y - 124 * s), (hx_ - 8 * s, y - 150 * s), (hx_ + 2 * s, y - 120 * s)], shade(pk, .85), LW * .5)
+    oval(c, hx_ + 18 * s * face - 16 * s, y - 92 * s, hx_ + 18 * s * face + 16 * s, y - 70 * s, shade(pk, .8), LW * .5)
+    c.drawCircle(hx_ + 12 * s * face, y - 81 * s, 3.5 * s, fp(INK)); c.drawCircle(hx_ + 24 * s * face, y - 81 * s, 3.5 * s, fp(INK)); c.drawCircle(hx_ - 4 * s * face, y - 102 * s, 5 * s, fp(INK))
+    t_ = skia.Path(); tx_ = x - 80 * s * face; t_.moveTo(tx_, y - 90 * s); t_.cubicTo(tx_ - 30 * s * face, y - 110 * s, tx_ - 10 * s * face, y - 130 * s, tx_ - 24 * s * face, y - 120 * s); c.drawPath(t_, ink(LW * .6))
+
+
+def set_pigfarm(c, o):
+    """Pig farm in the tropics (Malaysia 1998): open shed with tin roof, wooden pens full of pigs, palms behind (sign = o['shop'])."""
+    time = o.get('time', 'day'); sky(c, time, 700); _sky_dressing(c, time, 1650)
+    far = dict(day='#4E8A4A', dusk='#5E6A5A', night='#1E3A34')[time]
+    for i, x in enumerate((-40, 260, 1640, 1900)): tree(c, x, 600, 1.1, far)
+    banana_tree(c, 1500, 640, .9)
+    ground(c, 600, dict(day='#B8A27A', dusk='#7A6A62', night='#33303E')[time])
+    roof = dict(day='#9AA4B0', dusk='#6E6A86', night='#3A4060')[time]
+    poly(c, [(100, 360), (1420, 360), (1340, 250), (180, 250)], roof, LW)
+    for k in range(1, 30): line(c, 120 + k * 44, 360, 184 + k * 40, 252, 3, shade(roof, .8))
+    for px in (150, 560, 960, 1360): rect(c, px, 360, px + 26, 760, '#6B5A48', LW * .7)
+    c.drawRect(skia.Rect(176, 362, 1360, 600), fp(shade(dict(day='#8A7A62', dusk='#5A4E58', night='#262634')[time], 1.0)))
+    r = random.Random(5)
+    for k in range(9): pig(c, 230 + k * 128 + r.uniform(-20, 20), 640 + (k % 2) * 34, .62, 1 if k % 3 else -1)
+    for k in range(18): rect(c, 120 + k * 76, 600, 136 + k * 76, 760, '#9A7A52', LW * .5)
+    line(c, 110, 640, 1440, 640, 12, '#9A7A52'); line(c, 110, 710, 1440, 710, 12, '#9A7A52')
+    sign = o.get('shop')
+    if sign: rect(c, 1500, 380, 1860, 470, '#F4EFE2', LW, r=8); label(c, sign, 1680, 446, fit_size(sign, 56, 320), '#2F6B4E', align='center', skew=0); line(c, 1680, 470, 1680, 760, LW)
+    ground(c, 840, dict(day='#A8946A', dusk='#6A5E5A', night='#2A2836')[time])
+    poly(c, [(160, 880), (720, 880), (690, 960), (190, 960)], '#8A6A48', LW); rect(c, 180, 870, 700, 892, '#6B4428', LW * .5)   # feed trough
+    for k in range(3): poly(c, [(860 + k * 90, 900), (930 + k * 90, 900), (920 + k * 90, 970), (870 + k * 90, 970)], ['#3B6EA8', '#C8242C', '#E8B04A'][k], LW * .6)
+    for k in range(5): oval(c, 1500 + k * 60, 930 - (k % 2) * 30, 1560 + k * 60, 970 - (k % 2) * 30, '#C9A04A', LW * .4)  # sacks
+    return dict(floor=1010, ambient=AMBIENT[time], lights=[('pool', 760, 480, 800, .8), ('oval', 960, 1000, 800, 150, .6)], bulbs=[],
+                spots=[(560, 1010), (960, 1010), (1400, 1010)])
+
+
+def set_kitchen(c, o):
+    """Village kitchen yard: mud wall, clay stove (chula) with fire and a big pot of sap boiling, firewood, pots on a shelf."""
+    time = o.get('time', 'day'); wall = dict(day='#C99A6A', dusk='#8E6E66', night='#4A3A4A')[time]
+    c.drawRect(skia.Rect(-900, -600, W + 900, 880), fp(wall))
+    r = random.Random(3)
+    for k in range(40):
+        x_, y_ = r.uniform(0, W), r.uniform(80, 820); c.drawLine(x_, y_, x_ + r.uniform(-40, 40), y_ + r.uniform(10, 40), ink(3, shade(wall, .85), 150))
+    rect(c, 1080, 220, 1290, 840, '#6B4428', LW); rect(c, 1100, 240, 1270, 830, '#2B1E18' if time == 'night' else '#4A3424', LW * .5)
+    for k in range(5): line(c, 360 + k * 40, 120, 360 + k * 40, 180, 3, INK); oval(c, 346 + k * 40, 176, 374 + k * 40, 236, '#C8242C', LW * .4)
+    rect(c, 1380, 160, 1760, 440, '#6B4428', LW); rect(c, 1400, 180, 1740, 420, dict(day='#8FC4E8', dusk='#C88A7A', night='#1E2A5A')[time], LW * .6)
+    line(c, 1570, 180, 1570, 420, LW * .6)
+    rect(c, 140, 300, 700, 320, '#6B4428', LW * .7)
+    for k, v in enumerate(('#B5652E', '#9A5A2A', '#C27A3A', '#8A4A22')): oval(c, 170 + k * 130, 210, 260 + k * 130, 300, v, LW * .6)
+    for k in range(8): rect(c, 160, 760 - k * 22, 520, 780 - k * 22, '#8A6A42' if k % 2 else '#7A5A36', LW * .4, r=10)
+    ground(c, 840, dict(day='#B89A72', dusk='#7A6662', night='#33303E')[time])
+    # chula + pot
+    oval(c, 760, 760, 1240, 900, '#A0603A', LW); rect(c, 790, 640, 1210, 840, '#B8724A', LW, r=30)
+    oval(c, 900, 720, 1100, 830, '#2B1A14', LW * .6)
+    for k, v in enumerate(('#F2B233', '#E8662A', '#FFE27A')):
+        fl = skia.Path(); fx = 940 + k * 60; fl.moveTo(fx - 30, 820); fl.quadTo(fx - 10, 740 - k * 10, fx, 700 - k * 14); fl.quadTo(fx + 12, 760, fx + 30, 820); fl.close(); shape(c, fl, v, LW * .4)
+    oval(c, 820, 540, 1180, 680, '#3A3A44', LW); oval(c, 850, 545, 1150, 600, '#F2D79A', LW * .6)
+    oval(c, 1430, 700, 1590, 880, '#B5652E', LW); rect(c, 1478, 660, 1542, 712, '#9A5A2A', LW * .7, r=8)
+    poly(c, [(1640, 880), (1660, 680), (1740, 660), (1820, 690), (1840, 880)], '#C9B48A', LW); c.drawLine(1660, 720, 1820, 720, ink(4, '#8A7A5A'))
+    if o.get('jr'): jr_framed(c, 1570, 560, 140)
+    return dict(floor=1010, ambient=AMBIENT[time], lights=[('pool', 1000, 700, 600, 1.0), ('pool', 1570, 300, 400, .6)],
+                bulbs=[(1000, 760, 260, '#FFB060', 120)], spots=[(500, 1010), (1400, 1010), (1600, 1010)])
+
+
+SETS.update(palm=set_palm, palmtop=set_palmtop, hospital=set_hospital, pigfarm=set_pigfarm, kitchen=set_kitchen)
