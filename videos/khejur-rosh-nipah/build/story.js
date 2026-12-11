@@ -224,7 +224,7 @@ export const fxAt = (f, T) => {
       out.push(FX('gl', art(glass, { fill: 0.82 }, 0.9), [0.8, 1.06, -1.25], 0.28, { order: 7 }));
       L('sw', TEXT.sweet, [0.1, 1.95, -1.6], 0.42, 122, '#2f9a5a', '#ffffff', 186);
       L('cd', TEXT.cold, [0.8, 1.7, -1.6], 0.42, 148, '#3d7bd9', '#ffffff', 186);
-      L('dl', TEXT.deadly, [0.35, 1.95, -1.6], 0.62, 184, '#c0392b', '#ffffff');
+      L('dl', TEXT.deadly, [0.35, 1.95, -1.6], 0.62, 184, '#c0392b', '#ffffff', 228);
       break; }
     case 'lab': {
       out.push(FX('bg', art(glass, { fill: 0.85 }, 1.1), [0.15, 0.55, -1.62], 1.0, { order: 5 }));
@@ -282,7 +282,7 @@ export const fxAt = (f, T) => {
       L('sv', TEXT.seven, [-0.2, 0.55, -1.75], 0.7, 1605, '#c0392b', '#ffffff');
       break; }
     case 'pharmacy':
-      [1690, 1750].forEach((a, i) => { if (f >= a) out.push(FX('xp' + i + pop(f, a), cross(pop(f, a) * 0.7), [i ? 1.0 : -1.0, 1.4, -2.9], 0.55, { order: 7 })); });
+      [1690, 1750].forEach((a, i) => { if (f >= a) out.push(FX('xp' + i + pop(f, a), cross(pop(f, a) * 0.6), [i ? 0.5 : -0.5, 2.02, -2.9], 0.4, { order: 7 })); });
       break;
     case 'tea': {
       if (f >= 1812) out.push(FX('qt' + pop(f, 1812), bubble('?', pop(f, 1812)), [-1.0, 2.0, -0.6], 0.3, { order: 7 }));
@@ -302,9 +302,9 @@ export const fxAt = (f, T) => {
       L('fw', TEXT.fewer, [0.2, 1.3, -1.4], 0.42, 2118, '#2f9a5a', '#ffffff');
       break; }
     case 'orchard': {
-      out.push(FX('f1', art(fruit, { kind: 'mango', bitten: true }, 0.8), [-1.2, -0.08, -1.3], 0.34, { order: 7, roll: 0.1 }));
-      out.push(FX('f2', art(fruit, { kind: 'guava', bitten: true }, 0.8), [-0.75, -0.09, -1.45], 0.3, { order: 7, roll: -0.15 }));
-      if (f >= 2172) out.push(FX('xf' + pop(f, 2172), cross(pop(f, 2172) * 0.6), [-0.95, -0.12, -1.2], 0.36, { order: 8 }));
+      out.push(FX('f1', art(fruit, { kind: 'mango', bitten: true }, 0.8), [-1.08, -0.08, -1.3], 0.34, { order: 7, roll: 0.1 }));
+      out.push(FX('f2', art(fruit, { kind: 'guava', bitten: true }, 0.8), [-0.72, -0.09, -1.45], 0.3, { order: 7, roll: -0.15 }));
+      if (f >= 2172) out.push(FX('xf' + pop(f, 2172), cross(pop(f, 2172) * 0.6), [-0.9, -0.12, -1.2], 0.36, { order: 8 }));
       L('nf', TEXT.noFruit, [-0.95, 0.12, -1.3], 0.3, 2166, '#c0392b', '#ffffff', 2240);
       if (f >= 2240) { out.push(FX('fm' + (f >= 2270), art(fruit, { kind: 'mango', peeled: f >= 2270 }, 0.8), [0.62, 0.78, -1.62], 0.14, { order: 8 })); const tt = q((f / 8) % 1, 1); out.push(FX('ws' + tt, (p) => { p.g.translate(150, 600); T.fxSplash(p, tt); }, [1.3, 0.55, -1.85], 0.2)); }
       L('wh', TEXT.wash, [0.6, 1.5, -1.6], 0.42, 2244, '#2f9a5a', '#ffffff');

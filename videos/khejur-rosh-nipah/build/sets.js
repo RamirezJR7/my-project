@@ -236,8 +236,8 @@ export function buildSets(K) {
     plane(5.8, 2.6, signM(medBoxes()), 0, 1.75, -3.08, g);
     add(box(4.0, 1.0, 0.6), MAT.white, 0, 0.5, -1.1, g); add(box(4.1, 0.06, 0.7), col('#2f8f6a'), 0, 1.03, -1.1, g);
     // the two labelled empty slots (vaccine / medicine)
-    plane(1.2, 0.8, signM(signTex([TEXT.vaccine, TEXT.none], '#fbf5e6', '#c0392b', 640, 420)), -1.0, 2.0, -3.0, g);
-    plane(1.2, 0.8, signM(signTex([TEXT.medicine, TEXT.none], '#fbf5e6', '#c0392b', 640, 420)), 1.0, 2.0, -3.0, g);
+    plane(0.85, 0.56, signM(signTex([TEXT.vaccine, TEXT.none], '#fbf5e6', '#c0392b', 640, 420)), -0.5, 2.45, -3.0, g);
+    plane(0.85, 0.56, signM(signTex([TEXT.medicine, TEXT.none], '#fbf5e6', '#c0392b', 640, 420)), 0.5, 2.45, -3.0, g);
     plane(1.6, 0.42, signM(signTex([TEXT.pharmacy], '#2f8f6a', '#ffffff')), 0, 3.15, -3.06, g);
     plane(0.9, 0.38, logoM, 2.4, 3.1, -3.06, g);
     for (let i = 0; i < 5; i++) add(box(0.16, 0.12, 0.1), col(['#e9f2fb', '#fff3d6', '#f8e6ee'][i % 3]), -1.4 + i * 0.25, 1.12, -1.0, g);
