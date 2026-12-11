@@ -15,8 +15,8 @@ Also writes <out>.lines.json (start/end second of every line, for scene timing).
 
 Style is sent as "Director's Notes" + "Transcript". Putting the style in front of the text
 directly makes the model READ it aloud, and systemInstruction is rejected by this model.
-Fallback ladder if a clip looks like the style was read aloud or the full style is refused:
-full style -> short style -> no style. Exit codes: 0 ok, 3 Gemini could not make the voice
+Fallback if a clip looks like the style was read aloud or the full style is refused:
+full style -> no style (user rule: the user's full style or no style at all, never a shortened or changed style). Exit codes: 0 ok, 3 Gemini could not make the voice
 (quota/error: then give the script to the user, see CLAUDE.md), 2 bad usage.
 """
 import argparse, array, base64, hashlib, json, os, sys, time, urllib.request, urllib.error, wave
@@ -29,8 +29,7 @@ FULL_STYLE = ("Speak like a real Bangladeshi storyteller talking to a friend, no
               "Conversational Dhaka Bangla, slightly slow pace, natural rise and fall in pitch, "
               "curious tone on questions, excited on surprising facts. "
               "Pause 1 second after every line and 2 seconds between paragraphs.")
-SHORT_STYLE = "Conversational Dhaka Bangla storyteller, slightly slow, warm."
-STYLES = [("full", FULL_STYLE), ("short", SHORT_STYLE), ("none", "")]
+STYLES = [("full", FULL_STYLE), ("none", "")]  # user rule: full style or none, no shortened version
 MAX_SEC_PER_CHAR = 0.45  # above this the style was probably read aloud
 
 
