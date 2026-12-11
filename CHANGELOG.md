@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.57 — 2026-12-11
+- Schedule mode (user, 2026-12-11, via another session): scheduled run e Claude **nijer top pick topic** bachai kore build kore (proposal list + pick tobuo push e jay; user onno topic dile shetay switch). Voice: **Gemini TTS**, user "Bodi" voice chaichhen; Gemini te oi naam nai, closest **Charon** (report e voice er naam bolte hobe). `docs/AUTONOMOUS.md` section 1. Prothom use: khejur-rosh-nipah_v1 (3D short, 88.6 s).
+
 ## v2.56 — 2026-12-05
 - JR corner logo animation: intro-r ring ar frame er kinaray kata pore na (radius logo theke frame/canvas er kinara porjonto simito; user: mosha-na-thakle_v2 e bam dike kata chhilo). 9:16 e `JR_WM_TOP=80` (canvas y 196); 16:9 e o ring ar upore kata porbe na. jr-motion v1.32, 3d-animation v1.15.
 
