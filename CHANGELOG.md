@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.57 — 2026-12-07
+- 2D Animation engine (khejur-rosh-nipah video, schedule mode): notun set `palm` (khejur bagan, hanri, `skirt` = bansher skirt), `palmtop` (gachher matha close), `hospital`, `pigfarm`, `kitchen` (mati-r chula); notun icon `bat virus pot glass pig boil camera fruit soap thermo syringe pitha palm`; `list` badge e Bangla number ("১"). 2D skill v1.13, story-format.md, zip.
+
 ## v2.56 — 2026-12-05
 - JR corner logo animation: intro-r ring ar frame er kinaray kata pore na (radius logo theke frame/canvas er kinara porjonto simito; user: mosha-na-thakle_v2 e bam dike kata chhilo). 9:16 e `JR_WM_TOP=80` (canvas y 196); 16:9 e o ring ar upore kata porbe na. jr-motion v1.32, 3d-animation v1.15.
 
