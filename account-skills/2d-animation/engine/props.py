@@ -245,10 +245,40 @@ def ic_shopping(c, t, o):
     label(c, o.get('text', 'SALE'), 0, 70, 70, '#FFFFFF', font=MARKER, align='center', skew=0)
 
 
+def ic_mango(c, t, o):
+    n = int(o.get('n', 1))
+    for k in range(n):
+        x = (k - (n - 1) / 2) * 150; p = skia.Path(); p.moveTo(x, -120); p.cubicTo(x + 130, -110, x + 110, 120, x - 10, 120); p.cubicTo(x - 120, 110, x - 110, -100, x, -120); p.close()
+        shape(c, p, '#F2B233', LW); c.drawCircle(x - 30, -50, 18, fp('#FFE9A0', 200))
+        line(c, x, -120, x + 10, -160, LW * .9); lf = skia.Path(); lf.moveTo(x + 8, -150); lf.quadTo(x + 70, -190, x + 110, -150); lf.quadTo(x + 60, -130, x + 8, -150); lf.close(); shape(c, lf, '#4FA84A', LW * .7)
+
+
+def ic_bread(c, t, o):
+    p = skia.Path(); p.moveTo(-150, 90); p.lineTo(-150, -20); p.cubicTo(-150, -120, 150, -120, 150, -20); p.lineTo(150, 90); p.close(); shape(c, p, '#D99A4E', LW)
+    for k in (-70, 0, 70): c.drawLine(k - 20, -60, k + 20, -10, ink(LW * .7, '#A86A2A'))
+    c.drawLine(-130, 40, 130, 40, ink(4, '#B87A3A'))
+
+
+def ic_note(c, t, o):
+    """A big generic banknote; o['text'] is the amount written on it."""
+    v = o.get('color', '#7FA86A'); w, h = 520, 250
+    rect(c, -w / 2, -h / 2, w / 2, h / 2, v, LW); rect(c, -w / 2 + 26, -h / 2 + 22, w / 2 - 26, h / 2 - 22, shade(v, 1.15), LW * .5)
+    circ(c, -w / 2 + 100, 0, 62, shade(v, .9), LW * .5); circ(c, -w / 2 + 100, 0, 34, shade(v, 1.2), LW * .4)
+    txt = num(o.get('text', '100')); label(c, txt, 60, 20, fit_size(txt, 90, 300), shade(v, .4), align='center', skew=0)
+    label(c, o.get('top', ''), 60, -62, 34, shade(v, .45), align='center', skew=0) if o.get('top') else None
+
+
+def ic_bundle(c, t, o):
+    n = int(o.get('n', 3))
+    for k in range(n):
+        y = 100 - k * 70; rect(c, -170, y - 60, 170, y, '#6FA36A', LW * .8); rect(c, -40, y - 60, 40, y, '#F4EFE2', LW * .5)
+
+
 ICONS = dict(bulb=ic_bulb, brain=ic_brain, clock=ic_clock, moneybag=ic_moneybag, coins=ic_coins, house=ic_house, trophy=ic_trophy,
              heart=ic_heart, lock=ic_lock, hourglass=ic_hourglass, warning=ic_warning, laptop=ic_laptop, gift=ic_gift, book=ic_book,
              phone=ic_phone, chart_up=lambda c, t, o: ic_chart(c, t, o, True), chart_down=lambda c, t, o: ic_chart(c, t, o, False),
-             calendar=ic_calendar, target=ic_target, car=ic_car, money=ic_money, marshmallow=ic_marshmallow, shopping=ic_shopping)
+             calendar=ic_calendar, target=ic_target, car=ic_car, money=ic_money, marshmallow=ic_marshmallow, shopping=ic_shopping,
+             mango=ic_mango, bread=ic_bread, note=ic_note, bundle=ic_bundle)
 
 
 def draw_prop(c, name, x, y, s, t, rot=0, **o):

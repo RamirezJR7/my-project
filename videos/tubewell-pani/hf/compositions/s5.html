@@ -1,0 +1,58 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#14121A;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.1;font-weight:800;text-align:center}
+.r{color:#F00E14}
+.dark{background:#000}
+.dark .t{color:#fff}
+.dark .r{color:#F00E14;text-shadow:0 0 28px rgba(240,14,20,.75),0 0 60px rgba(240,14,20,.45)}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ln{fill:none;stroke:#14121A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lr{fill:none;stroke:#F00E14;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:.0}
+</style>
+<div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+<div id="s5-wrap" class="wrap"><div id="s5-drift" class="wrap">
+
+<svg class="full">
+<path id="s5-line" d="M150,880 C300,876 420,884 560,878 C700,872 820,884 930,880" class="lr"/>
+<path id="s5-wave" d="M150,880 C250,700 350,1060 450,880 C550,700 650,1060 750,880 C820,760 880,900 930,880" class="ln" style="stroke-dasharray:14 18;opacity:.35"/>
+</svg>
+<div class="t r" style="left:540px;top:520px;font-size:300px;font-weight:800;transform:translate(-50%,-50%);"><div id="s5-no">না।</div></div>
+<div class="t " style="left:540px;top:1010px;font-size:110px;font-weight:800;transform:translate(-50%,-50%);"><div id="s5-a">প্রায় একই</div></div>
+
+</div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.18},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function rise(tl, sel, at){ tl.fromTo(sel,{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.22); }
+function blink(tl, sel, at){ tl.to(sel,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(sel,{scaleY:1,duration:0.08},at+0.08); }
+function steam(tl, sel, at, dur){ document.querySelectorAll(sel).forEach((p,i)=>{ const st=at+i*0.35; let t=st; while(t<at+dur){ tl.fromTo(p,{opacity:0,y:0,scaleX:1},{opacity:0.85,y:-60,duration:0.6,ease:'sine.out'},t); tl.to(p,{opacity:0,y:-150,scaleX:1.4,duration:0.9,ease:'sine.in'},t+0.6); t+=1.5; } }); }
+function flow(tl, sel, at, dur){ tl.fromTo(sel,{opacity:0,scaleY:0,transformOrigin:'50% 0%'},{opacity:1,scaleY:1,duration:0.25,ease:'power2.out'},at); tl.fromTo(sel+' .drip',{y:0},{y:40,duration:0.25,ease:'none',repeat:Math.max(1,Math.floor(dur/0.25)-1)},at); }
+
+sceneIn(tl,'s5');
+
+tl.fromTo('#s5-no',{opacity:0,scale:2.4,rotation:-12},{opacity:1,scale:1,rotation:-4,duration:0.25,ease:'power4.in'},0.97);
+tl.to('#s5-no',{scale:1.06,duration:0.1,yoyo:true,repeat:1},1.22);
+tl.fromTo('#s5-wave',{opacity:0,x:-60},{opacity:.5,x:0,duration:0.5},0.05);
+tl.fromTo('#s5-wave',{strokeDashoffset:0},{strokeDashoffset:-320,duration:3.2,ease:'none'},0);
+tl.to('#s5-wave',{x:40,duration:3,ease:'sine.inOut'},0.55);
+draw(tl,'#s5-line',1.954,0.8);
+focus(tl,'#s5-a',1.954);
+
+tl.fromTo('#s5-drift',{scale:1,y:0},{scale:1.06,y:-14,duration:3.2,ease:'none'},0);
+sceneOut(tl,'s5',3.2);
+window.__timelines["s5"] = tl;
+})();
+</script>
+</template>

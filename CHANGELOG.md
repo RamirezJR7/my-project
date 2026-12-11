@@ -4,10 +4,29 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
-## v2.51 — 2026-12-11
+## v2.57 — 2026-12-11
 - **Voice niyom (user, prottek video, shob category): Claude nije Gemini diye voice banay** (`tools/gemini_tts.py`): model shobshomoy `gemini-3.8-flash-tts`, male voice (default Puck), user er style ("Speak like a real Bangladeshi storyteller... Pause 1 second after every line and 2 seconds between paragraphs") Director's Notes + Transcript format e (style text er age dile model seta pore felto; systemInstruction e 400). 1 s / 2 s pause tool nije silence, `voice.lines.json` e line timing. Style kaj na korle choto style, tarpor style chara, tobuo Gemini male voice; user ke bolte hobe na. **ElevenLabs voice check/user upload ar na.** Shudhu Gemini na parle (exit 3: roj-er limit/error) `voice_script.txt` user ke dao.
 - Free tier e `gemini-3.8-flash-tts` e din e 10 request (`--chunk paragraph` e kom request).
-- jr-motion v1.29, 2d-animation v1.10, 3d-animation v1.14 (zip abar), CLAUDE/AGENTS/GEMINI/README/QUICKSTART/AUTONOMOUS, category README duita.
+- jr-motion v1.33, 2d-animation v1.13, 3d-animation v1.16 (zip abar), CLAUDE/AGENTS/GEMINI/README/QUICKSTART/AUTONOMOUS, category README duita.
+
+## v2.56 — 2026-12-05
+- JR corner logo animation: intro-r ring ar frame er kinaray kata pore na (radius logo theke frame/canvas er kinara porjonto simito; user: mosha-na-thakle_v2 e bam dike kata chhilo). 9:16 e `JR_WM_TOP=80` (canvas y 196); 16:9 e o ring ar upore kata porbe na. jr-motion v1.32, 3d-animation v1.15.
+
+## v2.55 — 2026-12-05
+- JR brand (user): kone JR logo-r TV-style animation **puro brand e (shob video)**; **3D Animation short e shudhu 1-2 bar** (shurute intro; 60 s+ hole majhe 1 ident). Notun `tools/jr_brand/brand_short.py` (3D short er per-frame brand + subtitle + follow card + corner animation); `anim_cards.py` e `JR_WM_ONLY` / `JR_WM_W` (9:16 er jonno shudhu corner clip). jr-motion v1.31, 3d-animation v1.14. Prothom use: mosha-na-thakle_v2.
+
+## v2.54 — 2026-12-05
+- `ideas/PERFORMANCE.md`: zimbabwe-taka 14 ghontay 12 view; Shikha update (deshi/chena topic e view, bideshi orthoniti golpo e na; kom view hole impressions/CTR dekho).
+
+## v2.53 — 2026-12-04
+- JR brand (user, 2D Animation + long explainer): kone JR watermark ar jayga bodlay na: upore-bame sthir, **TV channel er moto shurute intro animation ar video te aro 3 bar chhoto ident** (~25/50/75%): glitch tukro theke logo, alor jhilik (shine), pashe @handle bar beriye abar dhuke jay. **Subscribe card animation** (pop-in, cursor click → "সাবস্ক্রাইবড", bell, slide out) ar **end/follow card animation** (glitch reveal, ID pop, button pop + click → ✓ "ফলো করা হয়েছে", logo nishwash). Notun `tools/jr_brand/anim_cards.py`; `finish.py` nije chalay (`make_overlays.py` er `question.txt` diye), `--png-cards` = purono. jr-motion v1.30, 2D skill v1.12, 2D category README, AGENTS.md. 3D short aager moto (sthir watermark).
+
+## v2.52 — 2026-12-04
+- **Thumbnail niyom (user):** shudhu long video (2D Animation, long explainer; short na): MP4 er shathe 3 ta thumbnail prompt + video theke 4-6 reference frame, **Bangla lekha sorasori prompt e** (ChatGPT Bangla bhalo lekhe), user banan milay. 2D skill v1.11 (3.7), jr-motion v1.29, AGENTS.md (onno AI/ChatGPT er jonno).
+- `ideas/PERFORMANCE.md` chhoto rakhar niyom (token): upore "Shikha" summary, table e shesh 30 ta video, purono row notun `ideas/PERFORMANCE_ARCHIVE.md` e (muchbe na). AGENTS.md e pointer.
+
+## v2.51 — 2026-12-04
+- 2D Animation skill v1.10 (schedule-mode video "টাকা ছাপিয়ে সবাইকে কোটিপতি" / zimbabwe-taka): notun set `farm` (`dry` = shukno mathe), `press` (takar chhapakhana), `mango` (gram + gachhe am); notun icon `mango`, `bread`, `note` (generic note, Bangla digit), `bundle`. **Bangla timing `method=pauses`**: purono pause fallback 102 tar moddhe 63 ta sentence e voice theke sore jachchhilo; ekhon sentence er shesh voice er pause theke DP diye bachai (syllable, comma, pause er length). Chart er doshomik sonkha Bangla digit e. Counter e `dur`. Niyom: street shot e Bangla `shop` sign (default "CAFE"), JR follow card shesh proshno line theke puro kalo, tai polaroid tar age. Counter/icon/chart shot e camera push beshi ar shoman (graphics e freeze chhilo), icon float beshi. **Counter/icon/chart/table er prothom jinish line er prothom shobde** (na hole faka kagoj 3-7 s, video shuru te o). Zip abar banano.
 
 ## v2.50 — 2026-12-04
 - Notun tool `tools/gemini_tts.py`: Google AI Studio (Gemini) TTS diye script theke .wav (key: `GEMINI_API_KEY` env, host `generativelanguage.googleapis.com`). Voice niyom ekhono bodlay ni (test stage).

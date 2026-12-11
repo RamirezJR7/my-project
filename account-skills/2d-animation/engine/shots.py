@@ -72,6 +72,9 @@ class Actor:
         self.head = (x, self.y + HEAD_CY * self.s)
 
 
+GRAPHIC = ('counter', 'icon', 'chart')  # flat-paper shots: stronger push-in (v1.9)
+
+
 class Shot:
     kind = "base"; card = False; vig = .64
 
@@ -168,7 +171,8 @@ class Shot:
     def camera(self, u):
         z = self.cam.get("zoom", [1.0, self.default_zoom()]); f = self.cam.get("focus", [[960, 545], [960, 545]])
         if isinstance(f[0], (int, float)): f = [f, f]
-        e = ease(u); return lerp(z[0], z[1], e), lerp(f[0][0], f[1][0], e), lerp(f[0][1], f[1][1], e), self.cam.get("rot", 0) * (e - .5)
+        e = ease(u) if self.kind not in GRAPHIC else .55 * u + .45 * ease(u)  # graphics on flat paper: steady push so the frame never sits still
+        return lerp(z[0], z[1], e), lerp(f[0][0], f[1][0], e), lerp(f[0][1], f[1][1], e), self.cam.get("rot", 0) * (e - .5)
 
     def default_zoom(self): return 1.07
 
@@ -370,7 +374,7 @@ class Chart(Shot):
             for i, (px, py) in enumerate(pts):
                 if i < len(labs): label(c, str(labs[i]), px, gy1 + 56, fit_size(str(labs[i]), 42, 200), inkc, align='center', skew=0)
 
-    def default_zoom(self): return 1.05
+    def default_zoom(self): return 1.12
 
 
 def fmt(v):
@@ -378,7 +382,7 @@ def fmt(v):
     if abs(v) >= 1e6: return f"{v / 1e6:.1f}M".replace(".0M", "M")
     if abs(v) >= 1e4: return f"{v / 1e3:.0f}K"
     if abs(v - round(v)) < 1e-6 or abs(v) >= 100: return num(f"{round(v):,}")
-    return f"{v:.1f}"
+    return num(f"{v:.1f}")
 
 
 class Counter(Shot):
@@ -411,7 +415,7 @@ class Counter(Shot):
             c.restore()
             if self.cmp.get("icon"): draw_prop(c, self.cmp["icon"], 1640, 560, .8 * back(K(t, self.cmp["t"], .4), 1.5), t)
 
-    def default_zoom(self): return 1.06
+    def default_zoom(self): return 1.13
 
 
 class Icon(Shot):
@@ -430,14 +434,14 @@ class Icon(Shot):
         super().world(c, t)
         for d in self.icons:
             if t < d["t"]: continue
-            k = back(K(t, d["t"], .4), 1.6); fl = 8 * math.sin((t - d["t"]) * 2.2); sc = d.get("s", 1.6 if len(self.icons) == 1 else 1.2 if len(self.icons) == 2 else .95)
+            k = back(K(t, d["t"], .4), 1.6); fl = 14 * math.sin((t - d["t"]) * 2.2); sc = d.get("s", 1.6 if len(self.icons) == 1 else 1.2 if len(self.icons) == 2 else .95)
             draw_prop(c, d["name"], d["x"], d["y"] + fl, sc * k, t, **{x: v for x, v in d.items() if x not in ("name", "x", "y", "s", "at", "t", "label")})
             if d.get("label"):
                 s_ = d["label"]; label(c, s_, d["x"], d["y"] + 210 * sc + 70, fit_size(s_, 80, 620 if len(self.icons) < 3 else 520), INK, align='center', skew=-0.1, alpha=K(t, d["t"] + .2, .2))
 
     def label_x(self): return 960 if len(self.icons) > 1 else 1440
 
-    def default_zoom(self): return 1.06
+    def default_zoom(self): return 1.13
 
 
 class ListItem(Shot):
