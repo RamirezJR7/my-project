@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.58 — 2026-12-11
+- Niyom (user, shob video): **shudhu final video-r jonno notification.** Deliver er age puro video nije check (1 frame/sec + protita shot er shuru/majh/shesh), ja paowa jay shob fix, abar check, kichu baki na thakle tobe MP4 + **ekta** push. Adha-fix video pathano/notify kora jabe na. `docs/AUTONOMOUS.md` section 2 + 6. Prothom: khejur-rosh-nipah_v2.
+
 ## v2.57 — 2026-12-11
 - Schedule mode (user, 2026-12-11, via another session): scheduled run e Claude **nijer top pick topic** bachai kore build kore (proposal list + pick tobuo push e jay; user onno topic dile shetay switch). Voice: **Gemini TTS**, user "Bodi" voice chaichhen; Gemini te oi naam nai, closest **Charon** (report e voice er naam bolte hobe). `docs/AUTONOMOUS.md` section 1. Prothom use: khejur-rosh-nipah_v1 (3D short, 88.6 s).
 

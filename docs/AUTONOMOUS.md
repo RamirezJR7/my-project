@@ -25,6 +25,7 @@ All normal rules still apply (`AGENTS.md`, `.claude/skills/jr-motion/SKILL.md`, 
   - **Results** (video ready, topic proposals) that come up in quiet hours wait until **07:00**. Keep the file and the report ready (Claude: `send_later` at 07:00 Asia/Dhaka, then notify).
   - **Problems or a decision you need: notify at once, any time**, quiet hours too. Examples: no voice or no credits, a fact that cannot be verified, the same step failed twice, something on screen you cannot judge.
 - Keep a notification short (under 200 characters, Bangla), leading with what the user has to do: "ভিডিও তৈরি: ilish-padma_v1.mp4, ২টা জায়গা দেখে নিন" / "voice লাগবে: ElevenLabs credit শেষ".
+- **Only the final video gets a notification (user, 2026-12-11, every video):** never send a video or a result push while anything is still wrong. Before delivering, check the whole finished video yourself (one frame per second, plus start/middle/end of every shot) and fix everything you find: glitches, labels cut off or on faces/captions/signs, props not in hands, things hidden or out of frame. Re-check after each fix and keep going until nothing is left; then send the final MP4 and **one** push. (khejur-rosh-nipah: v1 was sent with 3 open doubts; the user asked for a fully fixed v2.)
 
 ## 3. Approvals you check yourself
 In a normal chat the user OKs the script, the scene plan and the character sheet. In schedule mode, check them yourself and put them in the result report instead of waiting:
@@ -47,7 +48,7 @@ Stop safely, keep all files, say exactly what is missing, and notify at once (se
 ## 6. Result report (Bangla script, short)
 - File name, length, format (16:9 / 9:16).
 - What you checked and the results (facts, glitch check, finish QA).
-- **Doubts:** time code + what to look at ("01:12-এ হাতটা টেবিলের কাছে, দেখে নিন").
+- **Doubts:** only things you truly could not fix or judge (time code + what to look at). Anything you can fix, fix before sending (see section 2).
 - Time taken, ElevenLabs credits used.
 - Reminder: "ফাইলটা আজই নামিয়ে নিন।"
 

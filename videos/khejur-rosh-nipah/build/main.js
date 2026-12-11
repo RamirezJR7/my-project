@@ -221,7 +221,7 @@ function worldState(W, f, shot) {
   if (shot.set === 'office') {
     const B = ST.board, txt = String(W.count);
     if (txt !== B.last) { B.last = txt; const g = B.g, w = B.c.width, h = B.c.height; g.fillStyle = '#fbf5e6'; g.fillRect(0, 0, w, h); g.strokeStyle = '#241726'; g.lineWidth = 22; g.strokeRect(11, 11, w - 22, h - 22);
-      g.fillStyle = '#241726'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 70px BnSans'; g.fillText(TEXT.boardTitle, w / 2, h * 0.2);
+      g.fillStyle = '#241726'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 76px BnSans'; g.fillText(TEXT.boardTitle, w / 2, h * 0.2);
       g.font = '800 230px BnSans'; g.fillStyle = '#c0392b'; g.fillText(bnDigits(W.count), w / 2, h * 0.56); g.fillStyle = '#6a5a5a'; g.font = '800 52px BnSans'; g.fillText(TEXT.boardSub, w / 2, h * 0.86); B.t.needsUpdate = true; }
   }
   if (shot.set === 'grove') { ST.pot.visible = W.potOn; ST.skirt.visible = W.skirt; ST.trap.visible = W.trap; ST.trapLed.visible = W.trap && W.led; ST.moon.visible = ST.stars.visible = W.night;

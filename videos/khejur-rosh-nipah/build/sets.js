@@ -37,7 +37,7 @@ function medBoxes(seed = 6) { const [c, g] = cv(1024, 512), r = P.rng(seed), cs 
   return c; }
 function calendarTex(TEXT) { // Dec..Apr highlighted with pot icons
   const [c, g] = cv(1024, 1024); g.fillStyle = '#fbf7ea'; g.fillRect(0, 0, 1024, 1024); g.strokeStyle = '#241726'; g.lineWidth = 18; g.strokeRect(9, 9, 1006, 1006);
-  g.fillStyle = '#c0392b'; g.fillRect(18, 18, 988, 170); g.fillStyle = '#fff'; g.font = BN(96); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(TEXT.calTitle, 512, 105);
+  g.fillStyle = '#c0392b'; g.fillRect(18, 18, 988, 190); g.fillStyle = '#fff'; let fs = 84; g.font = BN(fs); while (g.measureText(TEXT.calTitle).width > 940) { fs -= 4; g.font = BN(fs); } g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(TEXT.calTitle, 512, 113);
   TEXT.months.forEach((m, i) => { const x = 60 + (i % 3) * 310, y = 230 + Math.floor(i / 3) * 195, on = TEXT.season.includes(i);
     g.fillStyle = on ? '#f2c14e' : '#eee6d4'; g.fillRect(x, y, 280, 170); g.lineWidth = 8; g.strokeStyle = '#241726'; g.strokeRect(x, y, 280, 170);
     g.fillStyle = '#241726'; g.font = BN(58); g.fillText(m, x + 140, y + 55);
@@ -76,8 +76,7 @@ export function buildSets(K) {
       const lf = add(box(0.5, 0.02, len * 0.85), k % 3 ? MAT.frond : MAT.frond2, 0, -0.02, len * 0.55, f); lf.rotation.z = 0.0; }
     add(new THREE.SphereGeometry(0.32, 10, 8), MAT.trunk, 0, h - 0.05, 0, g);
     if (opts.cut) { // shaved face at h-0.6 facing +z, bamboo pipe, pot hung under it
-      const cy = opts.cutY ?? h - 0.7; const face = plane(0.2, 0.3, col('#d8b878'), 0, cy, 0.27, g); face.rotation.x = -0.12;
-      const pipe = add(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 6), MAT.bamboo, 0, cy - 0.3, 0.42, g); pipe.rotation.x = 1.1;
+      const cy = opts.cutY ?? h - 0.7;       const pipe = add(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 6), MAT.bamboo, 0, cy - 0.3, 0.42, g); pipe.rotation.x = 1.1;
       const pot = new THREE.Group(); pot.position.set(0, cy - 0.72, 0.55); g.add(pot);
       const body = add(new THREE.SphereGeometry(0.22, 14, 10), MAT.clay, 0, 0, 0, pot); body.scale.y = 0.95;
       add(new THREE.CylinderGeometry(0.1, 0.13, 0.12, 12), MAT.clayD, 0, 0.24, 0, pot);
@@ -223,7 +222,7 @@ export function buildSets(K) {
 
   // ================= office: health office at dusk with the data board =================
   { const g = set('office'); room(g, 8, 6, 3.6, MAT.wallA, MAT.tile, -3.2);
-    const cb = dynBoard(2.6, 1.5); plane(2.6, 1.5, cb.m, 0, 2.2, -3.08, g); add(box(2.75, 1.65, 0.06), MAT.wood, 0, 2.2, -3.14, g); ST.board = cb;
+    const cb = dynBoard(2.0, 1.25); plane(2.0, 1.25, cb.m, -1.2, 2.2, -3.08, g); add(box(2.15, 1.4, 0.06), MAT.wood, -1.2, 2.2, -3.14, g); ST.board = cb;
     table(g, -1.6, -1.8, 1.6, 0.8, 0.76, MAT.woodL); add(box(0.5, 0.32, 0.04), MAT.black, -1.6, 1.0, -2.0, g); for (let i = 0; i < 4; i++) add(box(0.3, 0.06, 0.4), col(['#f2c14e', '#7fb2d9', '#e8823a', '#f4f1ea'][i]), -1.15, 0.82 + i * 0.06, -1.7, g);
     for (const y of [0.6, 1.3, 2.0]) { add(box(1.2, 0.05, 0.4), MAT.wood, 2.8, y, -2.8, g); for (let i = 0; i < 6; i++) add(box(0.14, 0.32, 0.3), col(['#c0392b', '#2f6fb5', '#f2c14e', '#4aa36b', '#8e5aa8', '#e08a2e'][(i + y * 10) % 6 | 0]), 2.35 + i * 0.18, y + 0.18, -2.8, g); }
     plane(1.1, 1.1, flatTex(winTex('#3b3f7a', '#ff9e6e', (gg) => palmsLine(gg))), -2.9, 2.0, -3.08, g);
