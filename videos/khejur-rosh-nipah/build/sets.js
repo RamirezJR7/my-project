@@ -223,6 +223,15 @@ export function buildSets(K) {
   // ================= office: health office at dusk with the data board =================
   { const g = set('office'); room(g, 8, 6, 3.6, MAT.wallA, MAT.tile, -3.2);
     const cb = dynBoard(2.0, 1.25); plane(2.0, 1.25, cb.m, -1.2, 2.2, -3.08, g); add(box(2.15, 1.4, 0.06), MAT.wood, -1.2, 2.2, -3.14, g); ST.board = cb;
+    { // wall dressing around the chart spot (no empty wall): pinboard with notes, clock, health poster, water filter
+      const pin = canvasTex(1024, 448, (gg) => { gg.fillStyle = '#c9a06a'; gg.fillRect(0, 0, 1024, 448); gg.strokeStyle = '#6a4a32'; gg.lineWidth = 22; gg.strokeRect(11, 11, 1002, 426); const r = P.rng(77), cs = ['#fbf5e6', '#f2c14e', '#bcd6ee', '#f8d0dc', '#d9efd2'];
+        for (let i = 0; i < 9; i++) { const x = 50 + (i % 5) * 190 + r() * 20, y = 40 + Math.floor(i / 5) * 200 + r() * 20; gg.save(); gg.translate(x + 70, y + 80); gg.rotate((r() - 0.5) * 0.2); gg.fillStyle = cs[i % 5]; gg.fillRect(-70, -80, 140, 160); gg.fillStyle = '#9a9384'; for (let k = 0; k < 4; k++) gg.fillRect(-50, -40 + k * 28, 100 - (k % 2) * 30, 8); gg.fillStyle = '#c0392b'; gg.beginPath(); gg.arc(0, -66, 9, 0, 7); gg.fill(); gg.restore(); } });
+      plane(1.8, 0.8, signM(pin), 1.0, 1.15, -3.06, g);
+      const clk = canvasTex(256, 256, (gg) => { gg.fillStyle = '#241726'; gg.beginPath(); gg.arc(128, 128, 124, 0, 7); gg.fill(); gg.fillStyle = '#fbf5e6'; gg.beginPath(); gg.arc(128, 128, 110, 0, 7); gg.fill(); gg.strokeStyle = '#241726'; gg.lineWidth = 10; gg.lineCap = 'round'; gg.beginPath(); gg.moveTo(128, 128); gg.lineTo(128, 60); gg.moveTo(128, 128); gg.lineTo(180, 150); gg.stroke(); });
+      const ck = plane(0.42, 0.42, toon({ map: T(clk), transparent: true, alphaTest: 0.5 }), 0.15, 2.95, -3.06, g);
+      plane(0.7, 0.95, signM(signTex([TEXT.posterA, TEXT.posterB], '#e2f4e6', '#2f6f4a', 512, 700)), 2.2, 2.15, -3.06, g);
+      const wf = new THREE.Group(); wf.position.set(2.0, 0, -2.75); g.add(wf); add(box(0.45, 0.8, 0.4), MAT.white, 0, 0.4, 0, wf); add(new THREE.CylinderGeometry(0.17, 0.17, 0.45, 12), toon({ color: '#9cc6e6', transparent: true, opacity: 0.8 }), 0, 1.03, 0, wf);
+    }
     table(g, -1.6, -1.8, 1.6, 0.8, 0.76, MAT.woodL); add(box(0.5, 0.32, 0.04), MAT.black, -1.6, 1.0, -2.0, g); for (let i = 0; i < 4; i++) add(box(0.3, 0.06, 0.4), col(['#f2c14e', '#7fb2d9', '#e8823a', '#f4f1ea'][i]), -1.15, 0.82 + i * 0.06, -1.7, g);
     for (const y of [0.6, 1.3, 2.0]) { add(box(1.2, 0.05, 0.4), MAT.wood, 2.8, y, -2.8, g); for (let i = 0; i < 6; i++) add(box(0.14, 0.32, 0.3), col(['#c0392b', '#2f6fb5', '#f2c14e', '#4aa36b', '#8e5aa8', '#e08a2e'][(i + y * 10) % 6 | 0]), 2.35 + i * 0.18, y + 0.18, -2.8, g); }
     plane(1.1, 1.1, flatTex(winTex('#3b3f7a', '#ff9e6e', (gg) => palmsLine(gg))), -2.9, 2.0, -3.08, g);

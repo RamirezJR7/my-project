@@ -27,3 +27,9 @@ Every scene is in its own place or a clearly changed setting, and the time of da
 
 JR brand: corner watermark top-left (intro at 0:00 + one ident at ~0:44, because the short is over 60 s), centre logo ~12 % / 7 %, JR logo on 4 objects (courtyard hut, sap stall, pharmacy wall, tea stall). One-word captions. No real people, no brand logos.
 Build: `build/` (copy into a 3D kit project's `web/`; `audio_khejur.py` at the project root; brand with `tools/jr_brand/brand_short.py`).
+
+## v2 (2026-12-11, user asked for a fully fixed video)
+- Night camera (0:26-0:31): pulled the camera back so the bat sits on the pot's rim in full view; labels above it, timed to their words (চাটছে 0:27.7, প্রস্রাবও 0:29.6).
+- Statistics (0:48-0:56): the board moved to the left wall, holding on ৩৪৮; then a quick pan to the 10-person card on the right, so the card no longer covers the numbers. A pinboard, clock, poster and water filter fill the wall.
+- Calendar (1:17): the header itself now reads "রসের মৌসুম = নিপাহর মৌসুম" in large text (the small floating label is gone), with a wider camera.
+- Also fixed: glass in Karim's hand at the hook, the cut-off "প্রাণঘাতী?" label, a grey "paper" on the palm trunks (shaved face removed), labels on captions/signs/faces (banyan, sick room, ward, tea stall, kitchen, bamboo skirt), Tania's face cut at the edge, every label and SFX moved to its spoken word, audio limiter at -3 dBFS (v1's AAC encode reached a true peak of +1.7 dBTP; v2 is -3.8 dBTP, -15.2 LUFS).
