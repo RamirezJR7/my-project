@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.59 — 2026-12-12
+- **Voice script er bhasha (user): ekdom shuddho, boier bhashay lekha promito Bangla** (হয়েছে, করেছে, দিয়েছে, গিয়েছে, ছেড়ে দিয়েছে; আপনি), jate professional lage. Age er "social media er kothar moto (হইছে/করছে)" niyom **bodol hoyeche**; samner shob video er voice_script e ei niyom. jr-motion v1.34, 2d-animation v1.15, 3d-animation v1.17, CLAUDE/AGENTS/QUICKSTART.
+
 ## v2.58 — 2026-12-11
 - **Voice niyom (user, prottek video, shob category): Claude nije Gemini diye voice banay** (`tools/gemini_tts.py`): model shobshomoy `gemini-3.8-flash-tts`, male voice (default Bodi, user er pochondo), user er style ("Speak like a real Bangladeshi storyteller... Pause 1 second after every line and 2 seconds between paragraphs") Director's Notes + Transcript format e (style text er age dile model seta pore felto; systemInstruction e 400). 1 s / 2 s pause tool nije silence, `voice.lines.json` e line timing. **Style user er pura-i, noy style chara** (choto/bodlano style kokhono na; pura style kaj na korle style chara Gemini male voice); user ke bolte hobe na. **ElevenLabs voice check/user upload ar na.** Shudhu Gemini na parle (exit 3: roj-er limit/error) `voice_script.txt` user ke dao.
 - **Script er bhasha (user):** voice_script social media er kothar moto (হইছে, করছে, দিছে, গেছে; হয়েছে/করেছে na; গিয়া/বদলাইয়া/হইল er moto banano rup na).
