@@ -19,7 +19,7 @@ User jodi bolen "video banao / video banabo / video chai <topic>" (ba emon kichu
 
 User video na chaile (shudhu proshno, setup edit) video banano shuru korbe na.
 
-**Schedule mode** (scheduled task / Duet / user "schedule mode" ba "night mode" bolle): `docs/AUTONOMOUS.md` pore nao. Topic prostab → user approve, ElevenLabs voice (credit na thakle user er kache chao), MP4 chat e file, result report. Shudhu push notification: result rat 11-sokal 7 (BD) er moddhe hole sokal 7 tay; problem hole shathe shathe, je kono somoy.
+**Schedule mode** (scheduled task / Duet / user "schedule mode" ba "night mode" bolle): `docs/AUTONOMOUS.md` pore nao. Topic prostab → user approve, Gemini voice (`tools/gemini_tts.py`; na parle script user ke dao), MP4 chat e file, result report. Shudhu push notification: result rat 11-sokal 7 (BD) er moddhe hole sokal 7 tay; problem hole shathe shathe, je kono somoy.
 
 ## Environment (cloud)
 - **Shob video (shob category) `my-project-video` environment e banao.** Etai default; alada environment lagbe na.
@@ -28,7 +28,14 @@ User video na chaile (shudhu proshno, setup edit) video banano shuru korbe na.
 - Notun host lagle get_environment → update_environment e chao; deny hole user ke host er naam bolo.
 
 ## Voice ar output (user er niyom, 2026-12-02)
-- **Voice user upload koren** (Claude nije banay shudhu user bolle).
+- **Voice Claude nije banay Gemini diye (user er niyom, 2026-12-11, prottek video, shob category):** `python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav`.
+  - Model **shobshomoy `gemini-3.8-flash-tts`**. Voice **male** (default `Bodi`, user er pochondo). Style user er: "Speak like a real Bangladeshi storyteller talking to a friend, not reading. Conversational Dhaka Bangla, slightly slow pace, natural rise and fall in pitch, curious tone on questions, excited on surprising facts. Pause 1 second after every line and 2 seconds between paragraphs." (Director's Notes + Transcript format; style shorashori text er age dile model seta jore pore fele, systemInstruction ei model e cholbe na.)
+  - **Script er bhasha (user er niyom, 2026-12-12, age er colloquial niyom bodol): `voice_script.txt` ekdom shuddho, boier bhashay lekha promito Bangla, jate professional lage.** Kriya: হয়েছে, করেছে, দিয়েছে, গিয়েছে, বলেছে, ছেড়ে দিয়েছে (হইছে, করছে, দিছে, গেছে na). Shurur sambodhon আপনি (তুমি na). Purno, poriskar bakko; slang, ancholik ba nijer banano bhasha na.
+  - **Style user er pura-i, noy style chara (user er niyom, 2026-12-11): choto/bodlano style kokhono na.** Pura style kaj na korle tool nije style chara Gemini male voice e namey. **User ke bolte hobe na.**
+  - **Prottek video te ElevenLabs voice check korbe na, user ke voice upload korte bolbe na.**
+  - Shudhu Gemini diye na parle (tool exit 3: roj-er limit ba error): `voice_script.txt` user ke dao, voice upload chao (purono niyom).
+  - Free tier e `gemini-3.8-flash-tts` e **din e matro 10 request**; tool default e protita line alada request. Boro script e `--chunk paragraph`. Limit shesh hole upore er moto script user ke dao.
+  - User nije voice upload dile seta-i use koro.
 - **Final MP4 user ke file hishebe dao; Drive e user nije rakhen.** Claude Drive e upload kore na. (Drive theke reference video/chobi pora jay.)
 
 ## Project file kothay
@@ -65,5 +72,6 @@ User kono niyom/setting/style update korte bolle, edit er **age ekta chhoto pros
 - `account-skills/2d-animation/` + `.zip`: 2D Animation skill (engine shoho). `account-skills/3d-animation/` + `.zip`: 3D Animation skill (kit shoho). Duita-i claude.ai te upload korar jonno; code edit korle zip abar banao (`bash tools/zip_skills.sh`).
 - `demo/`: test/tulona (9 style demo, soldier short). Video workflow er ongsho na.
 - `README.md` (manush) ar `AGENTS.md` (onno AI): English e repo map.
+- `tools/gemini_tts.py`: Gemini voice (male, user er style, 1 s/2 s pause, `voice.lines.json` e line timing). Prottek video er voice.
 - `tools/jr_brand/`: JR watermark, subscribe card, follow card (long 16:9 video er final mux).
 - `CHANGELOG.md`: setup er version history.

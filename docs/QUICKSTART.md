@@ -7,14 +7,14 @@ The exact commands for each video type. The rules (what to write, how it must lo
 # system: Python 3.10+, Node 22+, ffmpeg, git (+ zip). Linux also: sudo apt-get install -y libegl1
 pip install numpy pillow skia-python scipy soundfile sherpa-onnx
 npm i -g playwright && npx playwright install chromium     # headless browser for HyperFrames and 3D Animation
-# ELEVENLABS_API_KEY only if the user asks the AI to make the voice (never commit the key)
+# GEMINI_API_KEY for the voice (never commit the key); ELEVENLABS_API_KEY only if the user asks for an ElevenLabs voice
 ```
 Fonts used by the engines ship inside the repo (`account-skills/*/fonts`, `videos/*/hf/assets/fonts`).
 
 ## 1. Every video starts the same way
 1. The user gives the topic. Read `.claude/skills/jr-motion/SKILL.md` (brand, voice, sound, subtitles, safe zone).
 2. Write the script (`voice_script.txt` + `subtitle_script.txt` for explainers; `script.txt` for 2D/3D Animation) and a scene plan. **Wait for the user's OK.**
-3. Voice: **the user uploads it** (default). Only if the user asks you to make it: Claude → ElevenLabs connector; other AIs → `python3 tools/tts_elevenlabs.py voice_script.txt voice.mp3 --voice yBrGXLW1RaXDUjUf3kQi --timestamps words.json` (`ELEVENLABS_API_KEY`).
+3. **Voice (user rule, 2026-12-11, every video, every category): you make it yourself with Gemini** (`python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav`). Model always `gemini-3.8-flash-tts`, a male voice (default Bodi, the user's choice), the user's storyteller style (use this full style or no style at all, never a shortened or changed one; the tool drops the style by itself if the full style fails, never ask the user). Do not ask the user to upload a voice and do not check ElevenLabs for the voice. Only if Gemini cannot make it (tool exit code 3: daily quota or error) give the user `voice_script.txt` and ask for an upload. **Script wording (user rule, 2026-12-12, replaces the earlier colloquial rule): write `voice_script.txt` in pure, standard, book-style Bangla (শুদ্ধ প্রমিত বাংলা) so it sounds professional.** Standard verb forms: হয়েছে, করেছে, দিয়েছে, গিয়েছে, বলেছে, ছেড়ে দিয়েছে (not the colloquial হইছে, করছে, দিছে, গেছে); formal pronouns (আপনি, not তুমি); clear complete sentences, no slang and no regional or invented dialect. Options: `--voice <male voice>`, `--chunk paragraph` (fewer requests; free tier is 10 requests a day). Output: `voice.wav` + `voice.lines.json` (start/end of every line).
 4. Build → stills/preview → user OK → final render (below).
 5. Delivery: **give the MP4 to the user as a file** (`<topic-slug>_v1.mp4`); the user puts it on Google Drive.
 

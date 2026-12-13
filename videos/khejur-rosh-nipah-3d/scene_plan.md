@@ -1,7 +1,7 @@
-# khejur-rosh-nipah: scene plan (3D Animation, 9:16, Bangla, 88.6 s = voice 85.6 s + 3 s follow-card outro)
+# khejur-rosh-nipah-3d: scene plan (3D Animation, 9:16, Bangla, 88.6 s = voice 85.6 s + 3 s follow-card outro)
 
 Topic: "শীতের সকালে কাঁচা খেজুরের রস: এক চুমুকে নিপাহ?" Schedule mode 2026-12-11. Claude proposed 12 topics; the user said (via another session) "pick a good topic yourself (your own top pick is fine)", so Claude built its top pick #1.
-Voice: Gemini TTS (`gemini-2.5-flash-preview-tts`), voice **Charon**. The user asked for a Gemini voice called "Bodi"; Gemini has no voice with that name, so Claude used the closest choice (Charon, the voice from mosha-na-thakle). ElevenLabs had only 419 characters left.
+Voice: Gemini TTS (`gemini-2.5-flash-preview-tts`), voice **Charon**. The user asked for a Gemini voice called "Bodi"; the `gemini-2.5-flash-preview-tts` model used here has no voice with that name (Bodi is in `gemini-3.8-flash-tts`, now the default per v2.58), so Claude used Charon. ElevenLabs had only 419 characters left.
 Every scene is in its own place or a clearly changed setting, and the time of day follows the story.
 
 | # | Frames | Line | Place / light | What we see |

@@ -12,11 +12,9 @@ All normal rules still apply (`AGENTS.md`, `.claude/skills/jr-motion/SKILL.md`, 
    - Otherwise research first (vidIQ outliers/trends/search, web; `ideas/IDEAS.md`, `ideas/ANIMATED_STORY_IDEAS.md`, `ideas/PERFORMANCE.md`), then notify the user (section 2) with **2-3 topics**. For each: one line why it can work, the evidence, true/disputed/legend, and the format you suggest (category + long 16:9 / short 9:16 + rough length).
    - The user approves one or names their own topic. **No answer → do not build.** End with a short note and stop.
    - **Update (user, 2026-12-11, scheduled runs):** the user said "pick a good topic yourself (your own top pick is fine)… use the same topic choice for future runs too". So in a scheduled run: research, send the proposal list (push + message) with your top pick marked, then **build your top pick without waiting** for an answer. If the user replies with another topic before the render, switch to it. Facts still checked, nothing invented.
-2. **Voice (update, user 2026-12-11): Gemini TTS, voice "Bodi".** `python3 tools/gemini_tts.py --file script.txt -o voice.wav --voice <name> --model gemini-2.5-flash-preview-tts --style "warm, clear, steady Bangla documentary narrator, natural pace, short pauses between sentences"` (key `GEMINI_API_KEY`). Gemini has no voice named "Bodi" (the API lists achernar … zubenelgenubi); the closest used is **Charon** (male, informative; first used on mosha-na-thakle, again on khejur-rosh-nipah). Say in the report which voice was used. ElevenLabs only if the user asks again; the old ElevenLabs steps below stay for that case.
-   *Old rule (ElevenLabs, and if there are no credits, ask):*
-   - Before writing the voice, check the remaining ElevenLabs credits (Claude: ElevenLabs connector `account_get_usage`; others: the API with `ELEVENLABS_API_KEY`) against the script's character count.
-   - Enough → make it with a voice from the voice table in jr-motion Step 3 (the one the user used last; command: `docs/QUICKSTART.md`, `tools/tts_elevenlabs.py ... --timestamps`). Never write the key into the repo.
-   - Not enough → notify the user at once: "ElevenLabs-এ credit নেই, voice দিন (অন্য AI দিয়ে বানিয়ে upload করুন)।" Wait. No voice → stop and report.
+2. **Voice: Gemini, and if Gemini cannot, give the script to the user.**
+   - Make it with `python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav` (model `gemini-3.8-flash-tts`, male voice, the user's style; details in jr-motion Step 3). Do not check ElevenLabs.
+   - Exit code 3 (daily quota or error) → notify the user at once: "Gemini voice হয়নি, script দিলাম, voice দিন।" Attach `voice_script.txt`. Wait. No voice → stop and report.
 3. **Delivery: the MP4 goes to the user as a file in the app/chat** (`<topic-slug>_v1.mp4`). Never upload to Drive. Remind the user to download it the same day, because cloud sessions are cleared later.
 
 ## 2. Notify the user (user's rules, 2026-12-03)
@@ -24,8 +22,8 @@ All normal rules still apply (`AGENTS.md`, `.claude/skills/jr-motion/SKILL.md`, 
 - **Quiet hours: 23:00-07:00 Bangladesh time (Asia/Dhaka).**
   - **Results** (video ready, topic proposals) that come up in quiet hours wait until **07:00**. Keep the file and the report ready (Claude: `send_later` at 07:00 Asia/Dhaka, then notify).
   - **Problems or a decision you need: notify at once, any time**, quiet hours too. Examples: no voice or no credits, a fact that cannot be verified, the same step failed twice, something on screen you cannot judge.
-- Keep a notification short (under 200 characters, Bangla), leading with what the user has to do: "ভিডিও তৈরি: ilish-padma_v1.mp4, ২টা জায়গা দেখে নিন" / "voice লাগবে: ElevenLabs credit শেষ".
-- **Only the final video gets a notification (user, 2026-12-11, every video):** never send a video or a result push while anything is still wrong. Before delivering, check the whole finished video yourself (one frame per second, plus start/middle/end of every shot) and fix everything you find: glitches, labels cut off or on faces/captions/signs, props not in hands, things hidden or out of frame. Re-check after each fix and keep going until nothing is left; then send the final MP4 and **one** push. (khejur-rosh-nipah: v1 was sent with 3 open doubts; the user asked for a fully fixed v2.)
+- Keep a notification short (under 200 characters, Bangla), leading with what the user has to do: "ভিডিও তৈরি: ilish-padma_v1.mp4, ২টা জায়গা দেখে নিন" / "voice লাগবে: Gemini limit শেষ".
+- **Only the final video gets a notification (user, 2026-12-11, every video):** never send a video or a result push while anything is still wrong. Before delivering, check the whole finished video yourself (one frame per second, plus start/middle/end of every shot) and fix everything you find: glitches, labels cut off or on faces/captions/signs, props not in hands, things hidden or out of frame. Re-check after each fix and keep going until nothing is left; then send the final MP4 and **one** push. (khejur-rosh-nipah-3d: v1 was sent with 3 open doubts; the user asked for a fully fixed v2.)
 
 ## 3. Approvals you check yourself
 In a normal chat the user OKs the script, the scene plan and the character sheet. In schedule mode, check them yourself and put them in the result report instead of waiting:
@@ -49,7 +47,7 @@ Stop safely, keep all files, say exactly what is missing, and notify at once (se
 - File name, length, format (16:9 / 9:16).
 - What you checked and the results (facts, glitch check, finish QA).
 - **Doubts:** only things you truly could not fix or judge (time code + what to look at). Anything you can fix, fix before sending (see section 2).
-- Time taken, ElevenLabs credits used.
+- Time taken, Gemini voice requests used.
 - Reminder: "ফাইলটা আজই নামিয়ে নিন।"
 
 ## 7. How the agent "learns"
