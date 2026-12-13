@@ -11,6 +11,7 @@ All normal rules still apply (`AGENTS.md`, `.claude/skills/jr-motion/SKILL.md`, 
    - If the schedule prompt already names a topic, that is the approval: build it.
    - Otherwise research first (vidIQ outliers/trends/search, web; `ideas/IDEAS.md`, `ideas/ANIMATED_STORY_IDEAS.md`, `ideas/PERFORMANCE.md`), then notify the user (section 2) with **2-3 topics**. For each: one line why it can work, the evidence, true/disputed/legend, and the format you suggest (category + long 16:9 / short 9:16 + rough length).
    - The user approves one or names their own topic. **No answer → do not build.** End with a short note and stop.
+   - **Update (user, 2026-12-11, scheduled runs):** the user said "pick a good topic yourself (your own top pick is fine)… use the same topic choice for future runs too". So in a scheduled run: research, send the proposal list (push + message) with your top pick marked, then **build your top pick without waiting** for an answer. If the user replies with another topic before the render, switch to it. Facts still checked, nothing invented.
 2. **Voice: Gemini, and if Gemini cannot, give the script to the user.**
    - Make it with `python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav` (model `gemini-3.8-flash-tts`, male voice, the user's style; details in jr-motion Step 3). Do not check ElevenLabs.
    - Exit code 3 (daily quota or error) → notify the user at once: "Gemini voice হয়নি, script দিলাম, voice দিন।" Attach `voice_script.txt`. Wait. No voice → stop and report.
@@ -22,6 +23,7 @@ All normal rules still apply (`AGENTS.md`, `.claude/skills/jr-motion/SKILL.md`, 
   - **Results** (video ready, topic proposals) that come up in quiet hours wait until **07:00**. Keep the file and the report ready (Claude: `send_later` at 07:00 Asia/Dhaka, then notify).
   - **Problems or a decision you need: notify at once, any time**, quiet hours too. Examples: no voice or no credits, a fact that cannot be verified, the same step failed twice, something on screen you cannot judge.
 - Keep a notification short (under 200 characters, Bangla), leading with what the user has to do: "ভিডিও তৈরি: ilish-padma_v1.mp4, ২টা জায়গা দেখে নিন" / "voice লাগবে: Gemini limit শেষ".
+- **Only the final video gets a notification (user, 2026-12-11, every video):** never send a video or a result push while anything is still wrong. Before delivering, check the whole finished video yourself (one frame per second, plus start/middle/end of every shot) and fix everything you find: glitches, labels cut off or on faces/captions/signs, props not in hands, things hidden or out of frame. Re-check after each fix and keep going until nothing is left; then send the final MP4 and **one** push. (khejur-rosh-nipah-3d: v1 was sent with 3 open doubts; the user asked for a fully fixed v2.)
 
 ## 3. Approvals you check yourself
 In a normal chat the user OKs the script, the scene plan and the character sheet. In schedule mode, check them yourself and put them in the result report instead of waiting:
@@ -44,7 +46,7 @@ Stop safely, keep all files, say exactly what is missing, and notify at once (se
 ## 6. Result report (Bangla script, short)
 - File name, length, format (16:9 / 9:16).
 - What you checked and the results (facts, glitch check, finish QA).
-- **Doubts:** time code + what to look at ("01:12-এ হাতটা টেবিলের কাছে, দেখে নিন").
+- **Doubts:** only things you truly could not fix or judge (time code + what to look at). Anything you can fix, fix before sending (see section 2).
 - Time taken, Gemini voice requests used.
 - Reminder: "ফাইলটা আজই নামিয়ে নিন।"
 
