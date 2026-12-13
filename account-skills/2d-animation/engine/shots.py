@@ -64,12 +64,21 @@ class Actor:
         sq = .06 * math.sin(K(t, t0, .26) * math.pi) + (.06 * math.sin(K(t, tb, .26) * math.pi) if tb > t0 else 0)
         sweat = (t - t0) * 1.1 if ex.get('sweat') else -1
         sparkle = (t - tb) / .3 if ex.get('sparkle') and t - tb < 1.2 else 0
-        if self.sh.dark_ok:
+        CR = ("duck", "kneel")  # v1.16: crouched poses (feet stay on the floor, body drops)
+        cr = (lerp(1.0 if prev["pose"] in CR else 0.0, 1.0 if st["pose"] in CR else 0.0, k)) if not walking else 0.0
+        yy = self.y
+        if cr > 0:
+            D = 125 * cr; legs = ((-24, -52 * cr, D), (24, 52 * cr, D)); yy = self.y + D * self.s
+        lie = self.d.get("lie")
+        if self.sh.dark_ok and not lie:
             c.drawOval(skia.Rect(x - 110 * self.s, self.y - 22 * self.s, x + 110 * self.s, self.y + 22 * self.s), fp((0, 0, 0), 110, blur=8))
-        draw_char(c, x, self.y, self.s, self.look, face=face, eyes=eyes, mouth=mouth, brow=brow, brow_tilt=btilt, arms=arms,
+        if lie:
+            c.save(); c.translate(x, self.y); c.rotate(90 if lie == "right" else -90); x, yy = 0, 0; bob = 0; tilt = 0
+        draw_char(c, x, yy, self.s, self.look, face=face, eyes=eyes, mouth=mouth, brow=brow, brow_tilt=btilt, arms=arms,
                   tilt=tilt + (-4 if st["emotion"] in ("smug", "sad", "tired") else 0), bob=bob, squash=sq, sweat=sweat,
                   light=1 if face < 0 else -1, rim='#FFE6B0' if self.sh.night else None, legs=legs, pupil=ex.get('pupil', 0), sparkle=sparkle)
-        self.head = (x, self.y + HEAD_CY * self.s)
+        if lie: c.restore(); self.head = (self.x + (1 if lie == "right" else -1) * 420 * self.s, self.y); return
+        self.head = (x, yy + HEAD_CY * self.s)
 
 
 GRAPHIC = ('counter', 'icon', 'chart')  # flat-paper shots: stronger push-in (v1.9)
@@ -98,6 +107,17 @@ class Shot:
         self.pol = dict(pol, t=self.cue(pol.get("at"), .7)) if pol else None
         if self.pol: self.events.append(("shutter", self.pol["t"]))
         self.frozen = None
+        self.quakes = []  # v1.16: earthquake shake [(t0, t1, amp)]
+        qs = self.spec.get("quake")
+        for q in (qs if isinstance(qs, list) else [qs] if qs else []):
+            q = {} if q is True else q; a = self.cue(q.get("at"), 0); d = q.get("dur", self.t1 - a)
+            self.quakes.append((a, a + d, q.get("amp", 22))); self.events.append((f"rumble:{d:.2f}", a))
+
+    def quake_amt(self, t):
+        v = 0.0
+        for (a, b, amp) in self.quakes:
+            if a <= t < b: v = max(v, amp * min(1, (t - a) / .35) * min(1, (b - t) / .5))
+        return v
 
     def cue(self, at, default=0.0):
         return self.tl.cue(self.sh, at, default * (self.t1 - self.t0) if default <= 1 else default)
@@ -140,7 +160,17 @@ class Shot:
             tt = self.cue(p.get("at"), 0); u = K(t, tt, .35)
             if t >= tt: draw_prop(c, p["icon"], p.get("x", 1500), p.get("y", 760), p.get("s", .6) * back(u, 1.5), t, rot=p.get("rot", 0), **{k: v for k, v in p.items() if k not in ("icon", "x", "y", "s", "at", "rot")})
 
+    def debris(self, c, t):
+        for (a, b, amp) in self.quakes:
+            if not (a <= t < b + 1.2): continue
+            for k in range(26):
+                x = (k * 263) % 2100 - 90; v = 420 + (k * 37) % 300; y = -120 + ((t - a) * v + (k * 97) % 600) % 1400
+                if t > b and y < 300: continue
+                sz = 5 + (k * 7) % 9; c.save(); c.translate(x + 30 * math.sin(t * 3 + k), y); c.rotate((t * 200 + k * 40) % 360)
+                c.drawRect(skia.Rect(-sz, -sz * .7, sz, sz * .7), fp('#8A8070' if k % 3 else '#C9BFA8', 220)); c.restore()
+
     def over(self, c, t):
+        if self.quakes: self.debris(c, t)
         for L in self.labels:
             font = MARKER if L.get("font") == "marker" else None; x = L.get("x", self.label_x()); mw = max(400, min(1500, 2 * min(x, W - x) - 140))
             poplabel(c, L["text"], x, L["y"], t - L["t"], L.get("size", 120), colr(L.get("color"), LIME if len(self.labels) < 2 or self.labels.index(L) % 2 else CREAM), L["rot"], font, max_w=mw)

@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.61 — 2026-12-13
+- 2d-animation v1.16 (engine, earthquake video `videos/dhaka-bhumikompo-long/`): notun set dhaka, lane, rubble, plates, platemap, soil, classroom, bedroom, stairs, field, flat; 24 ta notun icon (bag, bottle, food, torch, whistle, medicine, powerbank, lift, fire, gasleak, switch, spring, nail, seismo, building, pillow, shelf, mask, knock, pin, helmet, call, desk, crack); shot field `quake` (camera shake + debris + rumble SFX); pose duck/kneel/phone; actor `lie`. story-format.md e likha; zip abar.
+
 ## v2.60 — 2026-12-13
 - Schedule mode (user, 2026-12-11): scheduled run e Claude **nijer top pick topic** build kore (proposal list + pick tobuo push e jay; user onno topic dile shetay switch). `docs/AUTONOMOUS.md` section 1.
 - Niyom (user, shob video): **shudhu final video-r jonno notification.** Deliver er age puro video nije check (1 frame/sec + protita shot er shuru/majh/shesh), ja paowa jay shob fix, abar check, kichu baki na thakle tobe MP4 + **ekta** push. `docs/AUTONOMOUS.md` section 2 + 6. Prothom: khejur-rosh-nipah-3d_v2 (3D short; 2D long version alada, `videos/khejur-rosh-nipah/`).

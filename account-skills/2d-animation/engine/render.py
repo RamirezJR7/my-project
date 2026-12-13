@@ -100,6 +100,8 @@ def draw_frame(shot, fr_, f, whip_in, whip_out):
     shx = shy = 0
     for st in shot.shakes:
         if st <= t < st + .35: d = 1 - (t - st) / .35; shx += 16 * d * math.sin(t * 90); shy += 12 * d * math.cos(t * 77)
+    qa = shot.quake_amt(t) if hasattr(shot, "quake_amt") else 0
+    if qa: shx += qa * (math.sin(t * 47) + .5 * math.sin(t * 83 + 1)); shy += .6 * qa * math.cos(t * 61); rot += .035 * qa * math.sin(t * 29)
     pol = shot.pol
     if pol and t >= pol["t"] and fr_.frozen is not None:
         img = fr_.frozen
