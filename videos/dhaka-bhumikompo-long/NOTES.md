@@ -1,6 +1,6 @@
 # dhaka-bhumikompo-long (2D Animation, Bangla, 16:9, ~8.7 min)
 
-Long version of the Short `dhaka-bhumikompo` (same title). Output: `dhaka-bhumikompo-long_v1.mp4` (given to the user as a file, not in the repo).
+Long version of the Short `dhaka-bhumikompo` (same title). Output: `dhaka-bhumikompo-long_v1.mp4`, then `_v2.mp4` (fresh review fixes) (given to the user as a file, not in the repo).
 
 - **Voice:** the user's own upload (Gemini AI Studio, 8:33.8, 24 kHz mono), used unchanged. `script.txt` / `voice_script.txt` = its transcription (113 sentences, 5 chapter cards).
 - **Timing:** `python3 -m engine align P` (pauses), then checked with Gemini transcription of 1.7 s at each sentence start. All matched except 86-88; fixed by hand:
@@ -10,3 +10,5 @@ Long version of the Short `dhaka-bhumikompo` (same title). Output: `dhaka-bhumik
 - **Finish:** `python3 -m engine render P && python3 -m engine audio P`, then from the repo root `python3 tools/jr_brand/make_overlays.py P/brand "আপনার বাসায় কি জরুরি ব্যাগ আছে?"` and `python3 tools/jr_brand/finish.py P P/brand P/out/dhaka-bhumikompo-long_v1.mp4 --subscribe 156.8,329` (the default second subscribe card fell on the chapter-4 card).
 - **Check (v1):** 1 frame/s sheets + 0.4 s still-frame scan. Fixed: two long black spoken-title cards (s7, s54) became moving shots; polaroid cued earlier ("জানেন") so it shows ~6 s before the follow card. Final: 8:42.8, 1920x1080 30 fps, -14.4 LUFS.
 - **Facts not checked:** the BUET professor quote (s54), lane widths 10-12 ft (s56), Rana Plaza "নয়তলা" (most sources say 8 storeys + illegal floors; not shown on screen).
+- **Review (v2, 2026-12-13):** fresh check (sync by cross-correlation + speech rate, frames per shot, still scan, loudness/true peak). Fixed: s23 plate names cut at the frame edge (less zoom); s42 label under the watermark and cut (moved right); s69 Nila sank below the frame and no wall was shown (now a home wide shot, crouching by the wall); s70 stamp over the shelf (moved); s82 label cut at the top (moved left, red); s84 "মেসেজ" cued on "ফোনে"; s49 lower third "বুয়েটের সাবেক অধ্যাপক"; s51 "মাত্র ১০-১২ ফুট" → "খুব সরু গলি" (width not sourced); polaroid drifts instead of freezing (engine v1.17); true peak was -0.5 dBTP, limiter lowered (engine v1.17). Re-render: `render P --shots 23,42,49,51,69,70,82,84,96`, then audio + finish to `_v2.mp4`.
+- **Facts (v2):** BUET quote: the closest source found is a former BUET professor (Fakhrul Amin, Prothom Alo roundtable) saying earthquakes do not kill, buildings do; exact words not confirmed. Lanes 10-12 ft: no source; old Dhaka lanes are too narrow for vehicles (bdnews24). Rana Plaza: sources split (8 storeys + a 9th under construction; Al Jazeera, Daily Star say nine-storey), so "নয়তলা" can stay.

@@ -187,7 +187,7 @@ def loudness(src, dst, target=-14.0):
     m = re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr)
     if not m: raise SystemExit("loudness measurement failed:\n" + r.stderr[-800:])
     js = json.loads(m[-1]); gain = target - float(js["input_i"])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false", "-ar", str(SR), dst], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.75:level=false", "-ar", str(SR), dst], check=True)
     print(f"loudness: input {js['input_i']} LUFS -> gain {gain:+.1f} dB"); return dst
 
 

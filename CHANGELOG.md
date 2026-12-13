@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.62 — 2026-12-13
+- 2d-animation v1.17: polaroid ending ar "freeze" na (namar por dhire zoom/ghore); audio limiter 0.84 → 0.75 (AAC er por true peak -1 dBTP er niche). dhaka-bhumikompo-long_v2: 8 ta shot e lekha/position fix (fresh review).
+
 ## v2.61 — 2026-12-13
 - 2d-animation v1.16 (engine, earthquake video `videos/dhaka-bhumikompo-long/`): notun set dhaka, lane, rubble, plates, platemap, soil, classroom, bedroom, stairs, field, flat; 24 ta notun icon (bag, bottle, food, torch, whistle, medicine, powerbank, lift, fire, gasleak, switch, spring, nail, seismo, building, pillow, shelf, mask, knock, pin, helmet, call, desk, crack); shot field `quake` (camera shake + debris + rumble SFX); pose duck/kneel/phone; actor `lie`. story-format.md e likha; zip abar.
 
