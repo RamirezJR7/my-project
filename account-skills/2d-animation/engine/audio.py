@@ -120,6 +120,13 @@ def shutter():
     t = np.arange(len(out)) / SR; out += hp(rng.standard_normal(len(out)), 6000) * np.exp(-t * 12) * .12; return out
 def scribble(dur=.42): n = int(dur * SR); t = np.arange(n) / SR; return bp(rng.standard_normal(n), 1400, 5200) * (0.5 + 0.5 * np.sin(2 * np.pi * 13 * t)) * .26
 def boom(): n = int(1.6 * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi * 36 * t) * np.exp(-t * 2.4) * .8 + lp(rng.standard_normal(n), 180) * np.exp(-t * 3) * .4
+def rumble(dur=3.0):
+    n = int((dur + .6) * SR); t = np.arange(n) / SR; env = np.minimum(1, t / .35) * np.clip((dur + .6 - t) / .9, 0, 1)
+    x = lp(rng.standard_normal(n), 90) * 6 + np.sin(2 * np.pi * 31 * t + 3 * np.sin(2 * np.pi * .7 * t)) * .5
+    rat = bp(rng.standard_normal(n), 1800, 5000) * (rng.random(n) < .004).astype(float) * 6
+    return (x + lp(rat, 6000)) * env * .7
+
+
 def ding(): n = int(.9 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * 2637 * t) + .5 * np.sin(2 * np.pi * 3951 * t)) * np.exp(-t * 7) * .25
 def paper(): n = int(.35 * SR); t = np.arange(n) / SR; return bp(rng.standard_normal(n), 900, 7000) * np.sin(np.pi * t / .35) ** 2 * .35
 def sting():
@@ -152,6 +159,7 @@ def build(P, mood=None, music_db=-17.0, sfx_db=-9.0):
                 for k in range(int(walk_d / .285)): place(sfx, step(), t + .1 + k * .285, .35, -.4 + .03 * k)
             elif name == "tick":
                 for k in range(18): place(sfx, tick(), t + .05 + k * .07, .35, .2)
+            elif name.startswith("rumble:"): place(sfx, rumble(float(name.split(":")[1])), t, .9)
             elif name in SFX: place(sfx, SFX[name](), t, .8 if name != "thud" else 1.0, rng.uniform(-.3, .3))
         if shot.pol: place(sfx, sting(), shot.pol["t"], .5)
     sfx += (lp(rng.standard_normal(N), 400) * 0.003)[:, None]
@@ -179,7 +187,7 @@ def loudness(src, dst, target=-14.0):
     m = re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr)
     if not m: raise SystemExit("loudness measurement failed:\n" + r.stderr[-800:])
     js = json.loads(m[-1]); gain = target - float(js["input_i"])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false", "-ar", str(SR), dst], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.75:level=false", "-ar", str(SR), dst], check=True)
     print(f"loudness: input {js['input_i']} LUFS -> gain {gain:+.1f} dB"); return dst
 
 

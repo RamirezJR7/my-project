@@ -100,6 +100,8 @@ def draw_frame(shot, fr_, f, whip_in, whip_out):
     shx = shy = 0
     for st in shot.shakes:
         if st <= t < st + .35: d = 1 - (t - st) / .35; shx += 16 * d * math.sin(t * 90); shy += 12 * d * math.cos(t * 77)
+    qa = shot.quake_amt(t) if hasattr(shot, "quake_amt") else 0
+    if qa: shx += qa * (math.sin(t * 47) + .5 * math.sin(t * 83 + 1)); shy += .6 * qa * math.cos(t * 61); rot += .035 * qa * math.sin(t * 29)
     pol = shot.pol
     if pol and t >= pol["t"] and fr_.frozen is not None:
         img = fr_.frozen
@@ -121,7 +123,8 @@ def draw_frame(shot, fr_, f, whip_in, whip_out):
             img = fr_.frozen
     if img is not None:
         c.clear(C((12, 12, 22))); k = ease_out((t - pol["t"]) / .32)
-        c.save(); c.scale(OS, OS); c.translate(W / 2, H / 2 - 56 * k); c.rotate(-4.0 * k); sc = 1 - .33 * k; c.scale(sc, sc)
+        dr = max(0.0, t - pol["t"] - .32)  # v1.17: slow drift after landing, so the held polaroid never looks frozen
+        c.save(); c.scale(OS, OS); c.translate(W / 2 + 6 * dr, H / 2 - 56 * k - 3 * dr); c.rotate(-4.0 * k + .3 * dr); sc = (1 - .33 * k) * (1 + .012 * dr); c.scale(sc, sc)
         for i, a_ in enumerate((40, 30, 22)):  # soft drop shadow without a full-frame blur
             o = 14 + i * 10; c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-W / 2 - 44 + o, -H / 2 - 44 + o, W / 2 + 44 + o, H / 2 + 170 + o), 12, 12), fp((0, 0, 0), a_))
         c.drawRect(skia.Rect(-W / 2 - 44, -H / 2 - 44, W / 2 + 44, H / 2 + 170), fp('#F7F2E6'))
