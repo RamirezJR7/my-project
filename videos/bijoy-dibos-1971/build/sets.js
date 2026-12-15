@@ -647,7 +647,7 @@ export function buildSets(K) {
     ST.salutePuffs = [0, 1, 2, 3].map((i) => puffs(g, 6, 350 + i, { light: true, base: [-4.5 + i * 3, 1.3, -7.4] }));
     ST.waves.push(flagPole(g, -7.5, -4, 7, FLAGNOW), flagPole(g, 7.5, -4, 7, FLAGNOW));
     const r = P.rng(342); for (let i = 0; i < 14; i++) { const a = r() * 6.28, d = 24 + r() * 14; tree(g, Math.cos(a) * d, Math.sin(a) * d - 10, 6 + r() * 2, 1.5); }
-    const cnt = dyn0(512, 512); ST.salCount = cnt; const sb = new THREE.Group(); sb.position.set(2.2, 0, -1.0); sb.rotation.y = -0.4; g.add(sb); add(box(0.1, 1.3, 0.1), MAT.wood, 0, 0.65, 0, sb); add(box(1.2, 1.2, 0.1), MAT.wood, 0, 1.9, -0.06, sb); plane(1.1, 1.1, toon({ map: cnt.t }), 0, 1.9, 0.0, sb); ST.salBoard = sb;
+    const cnt = dyn0(512, 512); ST.salCount = cnt; const sb = new THREE.Group(); sb.position.set(1.2, 0, -1.2); sb.rotation.y = -0.4; g.add(sb); add(box(0.1, 1.3, 0.1), MAT.wood, 0, 0.65, 0, sb); add(box(1.2, 1.2, 0.1), MAT.wood, 0, 1.9, -0.06, sb); plane(1.1, 1.1, toon({ map: cnt.t }), 0, 1.9, 0.0, sb); ST.salBoard = sb;
   }
   // ================= U national memorial (Savar): seven triangular planes, flowers =================
   { const g = set('soudho');
