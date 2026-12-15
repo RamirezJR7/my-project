@@ -1,6 +1,6 @@
 ---
 name: jr-motion
-version: 1.34
+version: 1.35
 description: User er motion explainer video (Bangla/Banglish) banano. "video banao <topic>" bolle use koro. Research, script, scene plan, Gemini voice (Claude nije banay), HyperFrames build, preview, render, final MP4 user ke file hishebe (user nije Drive e rakhen).
 ---
 
@@ -98,7 +98,7 @@ Prothome 1 line e **style proposal** (section 1). Tarpor table: line # · script
 
 ### Step 3: Voice (Claude nije, Gemini diye)
 - **Default (user er niyom, 2026-12-11, prottek video): Claude nije voice banay Gemini diye.** Script + scene plan OK hole `voice_script.txt` likho (protita bola line alada line, paragraph er majhe faka line) ar chalao: `python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav`.
-  - Model **shobshomoy `gemini-3.8-flash-tts`**, voice **male** (default `Bodi`, user er pochondo; onno male voice dite `--voice`), style user er (tool e bosano): "Speak like a real Bangladeshi storyteller talking to a friend, not reading. Conversational Dhaka Bangla, slightly slow pace, natural rise and fall in pitch, curious tone on questions, excited on surprising facts. Pause 1 second after every line and 2 seconds between paragraphs."
+  - Model **shobshomoy `gemini-3.8-flash-tts`**, voice **male** (default `Charon`, user eke "Bodi" bolen; onno male voice dite `--voice`), style user er (tool e bosano): "Speak like a real Bangladeshi storyteller talking to a friend, not reading. Conversational Dhaka Bangla, slightly slow pace, natural rise and fall in pitch, curious tone on questions, excited on surprising facts. Pause 1 second after every line and 2 seconds between paragraphs."
   - **Script er bhasha (user er niyom, 2026-12-12, age er colloquial niyom bodol): `voice_script.txt` ekdom shuddho, boier bhashay lekha promito Bangla, jate professional lage.** Kriya: হয়েছে, করেছে, দিয়েছে, গিয়েছে, বলেছে, ছেড়ে দিয়েছে (হইছে, করছে, দিছে, গেছে na). Shurur sambodhon আপনি (তুমি na). Purno, poriskar bakko; slang, ancholik ba nijer banano bhasha na.
   - Style "Director's Notes + Transcript" format e jay (style text er age shorashori dile model seta pore felbe; `systemInstruction` ei model e cholbe na). 1 s / 2 s pause tool nije silence hishebe boshay. `voice.lines.json` e protita line er start/end: scene timing er jonno.
   - **Style user er pura-i, noy style chara (user er niyom, 2026-12-11): choto/bodlano style kokhono na.** Pura style kaj na korle tool nije style chara **Gemini male voice** e namey. **User ke bolte hobe na.**
