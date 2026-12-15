@@ -258,12 +258,12 @@ function worldState(W, f, shot) {
   if (shot.set === 'skyline') { ST.fault.opacity = 0; ST.ten.forEach((g_) => { g_.rotation.z = 0; g_.children[0].material[0].color.setRGB(1, 1, 1); }); }
   if (shot.set === 'site') { ST.sand.scale.set(1.2, 0.28, 1.05); }
   if (shot.set === 'classroom') { const B = ST.board, key = q2(W.ybar) + (W.years ? 'y' : '') + (f >= 2238 ? 't' : '') + (f >= 2312 ? 'b' : '');
-    if (B.last !== key) { B.last = key; const g = B.g; g.fillStyle = '#2f4a3c'; g.fillRect(0, 0, 1536, 1024); g.strokeStyle = '#8a5a34'; g.lineWidth = 30; g.strokeRect(15, 15, 1506, 994); g.textAlign = 'left'; g.textBaseline = 'middle';
-      if (f >= 2238) { g.fillStyle = '#f4f1e6'; g.font = '800 86px BnSans'; g.textAlign = 'center'; g.fillText('বাতাস পরিষ্কার হলে ঢাকায় গড় আয়ু', 768, 130); g.fillStyle = '#c9d6c8'; g.font = '800 46px BnSans'; g.fillText('সূত্র: শিকাগো বিশ্ববিদ্যালয়, AQLI ২০২৫', 768, 930); }
-      if (f >= 2312) { g.textAlign = 'left'; g.font = '800 70px BnSans'; g.fillStyle = '#f4f1e6'; g.fillText('এখনকার বাতাসে', 110, 320); g.fillText('WHO মানের বাতাসে', 110, 600);
-        g.fillStyle = '#9a948c'; g.fillRect(110, 390, 880, 110); g.fillStyle = '#5fbf6a'; g.fillRect(110, 670, 880 + 300 * W.ybar, 110);
-        g.strokeStyle = '#f4f1e6'; g.lineWidth = 6; g.strokeRect(110, 390, 880, 110); g.strokeRect(110, 670, 880 + 300 * W.ybar, 110); }
-      if (W.years) { g.fillStyle = '#ffd166'; g.font = '800 120px BnSans'; g.textAlign = 'center'; g.fillText('+৭ বছর', 1150, 545); }
+    if (B.last !== key) { B.last = key; const g = B.g, w = 1100, h = 1050; g.fillStyle = '#2f4a3c'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8a5a34'; g.lineWidth = 26; g.strokeRect(13, 13, w - 26, h - 26); g.textBaseline = 'middle';
+      if (f >= 2238) { g.fillStyle = '#f4f1e6'; g.font = '800 76px BnSans'; g.textAlign = 'center'; g.fillText('বাতাস পরিষ্কার হলে', w / 2, 95); g.fillText('ঢাকায় গড় আয়ু', w / 2, 180); g.fillStyle = '#c9d6c8'; g.font = '800 36px BnSans'; g.fillText('সূত্র: শিকাগো বিশ্ববিদ্যালয়, AQLI ২০২৫', w / 2, 252); }
+      if (f >= 2312) { g.textAlign = 'left'; g.font = '800 58px BnSans'; g.fillStyle = '#f4f1e6'; g.fillText('এখনকার বাতাসে', 80, 330); g.fillText('WHO মানের বাতাসে', 80, 515);
+        g.fillStyle = '#9a948c'; g.fillRect(80, 365, 420, 80); g.fillStyle = '#5fbf6a'; g.fillRect(80, 550, 420 + 200 * W.ybar, 80);
+        g.strokeStyle = '#f4f1e6'; g.lineWidth = 6; g.strokeRect(80, 365, 420, 80); g.strokeRect(80, 550, 420 + 200 * W.ybar, 80); }
+      if (W.years) { g.fillStyle = '#ffd166'; g.font = '800 84px BnSans'; g.textAlign = 'center'; g.fillText('+৭ বছর', 885, 592); }
       B.t.needsUpdate = true; } }
   if (shot.set === 'room') { ST.fan.rotation.y = f * 0.35; ST.shelf.forEach((m_) => m_.position.copy(m_.userData.p0)); ST.table.position.x = 0.3;
     const k = W.sand; ST.sandTop.scale.set(1 - 0.55 * k, 1 - 0.7 * k, 1 - 0.55 * k); ST.sandTop.position.y = 0.76 - 0.12 * k; ST.sandBot.scale.set(1 + 0.2 * k, 1 + 1.4 * k, 1 + 0.2 * k); ST.sandBot.position.y = 0.14 + 0.13 * k; ST.sandStream.visible = k < 0.999;

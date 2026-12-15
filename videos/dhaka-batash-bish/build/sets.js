@@ -490,7 +490,7 @@ export function buildSets(K) {
   { const g = set('classroom');
     plane(12, 10, mat(P.planks(16), 2, 2), 0, 0, 0, g, -Math.PI / 2);
     add(box(12, 3.4, 0.2), mat(wallpaper('#efe2c4', 17), 2, 2), 0, 1.7, -3.2, g); add(box(0.2, 3.4, 9), mat(wallpaper('#efe2c4', 18), 2, 2), 5.2, 1.7, 1.0, g); add(box(12, 0.2, 9), MAT.wallC, 0, 3.4, 1, g, { cast: false });
-    const bd = dyn(1536, 1024); ST.board = bd; add(box(3.4, 2.3, 0.1), MAT.wood, -0.6, 1.95, -3.06, g); plane(3.24, 2.16, toon({ map: bd.t }), -0.6, 1.95, -3.0, g);
+    const bd = dyn(1100, 1050); ST.board = bd; add(box(2.36, 2.26, 0.1), MAT.wood, -0.6, 1.95, -3.06, g); plane(2.2, 2.1, toon({ map: bd.t }), -0.6, 1.95, -3.0, g);
     // windows on the left wall with smog outside
     add(box(0.2, 3.4, 9), mat(wallpaper('#efe2c4', 19), 2, 2), -5.2, 1.7, 1.0, g);
     for (const z of [-1.6, 1.4]) { plane(1.6, 1.3, toon({ color: '#c9c2b4' }), -5.08, 2.0, z, g, 0, Math.PI / 2); add(box(0.1, 1.4, 0.08), MAT.wood, -5.06, 2.0, z, g); }

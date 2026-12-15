@@ -20,7 +20,7 @@ Every scene in its own place or a clearly changed setting; time of day follows t
 | 11 | 1869-1950 | গাড়ির কালো ধোঁয়া | Road under a flyover | Bus with black exhaust, CNG, car, rickshaws; Rafi coughing |
 | 12 | 1951-2120 | উত্তর-পশ্চিমের বাতাস, সীমান্তের ওপার | Map landscape | Wind arrows and haze puffs cross the dashed border toward the Dhaka cluster; compass |
 | 13 | 2121-2230 | কী হবে যদি...? | Dhaka skyline at dusk | Smog thickens until the city fades |
-| 14 | 2231-2530 | শিকাগো বিশ্ববিদ্যালয়: প্রায় ৭ বছর | Classroom | Board: two life bars, "+৭ বছর", source AQLI ২০২৫; teacher |
+| 14 | 2231-2530 | শিকাগো বিশ্ববিদ্যালয়: প্রায় ৭ বছর | Classroom | Board: two life bars, "+৭ বছর", source AQLI ২০২৫ (no people: the push-in would cut a face) |
 | 15 | 2531-2700 | নিঃশব্দে বছর কেড়ে নিচ্ছে | Living room, evening | Hourglass runs out; calendar years flip and pages fly away |
 | 16 | 2701-2930 | মাস্ক পরুন | Building entrance | Rafi puts on an N95 mask; label N95 / KN95 |
 | 17 | 2931-3068 | ভোরে বাইরে হাঁটা বাদ | Park, smoggy morning | Jogger stops, ✕ and label |
@@ -33,3 +33,8 @@ Every scene in its own place or a clearly changed setting; time of day follows t
 JR brand: corner watermark top-left (intro + one ident at ~50 %, short > 60 s), centre logo ~12 % / 7 %, JR logo on scene objects (bedroom poster, street stall, clinic, kiln board, traffic wall, classroom, gate, kitchen, park sign, river sign). One-word captions (`tools/jr_brand/subtitles_short.py`).
 Cast (original, modern Dhaka winter clothes): Rafi, mother (sari), doctor (lab coat), dadu (panjabi + shawl), tea seller (lungi), worker (cap), jogger (track kit), girl (kameez, braids), teacher (kameez). New in roman.js: `mask` option (N95-style mask over nose and mouth).
 Build: `build/` (copy into a 3D kit project's `web/` on top of the dhaka-bhumikompo build files; `audio_batash.py` at the project root; brand with `tools/jr_brand/brand_short.py ... 3710 120.4`).
+
+## Self-check before delivery (schedule mode)
+- 1 frame/s review of the first full render found: one-word captions sitting on faces (window, rooftop, rain, traffic, gate, window2, final), on the AQI board text and on the phone screen; labels cut at the frame edge (comment bubble, ৩০ গুণ সরু, ঠান্ডা ভারী বাতাস, বর্ষা/শীত, নির্মাণের ধুলো, জানালা বন্ধ, পোড়াবেন না); classroom board text too small and a teacher cut at the edge.
+- Fix: cameras look lower so faces sit above the caption strip (y 920-1340), characters moved off-centre where needed, labels moved/resized, board redesigned (2.2 x 2.1 m, bigger text, "+৭ বছর" beside the bar), whole video re-rendered (v1 was never sent).
+- Lesson for every 3D short: frame faces in the top half (face at ~30-42 % of the height) and keep labels at 14-45 %; a label's position is its card bottom, the box centre is y + 1.125 x scale.
