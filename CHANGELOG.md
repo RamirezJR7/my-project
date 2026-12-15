@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.64 — 2026-12-15
+- Video `videos/bijoy-dibos-1971/` (3D short, user: ready by 16 December): notun set racecourse (table, rails, POW board, 1971 flag with map), village, forest, camp, salute (cannons + 31 counter), soudho (seven triangular planes); 1971 cast (freedom fighters incl. a woman, generic allied/khaki soldiers, 1971 townspeople). Gemini Charon.
+
 ## v2.63 — 2026-12-15
 - Video `videos/dhaka-batash-bish/` (3D short, schedule mode, user approved topic #1 of 12): build on top of the dhaka-bhumikompo 3D build; notun set bedroom (jhanala + shutter), scale (AQI block), micro (chul + PM2.5), clinic (x-ray, `drawLungs`), inversion (diorama + haarir dhakna), kiln, traffic (bus er kalo dhoa), wind (sima, batash er tir), classroom (ayu board), gate, kitchen (AQI app), river (kuasha shore jay); cast e notun `mask` option (N95). Gemini voice Charon (scheduled prompt). Porer video: user bolechhen topic #4 (১৬ ডিসেম্বর ১৯৭১) — `ideas/IDEAS.md` #15.
 
