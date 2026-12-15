@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.63 — 2026-12-15
+- Voice (user, shob video): `tools/gemini_tts.py` er default voice `Bodi` → **`Charon`** (user Charon ke "Bodi" bolen). CLAUDE.md, AGENTS.md, QUICKSTART, jr-motion v1.35, 2d-animation v1.18, 3d-animation v1.18 e likha; zip abar.
+
 ## v2.62 — 2026-12-13
 - 2d-animation v1.17: polaroid ending ar "freeze" na (namar por dhire zoom/ghore); audio limiter 0.84 → 0.75 (AAC er por true peak -1 dBTP er niche). dhaka-bhumikompo-long_v2: 8 ta shot e lekha/position fix (fresh review).
 

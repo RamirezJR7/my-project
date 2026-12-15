@@ -2,7 +2,7 @@
 """Gemini (Google AI Studio) text-to-speech -> .wav   (default voice engine for every video)
 
 Key: environment variable GEMINI_API_KEY (my-project-video environment). Standard library only.
-Model: ALWAYS gemini-3.8-flash-tts (user rule, 2026-12-11). Voice: male (default Bodi, the user's choice).
+Model: ALWAYS gemini-3.8-flash-tts (user rule, 2026-12-11). Voice: male (default Charon, which the user calls "Bodi").
 
 Usage:
   python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav            # full style, per line
@@ -24,7 +24,7 @@ import argparse, array, base64, hashlib, json, os, sys, time, urllib.request, ur
 API = "https://generativelanguage.googleapis.com/v1beta"
 MODEL = "gemini-3.8-flash-tts"
 RATE = 24000
-DEFAULT_VOICE = "Bodi"  # male, user's choice (2026-12-11)
+DEFAULT_VOICE = "Charon"  # male; the user calls it "Bodi" (user rule, 2026-12-15)
 FULL_STYLE = ("Speak like a real Bangladeshi storyteller talking to a friend, not reading. "
               "Conversational Dhaka Bangla, slightly slow pace, natural rise and fall in pitch, "
               "curious tone on questions, excited on surprising facts. "
