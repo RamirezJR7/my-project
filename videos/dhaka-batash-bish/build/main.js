@@ -249,7 +249,7 @@ function worldState(W, f, shot) {
   if (shot.set === 'kiln') { puffRun(ST.kilnPuffs, ST.kilnPuffs.base, 1700, 70, 14, 7, 2.6, 1, [6, -2]); puffRun(ST.kilnPuffs2, ST.kilnPuffs2.base, 1700, 80, 12, 6, 2.2, 1, [5, -2]); }
   if (shot.set === 'traffic') { const z = 2.5 - W.bus * 0.05; ST.bus.position.set(-2.5, 0, z); ST.cng.position.z = -6 - W.bus * 0.08; ST.car.position.z = -16 - W.bus * 0.1;
     ST.trRick.forEach((r, i) => { r.position.z = -4 - i * 10 + W.bus * 0.03; });
-    const ex = [-2.5 - 0.9, 0.5, z + 4.8]; puffRun(ST.busPuffs, ex, 1840, 40, 1.6, 1.0, 0.34, 1, [0.3, 2.6]); }
+    const ex = [-2.5 - 0.9, 0.5, z + 4.8]; puffRun(ST.busPuffs, ex, 1840, 40, 1.5, 0.9, 0.3, 1, [0.6, 1.2]); }
   if (shot.set === 'wind') {
     const d = [Math.SQRT1_2, Math.SQRT1_2], pr = [-Math.SQRT1_2, Math.SQRT1_2];
     ST.arrows.forEach((m) => { const t = ((f - 1951) / 150 + m.userData.ph) % 1, s = -46 + t * 64, ln = m.userData.lane * 9; m.position.set(d[0] * s + pr[0] * ln, 3.5, d[1] * s + pr[1] * ln); m.rotation.y = -Math.PI / 4; m.scale.setScalar(1.4 * Math.min(1, t * 6, (1 - t) * 6)); });

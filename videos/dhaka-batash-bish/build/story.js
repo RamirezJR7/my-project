@@ -79,7 +79,7 @@ export const lightFor = (S, f) => {
 const P = (pos, look, fov, f, x = {}) => ({ f, pos, look, fov, ...x });
 const CAMS = {
   window: [P([0.55, 1.6, 0.9], [-0.35, 1.2, -2.5], 42, 0), P([0.65, 1.6, 1.3], [-0.1, 1.15, -2.7], 44, 80),
-           P([0.9, 1.6, 1.7], [0.0, 1.15, -3.0], 46, 150), P([0.7, 1.7, 0.9], [0.15, 1.45, -6.0], 44, 226)],
+           P([0.7, 1.6, 1.7], [-0.3, 1.15, -3.0], 46, 150), P([0.35, 1.62, 1.3], [-0.45, 1.25, -6.0], 44, 226)],
   street: [P([0.55, 3.4, -1.2], [3.2, 3.0, -8.5], 40, 227), P([0.65, 3.35, -1.7], [3.2, 3.0, -8.5], 40, 365),
            P([-0.6, 2.6, 6.2], [0.6, 2.4, -12], 50, 405), P([-0.7, 2.5, 5.4], [0.6, 2.3, -12], 48, 478)],
   scale: [P([-4.0, 2.2, 8.5], [-2.5, 2.2, 0], 46, 479), P([1.0, 2.8, 8.8], [2.4, 3.0, 0], 44, 560), P([2.4, 3.2, 8.0], [3.4, 3.5, 0], 44, 640)],
@@ -172,7 +172,7 @@ export const actorsAt = (f, T) => {
     case 'street': {
       add('chacha', { expr: 'nervous', L: f > 420 ? 'cheek' : 'belly', R: 'hang', cough: f > 420 ? 420 : 0 }, [-5.75, 0, -4.1], 11);
       const w = walk(f, 227, 0.8); add('teacher', { expr: 'neutral', step: q(w.phase, 2), mask: true, facing: 0 }, [-1.6, 0, -11 + Math.min(w.dist * 0.9, 7)], 21);
-      add('rafi', { expr: f < 420 ? 'nervous' : 'shock', L: 'hang', R: f > 395 ? 'point' : 'hang' }, [1.4, 0, -5.4], 3);
+      if (f >= 385) add('rafi', { expr: f < 420 ? 'nervous' : 'shock', L: 'hang', R: f > 395 ? 'point' : 'hang' }, [1.4, 0, -5.4], 3);
       break; }
     case 'scale': add('rafi', { expr: f < 535 ? 'nervous' : 'shock', L: f > 540 ? 'cheek' : 'hang', R: f > 540 ? 'cheek' : 'hang' }, [4.2, 0, 1.6], 3); break;
     case 'clinic': {
@@ -256,7 +256,7 @@ export const fxAt = (f, T) => {
       break;
     case 'kiln': L('kiln', TEXT.kiln, [1.5, 6.0, -9], 3.0, 1788, '#7b1e2e', '#ffffff'); break;
     case 'site': L('dust', TEXT.dust, [0.6, 4.0, 1.5], 2.4, 1825, '#e08a2e', '#ffffff'); smokeCard('ds1', [-2.0, 0, -3.5], 3.0, 1811, 36, '#d8c8a2'); smokeCard('ds2', [0.8, 0, -1.0], 1.8, 1825, 30, '#d8c8a2'); break;
-    case 'traffic': L('ex', TEXT.exhaust, [-3.6, 0.9, 6.0], 0.8, 1905, '#241726', '#ffffff'); break;
+    case 'traffic': L('ex', TEXT.exhaust, [-4.44, 1.05, 7.8], 0.6, 1905, '#241726', '#ffffff'); break;
     case 'wind': L('nw', TEXT.nw, [-10, 2, -14], 7, 1958); L('border', TEXT.border, [-5.5, 3.0, 4], 4.5, 2001, '#ffffff'); L('dhaka', TEXT.dhaka, [5.5, 5.0, 10], 4.5, 1965, '#c0392b', '#ffffff'); break;
     case 'skyline': L('wi', TEXT.whatif, [0, 15, -14], 6.5, 2164, '#241726', '#ffd166'); break;
     case 'hourglass':
