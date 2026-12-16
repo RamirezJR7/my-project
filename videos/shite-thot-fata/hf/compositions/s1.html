@@ -1,0 +1,84 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#14121A;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.1;font-weight:800;text-align:center}
+.r{color:#F00E14}
+.dark{background:#000}
+.dark .t{color:#fff}
+.dark .r{color:#F00E14;text-shadow:0 0 28px rgba(240,14,20,.75),0 0 60px rgba(240,14,20,.45)}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ln{fill:none;stroke:#14121A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lr{fill:none;stroke:#F00E14;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:0}
+.ph{position:absolute;filter:drop-shadow(0 18px 16px rgba(0,0,0,.22))}
+.card{position:absolute;background:#fff;border-radius:34px;box-shadow:0 14px 0 rgba(20,18,26,.10),0 18px 40px rgba(20,18,26,.10)}
+</style>
+<div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+<div id="s1-wrap" class="wrap"><div id="s1-drift" class="wrap">
+
+<svg class="full"><defs>
+<linearGradient id="s1-lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9787C"/><stop offset="1" stop-color="#A9474F"/></linearGradient>
+<linearGradient id="s1-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B79A"/><stop offset="1" stop-color="#C98466"/></linearGradient>
+<radialGradient id="s1-face" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#E3AE88"/><stop offset="1" stop-color="#B9784F"/></radialGradient>
+<linearGradient id="s1-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6CC" stop-opacity=".9"/><stop offset="1" stop-color="#FFC48A" stop-opacity=".9"/></linearGradient>
+<linearGradient id="s1-cold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF5FF" stop-opacity=".9"/><stop offset="1" stop-color="#BFE0F7" stop-opacity=".9"/></linearGradient>
+<filter id="s1-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".22"/></filter>
+</defs>
+<g id="s1-c1"><g transform="translate(540,560) scale(0.85)"><g id="s1-l" filter="url(#s1-sh)">
+  <path id="s1-l-up" d="M-300,0 C-200,-40 -130,-112 -55,-84 C-25,-72 -12,-60 0,-70 C12,-60 25,-72 55,-84 C130,-112 200,-40 300,0 C150,14 -150,14 -300,0 Z" fill="url(#s1-lip)" stroke="#6B2A30" stroke-width="6"/>
+  <path id="s1-l-lo" d="M-300,0 C-150,14 150,14 300,0 C230,118 -230,118 -300,0 Z" fill="url(#s1-lip)" stroke="#6B2A30" stroke-width="6"/>
+  <path d="M-290,2 C-150,16 150,16 290,2" stroke="#5A1F26" stroke-width="7" fill="none"/>
+  <ellipse cx="-60" cy="52" rx="70" ry="14" fill="#fff" opacity=".22"/>
+  <path class="s1-l-ck" d="M-200,-38 l6,26" stroke="#F7E1DC" stroke-width="5" stroke-linecap="round"/><path class="s1-l-ck" d="M-120,-62 l4,30" stroke="#F7E1DC" stroke-width="5" stroke-linecap="round"/><path class="s1-l-ck" d="M-40,-48 l3,24" stroke="#F7E1DC" stroke-width="5" stroke-linecap="round"/><path class="s1-l-ck" d="M60,-52 l-4,28" stroke="#F7E1DC" stroke-width="5" stroke-linecap="round"/><path class="s1-l-ck" d="M150,-50 l-6,26" stroke="#F7E1DC" stroke-width="5" stroke-linecap="round"/><path class="s1-l-ck" d="M-170,30 l5,30" stroke="#F7E1DC" stroke-width="5" stroke-linecap="round"/><path class="s1-l-ck" d="M-80,42 l3,34" stroke="#F7E1DC" stroke-width="5" stroke-linecap="round"/><path class="s1-l-ck" d="M10,46 l0,34" stroke="#F7E1DC" stroke-width="5" stroke-linecap="round"/><path class="s1-l-ck" d="M100,42 l-3,32" stroke="#F7E1DC" stroke-width="5" stroke-linecap="round"/><path class="s1-l-ck" d="M190,28 l-6,28" stroke="#F7E1DC" stroke-width="5" stroke-linecap="round"/>
+</g></g></g>
+<g id="s1-c2"><g transform="translate(330,940) scale(0.55)"><g id="s1-f" filter="url(#s1-sh)">
+  <path d="M-330,70 C-350,20 -330,-30 -270,-44 C-180,-64 -60,-60 40,-70 C70,-150 80,-300 90,-420 L260,-420 C262,-300 270,-170 300,-90 C330,-40 350,20 320,62 C300,84 260,90 200,90 L-280,92 C-310,92 -326,84 -330,70 Z" fill="url(#s1-skin)" stroke="#8A4E33" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="-318" cy="18" rx="34" ry="40" fill="url(#s1-skin)" stroke="#8A4E33" stroke-width="5"/><ellipse cx="-286" cy="-26" rx="22" ry="20" fill="url(#s1-skin)" stroke="#8A4E33" stroke-width="5"/>
+  <path id="s1-f-thick" d="M180,90 C270,88 318,70 334,30 C342,0 330,-40 306,-80" fill="none" stroke="#E9D3A8" stroke-width="26" stroke-linecap="round" opacity="0"/>
+  <path d="M120,-40 C160,-20 190,0 200,40" stroke="#B06C4C" stroke-width="5" fill="none" opacity=".5"/>
+  <path class="s1-f-cr lr" d="M330,10 l-34,12 l14,18 l-30,16" style="stroke:#B3261E;stroke-width:9"/><path class="s1-f-cr lr" d="M306,74 l-26,-20 l-10,16 l-26,-12" style="stroke:#B3261E;stroke-width:9"/><path class="s1-f-cr lr" d="M240,90 l-10,-28 l-20,8 l-10,-22" style="stroke:#B3261E;stroke-width:9"/><path class="s1-f-cr lr" d="M328,-40 l-30,10 l10,20" style="stroke:#B3261E;stroke-width:9"/>
+</g></g></g>
+<g id="s1-c3"><g transform="translate(820,960) scale(0.85)"><g id="s1-h">
+  <rect x="-100" y="-190" width="46" height="170" rx="23" fill="url(#s1-skin)" stroke="#8A4E33" stroke-width="5"/><rect x="-48" y="-218" width="46" height="196" rx="23" fill="url(#s1-skin)" stroke="#8A4E33" stroke-width="5"/><rect x="4" y="-206" width="46" height="186" rx="23" fill="url(#s1-skin)" stroke="#8A4E33" stroke-width="5"/><rect x="56" y="-176" width="46" height="156" rx="23" fill="url(#s1-skin)" stroke="#8A4E33" stroke-width="5"/>
+  <path d="M-110,-60 L104,-60 C110,40 90,120 0,130 C-90,128 -112,60 -110,-60 Z" fill="url(#s1-skin)" stroke="#8A4E33" stroke-width="5"/>
+  <path d="M-104,-20 C-150,-40 -184,-90 -170,-120 C-150,-140 -120,-100 -96,-70" fill="url(#s1-skin)" stroke="#8A4E33" stroke-width="5"/>
+  <path d="M-60,10 l20,8 M-10,40 l24,-6 M30,0 l18,14 M-40,70 l22,4 M40,60 l14,12" stroke="#F3E2D6" stroke-width="5" stroke-linecap="round"/>
+</g></g></g>
+</svg>
+<div class="t " style="left:540px;top:330px;font-size:110px;font-weight:800;transform:translate(-50%,-50%);"><div id="s1-a">শীত এলেই</div></div>
+<div class="t r" style="left:830px;top:450px;font-size:70px;font-weight:800;transform:translate(-50%,-50%);rotate:-6deg"><div id="s1-t1">ঠোঁট ফাটে</div></div>
+<div class="t r" style="left:330px;top:1130px;font-size:64px;font-weight:800;transform:translate(-50%,-50%);"><div id="s1-t2">গোড়ালি ফাটে</div></div>
+<div class="t r" style="left:820px;top:1130px;font-size:64px;font-weight:800;transform:translate(-50%,-50%);"><div id="s1-t3">হাত খসখসে</div></div>
+
+</div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.18},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function rise(tl, sel, at){ tl.fromTo(sel,{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.22); }
+function steam(tl, sel, at, dur){ document.querySelectorAll(sel).forEach((p,i)=>{ const st=at+i*0.35; let t=st; while(t<at+dur){ tl.fromTo(p,{opacity:0,y:0,scaleX:1},{opacity:0.85,y:-60,duration:0.6,ease:'sine.out'},t); tl.to(p,{opacity:0,y:-150,scaleX:1.4,duration:0.9,ease:'sine.in'},t+0.6); t+=1.5; } }); }
+function stamp(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:2.2,rotation:-24},{opacity:1,scale:1,rotation:-8,duration:0.3,ease:'power4.in'},at); }
+
+
+
+focus(tl,'#s1-a',0.05);
+pop(tl,'#s1-c1',0.472); focus(tl,'#s1-t1',1.36);
+tl.fromTo('.s1-l-ck',{opacity:0},{opacity:1,duration:0.4,stagger:0.05},1.36);
+pop(tl,'#s1-c2',1.586); draw(tl,'.s1-f-cr',2.529,0.5); focus(tl,'#s1-t2',2.529);
+pop(tl,'#s1-c3',2.755); focus(tl,'#s1-t3',3.1);
+
+tl.fromTo('#s1-drift',{scale:1,y:0},{scale:1.05,y:-12,duration:4.697,ease:'none'},0);
+sceneOut(tl,'s1',4.697);
+window.__timelines["s1"] = tl;
+})();
+</script>
+</template>
