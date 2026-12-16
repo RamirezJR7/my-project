@@ -1,5 +1,7 @@
 """Music bed + SFX stems for bijoy-dibos-1971 (JR 3D short). Then: python3 mix.py audio/voice.wav music.wav sfx.wav"""
-import numpy as np, subprocess, wave
+import numpy as np, subprocess, wave, json as _j0
+_R0=_j0.load(open('work2/remap_shots.json'))
+TS = lambda t: float(np.interp(t * 30, _R0['old'], _R0['new'])) / 30
 
 SR = 48000
 DUR = 2637 / 30
@@ -76,11 +78,11 @@ def drone(t0, t1, root=38):
     d = t1 - t0; n = int(d * SR); t = np.arange(n) / SR
     s = np.sin(2 * np.pi * midi(root) * t) + 0.5 * np.sin(2 * np.pi * midi(root + 7) * t) + 0.25 * np.sin(2 * np.pi * midi(root + 12) * t * 1.002)
     s = lp_fast((s * np.minimum(1, t / 0.8) * np.clip((d - t) / 1.0, 0, 1)).astype(np.float32), 500); place(music, s, t0, 0.45)
-tension(0.0, 15.0, 45)
-tension(15.1, 38.8, 43)
-tension(38.9, 53.2, 45)
-calm(53.3, 72.6)
-calm(72.7, 84.4, 64)
+tension(0.0, TS(15.0), 45)
+tension(TS(15.1), TS(38.8), 43)
+tension(TS(38.9), TS(53.2), 45)
+calm(TS(53.3), TS(72.6))
+calm(TS(72.7), 84.4, 64)
 drone(84.5, DUR, 45)
 # ---------------- sfx ----------------
 sfx = np.zeros(N, np.float32)
@@ -175,7 +177,11 @@ def street_amb(d):
         tt = rng.uniform(0, d - 0.4); i = int(tt * SR); m = int(0.12 * SR); tb = np.arange(m) / SR
         s[i:i + m] += (np.sin(2 * np.pi * 2300 * tb) * (np.mod(tb * 28, 1) < 0.5) * 0.18).astype(np.float32)   # rickshaw bell
     return s.astype(np.float32)
-F = lambda f: f / 30
+import json as _j
+_R=_j.load(open('work2/remap_shots.json'))
+def unmap(g): return float(np.interp(g, _R['old'], _R['new']))
+F = lambda f: unmap(f) / 30
+TS = lambda t: unmap(t * 30) / 30
 def rain(d):
     n = int(d * SR); t = np.arange(n) / SR
     return (hp_fast(lp_fast(noise(d), 7000), 1800) * 0.5 * np.minimum(1, t / 0.3) * np.minimum(1, (d - t) / 0.2)).astype(np.float32)

@@ -3,6 +3,7 @@ import * as T from './toon.js';
 import * as P from './paint.js';
 import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, TEXT } from './story.js';
 import { buildSets, bnDigits, drawLungs } from './sets.js';
+import { remap } from './remap.js';
 const q2 = (x) => Math.round(x * 50) / 50;
 // Bangla/Latin fonts for diegetic text must be loaded before any canvas texture is painted.
 await Promise.all(['800 100px BnSerif', '800 100px BnSans'].map((f) => document.fonts.load(f, 'অআ')));
@@ -287,7 +288,8 @@ const swapForNd = (on) => {
   });
 };
 
-window.renderFrame = (f) => {
+window.renderFrame = (f0) => {
+  const f = remap(f0); // voice re-aligned per paragraph (v2): new frame -> story frame
   const S = shotAt(f), L = lightFor(S, f), C = camAt(f);
   applyLight(L, f);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));

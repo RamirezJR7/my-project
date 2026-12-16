@@ -66,6 +66,25 @@ def request(text, voice):
     return None
 
 
+def strip_tail(pcm):
+    """Gemini TTS ends every clip with a ~0.16 s loud buzz (positive DC offset) after >=20 ms of silence.
+    It sounded like a click/noise at every cut (user 2026-12-16). Drop it, keep the speech."""
+    s = array.array("h"); s.frombytes(pcm); n = len(s); ms = RATE // 1000
+    for c in range(max(0, n - 185 * ms), max(0, n - 100 * ms), ms):
+        gap = s[max(0, c - 20 * ms):c]
+        tail = s[c:]
+        if gap and max(abs(v) for v in gap) < 600 and sum(tail) / max(1, len(tail)) > 1500:
+            return s[:c].tobytes()
+    return pcm
+
+
+def fade(pcm, ms=10):
+    s = array.array("h"); s.frombytes(pcm); f = min(len(s) // 2, RATE * ms // 1000)
+    for i in range(f):
+        k = i / f; s[i] = int(s[i] * k); s[-1 - i] = int(s[-1 - i] * k)
+    return s.tobytes()
+
+
 def trim(pcm, thr=300, keep=0.08):
     s = array.array("h"); s.frombytes(pcm)
     idx = [i for i, v in enumerate(s) if abs(v) > thr]
@@ -83,11 +102,11 @@ def synth(text, voice, cache):
         prompt = f"### DIRECTOR'S NOTES\nStyle: {style}\n\n### TRANSCRIPT\n{text}" if style else text
         cp = os.path.join(cache, hashlib.md5(f"{MODEL}|{voice}|{prompt}".encode()).hexdigest() + ".pcm")
         if os.path.exists(cp):
-            return trim(open(cp, "rb").read()), name
+            return fade(trim(strip_tail(open(cp, "rb").read()))), name
         pcm = request(prompt, voice)
         if pcm and len(pcm) / (2 * RATE) / chars <= MAX_SEC_PER_CHAR:
             open(cp, "wb").write(pcm)
-            return trim(pcm), name
+            return fade(trim(strip_tail(pcm))), name
         print(f"  style '{name}' kaj kore ni (error ba style pora hoyeche), porerta try korchi", file=sys.stderr)
     raise SystemExit(3)
 

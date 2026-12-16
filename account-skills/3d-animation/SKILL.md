@@ -1,6 +1,6 @@
 ---
 name: 3d-animation
-version: 1.17
+version: 1.18
 description: "3D Animation: make a vertical (9:16) animated cartoon short, 20 s to just under 3 min (length follows the topic), in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or Reels/Shorts story video in Bangla (বাংলা) or English. Trigger when the user says '3D animation banao', '3d animation video banao', '3D short banao', 'short 3D', 'cartoon short banao'. Not for long videos (use 2d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -88,7 +88,8 @@ Then run `bash <skill>/kit/tools/setup.sh ~/shorts/<slug>`. It copies the engine
 - Chromium: use the pre-installed Playwright browser with `--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`. That gives CPU WebGL at about 3-10 s per frame.
 
 ### 4.1 Timing
-Run `python3 timing.py voice.mp3 script.txt --out work`.
+Run `python3 timing.py voice.mp3 script.txt --out work`. **Gemini voice (`voice.lines.json` exists): always add `--lines voice.lines.json`**, so each paragraph clip is aligned on its own and no phrase slips into the next paragraph (without it, bijoy-dibos-1971_v1 had pictures and captions 2-6 s behind the voice).
+- Gemini voice made before 2026-12-16 (setup v2.65) ends every clip with a ~0.16 s buzz (a click at each cut): run `python3 tools/gemini_clean_voice.py voice.wav voice.lines.json voice_clean.wav` first. `tools/gemini_tts.py` now strips it itself.
 - With whisper or faster-whisper installed, it uses word timestamps.
 - Otherwise it aligns script phrases (split at punctuation) to silence-detected speech segments, with a DP that matches syllables to duration and penalises sentence ends inside a segment and long gaps inside a phrase.
 - With no ASR and no script, ask for the script. Claude cannot hear audio.

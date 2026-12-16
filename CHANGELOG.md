@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.65 — 2026-12-16
+- User: "bijoy dibos kharap" + "sound cut e noise". Karon 1: Gemini TTS protita clip er sheshe ~0.16 s buzz (DC offset) dey → cut e click. `tools/gemini_tts.py` ekhon nije kete fele (+10 ms fade); purono voice er jonno `tools/gemini_clean_voice.py`. Karon 2: `timing.py` paragraph shima mante na → bijoy_v1 e para 1-3 ek phrase pichone (chobi/caption voice theke 2-6 s late). 3d-animation v1.18: `timing.py --lines voice.lines.json` (protita paragraph alada align). bijoy-dibos-1971_v2 (`build/remap.js` frame remap) + dhaka-batash-bish_v2 (noise chara).
+
 ## v2.64 — 2026-12-15
 - Video `videos/bijoy-dibos-1971/` (3D short, user: ready by 16 December): notun set racecourse (table, rails, POW board, 1971 flag with map), village, forest, camp, salute (cannons + 31 counter), soudho (seven triangular planes); 1971 cast (freedom fighters incl. a woman, generic allied/khaki soldiers, 1971 townspeople). Gemini Charon.
 

@@ -24,3 +24,7 @@ Facts: no exact clock time (the document says 1631 IST; local time differs), no 
 | 16 | 2181-2636 | একটা টেবিলে, একটা কলমে... নয় মাস, অসংখ্য মানুষের ত্যাগ | Table close-up → crane up | Signed paper and pen, pull up over the cheering crowd; label নয় মাস; follow card from 84.7 s |
 
 JR brand: corner watermark (intro + ident at 50 %), centre logo, JR logo on race-course, camp and park signs. One-word captions. Faces kept above the caption strip.
+
+## v2 (2026-12-16) — user: "kharap kore dile" + noise at cuts
+- v1 timing was wrong: pause-based `timing.py` ignored paragraph breaks, so paragraphs 1-3 ran one phrase late (pictures/captions 2-6 s behind the voice). v2: aligned per paragraph (now `timing.py --lines`), `phrases.json` updated, `build/remap.js` maps new frames → old story frames (anchors in `build/remap_shots.json`), SFX/music cues in `audio_bijoy.py` mapped the same way.
+- Gemini end-of-clip buzz removed (`tools/gemini_clean_voice.py`), 10 ms fades.
