@@ -28,7 +28,7 @@ export const SHOTS = [
   { id: 'pen', set: 'racecourse', a: 2181, b: 2345, light: 'golden' },
   { id: 'outro', set: 'racecourse', a: 2346, b: 2636, light: 'goldenLate' },
 ];
-export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f < s.b + 1) || SHOTS[SHOTS.length - 1]; // < b+1: remapped (fractional) frames between b and the next a stay in their shot
 const smooth = E.smooth;
 export const shakeAt = () => 0;
 
