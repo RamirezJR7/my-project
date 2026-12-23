@@ -17,3 +17,17 @@ cp account-skills/jr-video-studio/SKILL.md "$S/SKILL.md"
 [ "$(find "$S" -type f | wc -l)" -lt 200 ]
 OUT="$PWD/account-skills/jr-video-studio.zip"; rm -f "$OUT"; (cd "$T" && zip -qrD "$OUT" jr-video-studio)
 echo "jr-video-studio.zip $(du -h "$OUT" | cut -f1), $(find "$S" -type f | wc -l) files"
+
+# ---- other AIs, from the same files
+# Codex + Antigravity: both read <project>/.agents/skills/<skill>/SKILL.md
+A="$T/agents/.agents/skills"; mkdir -p "$A"; cp -r "$S" "$A/"; cat account-skills/jr-video-studio/other-ai/agents_note.md >> "$A/jr-video-studio/SKILL.md"
+OUT2="$PWD/account-skills/jr-video-studio-codex-antigravity.zip"; rm -f "$OUT2"; (cd "$T/agents" && zip -qrD "$OUT2" .agents)
+echo "$(basename "$OUT2") $(du -h "$OUT2" | cut -f1)"
+# ChatGPT Project: one rules file (knowledge) + instructions (other-ai/chatgpt_project_instructions.txt)
+RULES="$PWD/account-skills/jr-video-studio/other-ai/JR_Video_Studio_Rules.md"
+{ echo "# JR Video Studio: all rules in one file"; echo; echo "Built by tools/build_studio.sh; do not edit by hand. Paths in the text point to files of the GitHub repo or the installed skill."
+  for g in SKILL.md jr-motion/GUIDE.md categories/2d-animation/README.md account-skills/2d-animation/GUIDE.md account-skills/2d-animation/references/story-format.md \
+      categories/3d-animation/README.md account-skills/3d-animation/GUIDE.md categories/stickman-motivation/README.md categories/documentary/README.md ideas/PERFORMANCE.md; do
+    printf '\n\n==================== PART: %s ====================\n\n' "$g"; awk 'NR==1&&/^---$/{f=1;next} f&&/^---$/{f=0;next} !f' "$S/$g"
+  done; } > "$RULES"
+echo "$(basename "$RULES") $(du -h "$RULES" | cut -f1)"
