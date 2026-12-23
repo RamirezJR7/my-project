@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.65 — 2026-12-23
+- Voice noise fix (shob video): Gemini ekhon puro WAV file pathay; `tools/gemini_tts.py` header ar metadata-keo shobdo bhebe bajato, tai protita clip er shuru-sheshe jore noise. Ekhon shudhu asol audio ney (`pcm_of`). Purono cache-o thik hoy.
+
 ## v2.64 — 2026-12-18
 - 3D Animation (user, test; kaj korle shob video): swipe-away komate hook niyom (frame 0 = shobcheye obak muhurto + 3-5 shobder lekha, line 1 ≤ 12 shobdo shock/proshno, tarikh/itihash diye shuru na, proshno pinned comment e). JR corner logo intro 0 s → 2.5 s (`tools/jr_brand/brand_short.py`, `JR_WM_INTRO_AT`). `categories/3d-animation/README.md`. Bhumikompo topic ar na.
 
