@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.68 — 2026-12-23
+- Stickman Motivation er notun default style (user: "etai rakho", `baba-261_v1` dekhe): mukh chara stickman, painterly background, nil raat / ushno flashback, ek video ek golpo, chhoto English ALL CAPS subtitle, soja pith. `categories/stickman-motivation/README.md` notun kore lekha; purono style `old-dark-style.md` (shudhu user chaile). Code: `videos/baba-261/build/`.
+
 ## v2.67 — 2026-12-23
 - Notun `docs/CLAUDE_PROJECT.md`: claude.ai Project er naam, description ar instructions (Claude Code chara chat theke repo clone kore video banano; voice AI Studio theke user upload kore).
 
