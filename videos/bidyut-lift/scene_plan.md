@@ -1,22 +1,25 @@
-# bidyut-lift: "পুরো দেশে বিদ্যুৎ চলে গেলে কী হবে?" (3D short, 9:16, Bangla)
+# bidyut-lift: scene plan (script v2, voice v3)
 
-User OK (script, scene plan, frame 0): 2026-12-23. Voice: Gemini Charon, no style, 62.13 s. 30 fps, total 1908 frames.
+9:16, 30 fps, 2262 frames (75.4 s). Voice: one continuous Gemini take, 74.02 s. Frame ranges = `build/web/story.js` SHOTS.
 
-| Frames | Voice | Scene |
+| Frames | Set | What happens |
 |---|---|---|
-| 0-142 | পুরো দেশ অন্ধকার, আর আপনি লিফটে একা আটকে আছেন | Dark lift, Rafi's face in phone light, 4 % battery, headline |
-| 143-327 | রাফির ফোনে চার্জ মাত্র চার শতাংশ, আর আটতলায় তার বৃদ্ধ মা একা | Building cutaway: stuck lift (3rd floor), camera rises to the mother (8th) |
-| 328-409 | সে অ্যালার্ম চাপল, কেউ এল না | Lift button panel; empty lobby |
-| 410-538 | মাকে ফোন করল; ... লাইন কেটে গেল | Phone call, no signal |
-| 539-751 | বাইরে তখন ... পানির পাম্প | Dhaka from above going dark, street lamps, dry kitchen tap |
-| 752-930 | এটা শুধু কল্পনা নয় ... তেরো কোটি মানুষ | Bangladesh map going dark (north-west stays partly lit) |
-| 931-992 | প্রায় সাত ঘণ্টা | Hospital ward, nurse with phone light |
-| 993-1137 | ... সাড়ে সাত হাজার মোবাইল টাওয়ার | Rows of towers switching off, counter |
-| 1138-1282 | রাফির ফোনও নিভে গেল ... কিন্তু থামল | Phone dies; hands on the lift door, then off |
-| 1283-1381 | লিফট হঠাৎ চললে সেটাই সবচেয়ে বিপজ্জনক | Shaft view: lift between floors jerks, warning |
-| 1382-1544 | হঠাৎ দরজার ওপাশে একটা আলো ... তুই ভেতরে? | Golden light in the door gap |
-| 1545-1705 | যে মা সিঁড়ি ভাঙতে পারেন না ... | Mother with a hurricane lamp on the dark stairs, 8th to 3rd floor |
-| 1706-1757 | বিদ্যুৎ ফিরল রাতে | City lights come back |
-| 1758-1907 | কিন্তু অন্ধকারে আলো এনেছিলেন মা। ফলো করুন | Mother and son on the landing; follow card |
-
-Facts: 4 Oct 2022, at least 130 million people (BPDB via AP/VOA), almost 7 hours; about 7,500 mobile sites offline by ~7:30 pm, nurses working by phone light (The Daily Star). Do not force lift doors (Northeastern University safety guide). Rafi and his mother are fictional.
+| 0-158 | lift | Rafi shocked in the dark lift, phone 4%. Headline "লিফটে আটকা, দেশ অন্ধকার!" |
+| 159-360 | cut | Building cut open: stuck car, camera cranes up to the mother on the 8th floor, knee pain |
+| 361-397 | panel | Finger presses the alarm |
+| 398-431 | lobby | Empty lobby, alarm flashing |
+| 432-655 | lift / cut | Last call: "বাবা, তুই কোথায়?", line cut |
+| 656-822 | city | City blocks, then street lamps go out |
+| 823-863 | tap | Tap runs dry |
+| 864-911 | towers | Mobile tower lights go out |
+| 912-1111 | map | 4 Oct 2022: 13 crore people, about 7 hours (north-west stays lit) |
+| 1112-1168 | lift | Phone dies |
+| 1169-1311 | door | Pulls the doors, then stops |
+| 1312-1415 | cut | Lift car jerks: "দরজা টানবেন না" |
+| 1416-1500 | lift | Waits in the dark, clock turning |
+| 1501-1726 | door | Golden light in the gap, mother's voice |
+| 1727-1864 | stairs | Mother walks down from 8 to 3 with the hurricane lamp |
+| 1865-1911 | city | Power returns |
+| 1912-1986 | landing | Hug |
+| 1987-2124 | city | One lamp lights a dark city |
+| 2125-2261 | landing | "মাকে ফোন করুন", follow card |
