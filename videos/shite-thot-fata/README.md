@@ -7,3 +7,4 @@
 - `mix.py`: synth SFX, original synth music, final mix (voice -16 LUFS, music ~-31 LUFS, ducked).
 - Corner JR logo: `anim_cards.py` (JR_WM_ONLY) intro + idents at 25/50/75 %, overlaid at finish (`brand_windows.json`).
 - Channel: explainer -> @AR_RAMIREZ7.
+- **v2 (2026-12-23, user feedback):** loud noise at the end of every paragraph (13.7, 36.3, 53.8, 77.1, 105.2, 127, 137.9 s) removed. Cause: WAV metadata of the Gemini answer played as sound. `fix_voice.py` rebuilds `voice.wav` from the cached clips at the same positions, then `mix.py`; the picture is the v1 stream, unchanged.

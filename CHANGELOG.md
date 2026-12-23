@@ -4,6 +4,23 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.68 — 2026-12-23
+- Stickman Motivation er notun default style (user: "etai rakho", `baba-261_v1` dekhe): mukh chara stickman, painterly background, nil raat / ushno flashback, ek video ek golpo, chhoto English ALL CAPS subtitle, soja pith. `categories/stickman-motivation/README.md` notun kore lekha; purono style `old-dark-style.md` (shudhu user chaile). Code: `videos/baba-261/build/`.
+
+## v2.67 — 2026-12-23
+- Notun `docs/CLAUDE_PROJECT.md`: claude.ai Project er naam, description ar instructions (Claude Code chara chat theke repo clone kore video banano; voice AI Studio theke user upload kore).
+
+## v2.66 — 2026-12-23
+- Sound effect niyom (user, shob video): sound effect realistic, asol record kora; code diye banano shobdo na (`jr-motion` 1.36, `3d-animation` 1.19, `2d-animation` 1.19). Karon: bidyut-lift er 26 s ar 40 s er shobdo user er baje legeche. Zip duita notun.
+- Environment `my-project-video` e `mcp.vidiq.com` allow kora holo (asol sound effect download, user OK).
+- 2D engine: project er `sfx/` folder e asol shobder file dile shudhu segulo baje (`engine/audio.py`); folder na thakle age er moto.
+
+## v2.65 — 2026-12-23
+- Voice noise fix (shob video): Gemini ekhon puro WAV file pathay; `tools/gemini_tts.py` header ar metadata-keo shobdo bhebe bajato, tai protita clip er shuru-sheshe jore noise. Ekhon shudhu asol audio ney (`pcm_of`). Purono cache-o thik hoy.
+
+## v2.64 — 2026-12-18
+- 3D Animation (user, test; kaj korle shob video): swipe-away komate hook niyom (frame 0 = shobcheye obak muhurto + 3-5 shobder lekha, line 1 ≤ 12 shobdo shock/proshno, tarikh/itihash diye shuru na, proshno pinned comment e). JR corner logo intro 0 s → 2.5 s (`tools/jr_brand/brand_short.py`, `JR_WM_INTRO_AT`). `categories/3d-animation/README.md`. Bhumikompo topic ar na.
+
 ## v2.63 — 2026-12-15
 - Voice (user, shob video): `tools/gemini_tts.py` er default voice `Bodi` → **`Charon`** (user Charon ke "Bodi" bolen). CLAUDE.md, AGENTS.md, QUICKSTART, jr-motion v1.35, 2d-animation v1.18, 3d-animation v1.18 e likha; zip abar.
 

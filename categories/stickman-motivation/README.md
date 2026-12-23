@@ -1,20 +1,53 @@
 # Category: Stickman Motivation Video (স্টিকম্যান মোটিভেশন ভিডিও)
 
 **Trigger:** user "stickman motivation video banao <topic>" / "motivation video" / "life lesson video" bolle ei category.
-**Kon topic e:** jibon er shikkha, bhul vs thik obhyas (dhoirjo vs taratari, roj ektu vs ekdine shob, bhoy vs cheshta...).
-**Workflow:** `jr-motion` skill er step 1-6. Style ar golper niyom ei file + `guide.md` (user er dewa "Dark Minimalist Stick-Figure" guide, 2026-11-30).
+**Default style:** `baba-261` er look (user pochhondo korechhen, 2026-12-23: "sob-i thik ache, etai rakho"). Purono gara 2.5D style: `old-dark-style.md` + `guide.md`, shudhu user chaile.
+**Workflow:** `jr-motion` skill er step 1-6 (topic user dibe, script + scene plan → OK, voice, build, `_v1`). Ei file er look/subtitle niyom `jr-motion` er look er age.
 
-## Look
-- **Character:** **shada stickman** (`#F2F2F2`), mota gol (capsule) haat-pa, mota gara outline (`#111114`), ekpashe dhushor rim chhaya (`#9A9EA6`); dur er haat-pa ektu dhushor (`#C9CCD3`). **Chokh ache** (kalo oval, pitpit). Frame er 30-55% uchu, kokhono chhoto na.
-- **Poribesh:** gara 2.5D (`#0B0B0E`-`#262932`): raater shohor, perspective mejhe, ghor; aloy diye mood: lamp er amber cone, raat → bhor (amber `#FF9F1C`, gold `#FFD166`), thanda nil `#38BDF8`, bipod lal `#EF4444`. Ghori ghore, calendar (দিন ১ → দিন ১০০), progress line.
-- **Golpo:** **10-12 s er chhoto golpo**, ek video te kayekta (30 s = 3, 60 s = 5), shob ek theme e. Protita golpo 3 beat: shuru (1x) → contrast/porishrom (druto fast-forward) → payoff (1x: jeter anondo dui haat tule / bhenge pora), tarpor 0.5 s kalo fade. Layout ghuriye: 2 jon ek frame e / 3 jon / 1 joner journey / split-screen.
-- **Haat-pa plain (user er niyom, 2026-11-30):** protita haat/pa **ek tana, chikon tukro**: kunui/hantu te kono dag, kata, ba alada outline dekha jabe na. Build: protita limb er **age outline copy, tarpor shada copy** (same joint chain, CSS var root theke inherit), segment-by-segment outline na.
-- **Nora-chora:** joint pose (kandh-kunui, uru-hantu), anticipation (bosa → laf), landing e squash, dhakka te camera kape, dhulo.
-- **Lekha:** character er upore 1-3 shobder label, payoff e gold header (3-8 shobdo), counter. Bangla, Baloo Da 2 ExtraBold.
+## Look (short film, 9:16, 30 fps)
+- **Character:** shada gol matha, **kono mukh/chokh na**; chikon haat-pa, gara haate-aka outline, shohoj poshak. Abeg shudhu **shorirer bhongi** te (matha nichu, haat barano, jorie dhora).
+- **Cast ek:** protita scene e ek-i character ek-i poshak, rong, matra (`CAST` in `rig.py`). Notun golper cast alada, tobe render er age cast sheet dekho.
+- **Pith shobshomoy soja** (`back` ≤ .15). Kuja pith user er kachhe "protibondhi" legechhe. Klanto/dukkho = matha ar kaadh nichu, pith baka na. Pore gele: ek hatu gere, haat hatur upor.
+- **Background:** painterly, adha-bastob; norom bloom, vignette, halka grain.
+- **Duita rong er jogot:** bortoman/lorai = thanda nil raat + brishti; flashback = ushno badami-beige + sonali bulb er alo. Rong bodlaile dorshok shomoy bodol bojhe.
+- **Nora-chora:** mosrin, ektu bhasha; hata te pa pichhlabe na, cycle e pa pedal e thakbe. Camera dhire push/pull. Match cut (jemon chaka → chaka).
 
-## Guide er je niyom bodlano (user er niyom jeté)
-Guide bole: subtitle nai, watermark nai, mukh nai, English label, -14 LUFS bass music. Amra: **chokh thakbe, Bangla label, JR watermark, norom music** (`jr-motion`). Voiceover dile subtitle `jr-motion` er niyome; voice chara (shudhu chobi + music) user chaile.
+## Golpo
+- **Ek video = ek puro golpo**, ~60-75 s, prothom purush ("ami") e. Gothon: frame 0 te shobcheye kothin muhurto → flashback (keu ekjon kosto korechhe) → shikkha ek line e → uthe darano → abeger shesh.
+- Ekta **nirdishto shonkha ba jinish** puro golpo badhe (jemon 261: din, dag, jersey number). Chhoto line, ek line = ek scene (~14 line).
+- Voice bhasha: shuddho promito Bangla (`jr-motion`). Majhe kotha chara 2-4 s er cinematic muhurto rakho (jemon overtake).
+- Golpo/character kalponik hole `post.txt` te lekho. Comment proshno abeger (jemon "আপনার জন্য সবচেয়ে বেশি কষ্ট কে করেছেন?").
 
-## Build
-- `demo_build.py`: rig (`man()`; joint angle CSS var root e (`--thN`, `--uaN`...), nested SVG group, protita limb outline-copy + shada-copy, rim filter), pose list (`stand, low, high, crouch, jump, victory, kneel, sit, write, slump`), 2 golpo (deyal banano, 100 din). `python3 demo_build.py` → `demo2/` HyperFrames project; assets ager video theke copy koro, `pad.wav`/`thud.wav`/`chime.wav` ffmpeg e banano.
-- Demo output: `stickman_demo_v3.mp4` (24 s, plain haat-pa; v2 e joint e dag chhilo). Video repo te rakha hoy na.
+## Subtitle
+- **English ALL CAPS**, chhoto shada chikon sans-serif (Inter, 40 px @1080), **box chara**, halka chhaya, matha-r kachhe, fade in/out. Banner, lamp, deyal er dag er upor na (`PLACE` in `film.py`). User Bangla chaile Bangla.
+- Text upore 14 %, niche 30 %, dane 12 % er moddhe na.
+
+## Sound
+- **Asol record kora effect** (vidIQ `vidiq_sound_effect_search`, free, `includeAudioUrls: true`; download e `curl -L` lagbe). Repo te commit na. Music: norom piano + pad, code e banano chole.
+- Voice majhe, shob miliye ~-16 LUFS, effect voice er 50 % er beshi na.
+
+## Brand
+Kone JR logo (intro + 3 ident), majhe halka logo, ~50 % e follow pill (3 s, matha/subtitle er upore khali jayga), shesh line er shathe follow card.
+
+## Build (`videos/baba-261/build/`, copy kore notun video te bodlao)
+| File | Kaj |
+|---|---|
+| `rig.py` | character, cycle, rider, IK, painterly, brishti, reflection, subtitle, grade |
+| `scenes.py` | background (raat er rasta, dokan, ghor) |
+| `film.py` | timeline (`VOICE`, `SUBS`, `CUTS`), protita scene, walk cycle, logo, card, render |
+| `film_sound.py`, `sound.py` | mix, music, effect er cue list |
+| `pill.py` | follow pill |
+
+```
+pip install skia-python scipy          # libEGL ba Inter font na thakle: apt-get install libegl1 libgl1 fonts-inter
+export BRAND=<scratch>/brand; mkdir -p $BRAND/wmanim/wm_intro $BRAND/wmanim/wm_ident
+python3 tools/jr_brand/make_overlays_short.py $BRAND "<proshno line 1>|<line 2>"
+JR_WM_ONLY=1 JR_WM_W=108 JR_WM_TOP=80 python3 tools/jr_brand/anim_cards.py $BRAND/wmanim
+for n in wm_intro wm_ident; do ffmpeg -i $BRAND/wmanim/$n.mov $BRAND/wmanim/$n/%03d.png; done
+cd videos/<slug>/build && python3 pill.py
+python3 film.py stills <dir> 0 3 7.6 ...                # age still dekho
+python3 film.py render <seg.mp4> <frame_a> <frame_b>    # 4 bhag ek shathe; 64 s = ~8 min
+python3 film_sound.py <voice.wav> <sfx dir> <out.wav>
+```
+Segment gulo `ffmpeg -f concat -c copy` e jora, tarpor audio (volume + limiter) mux. 1440x2560, maxrate 10M (64 s = ~78 MB).
+**Pathanor age:** 0.5 s por por frame dekho; druto muhurto (pora, finish) 10 frame/s e dekho.

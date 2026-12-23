@@ -14,7 +14,7 @@ This repository holds everything needed to make videos for the **JR** channel (B
 | A normal explainer (tips, science, "keno hoy?") | `video banao <topic>` | 9:16 short or 16:9 long | Bangla | [`jr-motion`](.claude/skills/jr-motion/SKILL.md) workflow, style **preset 1 · Kagoj** or **2 · Rong** (HTML + GSAP via HyperFrames) |
 | A long animated story (business, history, psychology) | `2D animation video banao <topic>` | 16:9, 3-15 min | Bangla / English | [`categories/2d-animation`](categories/2d-animation/) → skill [`account-skills/2d-animation`](account-skills/2d-animation/) (Python + skia) |
 | A short cartoon story for Reels/Shorts | `3D animation video banao <topic>` | 9:16, 20 s - 3 min (topic onujayi) | Bangla / English | [`categories/3d-animation`](categories/3d-animation/) → skill [`account-skills/3d-animation`](account-skills/3d-animation/) (three.js in headless Chromium) |
-| A life-lesson stickman video | `stickman motivation video banao <topic>` | short or long | Bangla | [`categories/stickman-motivation`](categories/stickman-motivation/) |
+| A life-lesson stickman video | `stickman motivation video banao <topic>` | short (60-75 s) | Bangla voice, English subtitle | [`categories/stickman-motivation`](categories/stickman-motivation/) |
 | A documentary / investigation | `documentary video banao <topic>` | 16:9 | Bangla | [`categories/documentary`](categories/documentary/) |
 
 The user gives the topic; the AI never picks one on its own (if the user asks for ideas, it gives 5-8 animation-friendly ideas researched on vidIQ). Every video: script + scene plan → user OK → **the AI makes the voice with Gemini** → build → preview → render → **MP4 given to the user as a file** (the user puts it on Google Drive). Details and brand rules (JR watermark, Follow card, subtitles, safe zones, music levels) are in [`jr-motion`](.claude/skills/jr-motion/SKILL.md).
@@ -40,6 +40,7 @@ tools/gemini_tts.py                Gemini voice (default for every video): male,
 tools/tts_elevenlabs.py             ElevenLabs voice with an API key (only if the user asks), optional word timestamps
 docs/QUICKSTART.md                  exact commands per video type
 docs/AUTONOMOUS.md                  schedule mode: rules for scheduled/unattended agents (dot, Duet, Claude tasks)
+docs/CLAUDE_PROJECT.md              text to paste into a claude.ai Project (making videos without Claude Code)
 AGENTS.md · GEMINI.md · CLAUDE.md   instructions for AIs
 CHANGELOG.md                        version history of this setup (update it on every change)
 ```
