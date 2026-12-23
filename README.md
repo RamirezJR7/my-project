@@ -40,6 +40,7 @@ tools/gemini_tts.py                Gemini voice (default for every video): male,
 tools/tts_elevenlabs.py             ElevenLabs voice with an API key (only if the user asks), optional word timestamps
 docs/QUICKSTART.md                  exact commands per video type
 docs/AUTONOMOUS.md                  schedule mode: rules for scheduled/unattended agents (dot, Duet, Claude tasks)
+docs/CLAUDE_PROJECT.md              text to paste into a claude.ai Project (making videos without Claude Code)
 AGENTS.md · GEMINI.md · CLAUDE.md   instructions for AIs
 CHANGELOG.md                        version history of this setup (update it on every change)
 ```
