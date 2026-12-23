@@ -24,6 +24,7 @@ The user gives the topic; the AI never picks one on its own (if the user asks fo
 ```
 .claude/skills/jr-motion/SKILL.md   main rulebook: brand, workflow, presets, voice, sound, Drive (Banglish)
 account-skills/                     skills for upload to claude.ai (Settings → Capabilities → Skills)
+  jr-video-studio/ (+ .zip)        JR Video Studio: one skill with everything; zip built by tools/build_studio.sh
   2d-animation/  (+ .zip)          2D Animation: SKILL.md + engine/ (Bangla + English)
   3d-animation/ (+ .zip)          3D Animation: SKILL.md + kit/ (Bangla + English)
   jr-style-video/ (+ .zip)          older account skill (kept as is; jr-motion wins inside this repo)
