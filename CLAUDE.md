@@ -74,4 +74,5 @@ User kono niyom/setting/style update korte bolle, edit er **age ekta chhoto pros
 - `README.md` (manush) ar `AGENTS.md` (onno AI): English e repo map.
 - `tools/gemini_tts.py`: Gemini voice (male, user er style, 1 s/2 s pause, `voice.lines.json` e line timing). Prottek video er voice.
 - `tools/jr_brand/`: JR watermark, subscribe card, follow card (long 16:9 video er final mux).
+- `docs/CLAUDE_PROJECT.md`: claude.ai Project e bosanor instructions (Claude Code chara video banano).
 - `CHANGELOG.md`: setup er version history.
