@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.64 — 2026-12-18
+- 3D Animation (user, test; kaj korle shob video): swipe-away komate hook niyom (frame 0 = shobcheye obak muhurto + 3-5 shobder lekha, line 1 ≤ 12 shobdo shock/proshno, tarikh/itihash diye shuru na, proshno pinned comment e). JR corner logo intro 0 s → 2.5 s (`tools/jr_brand/brand_short.py`, `JR_WM_INTRO_AT`). `categories/3d-animation/README.md`. Bhumikompo topic ar na.
+
 ## v2.63 — 2026-12-15
 - Voice (user, shob video): `tools/gemini_tts.py` er default voice `Bodi` → **`Charon`** (user Charon ke "Bodi" bolen). CLAUDE.md, AGENTS.md, QUICKSTART, jr-motion v1.35, 2d-animation v1.18, 3d-animation v1.18 e likha; zip abar.
 
