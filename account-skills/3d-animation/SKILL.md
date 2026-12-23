@@ -1,6 +1,6 @@
 ---
 name: 3d-animation
-version: 1.18
+version: 1.19
 description: "3D Animation: make a vertical (9:16) animated cartoon short, 20 s to just under 3 min (length follows the topic), in Bangla or English: flat 2D bean-head cartoon characters in a colourful inked 3D world (three.js) with gliding cameras and depth of field. Writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or Reels/Shorts story video in Bangla (বাংলা) or English. Trigger when the user says '3D animation banao', '3d animation video banao', '3D short banao', 'short 3D', 'cartoon short banao'. Not for long videos (use 2d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -156,7 +156,8 @@ Render stills at each shot's middle plus the transitions and key actions: `node 
 Send the sheet to the user with a one-line shot summary, then start the full render.
 
 ### 4.7 Sound (`audio.py` → stems → `mix.py`)
-Rewrite the cue table for the story; the synths stay. `audio.py` writes only stems (`music.wav`, `sfx.wav`).
+**Realistic sound effects (user 2026-12-23, all videos):** use real recorded effects, not the synths in `audio.py`. Find them with a sound library (vidIQ `vidiq_sound_effect_search`, free; download the WAVs into `sfx/` straight away) and place them on the cue table. If no fitting recording exists, use another real sound or leave the moment silent. Never repeat one sound rapidly (16 fast ticks for street lamps and a synthetic door scrape were rejected). Do not commit the files.
+Rewrite the cue table for the story; the synths are only for the music bed. `audio.py` writes only stems (`music.wav`, `sfx.wav`).
 - Music: a short march-like loop (kick/snare, plucked bass, brass pad). It stops at the twist line, then a low drone continues.
 - SFX on events (in frames/30): whooshes on big moves, thunk on stamps, rumble+crash on collapses, scrape on metal, ting on reveals, sting on the twist, creaks, snap, splash, snore, leaves, water ambience.
 - Mix with `python3 mix.py voice.mp3 music.wav sfx.wav`. It sets music to exactly 50 % of the voice's gated RMS (−6 dB) and SFX to 50 % with peaks capped at 0.7× the voice peak. It prints the measured levels: confirm music shows −6.0 dB vs voice and SFX is at or below that.
