@@ -23,3 +23,10 @@
 | 1912-1986 | landing | Hug |
 | 1987-2124 | city | One lamp lights a dark city |
 | 2125-2261 | landing | "মাকে ফোন করুন", follow card |
+
+## Notes for v2 (user, 2026-12-23; not now)
+
+Sound effects the user disliked; make them realistic or use a different sound (`build/audio.py`):
+
+- 26 s (frames 771-816, street lamps going out): 16 fast synthetic `tick()` sounds
+- 40 s (frames 1184-1254, pulling the lift doors): synthetic `scrape()` + `creak()`
