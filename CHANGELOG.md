@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.66 — 2026-12-23
+- Sound effect niyom (user, shob video): sound effect realistic, asol record kora; code diye banano shobdo na (`jr-motion` 1.36, `3d-animation` 1.19, `2d-animation` 1.19). Karon: bidyut-lift er 26 s ar 40 s er shobdo user er baje legeche. Zip duita notun.
+- 2D engine: project er `sfx/` folder e asol shobder file dile shudhu segulo baje (`engine/audio.py`); folder na thakle age er moto.
+
 ## v2.65 — 2026-12-23
 - Voice noise fix (shob video): Gemini ekhon puro WAV file pathay; `tools/gemini_tts.py` header ar metadata-keo shobdo bhebe bajato, tai protita clip er shuru-sheshe jore noise. Ekhon shudhu asol audio ney (`pcm_of`). Purono cache-o thik hoy.
 
