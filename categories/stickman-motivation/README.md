@@ -24,7 +24,7 @@
 
 ## Sound
 - **Asol record kora effect** (vidIQ `vidiq_sound_effect_search`, free, `includeAudioUrls: true`; download e `curl -L` lagbe). Repo te commit na. Music: norom piano + pad, code e banano chole.
-- Voice majhe, shob miliye ~-16 LUFS, effect voice er 50 % er beshi na.
+- Voice majhe, shob miliye ~-16 LUFS, effect voice er 50 % er beshi na. Whoosh/dhakka khub norom, bass-drop na (`jr-motion` Step 4).
 
 ## Brand
 Kone JR logo (intro + 3 ident), majhe halka logo, ~50 % e follow pill (3 s, matha/subtitle er upore khali jayga), shesh line er shathe follow card.

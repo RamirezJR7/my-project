@@ -2,7 +2,7 @@
 name: jr-video-studio
 description: "JR Video Studio: make every kind of video for the JR channel, in Bangla or English, from topic to finished MP4 with voice, music, sound effects, subtitles and JR branding. Covers explainers (long 16:9 or short 9:16), long 2D animated stories, 3D cartoon shorts, stickman motivation and documentary videos. Use whenever the user says 'video banao', 'video banabo', 'ভিডিও বানাও', '2D animation', '3D animation', 'animated story', 'cartoon short', 'Reels', 'stickman motivation' or 'documentary video', asks for a video idea, script, scene plan, title or thumbnail for the JR channel, or names JR Video Studio. Replaces the older skills jr-style-video, 2d-animation and 3d-animation."
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # JR Video Studio
@@ -47,6 +47,8 @@ A fix request changes only the part the user named and becomes `_v2`, `_v3`. Nev
 - **Script:** pure standard Bangla (শুদ্ধ প্রমিত: হয়েছে, করেছে, দিয়েছে), address the viewer as আপনি, no slang. Strong hook in the first 2-3 seconds, no intro or greeting, and a story that follows cause and effect to a complete ending. It must not stop suddenly.
 - **Voice:** make it with `python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav` (model `gemini-3.8-flash-tts`, male voice Charon). Use the user's full style or none, never a shortened one. It needs `GEMINI_API_KEY` in the environment; never print, save or ask for the key in chat. If the tool exits with code 3, or there is no key, give the user `voice_script.txt` and ask for a voice upload. If the user uploads a voice, use that.
 - **Sound effects are real recordings** (switch, door, footsteps, water), never synthesized ticks or scrapes. Find them with vidIQ `vidiq_sound_effect_search` (`includeAudioUrls: true`, download at once, host `mcp.vidiq.com`). If nothing fits, use another real sound or leave the moment silent. Don't repeat one sound rapidly. Ask before anything that costs credits. The voice always stays clearly on top of music and effects.
+- **Soft hits (user 2026-12-23, all videos):** every whoosh and impact is very soft and low: about a quarter of the normal effect level, highs cut (low-pass around 700 Hz). No drum-like thuds, hard hits or bass drops; for a dramatic moment (blackout, black card) use a gentle power-down or fade, or silence.
+- **ElevenLabs credits:** never spend them on images, music or effects; ElevenLabs is for voice only, and only if the user asks. Photos of real objects come from Unsplash or Wikimedia Commons, or the user makes them in ChatGPT/Gemini from a prompt you write. Cut backgrounds locally (`rembg`) and paint out brand logos. No paid or watermarked stock.
 - **Subtitles, safe zone, watermark, follow card:** as the chosen guide says. 3D shorts show one word at a time, stickman videos small English capitals, the rest the large two-line subtitle.
 - **Pictures:** original characters, no emoji, no photographer names on screen, never edit the user's photo.
 - **Channel:** explainers go to YouTube `@AR_RAMIREZ7`; 2D and 3D Animation go to `@JR7WhatIf`. Facebook "Abdur Rahman" and Instagram `@ramirez.jr77` are the same for all.

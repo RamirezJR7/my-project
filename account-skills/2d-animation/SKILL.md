@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-version: 1.19
+version: 1.20
 description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / business / history / psychology video in Bangla (বাংলা) or English. Trigger when the user says '2D animation banao', '2d animation video banao', 'long 2D', 'animated story video banao' or asks for a long 2D animated video. Not for short vertical videos (use 3d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -77,6 +77,7 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 
 ### 3.6 Sound + final
 - **Realistic sound effects (user 2026-12-23, all videos):** use real recorded effects (vidIQ `vidiq_sound_effect_search`, free; download straight away) instead of the engine's synthesized ones. Put them in `<P>/sfx/` named after the event (`whoosh.wav`, `step.wav`, `tick.wav`, `pop.wav`, `boom.wav`...; any other name also works in a shot's `sfx` list). With that folder the engine uses only those files, and a name without a file stays silent. Do not commit the files.
+- **Soft hits (user 2026-12-23, all videos):** every whoosh and impact is very soft and low: about a quarter of the normal effect level, highs cut (low-pass around 700 Hz). No drum-like thuds, hard hits or bass drops; for a dramatic moment (blackout, black card) use a gentle power-down or fade, or silence. The engine does this by itself for `whoosh`, `boom`, `thud`, `sting` and `rumble`.
 - `python3 -m engine audio <P>`: original music from `mood`, SFX from the shot events, voice untouched, mastered to about -14 to -15 LUFS. Music should read about -18 to -21 dB under the voice (`--music-db -20` for quieter, `--mood calm` to change style).
 - `python3 -m engine final <P>` → `<P>/out/<title>.mp4`. Or `python3 -m engine all <P>` once the storyboard is written.
 
