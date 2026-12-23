@@ -4,6 +4,11 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.70 — 2026-12-23
+- Notun skill **JR Video Studio** (`account-skills/jr-video-studio/SKILL.md` 1.0 + `.zip`): explainer, 2D, 3D, stickman, documentary shob ek skill e, repo-r moto folder. Zip banay `tools/build_studio.sh` (`zip_skills.sh` o eta chalay); niyom shudhu ager file ei edit hoy, alada copy nai.
+- Udahoron: explainer `shite-thot-fata`, stickman `baba-261` (`cricket-ball-swing` purono niyom er, tai zip e nai).
+- `jr-style-video` er purono niyom ney nai (ElevenLabs voice, 4 preset, "Raj" character, follow card e chobi, Drive upload). Purono skill gulo repo te ache.
+
 ## v2.69 — 2026-12-23
 - (kaj 2026-12-16) User: "bijoy dibos kharap" + "sound cut e noise". Karon 1: Gemini TTS protita clip er sheshe ~0.16 s buzz (DC offset) dey → cut e click. `tools/gemini_tts.py` ekhon nije kete fele (+10 ms fade); purono voice er jonno `tools/gemini_clean_voice.py`. Karon 2: `timing.py` paragraph shima mante na → bijoy_v1 e para 1-3 ek phrase pichone (chobi/caption voice theke 2-6 s late). 3d-animation v1.18: `timing.py --lines voice.lines.json` (protita paragraph alada align). bijoy-dibos-1971_v2 (`build/remap.js` frame remap) + dhaka-batash-bish_v2 (noise chara).
 
