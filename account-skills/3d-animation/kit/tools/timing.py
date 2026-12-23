@@ -2,7 +2,11 @@
 """Word timings for a voiceover -> words.json + phrases.json.
 
 Usage:
-  python3 tools/timing.py voice.mp3 [script.txt] [--out work/]
+  python3 tools/timing.py voice.mp3 [script.txt] [--out work/] [--lines voice.lines.json]
+
+--lines (Gemini voice: tools/gemini_tts.py writes voice.lines.json): align each line/paragraph clip
+on its own, so a phrase can never slip across a paragraph boundary. Use it whenever the file exists.
+(Without it, bijoy-dibos-1971_v1 had paragraphs 1-3 one phrase late: pictures 2-6 s behind the voice.)
 
 1. If faster-whisper or openai-whisper is importable, transcribe with word timestamps (best).
 2. Otherwise needs the script text: detects speech segments by silence (ffmpeg silencedetect),
@@ -92,7 +96,7 @@ def align(script, segs):
     return words, phr, cost
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = sys.argv[1:]; args = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--lines"))]
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "."
     os.makedirs(out, exist_ok=True)
     audio = args[0]; script = open(args[1]).read() if len(args) > 1 and os.path.exists(args[1]) else (args[1] if len(args) > 1 else None)
@@ -105,6 +109,16 @@ if __name__ == "__main__":
             if re.search(r"[,.;:!?।]$", w["w"]): phr.append({"text": " ".join(x["w"] for x in cur), "s": cur[0]["s"], "e": cur[-1]["e"]}); cur = []
         if cur: phr.append({"text": " ".join(x["w"] for x in cur), "s": cur[0]["s"], "e": cur[-1]["e"]})
         src = "whisper"
+    elif "--lines" in sys.argv:  # per clip: phrases stay inside their own paragraph
+        import tempfile
+        L = json.load(open(sys.argv[sys.argv.index("--lines") + 1])); words, phr, costs = [], [], []
+        for k, ln in enumerate(L):
+            tmp = os.path.join(tempfile.gettempdir(), f"timing_clip{k}.wav")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", audio, "-ss", str(ln["start"]), "-to", str(ln["end"]), tmp], check=True)
+            sg, _ = speech_segments(tmp); w_, p_, c_ = align(ln["text"], sg); costs.append(c_); o = ln["start"]
+            words += [dict(x, s=round(x["s"] + o, 3), e=round(x["e"] + o, 3)) for x in w_]
+            phr += [dict(x, s=round(x["s"] + o, 3), e=round(x["e"] + o, 3)) for x in p_]
+        src = f"silence-align per line ({len(L)} clips, cost {sum(costs):.2f})"
     elif script:
         words, phr, cost = align(script, segs); src = f"silence-align (cost {cost:.2f})"
     else:
