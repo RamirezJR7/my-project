@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.71 — 2026-12-23
+- User OK (shob video): (1) whoosh/dhakka khub norom, dhol/bass-drop na; (2) ElevenLabs credit chobi/music/effect e na, chobi Unsplash/Commons ba user er ChatGPT/Gemini theke. Duita-i account er `jr-style-video` v2.6 e chhilo, repo te chhilo na. Oi skill er shada-kalo stickman character niyom neya hoy nai.
+- `jr-motion` 1.37, `2d-animation` 1.20 (engine nijei whoosh/boom/thud/sting/rumble norom kore), `3d-animation` 1.21, `jr-video-studio` 1.1; shob zip notun.
+
 ## v2.70 — 2026-12-23
 - Notun skill **JR Video Studio** (`account-skills/jr-video-studio/SKILL.md` 1.0 + `.zip`): explainer, 2D, 3D, stickman, documentary shob ek skill e, repo-r moto folder. Zip banay `tools/build_studio.sh` (`zip_skills.sh` o eta chalay); niyom shudhu ager file ei edit hoy, alada copy nai.
 - Udahoron: explainer `shite-thot-fata`, stickman `baba-261` (`cricket-ball-swing` purono niyom er, tai zip e nai).

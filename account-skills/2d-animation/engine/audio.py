@@ -151,6 +151,11 @@ def real_sfx(P):
     return out
 
 
+# user rule (all videos): whooshes and impacts are always soft and low, never a drum-like hit
+SOFT = {"whoosh", "boom", "thud", "sting", "rumble"}
+def soften(x): return lp(x, 700) * .25
+
+
 def build(P, mood=None, music_db=-17.0, sfx_db=-9.0):
     from .render import setup, _G, whip_flags
     from .shots import build as build_shot
@@ -161,27 +166,30 @@ def build(P, mood=None, music_db=-17.0, sfx_db=-9.0):
     L = tl.duration; N = int(L * SR) + SR; voice = np.zeros((N, 2))
     for (a, b, o) in tl.voice_segments(): place(voice, vx[int(a * SR):int(b * SR)], o)
     mutes = [(s["t0"], s["t1"]) for s in tl.shots if s["silent"] and s["spec"].get("kind") == "title"]
-    music = music_bed(L, mood, mutes)[:N]; sfx = np.zeros((N, 2)); whips = whip_flags(tl)
+    music = music_bed(L, mood, mutes)[:N]; sfx = np.zeros((N, 2)); ref = np.zeros((N, 2)); whips = whip_flags(tl)
     real = real_sfx(P); hush = np.zeros(1)
     def fx(name, *a):
-        if real is not None: return real.get(name, hush)
-        return globals()[name](*a) if name not in SFX else SFX[name]()
+        if real is not None: x = real.get(name, hush)
+        else: x = globals()[name](*a) if name not in SFX else SFX[name]()
+        return x
+    def put(name, t, gain, pan=0.0, *a):
+        x = fx(name, *a); place(ref, x, t, gain, pan); place(sfx, soften(x) if name in SOFT else x, t, gain, pan)
     if real is not None: print("real sfx:", ", ".join(real) or "none")
-    for (a, b) in mutes: place(sfx, fx("boom"), a, .6)
+    for (a, b) in mutes: put("boom", a, .6)
     for i, s in enumerate(tl.shots):
-        if whips[i]: place(sfx, fx("whoosh"), s["t1"] - .3, .45, rng.uniform(-.3, .3))
-        if s["spec"].get("kind") == "title" and not s["silent"]: place(sfx, fx("boom"), s["t0"], .4)
+        if whips[i]: put("whoosh", s["t1"] - .3, .45, rng.uniform(-.3, .3))
+        if s["spec"].get("kind") == "title" and not s["silent"]: put("boom", s["t0"], .4)
         shot = build_shot(s, tl, _G["cast"], _G["env"]) if True else None
         for name, t in shot.sfx_events():
             if name == "steps":
                 walk_d = (s["t1"] - s["t0"]) if any(a.walk for a in shot.actors) else 1.1
-                for k in range(int(walk_d / .285)): place(sfx, fx("step"), t + .1 + k * .285, .35, -.4 + .03 * k)
+                for k in range(int(walk_d / .285)): put("step", t + .1 + k * .285, .35, -.4 + .03 * k)
             elif name == "tick":
-                for k in range(18 if real is None else 1): place(sfx, fx("tick"), t + .05 + k * .07, .35, .2)
-            elif name.startswith("rumble:"): place(sfx, fx("rumble", float(name.split(":")[1])), t, .9)
-            elif name in SFX or name in (real or {}): place(sfx, fx(name), t, .8 if name != "thud" else 1.0, rng.uniform(-.3, .3))
-        if shot.pol: place(sfx, fx("sting"), shot.pol["t"], .5)
-    sfx += (lp(rng.standard_normal(N), 400) * 0.003)[:, None]
+                for k in range(18 if real is None else 1): put("tick", t + .05 + k * .07, .35, .2)
+            elif name.startswith("rumble:"): put("rumble", t, .9, 0.0, float(name.split(":")[1]))
+            elif name in SFX or name in (real or {}): put(name, t, .8 if name != "thud" else 1.0, rng.uniform(-.3, .3))
+        if shot.pol: put("sting", shot.pol["t"], .5)
+    room = (lp(rng.standard_normal(N), 400) * 0.003)[:, None]; sfx += room; ref += room
     # ---- level lock (gated RMS of the voice is the reference; the voice itself is untouched)
     vm = np.abs(voice).mean(1); env = lp(vm, 6, 1); gate = env > np.percentile(env[env > 0], 40) * .5 if (env > 0).any() else env > 0
     vref = np.sqrt(np.mean(voice[gate] ** 2)) if gate.any() else .1
@@ -190,9 +198,11 @@ def build(P, mood=None, music_db=-17.0, sfx_db=-9.0):
     speech = np.clip(env / (np.percentile(env[gate], 50) + 1e-9), 0, 1) if gate.any() else np.zeros(N)
     duck = 1 - .45 * lp(speech, 3, 1).clip(0, 1); music *= duck[:, None]
     tt = np.arange(N) / SR; music *= np.minimum(1, tt / .4)[:, None] * np.clip((L - .2 - tt) / 1.2, 0, 1)[:, None]
-    srms = np.sqrt(np.mean(sfx[np.abs(sfx).mean(1) > 1e-3] ** 2)) + 1e-9 if (np.abs(sfx).mean(1) > 1e-3).any() else 1.0
-    sfx *= vref * 10 ** (sfx_db / 20) / srms; vpk = np.abs(voice).max() + 1e-9; spk = np.abs(sfx).max()
-    if spk > .7 * vpk: sfx *= .7 * vpk / spk
+    # the effect level is set on `ref` (before softening), so soft hits stay soft
+    loud = np.abs(ref).mean(1) > 1e-3; srms = np.sqrt(np.mean(ref[loud] ** 2)) + 1e-9 if loud.any() else 1.0
+    g = vref * 10 ** (sfx_db / 20) / srms; vpk = np.abs(voice).max() + 1e-9; spk = np.abs(ref).max() * g
+    if spk > .7 * vpk: g *= .7 * vpk / spk
+    sfx *= g
     mix = voice + music + sfx
     os.makedirs(os.path.join(P, "work"), exist_ok=True); rawp = os.path.join(P, "work", "mix_raw.wav"); sf.write(rawp, mix[:int(L * SR)].astype(np.float32), SR)
     for nm, x in (("voice", voice), ("music", music), ("sfx", sfx)): sf.write(os.path.join(P, "work", f"stem_{nm}.wav"), x[:int(L * SR)].astype(np.float32), SR)
