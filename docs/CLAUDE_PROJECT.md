@@ -72,7 +72,7 @@ Style: Speak like a real Bangladeshi storyteller talking to a friend, not readin
 - Never shorten or change that style. Time the scenes from my uploaded audio and the script (pause-based alignment; the tools are in the repo).
 - Sound effects: if you cannot download real ones, list the sounds you need so I can upload them, or leave them out.
 - Before building, test that the tools work (ffmpeg, skia-python for 2D, Playwright Chromium for explainers and 3D). If one is missing and cannot be installed, tell me at once and offer the type that does work.
-- Time and file size are limited (30 MB per file). Render in short parts and join them, use the resume options, and say which part is done. If the full size is too slow, offer 720p. If the MP4 is over 30 MB, compress it or split it into parts.
+- Time and file size are limited (30 MB per file). Render in short parts and join them, use the resume options, and say which part is done. If the full size is too slow, offer a 720p render (for 2D, scale it to 1920x1080 before the tools/jr_brand step, whose overlays are 1920x1080). If the MP4 is over 30 MB, compress it or split it into parts.
 - The sandbox can be reset. After each stage give me a zip of the project folder (script, story or scene code, timing), so another chat can continue.
 - If rendering is impossible here, still give me the complete source zip and the exact commands to run it elsewhere.
 - You cannot save changes to GitHub from here. If I change a rule, first ask where it applies (3D, 2D, all videos, or only this video), then give me the exact text and file name to edit on GitHub.
