@@ -59,7 +59,7 @@ bash finish.sh "<title>"                                # -14 LUFS, encode, QA â
 ```
 
 ## 5. Stickman Motivation / Documentary
-- Stickman Motivation: read `categories/stickman-motivation/README.md` + `guide.md`; adapt `demo_build.py` (writes a HyperFrames project), then render as in step 2.
+- Stickman Motivation: read `categories/stickman-motivation/README.md`; copy `videos/baba-261/build/` and follow the Build section there (skia, Python). The old dark style (`old-dark-style.md`, `guide.md`, `demo_build.py`) is only for when the user asks for it.
 - Documentary: read `categories/documentary/README.md`; `cd categories/documentary/tools && npm i three@0.149.0 d3-geo@3.1.0 topojson-client@3.1.0 world-atlas@2.0.2 && node bake_map.mjs map.json`, then from `categories/documentary/`: `WORK=<folder> MAP=tools/map.json OUT=<out> python3 demo_build_v2.py` (adapt the 3D object, map view and cards to the topic), then render as in step 2.
 
 ## 6. After changing rules or skills

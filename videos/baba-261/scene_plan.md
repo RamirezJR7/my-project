@@ -1,11 +1,10 @@
-# baba-261 · "বাবা কেন ২৬১ দিন হেঁটেছিলেন?" (Stickman Motivation, style test)
+# baba-261 · "বাবা কেন ২৬১ দিন হেঁটেছিলেন?" (Stickman Motivation, approved style)
 
 Status: `baba-261_v1.mp4` built 2026-12-23 with the user's own voice (one voice for all lines, only the pauses between lines are longer). 64 s, 1440x2560, 30 fps. Build: `build/film.py` (scenes, needs `$BRAND` from `tools/jr_brand` + `build/pill.py`), `build/film_sound.py` (mix; real recorded effects from the vidIQ sound library, not in the repo).
 User feedback: no hunched back. Every pose keeps a straight spine (`back` <= .15); the fallen pose is one knee down, hand on the other knee.
 
-- 9:16, 30 fps, 64 s, one story. Look comes from the prompt of the user's friend, for this video only:
+- 9:16, 30 fps, 64 s, one story. Look comes from the prompt of the user's friend, now the category default (approved 2026-12-23):
   no face, thin dark-outlined stickmen, painterly backgrounds, bloom, vignette, grain, small ALL-CAPS subtitle near the speaker's head.
-  Different from the category README (eyes, 10-12 s mini stories, large subtitle). README/skill are not changed until the user asks.
 - Palettes: race + rain = cold navy; flashback = warm brown-beige with golden bulb.
 - Voice: uploaded by the user.
 - Music: soft piano/pad at -30 LUFS. JR: corner logo with intro, centre logo 7 %, follow pill at half time, follow card on the last line.
