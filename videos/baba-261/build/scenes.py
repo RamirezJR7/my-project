@@ -106,8 +106,8 @@ def fallen(t=0):
     for x, y, r in ((905, 1172, 30), (985, 1166, 24)):  # riders disappearing up the road
         im, _ = cast_layer(lambda q: rider(q, 'rival', x - r, y, r, .3, spin=True), (60, 76, 116)); c.drawImage(im, 0, 0); glow(c, x - r * .6, y - 2.4 * r, 60, (255, 40, 40), 230); c.drawCircle(x - r * .6, y - 2.4 * r, 5, fill((255, 120, 110)))
     def d(q):
-        q.save(); q.translate(500, 1400); q.rotate(-6); q.scale(1, .50); q.skew(-.38, 0); bike(q, 0, 0, 128, 'son', .5, .9); q.restore()
-        return person(q, 'teen', 330, 1335, 640, hipo=(-15, 21), lean=62, hands=((9, 23.5), (15, 25.5)), feet=((-37, 0), (-31, 2)), knee=(-1, -1), elbow=(1, 1), tilt=38, back=.9, hoff=(2.5, 6), toes=(70, 70))
+        q.save(); q.translate(545, 1400); q.rotate(-6); q.scale(1, .50); q.skew(-.38, 0); bike(q, 0, 0, 128, 'son', .5, .9); q.restore()
+        return person(q, 'teen', 290, 1335, 640, hipo=(-12, 23.5), lean=34, hands=((1, 28), (12.5, 17)), feet=((-32, 0), (13, 0)), elbow=(1, 1), tilt=26, back=0, hoff=(2.2, 2.2), toes=(62, 0))
     im, (hd, _) = cast_layer(d, (224, 232, 255), (580, 470, 1700, (225, 235, 255), 24), .38)
     c.drawOval(skia.Rect(130, 1300, 640, 1352), fill((4, 7, 18), 190, 16)); c.drawOval(skia.Rect(520, 1366, 1060, 1420), fill((4, 7, 18), 180, 16)); reflect(c, im, 1396, .22); c.drawImage(im, 0, 0); r = random.Random(2)
     for _ in range(46): x, y = r.uniform(60, 1040), r.uniform(1200, 1800); q = r.uniform(6, 26); c.drawOval(skia.Rect(x - q, y - q * .25, x + q, y + q * .25), stroke((190, 208, 240), 1.6, r.uniform(40, 130)))
@@ -167,7 +167,7 @@ def home(t=0, n=186):
         else: c.drawLine(x - 56, y + 40, x - 4, y + 6, stroke((66, 38, 26), 4.6, 220))
     c.drawLine(520, 0, 520, 372, stroke((36, 22, 16), 6)); glow(c, 520, 410, 900, (255, 190, 92), 120); glow(c, 520, 410, 190, (255, 232, 170), 255); c.drawCircle(520, 410, 32, fill((255, 250, 226))); c.drawRect(skia.Rect(504, 362, 536, 388), fill((50, 34, 26)))
     def d(q):
-        a = person(q, 'father', 900, 1392, 800, face=-1, lean=11, hands=((-1, 28), (2, 28)), feet=((-7, 0), (6, 0)), elbow=(1, 1), tilt=22, back=.75, hoff=(1, 2))
+        a = person(q, 'father', 900, 1392, 800, face=-1, lean=11, hands=((-1, 28), (2, 28)), feet=((-7, 0), (6, 0)), elbow=(1, 1), tilt=22, back=.12, hoff=(1.5, 1.5))
         hx_, hy_ = a[1]; q.drawPath(smooth([(hx_ - 34, hy_ + 26), (hx_ - 20, hy_ - 4), (hx_ + 20, hy_ - 4), (hx_ + 34, hy_ + 26)], False), stroke(INK, 7)); rr = skia.RRect.MakeRectXY(skia.Rect(hx_ - 46, hy_ + 22, hx_ + 46, hy_ + 100), 10, 10); q.drawRRect(rr, stroke(INK, 11)); q.drawRRect(rr, grad((hx_ - 46, 0), (hx_ + 46, 0), [C((214, 214, 208)), C((140, 142, 146))])); q.drawLine(hx_ - 44, hy_ + 56, hx_ + 44, hy_ + 56, stroke(INK, 4))
         m = person(q, 'mother', 540, 1385, 730, face=-1, lean=-1, hands=((-2, 27), (17, -20)), feet=((-4, 0), (5, 0)), elbow=(1, 1), tilt=-10)
         k = person(q, 'child', 236, 1448, 440, hipo=(0, 0), hands=((-2, 24), (22, -8)), feet=((-4, 0), (4, 0)), elbow=(1, 1), tilt=-14, lean=-2); q.drawLine(m[1][0], m[1][1], m[1][0] - 20, m[1][1] - 16, stroke(INK, 10)); return a, m, k
@@ -197,7 +197,7 @@ def cast_sheet(t=0):
     person(c, 'father', 170, 720, 560, hands=((-4, 27), (4, 27))); person(c, 'mother', 420, 720, 515, hands=((9, 20), (10, 21)), elbow=(-1, -1)); person(c, 'teen', 665, 720, 505, hands=((-4, 27), (4, 27))); person(c, 'child', 900, 720, 340, hands=((-3, 23), (22, -8)), elbow=(1, 1))
     name(150, 775, 'FATHER', 'cap, grey clothes'); name(410, 775, 'MOTHER', 'bun, mauve, apron'); name(665, 775, 'SON (TEEN)', 'orange jersey'); name(915, 775, 'SON (CHILD)', 'grey-blue shirt')
     rider(c, 'teen', 140, 1250, 80, .12, spin=False); rider(c, 'rival', 660, 1250, 80, .42, spin=False); name(260, 1305, 'SON RACING', 'red-brown bike, 261'); name(780, 1305, 'RIVAL', 'teal + white, teal helmet')
-    person(c, 'teen', 170, 1740, 340, hipo=(-10, 21), lean=62, hands=((9, 23), (15, 25)), feet=((-35, 0), (-29, 1)), tilt=38, back=.9, hoff=(2, 6), toes=(70, 70)); person(c, 'teen', 440, 1740, 330, hands=((-19, -20), (19, -20)), elbow=(-1, 1), feet=((-9, 0), (9, 0)), tilt=-16); person(c, 'father', 680, 1740, 350, lean=16, hands=((2, 27), (6, 26)), tilt=30, back=.9, hoff=(1, 3)); person(c, 'mother', 890, 1740, 330, hands=((13, -4), (12, -5)), elbow=(1, 1), tilt=20, lean=3)
+    person(c, 'teen', 170, 1740, 340, hipo=(-12, 23.5), lean=34, hands=((1, 28), (12.5, 17)), feet=((-32, 0), (13, 0)), elbow=(1, 1), tilt=26, back=0, hoff=(2.2, 2.2), toes=(62, 0)); person(c, 'teen', 440, 1740, 330, hands=((-19, -20), (19, -20)), elbow=(-1, 1), feet=((-9, 0), (9, 0)), tilt=-16); person(c, 'father', 680, 1740, 350, lean=12, hands=((2, 27), (5, 27)), tilt=24, back=.12, hoff=(1.5, 1.5)); person(c, 'mother', 890, 1740, 330, hands=((13, -4), (12, -5)), elbow=(1, 1), tilt=20, lean=3)
     for x, n in ((170, 'fallen'), (440, 'victory'), (680, 'tired'), (890, 'worried')): c.drawString(n, x - g.measureText(n) / 2, 1812, g, fill((190, 202, 226)))
     f = skia.Font(BOLD, 40); c.drawString('BABA-261  ·  CHARACTER SHEET', 60, 100, f, fill((255, 255, 255))); return arr(s.makeImageSnapshot())[..., :3]
 

@@ -1,6 +1,7 @@
 # baba-261 · "বাবা কেন ২৬১ দিন হেঁটেছিলেন?" (Stickman Motivation, style test)
 
-Status: **waiting for the user's OK** (script, scene plan, character sheet, subtitle language). No voice or full build yet.
+Status: user asked to build with generated audio (2026-12-23). Waiting for the voice: the Gemini daily limit was reached, only line 10 (father, Orus) exists.
+User feedback: no hunched back. Every pose keeps a straight spine (`back` <= .15); the fallen pose is one knee down, hand on the other knee.
 
 - 9:16, 30 fps, about 75 s, one story. Look comes from the prompt of the user's friend, for this video only:
   no face, thin dark-outlined stickmen, painterly backgrounds, bloom, vignette, grain, small ALL-CAPS subtitle near the speaker's head.
@@ -28,4 +29,4 @@ Status: **waiting for the user's OK** (script, scene plan, character sheet, subt
 
 Comment question on the follow card: আপনার জন্য সবচেয়ে বেশি কষ্ট কে করেছেন?
 
-Code: `build/rig.py` (characters, bike, lighting), `build/scenes.py` (key frames), `build/clip.py` (motion test). Needs `skia-python` and `libegl1`.
+Code: `build/rig.py` (characters, bike, lighting), `build/scenes.py` (key frames), `build/clip.py` (motion test), `build/sound.py` (rain, tyres, music, voice mix). Needs `skia-python`, `scipy` and `libegl1`.

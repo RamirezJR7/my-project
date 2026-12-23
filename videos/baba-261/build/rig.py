@@ -115,8 +115,10 @@ def torso(c, ch, hip, sh, u, o, back=0.0):
     if s.get('dress'):
         pts = [P(1.03, -3.5), P(1.05, 2.5), P(.8, 6.6), P(.3, 5.6), P(-.55, 10.5), P(-1.02, 13), P(-1.06, 0), P(-1.02, -12), P(-.5, -10), P(.3, -5.6), P(.78, -6.8)]
     else:
-        pts = [P(1.03, -2.5), P(1.05, 2.0), P(.86, 6.0), P(.45, 5.4), P(.0, 5.4), P(-.09, 4.6), P(-.09, -4.8), P(.0, -5.6), P(.45, -5.6 - b), P(.86, -6.3 - b * .8)]
+        pts = [P(1.03, -2.5), P(1.05, 2.0), P(.86, 6.0), P(.45, 5.4), P(.06, 5.0), P(-.06, 3.6), P(-.06, -3.8), P(.06, -5.1), P(.45, -5.5 - b), P(.86, -5.9 - b * .8)]
     p = smooth(pts); cc = s['torso']
+    if not s.get('dress'):
+        pv = skia.Path().addCircle(*P(.0, -.2), 4.5 * u); inked(c, pv, s['shorts'][0] if s['shorts'] else s['leg'], o)
     c.drawPath(p, stroke(INK, o * 2)); c.drawPath(p, grad(P(.5, -9), P(.5, 9), [C(dark(cc, .72)), C(cc), C(mix(cc, (255, 255, 255), .14))], [0, .55, 1]))
     c.save(); c.clipPath(p, doAntiAlias=True)
     if s.get('speck'):
@@ -219,7 +221,7 @@ def rider(c, ch, x, y, R, t=0.0, cad=1.5, speed=9.0, lean=0.0, stand=0.0, spin=T
         limb(c, a, j, e, aw, o, f(s['arm']), f(sl[0]) if sl else None, sl[1] if sl else 0)
     far = lambda v: dark(v, .70); arm(far, .07 * R); leg(0, far); bike(c, x, y, R, 'son' if ch == 'teen' else 'rival', rot, crank, spin, 'main')
     c.drawPath(pth([sh, hd]), stroke(INK, .17 * R + 2 * o)); c.drawPath(pth([sh, hd]), stroke(WHITE, .17 * R))
-    leg(1, lambda v: v); torso(c, ch, hip, sh, R * .055, o, .32); head(c, ch, *hd, hr, o, 14); arm(lambda v: v, 0); c.restore()
+    leg(1, lambda v: v); torso(c, ch, hip, sh, R * .055, o, .08); head(c, ch, *hd, hr, o, 14); arm(lambda v: v, 0); c.restore()
     return hd[0], hd[1], hr
 
 

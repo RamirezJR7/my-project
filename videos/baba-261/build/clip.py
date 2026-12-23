@@ -1,11 +1,11 @@
-"""Silent motion test: python3 clip.py <out.mp4> [seconds]  (race scene, 4 processes)"""
+"""Motion test (picture only; sound: sound.py): python3 clip.py <out.mp4> [seconds]  (race scene, 4 processes)"""
 import subprocess, sys
 from multiprocessing import Pool
 from scenes import *
 
 
 def frame(i):
-    t = i / FPS; return race(t, "NOT TODAY." if t > 2.2 else None).tobytes()
+    t = i / FPS; return race(t, "FALLING IS NOT LOSING." if .8 <= t < 2.35 else "NOT GETTING UP IS." if 2.35 <= t < 4.4 else None).tobytes()
 
 
 if __name__ == "__main__":
