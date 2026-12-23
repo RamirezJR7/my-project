@@ -1,0 +1,60 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#14121A;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.1;font-weight:800;text-align:center}
+.r{color:#F00E14}
+.dark{background:#000}
+.dark .t{color:#fff}
+.dark .r{color:#F00E14;text-shadow:0 0 28px rgba(240,14,20,.75),0 0 60px rgba(240,14,20,.45)}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ln{fill:none;stroke:#14121A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lr{fill:none;stroke:#F00E14;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:0}
+.ph{position:absolute;filter:drop-shadow(0 18px 16px rgba(0,0,0,.22))}
+.card{position:absolute;background:#fff;border-radius:34px;box-shadow:0 14px 0 rgba(20,18,26,.10),0 18px 40px rgba(20,18,26,.10)}
+</style>
+<div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+<div id="s2-wrap" class="wrap"><div id="s2-drift" class="wrap">
+
+<div class="t " style="left:540px;top:420px;font-size:92px;font-weight:800;transform:translate(-50%,-50%);"><div id="s2-a">আপনারও কি এমন হয়?</div></div>
+<div id="s2-bub" class="card" style="left:190px;top:560px;width:700px;height:430px"></div>
+<svg class="full"><path id="s2-tail" d="M300,985 L260,1060 L380,988 Z" fill="#fff"/></svg>
+<div class="t " style="left:540px;top:650px;font-size:70px;font-weight:700;transform:translate(-50%,-50%);"><div id="s2-c">কমেন্টে লিখুন</div></div>
+<div id="s2-yes" class="abs" style="left:250px;top:740px;width:260px;height:160px;border-radius:40px;background:#F00E14;color:#fff;font-weight:800;font-size:92px;display:flex;align-items:center;justify-content:center">হ্যাঁ</div>
+<div id="s2-no" class="abs" style="left:570px;top:740px;width:260px;height:160px;border-radius:40px;background:#14121A;color:#fff;font-weight:800;font-size:92px;display:flex;align-items:center;justify-content:center">না</div>
+<svg id="s2-cur" class="abs" viewBox="0 0 24 24" style="left:430px;top:840px;width:90px;height:90px"><path d="M3,2 L3,20 L8,15 L11.5,22 L14.5,20.5 L11,14 L18,14 Z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>
+
+</div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.18},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function rise(tl, sel, at){ tl.fromTo(sel,{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.22); }
+function steam(tl, sel, at, dur){ document.querySelectorAll(sel).forEach((p,i)=>{ const st=at+i*0.35; let t=st; while(t<at+dur){ tl.fromTo(p,{opacity:0,y:0,scaleX:1},{opacity:0.85,y:-60,duration:0.6,ease:'sine.out'},t); tl.to(p,{opacity:0,y:-150,scaleX:1.4,duration:0.9,ease:'sine.in'},t+0.6); t+=1.5; } }); }
+function stamp(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:2.2,rotation:-24},{opacity:1,scale:1,rotation:-8,duration:0.3,ease:'power4.in'},at); }
+
+sceneIn(tl,'s2');
+
+focus(tl,'#s2-a',0.05);
+pop(tl,'#s2-bub,#s2-tail',1.805);
+rise(tl,'#s2-c',1.955);
+pop(tl,'#s2-yes',3.445); pop(tl,'#s2-no',4.13);
+tl.fromTo('#s2-cur',{opacity:0,x:260,y:260},{opacity:1,x:0,y:0,duration:0.5,ease:'power2.out'},3.545);
+tl.to('#s2-cur',{scale:0.8,duration:0.08,yoyo:true,repeat:1},4.095);
+tl.to('#s2-yes',{scale:0.9,duration:0.08,yoyo:true,repeat:1},4.095);
+
+tl.fromTo('#s2-drift',{scale:1,y:0},{scale:1.05,y:-12,duration:5.04,ease:'none'},0);
+sceneOut(tl,'s2',5.04);
+window.__timelines["s2"] = tl;
+})();
+</script>
+</template>
