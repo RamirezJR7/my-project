@@ -5,7 +5,7 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
 ## v2.72 — 2026-12-23
-- JR Video Studio onno AI er jonno (niyom bodlay nai): `account-skills/jr-video-studio-codex-antigravity.zip` (Codex + Antigravity, `.agents/skills/` folder shoho) ar ChatGPT Project er jonno `account-skills/jr-video-studio/other-ai/` (instructions + ek file e shob niyom). `tools/build_studio.sh` shob ek shathe banay.
+- JR Video Studio onno AI er jonno (niyom bodlay nai): `account-skills/jr-video-studio-codex-antigravity.zip` (Codex + Antigravity, `.agents/skills/` folder shoho) ar ChatGPT Project er jonno `account-skills/jr-video-studio/other-ai/` (instructions + ek file e shob niyom). `tools/build_studio.sh` shob ek shathe banay. ChatGPT video/slideshow banay na, shudhu script, voice er lekha, handover (test e kharap slideshow banano r por).
 
 ## v2.71 — 2026-12-23
 - User OK (shob video): (1) whoosh/dhakka khub norom, dhol/bass-drop na; (2) ElevenLabs credit chobi/music/effect e na, chobi Unsplash/Commons ba user er ChatGPT/Gemini theke. Duita-i account er `jr-style-video` v2.6 e chhilo, repo te chhilo na. Oi skill er shada-kalo stickman character niyom neya hoy nai.
