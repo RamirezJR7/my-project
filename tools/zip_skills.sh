@@ -7,3 +7,4 @@ for s in 2d-animation 3d-animation; do
   rm -f "$s.zip"; zip -qr "$s.zip" "$s" -x "*/__pycache__/*" "*.pyc" "*/.DS_Store"
   echo "$s.zip $(du -h "$s.zip" | cut -f1)"
 done
+bash ../tools/build_studio.sh

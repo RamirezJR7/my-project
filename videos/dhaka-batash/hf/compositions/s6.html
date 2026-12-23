@@ -1,0 +1,59 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#fff;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.1;font-weight:800;text-align:center;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.18)}
+.o{color:#FF6A2B}
+.ink{color:#16302D;text-shadow:none}
+.pill{background:#FFFFFF;color:#16302D;border-radius:999px;padding:8px 34px 2px;box-shadow:0 10px 0 rgba(0,0,0,.22);text-shadow:none}
+.pillo{background:#FF6A2B;color:#fff;border-radius:999px;padding:8px 34px 2px;box-shadow:0 10px 0 rgba(0,0,0,.22);text-shadow:none}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+</style>
+<div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+<div id="s6-wrap" class="wrap"><div id="s6-drift" class="wrap">
+
+<svg class="full">
+<g id="s6-hair"><circle cx="400" cy="790" r="210" fill="#5A3A22"/><circle cx="400" cy="790" r="210" fill="none" stroke="#3A2414" stroke-width="10"/>
+<path d="M290,680 C340,640 420,630 470,650" stroke="#8A6040" stroke-width="18" stroke-linecap="round" fill="none"/></g>
+<g id="s6-pm"><circle cx="800" cy="740" r="9" fill="#FF6A2B"/><circle cx="800" cy="740" r="30" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="8 8"/></g>
+</svg>
+<div class="t" style="left:400px;top:790px;font-size:80px;font-weight:800;transform:translate(-50%,-50%);"><div id="s6-l1" class="">চুল</div></div>
+<div class="t" style="left:800px;top:820px;font-size:52px;font-weight:800;transform:translate(-50%,-50%);"><div id="s6-l2" class="">PM2.5</div></div>
+<div class="t" style="left:540px;top:380px;font-size:110px;font-weight:800;transform:translate(-50%,-50%);"><div id="s6-a" class="">এত ছোট!</div></div>
+<div class="t o" style="left:540px;top:400px;transform:translate(-50%,-50%);font-size:110px" id="s6-cw"><span id="s6-n">০</span> গুণ সরু</div>
+
+</div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function pop(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.18},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function rise(tl, sel, at){ tl.fromTo(sel,{opacity:0,y:50},{opacity:1,y:0,duration:0.36,ease:'back.out(1.6)'},at); }
+function out(tl, sel, at){ tl.to(sel,{opacity:0,duration:0.2},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.22); }
+function blink(tl, sel, at){ tl.to(sel,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(sel,{scaleY:1,duration:0.08},at+0.08); }
+function drift(tl, sel, at, dur, dx, dy){ document.querySelectorAll(sel).forEach((p,i)=>{ const k=(i%5)-2, j=(i%3)-1; tl.fromTo(p,{x:0,y:0},{x:dx+k*14,y:dy+j*18,duration:dur,ease:'sine.inOut'},at); }); }
+function puffs(tl, sel, at, dur){ document.querySelectorAll(sel).forEach((p,i)=>{ let t=at+i*0.4; while(t<at+dur){ tl.fromTo(p,{opacity:0,y:0,scale:0.5},{opacity:0.9,y:-90,scale:1,duration:0.7,ease:'sine.out'},t); tl.to(p,{opacity:0,y:-220,scale:1.6,duration:0.9,ease:'sine.in'},t+0.7); t+=1.6; } }); }
+
+sceneIn(tl,'s6');
+
+focus(tl,'#s6-a',0.372);
+tl.set('#s6-hair,#s6-l1,#s6-cw',{opacity:0},0);
+tl.fromTo('#s6-pm',{opacity:0,scale:0,transformOrigin:'800px 740px'},{opacity:1,scale:1,duration:0.3,ease:'back.out(3)'},0.706);
+pop(tl,'#s6-l2',0.706);
+tl.fromTo('#s6-hair',{opacity:0,scale:0.2,transformOrigin:'400px 790px'},{opacity:1,scale:1,duration:0.45,ease:'back.out(1.5)'},1.039);
+pop(tl,'#s6-l1',1.239);
+tl.to('#s6-a',{opacity:0,duration:0.2},1.901);
+tl.to('#s6-cw',{opacity:1,duration:0.2},2.151);
+(function(){ const o={v:0}; const bn='০১২৩৪৫৬৭৮৯'; tl.to(o,{v:30,duration:0.7,ease:'power2.out',onUpdate:()=>{ document.querySelector('#s6-n').textContent=String(Math.round(o.v)).split('').map(d=>bn[d]).join(''); }},2.151); })();
+
+tl.fromTo('#s6-drift',{scale:1,y:0},{scale:1.05,y:-12,duration:4.795,ease:'none'},0);
+sceneOut(tl,'s6',4.795);
+window.__timelines["s6"] = tl;
+})();
+</script>
+</template>

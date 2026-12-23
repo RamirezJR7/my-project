@@ -1,0 +1,53 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#14121A;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.1;font-weight:800;text-align:center}
+.r{color:#F00E14}
+.dark{background:#000}
+.dark .t{color:#fff}
+.dark .r{color:#F00E14;text-shadow:0 0 28px rgba(240,14,20,.75),0 0 60px rgba(240,14,20,.45)}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ln{fill:none;stroke:#14121A;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lr{fill:none;stroke:#F00E14;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.steam{fill:none;stroke:#C9C4BC;stroke-width:14;stroke-linecap:round;opacity:0}
+.ph{position:absolute;filter:drop-shadow(0 18px 16px rgba(0,0,0,.22))}
+.card{position:absolute;background:#fff;border-radius:34px;box-shadow:0 14px 0 rgba(20,18,26,.10),0 18px 40px rgba(20,18,26,.10)}
+</style>
+<div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+<div id="s4-wrap" class="wrap dark"><div id="s4-drift" class="wrap">
+
+<svg class="full"><path class="s4-w lr" d="M180,760 C380,700 560,820 740,760 c60,-20 80,-80 30,-90 c-40,-6 -60,30 -36,50" style="stroke:#fff;stroke-width:10;opacity:.85"/><path class="s4-w lr" d="M260,880 C460,820 640,940 820,880 c60,-20 80,-80 30,-90 c-40,-6 -60,30 -36,50" style="stroke:#fff;stroke-width:10;opacity:.85"/><path class="s4-w lr" d="M140,1000 C340,940 520,1060 700,1000 c60,-20 80,-80 30,-90 c-40,-6 -60,30 -36,50" style="stroke:#fff;stroke-width:10;opacity:.85"/></svg>
+<div class="t " style="left:540px;top:470px;font-size:88px;font-weight:800;transform:translate(-50%,-50%);"><div id="s4-a">উত্তর লুকিয়ে আছে</div></div>
+<div class="t r" style="left:540px;top:620px;font-size:170px;font-weight:800;transform:translate(-50%,-50%);"><div id="s4-b">বাতাসে</div></div>
+
+</div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function prep(sel){ document.querySelectorAll(sel).forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; }); }
+function draw(tl, sel, at, dur){ prep(sel); tl.to(sel,{strokeDashoffset:0,duration:dur||0.5,ease:'power2.inOut'},at); }
+function pop(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.18},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function rise(tl, sel, at){ tl.fromTo(sel,{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:'power3.out'},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.22); }
+function steam(tl, sel, at, dur){ document.querySelectorAll(sel).forEach((p,i)=>{ const st=at+i*0.35; let t=st; while(t<at+dur){ tl.fromTo(p,{opacity:0,y:0,scaleX:1},{opacity:0.85,y:-60,duration:0.6,ease:'sine.out'},t); tl.to(p,{opacity:0,y:-150,scaleX:1.4,duration:0.9,ease:'sine.in'},t+0.6); t+=1.5; } }); }
+function stamp(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:2.2,rotation:-24},{opacity:1,scale:1,rotation:-8,duration:0.3,ease:'power4.in'},at); }
+
+sceneIn(tl,'s4');
+
+focus(tl,'#s4-a',0.05);
+stamp(tl,'#s4-b',1.603);
+draw(tl,'.s4-w',1.603,0.7);
+tl.to('.s4-w',{x:40,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:1},2.203);
+
+tl.fromTo('#s4-drift',{scale:1,y:0},{scale:1.05,y:-12,duration:2.336,ease:'none'},0);
+sceneOut(tl,'s4',2.336);
+window.__timelines["s4"] = tl;
+})();
+</script>
+</template>

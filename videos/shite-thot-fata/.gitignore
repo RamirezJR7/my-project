@@ -1,0 +1,7 @@
+# media / caches stay out of the repo
+.gemini_cache/
+brand/
+work/
+out/
+hf/assets/img/*.png
+!hf/assets/img/jr_logo.png

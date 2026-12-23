@@ -86,4 +86,4 @@ def bubble(c, x, y, w, h, u, text=None, icon=None, tail=(0, 0), t=0.0, thought=T
 def number_badge(c, n, x, y, u, v=GOLD):
     if u <= 0: return
     k = back(min(u / .35, 1), 1.6); c.save(); c.translate(x, y); c.scale(k, k); c.rotate(-6)
-    circ(c, 0, 0, 120, v, LW * 1.2); label(c, f"#{n}", 0, 40, 120, INK, font=MARKER, align='center', skew=0); c.restore()
+    circ(c, 0, 0, 120, v, LW * 1.2); label(c, str(n) if is_bn(str(n)) else f"#{n}", 0, 40, 120, INK, font=MARKER, align='center', skew=0); c.restore()

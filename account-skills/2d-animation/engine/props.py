@@ -285,3 +285,309 @@ def draw_prop(c, name, x, y, s, t, rot=0, **o):
     if name not in ICONS: raise ValueError(f"unknown icon '{name}'. Options: {', '.join(sorted(ICONS))}")
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
     c.drawOval(skia.Rect(-170, 150, 170, 200), fp((0, 0, 0), 40, blur=12)); ICONS[name](c, t, o); c.restore()
+
+
+# ---------------------------------------------------------------- v1.13 icons: bat, virus, pot, glass, pig, boil, camera, fruit, soap, thermo, syringe, pitha, palm
+def ic_bat(c, t, o):
+    """Fruit bat (flying fox) with flapping wings; o['flap']=False folds the wings (hanging/drinking)."""
+    body = '#4A3A3A'; wing = '#6A4E4A'; fl = o.get('flap', True)
+    a = (math.sin(t * 11) * .5 + .3) if fl else -.9
+    for sgn in (-1, 1):
+        w = skia.Path(); w.moveTo(sgn * 30, -10)
+        tipx, tipy = sgn * 230, -40 - 120 * a
+        w.lineTo(tipx, tipy)
+        for k in range(4, 0, -1):
+            px = sgn * (30 + 50 * k) ; py = 50 - 40 * a * k / 4
+            w.quadTo((tipx + px) / 2 if k == 4 else px + sgn * 25, py - 30, px, py); tipx, tipy = px, py
+        w.lineTo(sgn * 30, 40); w.close()
+        if fl or True: shape(c, w, wing, LW * .8)
+        c.drawLine(sgn * 30, -10, sgn * 230, -40 - 120 * a, ink(4, shade(wing, .6)))
+    oval(c, -42, -60, 42, 90, body, LW)
+    circ(c, 0, -80, 44, body, LW)
+    for sgn in (-1, 1): poly(c, [(sgn * 14, -112), (sgn * 34, -150), (sgn * 38, -100)], body, LW * .6)
+    oval(c, -16, -72, 16, -46, '#6A4E4A', LW * .5)
+    for sgn in (-1, 1): c.drawCircle(sgn * 18, -90, 8, fp('#FFE9A0')); c.drawCircle(sgn * 18, -90, 3.5, fp(INK))
+
+
+def ic_virus(c, t, o):
+    v = o.get('color', '#D8485A'); c.save(); c.rotate(t * 12)
+    for k in range(12):
+        a = k * math.pi / 6; x0, y0 = 110 * math.cos(a), 110 * math.sin(a); x1, y1 = 170 * math.cos(a), 170 * math.sin(a)
+        line(c, x0, y0, x1, y1, LW * 1.6, INK); line(c, x0, y0, x1, y1, LW * .7, shade(v, .8)); circ(c, x1, y1, 20, '#F2B233', LW * .6)
+    circ(c, 0, 0, 120, v, LW * 1.1)
+    for (x, y, r) in ((-40, -30, 22), (36, 10, 26), (-10, 50, 16), (50, -50, 12)): circ(c, x, y, r, shade(v, .78), LW * .4)
+    c.restore()
+
+
+def ic_pot(c, t, o):
+    """Clay sap pot (hanri); o['drip']=True: drops fall into it."""
+    from .sets import hanri
+    hanri(c, 0, -60, 2.0, o.get('color', '#B5652E'), rope=o.get('rope', False))
+    if o.get('drip', True):
+        for k in range(3):
+            y = -200 + ((t * 120 + k * 50) % 150); c.drawCircle(0, y, 12, fp('#F6EED6', 240)); c.drawCircle(0, y, 12, ink(3))
+
+
+def ic_glass(c, t, o):
+    """A glass of fresh date palm sap with froth."""
+    p = skia.Path(); p.moveTo(-90, -150); p.lineTo(90, -150); p.lineTo(70, 150); p.lineTo(-70, 150); p.close()
+    c.drawPath(p, fp('#DDEFF6', 140)); f = skia.Path(); f.moveTo(-82, -90); f.lineTo(82, -90); f.lineTo(70, 150); f.lineTo(-70, 150); f.close()
+    c.drawPath(f, fp(o.get('color', '#F3E2B0')))
+    for k in range(6): circ(c, -70 + k * 28, -96, 18, '#FFFDF2', LW * .3)
+    c.drawPath(p, ink(LW)); c.drawLine(-50, -120, -40, 120, ink(8, '#FFFFFF', 140))
+
+
+def ic_pig(c, t, o):
+    from .sets import pig
+    pig(c, 0, 120, 1.7, o.get('face', 1))
+
+
+def ic_boil(c, t, o):
+    """A pot of sap boiling on a clay stove, flames and rising steam."""
+    rect(c, -170, 40, 170, 170, '#B8724A', LW, r=24); oval(c, -80, 80, 80, 160, '#2B1A14', LW * .5)
+    for k, v in enumerate(('#F2B233', '#E8662A', '#FFE27A')):
+        fx = -40 + k * 40; h = 60 + 18 * math.sin(t * 9 + k); fl = skia.Path(); fl.moveTo(fx - 22, 150); fl.quadTo(fx, 150 - h * 1.4, fx + 4, 150 - h * 1.6); fl.quadTo(fx + 14, 120, fx + 22, 150); fl.close(); shape(c, fl, v, LW * .3)
+    oval(c, -150, -60, 150, 60, '#3A3A44', LW); oval(c, -126, -54, 126, -6, '#F2D79A', LW * .5)
+    for k in range(3):
+        u = (t * .6 + k / 3) % 1; y = -70 - u * 200; x = -60 + k * 60 + 18 * math.sin(u * 7)
+        c.drawCircle(x, y, 26 + u * 20, fp('#FFFFFF', int(200 * (1 - u))))
+    for k in range(4): u = (t * 1.5 + k / 4) % 1; c.drawCircle(-70 + k * 46, -30 - u * 10, 8, fp('#FFFDF2', int(255 * (1 - u))))
+
+
+def ic_camera(c, t, o):
+    """Night-vision (infrared) camera on a tripod, red light blinking."""
+    for dx in (-90, 0, 90): line(c, 0, 40, dx, 170, LW * 1.2)
+    rect(c, -130, -110, 110, 40, '#3A3E4A', LW, r=18); rect(c, 110, -80, 170, 10, '#2B2D3C', LW * .8)
+    circ(c, -10, -35, 56, '#1C1E26', LW); circ(c, -10, -35, 30, '#6A2A3A', LW * .5); c.drawCircle(-22, -48, 9, fp('#FFFFFF', 160))
+    if math.sin(t * 6) > 0: c.drawCircle(80, -86, 12, fp('#FF3040')); c.drawCircle(80, -86, 30, fp('#FF3040', 60))
+    else: c.drawCircle(80, -86, 12, fp('#6A2A2A'))
+
+
+def ic_fruit(c, t, o):
+    """A guava with bite marks (fruit half eaten by bats)."""
+    p = skia.Path(); p.addCircle(0, 0, 140); bite = skia.Path()
+    for (x, y, r) in ((110, -70, 46), (140, -10, 40), (120, 50, 36)): bite.addCircle(x, y, r)
+    p = skia.Op(p, bite, skia.PathOp.kDifference_PathOp); shape(c, p, '#9ACB5A', LW)
+    c.save(); c.clipPath(p, doAntiAlias=True)
+    for (x, y, r) in ((110, -70, 66), (140, -10, 60), (120, 50, 56)): c.drawCircle(x, y, r, fp('#F6C8C0'))
+    c.restore(); shape(c, p, (0, 0, 0, 0) if False else '#00000000', LW) if False else c.drawPath(p, ink(LW))
+    for (x, y) in ((70, -30), (60, 20), (80, 10)): c.drawCircle(x, y, 6, fp('#C8A060'))
+    line(c, -20, -140, -10, -180, LW); lf = skia.Path(); lf.moveTo(-12, -170); lf.quadTo(-80, -220, -130, -180); lf.quadTo(-70, -150, -12, -170); lf.close(); shape(c, lf, '#4FA84A', LW * .7)
+
+
+def ic_soap(c, t, o):
+    """Soap bar, bubbles and a water drop: hand washing."""
+    rect(c, -150, 40, 150, 140, '#7FC8F8', LW, r=40); label(c, o.get('text', ''), 0, 110, 60, '#FFFFFF', align='center', skew=0) if o.get('text') else None
+    for k, (x, y, r) in enumerate(((-80, -20, 40), (10, -70, 56), (100, -10, 34), (-30, -150, 30), (80, -150, 22))):
+        rr = r * (1 + .06 * math.sin(t * 5 + k)); c.drawCircle(x, y, rr, fp('#E8F6FF', 150)); c.drawCircle(x, y, rr, ink(4, '#6AA8D8')); c.drawCircle(x - rr * .35, y - rr * .35, rr * .2, fp('#FFFFFF'))
+
+
+def ic_thermo(c, t, o):
+    """Thermometer with a rising red line (fever)."""
+    rect(c, -36, -170, 36, 100, '#F4F4F0', LW, r=36); circ(c, 0, 120, 60, '#E8485A', LW)
+    h = 60 + 160 * min(1, t % 3 / 1.5 if o.get('rise', True) else 1); rect(c, -14, 100 - h, 14, 110, '#E8485A', 0, r=10)
+    for k in range(6): c.drawLine(36, -140 + k * 40, 60, -140 + k * 40, ink(4))
+
+
+def ic_syringe(c, t, o):
+    """A vaccine syringe; o['cross']=True puts a red X over it (no vaccine)."""
+    c.save(); c.rotate(-35)
+    rect(c, -200, -40, 120, 40, '#E8F4FF', LW); rect(c, -190, -30, 30, 30, '#7FC8F8', 0); rect(c, 120, -12, 230, 12, '#A0A8B4', LW * .6)
+    rect(c, -250, -60, -200, 60, '#A0A8B4', LW * .8); rect(c, -330, -10, -250, 10, '#A0A8B4', LW * .6); rect(c, -350, -50, -330, 50, '#A0A8B4', LW * .6)
+    for k in range(5): c.drawLine(-160 + k * 50, -40, -160 + k * 50, -10, ink(3))
+    c.restore()
+    if o.get('cross'):
+        for a, b in (((-200, -200), (200, 200)), ((200, -200), (-200, 200))): line(c, a[0], a[1], b[0], b[1], 46, INK); line(c, a[0], a[1], b[0], b[1], 30, RED)
+
+
+def ic_pitha(c, t, o):
+    """A bowl of payesh with a few pithas beside it (sweets made from boiled sap / gur)."""
+    oval(c, -170, -20, 170, 60, '#F3E2B0', LW); p = skia.Path(); p.moveTo(-170, 20); p.quadTo(-160, 170, 0, 170); p.quadTo(160, 170, 170, 20); p.close(); shape(c, p, '#C8A06A', LW)
+    for (x, y) in ((-60, 10), (30, 0), (90, 20)): c.drawCircle(x, y, 7, fp('#8A5A2A'))
+    for k in range(3): oval(c, -120 + k * 90, -150 + (k % 2) * 20, -40 + k * 90, -90 + (k % 2) * 20, '#E8C27A', LW * .7); c.drawLine(-100 + k * 90, -120 + (k % 2) * 20, -60 + k * 90, -120 + (k % 2) * 20, ink(3, '#B8864A'))
+    for k in range(2):
+        u = (t * .5 + k / 2) % 1; c.drawCircle(-30 + k * 60, -20 - u * 110, 16 + u * 10, fp('#FFFFFF', int(170 * (1 - u))))
+
+
+def ic_palm(c, t, o):
+    """A small date palm with its pot (o['skirt'] wraps it in a bamboo skirt)."""
+    from .sets import date_palm
+    date_palm(c, 0, 170, 280, .62, o.get('time', 'day'), pot=True, skirt=bool(o.get('skirt')), seed=5)
+
+
+ICONS.update(bat=ic_bat, virus=ic_virus, pot=ic_pot, glass=ic_glass, pig=ic_pig, boil=ic_boil, camera=ic_camera, fruit=ic_fruit,
+             soap=ic_soap, thermo=ic_thermo, syringe=ic_syringe, pitha=ic_pitha, palm=ic_palm)
+
+
+# ---------------------------------------------------------------- v1.16 icons (earthquake): bag bottle food torch whistle medicine powerbank lift fire gasleak
+# switch spring nail seismo building pillow shelf mask knock pin helmet call desk crack
+def _x(c, s=200):
+    for a, b in (((-s, -s), (s, s)), ((s, -s), (-s, s))): line(c, a[0], a[1], b[0], b[1], 40, INK); line(c, a[0], a[1], b[0], b[1], 26, RED)
+
+
+def ic_bag(c, t, o):
+    rect(c, -150, -120, 150, 170, '#D8382C', LW, r=40); rect(c, -110, 40, 110, 150, '#B82A20', LW * .8, r=20)
+    p = skia.Path(); p.moveTo(-70, -120); p.quadTo(-70, -190, 0, -190); p.quadTo(70, -190, 70, -120); c.drawPath(p, ink(22, INK)); c.drawPath(p, ink(12, '#8A1A14'))
+    rect(c, -26, -80, 26, 20, '#FFFFFF', 0); rect(c, -60, -56, 60, -4, '#FFFFFF', 0); line(c, -110, 92, 110, 92, LW * .6)
+
+
+def ic_bottle(c, t, o):
+    rect(c, -26, -190, 26, -150, '#2F6B9A', LW, r=6); p = skia.Path(); p.moveTo(-26, -150); p.quadTo(-80, -110, -80, -60); p.lineTo(-80, 160); p.lineTo(80, 160); p.lineTo(80, -60); p.quadTo(80, -110, 26, -150); p.close()
+    shape(c, p, '#CFE9F8', LW); c.drawRect(skia.Rect(-74, -10, 74, 154), fp('#7FC0EE', 200)); rect(c, -80, 10, 80, 70, '#2F8AC8', LW * .6)
+    c.drawLine(-50, -60, -50, 140, ink(10, '#FFFFFF', 140))
+
+
+def ic_food(c, t, o):
+    c.save(); c.rotate(-8); rect(c, -170, -110, 170, 110, '#E8B04A', LW, r=14); rect(c, -150, -60, 150, 60, '#F4E2B0', LW * .6, r=8)
+    for k in range(4): circ(c, -105 + k * 70, 0, 26, '#D8A050', LW * .5)
+    for k in range(4): c.drawCircle(-105 + k * 70, 0, 4, fp('#8A5A2A'))
+    c.restore()
+
+
+def ic_torch(c, t, o):
+    c.save(); c.rotate(-20)
+    p = skia.Path(); p.moveTo(70, -50); p.lineTo(320, -170); p.lineTo(320, 170); p.lineTo(70, 50); p.close(); c.drawPath(p, fp('#FFF3B0', 120))
+    rect(c, -200, -40, 20, 40, '#2B2D3C', LW, r=14); poly(c, [(20, -40), (80, -64), (80, 64), (20, 40)], '#4A4A54', LW); rect(c, 74, -64, 90, 64, '#FFF3B0', LW * .6)
+    rect(c, -120, -52, -80, -40, '#C8242C', LW * .5, r=4); c.restore()
+
+
+def ic_whistle(c, t, o):
+    circ(c, -40, 40, 110, '#F2C14E', LW); rect(c, -40, -70, 200, 20, '#F2C14E', LW, r=12); rect(c, -40, -60, 60, 10, '#F2C14E', 0)
+    circ(c, -40, 40, 40, '#C89A2A', LW * .6); circ(c, -150, -40, 26, '#F4F4F0', LW * .6)
+    for k in range(3): c.drawArc(skia.Rect(190 + k * 30, -120 - k * 20, 260 + k * 50, 70 + k * 20), -40, 80, False, ink(6, INK, 200 - k * 50))
+
+
+def ic_medicine(c, t, o):
+    rect(c, -170, -60, 30, 170, '#F4F4F0', LW, r=12); rect(c, -110, 10, -30, 90, '#C8242C', 0); rect(c, -150, 30, 10, 70, '#C8242C', 0)
+    c.save(); c.translate(90, -40); c.rotate(18); rect(c, -70, -140, 70, 140, '#D8E0E8', LW, r=12)
+    for j in range(4):
+        for i in range(2): circ(c, -30 + i * 60, -100 + j * 66, 20, '#FFFFFF', LW * .5)
+    c.restore()
+
+
+def ic_powerbank(c, t, o):
+    rect(c, -110, -160, 110, 160, '#2B2D3C', LW, r=24); rect(c, -70, -90, 70, 60, '#1A1A22', LW * .5, r=8)
+    n = 1 + int((t * 2) % 4)
+    for k in range(4): rect(c, -50, 30 - k * 30, 50, 10 - k * 30 + 4, '#5FCB72' if k < n else '#3A3A44', 0, r=4)
+    p = skia.Path(); p.moveTo(0, 160); p.cubicTo(0, 220, 160, 220, 170, 120); c.drawPath(p, ink(10, INK)); rect(c, 150, 70, 190, 120, '#D8D8DE', LW * .6, r=6)
+
+
+def ic_lift(c, t, o):
+    rect(c, -150, -170, 150, 170, '#9AA0AA', LW); rect(c, -126, -130, 126, 170, '#C8CED8', LW * .6); line(c, 0, -130, 0, 170, LW * .8)
+    rect(c, -60, -165, 60, -138, '#2B2D3C', LW * .5, r=6); poly(c, [(-30, -140), (-16, -160), (-2, -140)], '#5FCB72', 0); poly(c, [(2, -162), (16, -142), (30, -162)], '#FF6A2B', 0)
+    if o.get('cross', True): _x(c, 170)
+
+
+def ic_fire(c, t, o):
+    for k, (v, sc) in enumerate((('#E8462A', 1.0), ('#F2A23A', .72), ('#FFE27A', .42))):
+        w = 1 + .05 * math.sin(t * 9 + k); p = skia.Path(); p.moveTo(-150 * sc, 160)
+        p.cubicTo(-200 * sc, 20, -60 * sc, -40, -40 * sc * w, -190 * sc); p.cubicTo(20 * sc, -80, 60 * sc, -120, 80 * sc * w, -170 * sc)
+        p.cubicTo(200 * sc, -40, 190 * sc, 80, 150 * sc, 160); p.close(); shape(c, p, v, LW * (1 if k == 0 else .5))
+
+
+def ic_gasleak(c, t, o):
+    line(c, -200, 120, 40, 120, 30, INK); line(c, -200, 120, 40, 120, 18, '#E8B04A'); line(c, 40, 120, 40, -60, 30, INK); line(c, 40, 120, 40, -60, 18, '#E8B04A')
+    rect(c, 10, -10, 70, 40, '#C8242C', LW * .6, r=6); poly(c, [(28, 60), (60, 90), (40, 100)], '#2B2D3C', 0)
+    for k in range(3):
+        u = (t * .6 + k / 3) % 1; p = skia.Path(); x0 = 70 + u * 60; y0 = 60 - u * 220; p.moveTo(x0, y0)
+        for j in range(4): p.quadTo(x0 + 30 + j * 30, y0 - 20 + (j % 2) * 40, x0 + 40 + j * 34, y0)
+        c.drawPath(p, ink(10, '#7AB85A', int(230 * (1 - u))))
+
+
+def ic_switch(c, t, o):
+    rect(c, -130, -170, 130, 170, '#F4F4F0', LW, r=18); rect(c, -60, -100, 60, 100, '#E0E0E4', LW * .7, r=10); rect(c, -40, -80, 40, 0, '#FFFFFF', LW * .6, r=8)
+    if o.get('cross', True): _x(c, 160)
+
+
+def ic_spring(c, t, o):
+    sq = .55 + .45 * (0.5 + 0.5 * math.sin(t * 2.2)) if o.get('pump', True) else .5
+    rect(c, -200, -150, -170, 150, '#8A8478', LW); rect(c, 170 * sq + 10, -150, 200 * sq + 10, 150, '#8A8478', LW)
+    p = skia.Path(); n = 9; x0 = -170; x1 = 170 * sq + 10
+    for k in range(n + 1):
+        x = x0 + (x1 - x0) * k / n; y = -110 if k % 2 else 110
+        (p.lineTo if k else p.moveTo)(x, y if 0 < k < n else 0)
+    c.drawPath(p, ink(20, INK)); c.drawPath(p, ink(10, '#D0A548'))
+    for sgn in (1,):
+        line(c, 330, 0, x1 + 60, 0, 22, INK); line(c, 330, 0, x1 + 60, 0, 12, RED); poly(c, [(x1 + 40, -30), (x1 + 40, 30), (x1 + 6, 0)], RED, LW * .6)
+
+
+def ic_nail(c, t, o):
+    p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect(-80, -190, 80, 190), 70, 70)); shape(c, p, '#E6BE8E', LW)
+    rect(c, -56, -170, 56, -40, '#F8DCD0', LW * .7, r=40); c.drawLine(-50, -60, 50, -60, ink(5, '#FFFFFF'))
+    for k in range(2): c.drawArc(skia.Rect(-60, 40 + k * 50, 60, 90 + k * 50), 200, 140, False, ink(4, '#C99F70'))
+
+
+def ic_seismo(c, t, o):
+    rect(c, -200, -140, 200, 140, '#FBFAF2', LW, r=10)
+    for k in range(5): c.drawLine(-190, -100 + k * 50, 190, -100 + k * 50, ink(2, '#C8C4B8'))
+    p = skia.Path(); p.moveTo(-190, 0); big = o.get('big', True)
+    for k in range(80):
+        x = -190 + k * 4.8; ph = (x / 60 + t * 6); a = 8 + (110 if big and 25 < k < 55 else 14) * abs(math.sin(k * 1.7)) * (1 if (k % 2) else -1)
+        p.lineTo(x, a * math.sin(ph * 3))
+    c.drawPath(p, ink(5, RED))
+
+
+def ic_building(c, t, o):
+    c.save(); c.rotate(o.get('tilt', 0))
+    rect(c, -110, -190, 110, 170, o.get('color', '#D9C6A5'), LW)
+    for j in range(6):
+        for i in range(3): rect(c, -86 + i * 62, -170 + j * 54, -48 + i * 62, -136 + j * 54, '#7FA8C4', LW * .5)
+    if o.get('crack'):
+        p = skia.Path(); p.moveTo(-20, -190); p.lineTo(10, -120); p.lineTo(-24, -60); p.lineTo(20, 0); p.lineTo(-10, 70); p.lineTo(16, 170); c.drawPath(p, ink(9, INK))
+    c.restore()
+
+
+def ic_pillow(c, t, o):
+    p = skia.Path(); p.moveTo(-200, -80); p.quadTo(0, -130, 200, -80); p.quadTo(230, 0, 200, 90); p.quadTo(0, 140, -200, 90); p.quadTo(-230, 0, -200, -80); p.close()
+    shape(c, p, '#FFFFFF', LW); c.drawLine(-150, 0, 150, 0, ink(4, '#D8D8E8'))
+
+
+def ic_shelf(c, t, o):
+    rect(c, -140, -180, 140, 170, '#8A5A36', LW); line(c, -130, -60, 130, -60, LW); line(c, -130, 60, 130, 60, LW)
+    for k in range(4): rect(c, -120 + k * 50, -160, -86 + k * 50, -64, ['#C8242C', '#2F6B9A', '#D0A548', '#3E9A56'][k], LW * .5)
+    for sx in (-150, 150): rect(c, sx - 14, -200, sx + 14, -150, '#A8A8B0', LW * .6); circ(c, sx, -175, 6, INK, 0)
+    line(c, -150, -175, -210, -175, 10, INK); line(c, 150, -175, 210, -175, 10, INK); rect(c, -230, -230, -200, -120, '#C9B79A', LW * .6); rect(c, 200, -230, 230, -120, '#C9B79A', LW * .6)
+
+
+def ic_mask(c, t, o):
+    circ(c, 0, -10, 160, '#E6BE8E', LW); c.drawCircle(-55, -60, 14, fp(INK)); c.drawCircle(55, -60, 14, fp(INK))
+    p = skia.Path(); p.moveTo(-160, -10); p.quadTo(0, -30, 160, -10); p.lineTo(130, 110); p.quadTo(0, 170, -130, 110); p.close(); shape(c, p, '#6FA8D8', LW)
+    for k in range(3): c.drawLine(-110, 30 + k * 30, 110, 30 + k * 30, ink(3, '#4A7AA8'))
+
+
+def ic_knock(c, t, o):
+    line(c, -220, 60, 220, 60, 50, INK); line(c, -220, 60, 220, 60, 36, '#9AA0AA')
+    hit = (t * 2.5) % 1 < .3; c.save(); c.translate(-20, -40 if not hit else 0); c.rotate(-20 if not hit else 0); oval(c, -50, -40, 50, 20, '#8A8478', LW * .8); c.restore()
+    if hit:
+        for k in range(3): c.drawArc(skia.Rect(-120 - k * 40, -60 - k * 30, 80 + k * 40, 140 + k * 30), 200, 140, False, ink(6, INK))
+
+
+def ic_pin(c, t, o):
+    p = skia.Path(); p.moveTo(0, 170); p.cubicTo(-60, 60, -140, 0, -140, -60); p.cubicTo(-140, -140, -70, -190, 0, -190); p.cubicTo(70, -190, 140, -140, 140, -60); p.cubicTo(140, 0, 60, 60, 0, 170); p.close()
+    shape(c, p, '#C8242C', LW); circ(c, 0, -60, 50, '#FFFFFF', LW * .7)
+
+
+def ic_helmet(c, t, o):
+    p = skia.Path(); p.moveTo(-170, 40); p.cubicTo(-170, -160, 170, -160, 170, 40); p.close(); shape(c, p, '#F2C14E', LW)
+    rect(c, -210, 30, 210, 80, '#E8B04A', LW, r=20); rect(c, -20, -130, 20, 30, '#E8B04A', LW * .6, r=8)
+
+
+def ic_call(c, t, o):
+    rect(c, -120, -190, 120, 190, '#2B2D3C', LW, r=30); rect(c, -100, -150, 100, 140, '#E8F4FF', LW * .5, r=10)
+    label(c, o.get('text', '999'), 0, -10, fit_size(o.get('text', '999'), 96, 180), RED, align='center', skew=0)
+    circ(c, 0, 80, 36, '#5FCB72', LW * .6); p = skia.Path(); p.moveTo(-14, 66); p.quadTo(-20, 92, 10, 96); c.drawPath(p, ink(10, '#FFFFFF'))
+
+
+def ic_desk(c, t, o):
+    rect(c, -300, -150, 300, -110, '#A8743A', LW); rect(c, -280, -110, -244, 170, '#7A5236', LW * .8); rect(c, 244, -110, 280, 170, '#7A5236', LW * .8)
+    rect(c, -244, -110, 244, -86, '#8A5A2E', LW * .5)
+
+
+def ic_crack(c, t, o):
+    p = skia.Path(); p.moveTo(-60, -190); p.lineTo(20, -100); p.lineTo(-40, -20); p.lineTo(40, 60); p.lineTo(-10, 120); p.lineTo(30, 190)
+    c.drawPath(p, ink(16, INK)); p2 = skia.Path(); p2.moveTo(20, -100); p2.lineTo(120, -130); p2.moveTo(-40, -20); p2.lineTo(-140, 0); c.drawPath(p2, ink(8, INK))
+
+
+ICONS.update(bag=ic_bag, bottle=ic_bottle, food=ic_food, torch=ic_torch, whistle=ic_whistle, medicine=ic_medicine, powerbank=ic_powerbank,
+             lift=ic_lift, fire=ic_fire, gasleak=ic_gasleak, switch=ic_switch, spring=ic_spring, nail=ic_nail, seismo=ic_seismo, building=ic_building,
+             pillow=ic_pillow, shelf=ic_shelf, mask=ic_mask, knock=ic_knock, pin=ic_pin, helmet=ic_helmet, call=ic_call, desk=ic_desk, crack=ic_crack)

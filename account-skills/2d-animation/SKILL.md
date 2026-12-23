@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-version: 1.12
+version: 1.20
 description: "2D Animation: make a long-form 2D animated YouTube video (16:9, 3-15 min) in Bangla or English, in a flat ink-on-paper cartoon style with round-head puppet characters, moody night light, pop-in labels, stamps, documents, charts, counters and a polaroid ending. Turns a topic into a script, then the user's voiceover into a finished 1080p MP4 with music and SFX, all drawn in code (skia-python + ffmpeg). Use for any long animated story / business / history / psychology video in Bangla (বাংলা) or English. Trigger when the user says '2D animation banao', '2d animation video banao', 'long 2D', 'animated story video banao' or asks for a long 2D animated video. Not for short vertical videos (use 3d-animation) or a plain 'video banao' explainer."
 ---
 
@@ -17,7 +17,7 @@ One skill, two languages. Everything is the same except the text:
 | Numbers on screen | Bangla digits (৩০, ১২,০০০) automatically | 30, 12,000 |
 | Script | `script.txt` in Bangla; sentences end with `।` `?` `!` | English; `.` `?` `!` |
 | Timing | pause alignment: sentences matched to the voice's pauses by dynamic programming (the offline ASR model is English-only) | ASR word timing (sherpa-onnx Parakeet), pause fallback |
-| Voice | ElevenLabs Bangla voice (see below) | any English narrator voice |
+| Voice | Gemini male voice (`tools/gemini_tts.py`, see below) | Gemini male voice |
 
 Ask once which language if the user didn't say. Default: the language the user writes in.
 
@@ -43,9 +43,9 @@ Follow `references/ideas-and-scripts.md`: about 150 words/min in English (3 min 
 - Avoid: "Welcome back", "Today we're diving into", "You won't believe", "changed everything", "only time will tell"; fake cliffhangers; invented quotes, dialogue, motives or numbers.
 1. Make a project folder (`~/long2d/<slug>/` or the user's working folder). Save `script.txt`, one paragraph per line; chapter-card titles on their own line starting with `# `.
 2. `python3 -m engine sentences <P>` prints the numbered sentences, word count and estimated length. Adjust to within ±5 % of the target.
-3. Reply with: the spoken script in one copyable block (without `#` lines), word count and length, chapter titles, a 3-5 line visual plan (characters, key scenes, ending), facts checked / not checked, recording tips, and **"Upload the voiceover when it's ready and I'll make the full video."**
+3. Reply with: the spoken script in one copyable block (without `#` lines), word count and length, chapter titles, a 3-5 line visual plan (characters, key scenes, ending), facts checked / not checked, and the voice note below. Then make the voice yourself (Gemini) and go on to the build.
 
-**Recording tips:** one voice, no music, read the script exactly, mp3/wav/m4a. ElevenLabs works well: English deep narrator, speed ~1.0-1.05, stability ~45-55 %. Bangla: a Bangla ElevenLabs voice (e.g. "Tazim" `yBrGXLW1RaXDUjUf3kQi`, "Nawwab", "Shadhin Bangla"; check `creative_list_voices` with `languages: ["bn"]`), model `eleven_multilingual_v2` or `eleven_v3`. **Default: the user records/makes the voice and uploads it.** Only if the user asks you to make it (ElevenLabs connector or `ELEVENLABS_API_KEY`), generate one take per part and say which voice.
+**Voice (user rule, 2026-12-11, every video, every category): you make it yourself with Gemini** (`python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav`). Model always `gemini-3.8-flash-tts`, a male voice (default Charon, which the user calls "Bodi"), the user's storyteller style (use this full style or no style at all, never a shortened or changed one; the tool drops the style by itself if the full style fails, never ask the user). Do not ask the user to upload a voice and do not check ElevenLabs for the voice. Only if Gemini cannot make it (tool exit code 3: daily quota or error) give the user `voice_script.txt` and ask for an upload. **Script wording (user rule, 2026-12-12, replaces the earlier colloquial rule): write `voice_script.txt` in pure, standard, book-style Bangla (শুদ্ধ প্রমিত বাংলা) so it sounds professional.** Standard verb forms: হয়েছে, করেছে, দিয়েছে, গিয়েছে, বলেছে, ছেড়ে দিয়েছে (not the colloquial হইছে, করছে, দিছে, গেছে); formal pronouns (আপনি, not তুমি); clear complete sentences, no slang and no regional or invented dialect. The tool writes `voice.wav` and `voice.lines.json`. If the user uploads a voice anyway, use theirs.
 
 ## Step 3: Build (after the voiceover arrives) — work through without stopping
 ### 3.0 Setup (once per session)
@@ -54,7 +54,7 @@ Follow `references/ideas-and-scripts.md`: about 150 words/min in English (3 min 
 - Run every command from the skill folder: `cd <skill> && python3 -m engine <command> <P>`.
 
 ### 3.1 Voiceover → timing
-- Copy the upload to `<P>/voice.<ext>`. Several parts: `python3 -m engine join <P> part1.mp3 part2.mp3 ...` → `voice.wav`.
+- Copy the voice (`voice.wav` from Gemini, or the user's upload) to `<P>/voice.<ext>`. Several parts: `python3 -m engine join <P> part1.mp3 part2.mp3 ...` → `voice.wav`.
 - `python3 -m engine align <P>` → `timing.json`. English reports `method=asr matched=NN%` (85 %+ is normal; below 70 % the recording differs from `script.txt`: ask for the final text). Bangla reports `method=pauses` (v1.9: sentence ends are chosen among the voice's pauses by syllables, commas and pause length; the old `fallback` drifted by whole sentences). Check the plan; if you can, spot-check a few lines with a Bangla speech-to-text. A counter's count takes `dur` (1.3 s) from its cue: cue a word *before* the number (or set `dur` ~0.8) so the number is complete when it is spoken.
 
 ### 3.2 Storyboard (`<P>/story.json`)
@@ -76,6 +76,8 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 `python3 -m engine render <P>` **in the background**; check progress every few minutes (`[done/total] ... ETA`). It uses all cores but one, renders shots in parallel and resumes after an interruption. 1080p ≈ 3-4 min of rendering per minute of video on 8 cores; 3-4x that on 2 cores. If 1080p would take over ~60-90 min, offer `--res 720` (pass the same `--res` to `render`, `audio`, `final`). Fix a few shots later: `render <P> --shots 12,13`.
 
 ### 3.6 Sound + final
+- **Realistic sound effects (user 2026-12-23, all videos):** use real recorded effects (vidIQ `vidiq_sound_effect_search`, free; download straight away) instead of the engine's synthesized ones. Put them in `<P>/sfx/` named after the event (`whoosh.wav`, `step.wav`, `tick.wav`, `pop.wav`, `boom.wav`...; any other name also works in a shot's `sfx` list). With that folder the engine uses only those files, and a name without a file stays silent. Do not commit the files.
+- **Soft hits (user 2026-12-23, all videos):** every whoosh and impact is very soft and low: about a quarter of the normal effect level, highs cut (low-pass around 700 Hz). No drum-like thuds, hard hits or bass drops; for a dramatic moment (blackout, black card) use a gentle power-down or fade, or silence. The engine does this by itself for `whoosh`, `boom`, `thud`, `sting` and `rumble`.
 - `python3 -m engine audio <P>`: original music from `mood`, SFX from the shot events, voice untouched, mastered to about -14 to -15 LUFS. Music should read about -18 to -21 dB under the voice (`--music-db -20` for quieter, `--mood calm` to change style).
 - `python3 -m engine final <P>` → `<P>/out/<title>.mp4`. Or `python3 -m engine all <P>` once the storyboard is written.
 
@@ -89,7 +91,7 @@ Read `references/story-format.md` fully and look at `examples/marshmallow/story.
 
 ## Engine map
 - `engine/kit.py`: colours, easing, ink shapes, **text (`label`, `text_w`, `draw_text`: Latin with skia fonts, Bangla with HarfBuzz)**, `num()` (Bangla digits), lighting (`night()`), grade + bloom, the puppet `draw_char()` (outfits, hair, hats, expressions, arm poses, walk cycle, **thick sleeves + trousers + shoes**; `RM_THIN_LIMBS=1` for thin ink limbs).
-- `engine/sets.py`: `bridge`, office, home, street, skyline, board, table, void, black, map, and the Bangladesh sets factory, shopfront, village, bank, busstand, and farm, press (money printing), mango (night/dusk/day). Add a set as `set_<name>(c, o)` returning `floor`, `ambient`, `lights`, `bulbs`, `spots`, and register it in `SETS`.
+- `engine/sets.py`: `bridge`, office, home, street, skyline, board, table, void, black, map, and the Bangladesh sets factory, shopfront, village, bank, busstand, and farm, press (money printing), mango, and (v1.13) palm (khejur grove with sap pots; `skirt`), palmtop (one palm crown close up), hospital, pigfarm, kitchen (clay chula), and (v1.16, earthquake) dhaka (packed street; `crack`, `damaged`, `flyover`, `rickshaws`, `signs`), lane (narrow old-Dhaka alley; `blocked`, `truck`), rubble (collapsed building; `shop`, `ambulance`), plates / platemap (earth cross-section, three plates from above; `locked`, `arrows`, `names`), soil (`stage` pond/built/liquefy), classroom (`board`, `desks`), bedroom, stairs (lift + stairwell), field (open ground), flat (city kitchen with gas stove) (night/dusk/day). Add a set as `set_<name>(c, o)` returning `floor`, `ambient`, `lights`, `bulbs`, `spots`, and register it in `SETS`.
 - `engine/props.py`: documents and icons (`ic_name(c, t, o)`, register in `ICONS`). `engine/fx.py`: labels, stamps, tags, lower thirds, typed cards, bubbles, badges.
 - `engine/shots.py`: shot kinds (`KINDS`); a new kind subclasses `Shot` (`world()`, `over()`, `screen()`).
 - `engine/timing.py`: sentence split (`.?!।`), ASR alignment, pause fallback, Bangla syllable estimate. `engine/timeline.py`, `engine/render.py`, `engine/audio.py`.

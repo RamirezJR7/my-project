@@ -23,14 +23,14 @@
 - **Font:** typewriter mono (FreeMono Bold) label/notes; bold serif (Caladea Bold) year/shonkha; Bangla serif (Noto Serif Bengali 800, npm `@fontsource/noto-serif-bengali`) thesis/key line.
 - **Lekha:** label English mono (documentary look); key line/thesis Bangla. Voice thakle subtitle `jr-motion` niyome.
 - **Texture:** film grain (seed 12/s), vignette. JR watermark upore-bame.
-- **Sound:** `source/scripts/sound_bed.py` (drone, whoosh, typing, thud, engine); voice sobcheye upore, music/effect niche (`jr-motion` niyom).
+- **Sound (effect asol record kora, whoosh/thud khub norom: `jr-motion` Step 4):** `source/scripts/sound_bed.py` (drone, whoosh, typing, thud, engine); voice sobcheye upore, music/effect niche (`jr-motion` niyom).
 
 ## Chobi kothay theke (krom onujayi; dorkar hole jekhan theke paro, user er niyom 2026-11-30)
 1. **User er dewa / Drive** e rakha chobi.
 2. **Wikimedia Commons** public-domain archival chobi (asol ghotonar chobi): file page e license dekho, "PUBLIC DOMAIN · <source>" credit chhoto kore.
 3. **Unsplash** (MCP `search_photos` → `download_asset`): asol jayga/jinish/texture; NOAA/sarkari chobi o thake. Photographer credit chhoto kore.
 4. **3D / procedural** (three.js, SVG, texture) jekhane chobi nai.
-5. **AI image** (ElevenLabs, credit lage, voice er credit age bachao): shudhu illustration, kone **"AI IMAGE"**; asol chobi/document er moto dekhabe na.
+5. **AI image** (user ChatGPT/Gemini te banaben, tumi prompt dao; ElevenLabs credit chobi te na): shudhu illustration, kone **"AI IMAGE"**; asol chobi/document er moto dekhabe na.
 - Download host block hole (`request blocked`): get_environment → update_environment e host chao; deny hole user ke host er naam bolo (Settings → environment → Allowed domains). Bakita 3D/procedural e chalao.
 
 ## Shotto niyom (guide theke, mandatory)

@@ -1,0 +1,52 @@
+<template>
+<style>@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-bengali-800-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}@font-face{font-family:'Baloo Da 2';font-weight:500;src:url('assets/fonts/baloo-da-2-latin-500-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:700;src:url('assets/fonts/baloo-da-2-latin-700-normal.woff2') format('woff2');}@font-face{font-family:'Baloo Da 2';font-weight:800;src:url('assets/fonts/baloo-da-2-latin-800-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;font-family:'Baloo Da 2',sans-serif;color:#fff;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.abs{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1.1;font-weight:800;text-align:center;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.18)}
+.o{color:#FF6A2B}
+.ink{color:#16302D;text-shadow:none}
+.pill{background:#FFFFFF;color:#16302D;border-radius:999px;padding:8px 34px 2px;box-shadow:0 10px 0 rgba(0,0,0,.22);text-shadow:none}
+.pillo{background:#FF6A2B;color:#fff;border-radius:999px;padding:8px 34px 2px;box-shadow:0 10px 0 rgba(0,0,0,.22);text-shadow:none}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+</style>
+<div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+<div id="s16-wrap" class="wrap"><div id="s16-drift" class="wrap">
+
+<div class="t" style="left:540px;top:380px;font-size:80px;font-weight:800;transform:translate(-50%,-50%);"><div id="s16-a" class="">বিজ্ঞানীরা নাম দিয়েছেন</div></div>
+<div id="s16-c" class="abs" style="left:120px;top:500px;width:840px;height:470px;background:#FFFFFF;border-radius:36px;box-shadow:0 16px 0 rgba(0,0,0,.22)"><svg style="position:absolute;left:60px;top:40px;width:720px;height:150px" viewBox="0 0 720 150">
+<rect x="0" y="0" width="720" height="60" rx="18" fill="#FF6A2B"/><rect x="0" y="80" width="720" height="70" rx="18" fill="#4AA3DF" opacity=".6"/>
+<path d="M200,140 L200,96 M184,110 L200,96 L216,110 M520,140 L520,96 M504,110 L520,96 L536,110" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+<div id="s16-t1" style="position:absolute;left:0;top:215px;width:840px;text-align:center;font-size:84px;font-weight:800;color:#16302D">টেম্পারেচার</div>
+<div id="s16-t2" style="position:absolute;left:0;top:325px;width:840px;text-align:center;font-size:96px;font-weight:800;color:#FF6A2B">ইনভারশন</div></div>
+
+</div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+function pop(tl, sel, at){ tl.fromTo(sel,{opacity:0,scale:0.3},{opacity:1,scale:1,duration:0.32,ease:'back.out(2.2)'},at); }
+function focus(tl, sel, at){ tl.fromTo(sel,{opacity:0,filter:'blur(14px)',scale:1.18},{opacity:1,filter:'blur(0px)',scale:1,duration:0.3,ease:'power3.out'},at); }
+function rise(tl, sel, at){ tl.fromTo(sel,{opacity:0,y:50},{opacity:1,y:0,duration:0.36,ease:'back.out(1.6)'},at); }
+function out(tl, sel, at){ tl.to(sel,{opacity:0,duration:0.2},at); }
+function sceneIn(tl, id){ tl.fromTo('#'+id+'-wrap',{opacity:0,scale:1.06,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.28,ease:'power3.out'},0); }
+function sceneOut(tl, id, dur){ tl.to('#'+id+'-wrap',{opacity:0,scale:0.96,filter:'blur(8px)',duration:0.2,ease:'power2.in'},dur-0.22); }
+function blink(tl, sel, at){ tl.to(sel,{scaleY:0.1,duration:0.06,transformOrigin:'50% 50%'},at).to(sel,{scaleY:1,duration:0.08},at+0.08); }
+function drift(tl, sel, at, dur, dx, dy){ document.querySelectorAll(sel).forEach((p,i)=>{ const k=(i%5)-2, j=(i%3)-1; tl.fromTo(p,{x:0,y:0},{x:dx+k*14,y:dy+j*18,duration:dur,ease:'sine.inOut'},at); }); }
+function puffs(tl, sel, at, dur){ document.querySelectorAll(sel).forEach((p,i)=>{ let t=at+i*0.4; while(t<at+dur){ tl.fromTo(p,{opacity:0,y:0,scale:0.5},{opacity:0.9,y:-90,scale:1,duration:0.7,ease:'sine.out'},t); tl.to(p,{opacity:0,y:-220,scale:1.6,duration:0.9,ease:'sine.in'},t+0.7); t+=1.6; } }); }
+
+sceneIn(tl,'s16');
+
+focus(tl,'#s16-a',0.05);
+rise(tl,'#s16-c',0.15);
+tl.set('#s16-t1,#s16-t2',{opacity:0},0);
+focus(tl,'#s16-t1',2.111); focus(tl,'#s16-t2',2.797);
+tl.to('#s16-c',{scale:1.04,duration:0.15,yoyo:true,repeat:1},3.097);
+
+tl.fromTo('#s16-drift',{scale:1,y:0},{scale:1.05,y:-12,duration:3.787,ease:'none'},0);
+sceneOut(tl,'s16',3.787);
+window.__timelines["s16"] = tl;
+})();
+</script>
+</template>
