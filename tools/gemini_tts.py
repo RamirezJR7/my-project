@@ -2,7 +2,7 @@
 """Gemini (Google AI Studio) text-to-speech -> .wav   (default voice engine for every video)
 
 Key: environment variable GEMINI_API_KEY (my-project-video environment). Standard library only.
-Model: ALWAYS gemini-3.8-flash-tts (user rule, 2026-12-11). Voice: male (default Bodi, the user's choice).
+Model: ALWAYS gemini-3.8-flash-tts (user rule, 2026-12-11). Voice: male (default Charon, which the user calls "Bodi").
 
 Usage:
   python3 tools/gemini_tts.py --file voice_script.txt -o voice.wav            # full style, per line
@@ -24,7 +24,7 @@ import argparse, array, base64, hashlib, json, os, sys, time, urllib.request, ur
 API = "https://generativelanguage.googleapis.com/v1beta"
 MODEL = "gemini-3.8-flash-tts"
 RATE = 24000
-DEFAULT_VOICE = "Bodi"  # male, user's choice (2026-12-11)
+DEFAULT_VOICE = "Charon"  # male; the user calls it "Bodi" (user rule, 2026-12-15)
 FULL_STYLE = ("Speak like a real Bangladeshi storyteller talking to a friend, not reading. "
               "Conversational Dhaka Bangla, slightly slow pace, natural rise and fall in pitch, "
               "curious tone on questions, excited on surprising facts. "
@@ -35,6 +35,27 @@ MAX_SEC_PER_CHAR = 0.45  # above this the style was probably read aloud
 
 class QuotaDay(Exception):
     pass
+
+
+def pcm_of(data):
+    """Raw 16-bit mono samples of an API answer. The API may send a whole WAV file: its header and trailing
+    metadata chunks are not sound (played as samples they are a loud burst at both ends of every clip)."""
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return data
+    i, pcm = 12, None
+    while i + 8 <= len(data):
+        cid, n = data[i:i + 4], int.from_bytes(data[i + 4:i + 8], "little")
+        body = data[i + 8:i + 8 + n]
+        if cid == b"fmt ":
+            fmt, ch, rate, bits = (int.from_bytes(body[a:b], "little") for a, b in ((0, 2), (2, 4), (4, 8), (14, 16)))
+            if (ch, rate, bits) != (1, RATE, 16) or fmt not in (1, 0xFFFE):
+                raise SystemExit(f"Gemini onno format dilo: format {fmt}, {ch} ch, {rate} Hz, {bits} bit")
+        elif cid == b"data":
+            pcm = body
+        i += 8 + n + (n & 1)
+    if pcm is None:
+        raise SystemExit("Gemini er WAV e data nai")
+    return pcm
 
 
 def request(text, voice):
@@ -52,7 +73,7 @@ def request(text, voice):
                 res = json.load(r)
             for p in res.get("candidates", [{}])[0].get("content", {}).get("parts", []):
                 if p.get("inlineData"):
-                    return base64.b64decode(p["inlineData"]["data"])
+                    return pcm_of(base64.b64decode(p["inlineData"]["data"]))
             return None
         except urllib.error.HTTPError as e:
             msg = e.read().decode()
@@ -102,7 +123,7 @@ def synth(text, voice, cache):
         prompt = f"### DIRECTOR'S NOTES\nStyle: {style}\n\n### TRANSCRIPT\n{text}" if style else text
         cp = os.path.join(cache, hashlib.md5(f"{MODEL}|{voice}|{prompt}".encode()).hexdigest() + ".pcm")
         if os.path.exists(cp):
-            return fade(trim(strip_tail(open(cp, "rb").read()))), name
+            return fade(trim(strip_tail(pcm_of(open(cp, "rb").read())))), name
         pcm = request(prompt, voice)
         if pcm and len(pcm) / (2 * RATE) / chars <= MAX_SEC_PER_CHAR:
             open(cp, "wb").write(pcm)
