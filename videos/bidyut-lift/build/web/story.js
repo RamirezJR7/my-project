@@ -69,7 +69,7 @@ const CAMS = {
   lobby: [P([0.2, 1.7, 3.2], [0.1, 1.6, -3.2], 52, 398), P([0.1, 1.65, 2.3], [0.05, 1.6, -3.2], 52, 431)],
   call: [P([-0.2, 1.48, 1.5], [0.03, 1.42, -0.7], 50, 432), P([0.12, 1.48, 1.15], [0.04, 1.44, -0.7], 50, 509)],
   maCall: [P([1.4, 22.5, 1.7], [1.75, 22.4, -2], 46, 510), P([1.55, 22.5, 1.2], [1.8, 22.45, -2], 44, 600)],
-  cutoff: [P([0.2, 1.48, 1.45], [0.06, 1.42, -0.7], 50, 601), P([0.1, 1.48, 1.0], [0.07, 1.44, -0.7], 50, 655)],
+  cutoff: [P([0.12, 1.48, 1.5], [0.04, 1.42, -0.7], 50, 601), P([0.04, 1.48, 1.2], [0.03, 1.44, -0.7], 50, 655)],
   city: [P([2, 30, 34], [0, 4, -50], 52, 656), P([-2, 38, 44], [0, 2, -52], 52, 766)],
   lamps: [P([2.5, 11, 24], [0, 4, -30], 52, 767), P([1.0, 7.5, 16], [0, 4.5, -36], 52, 822)],
   tap: [P([0.15, 1.85, 2.3], [0.0, 1.42, -0.2], 48, 823), P([0.08, 1.75, 1.9], [0.0, 1.42, -0.2], 48, 863)],
@@ -165,7 +165,7 @@ export const actorsAt = (f, T) => {
       else if (S.id === 'cut') add('ma', { expr: f < 292 ? 'nervous' : 'pained', L: f >= 292 ? 'belly' : 'hang', R: 'hang', tilt: f >= 292 ? 4 : 0 }, [1.75, 21, -1.9], 71, { tint: '#e4d8e0', blob: false, shade: { x: 380, y: 420, r0: 80, r1: 620, a: 0.55 } });
       break;
     case 'call': add('rafi', { expr: 'nervous', L: 'hang', R: 'hold', lift: 0.46, look: 0.3 }, [-0.17, 0, -0.7], 11, { shade: lit, hold: ph('calling', 0.34, q((f % 24) / 24, 1)) }); break;
-    case 'cutoff': add('rafi', { expr: f < 612 ? 'nervous' : 'shock', L: f >= 625 ? 'temple' : 'hang', R: 'hold', lift: 0.46, look: 0.3 }, [-0.14, 0, -0.7], 11, { shade: lit, hold: ph(f < 608 ? 'calling' : 'cut', 0.36) }); break;
+    case 'cutoff': add('rafi', { expr: f < 612 ? 'nervous' : 'shock', L: 'hang', R: 'hold', lift: 0.46, look: 0.3 }, [-0.14, 0, -0.7], 11, { shade: lit, hold: ph(f < 608 ? 'calling' : 'cut', 0.36) }); break;
     case 'die': { const on = f < 1134; add('rafi', { expr: on ? 'nervous' : 'shock', L: 'hang', R: 'hold', lift: 0.46, look: 0.3 }, [-0.17, 0, -0.7], 11, { shade: on ? lit : { x: 300, y: 300, r0: 20, r1: 520, a: 0.86 }, hold: ph(on ? 'batt' : 'dead', 0.35, Math.floor(f / 3) % 2) }); break; }
     case 'door': { const pull = f >= 1180 && f < 1284, realise = f >= 1270; const jit = pull && !realise ? 0.012 * Math.sin(f * 1.7) : 0;
       add('rafi', { expr: realise ? 'shock' : pull ? 'pained' : 'nervous', L: pull ? 'pull' : realise ? 'up' : 'hang', R: realise ? 'up' : 'hang', tilt: pull && !realise ? q(6 + 2 * Math.sin(f * 0.5), 1) : 0 }, [0.36 + jit, 0, -1.02], 11, { shade: { x: 260, y: 330, r0: 80, r1: 620, a: 0.6 } }); break; }
