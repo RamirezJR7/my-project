@@ -1,4 +1,4 @@
-# Project context for Claude (setup v2.71)
+# Project context for Claude (setup v2.72)
 
 > Onno AI (ChatGPT, Gemini, Codex...) ba manush: age `README.md` ar `AGENTS.md` pore nao (English e repo map).
 
@@ -69,7 +69,7 @@ User kono niyom/setting/style update korte bolle, edit er **age ekta chhoto pros
 - `ideas/ANIMATED_STORY_IDEAS.md`: vidIQ theke animation idea (user idea chaile ekhane dekho + notun vidIQ scan).
 - `ideas/PERFORMANCE.md`: kon video koto view; porer video er siddhanto.
 - `account-skills/jr-style-video/`: user er claude.ai account skill er copy (repo theke upload er jonno). Repo te video er main niyom `jr-motion`.
-- `account-skills/jr-video-studio/` + `.zip`: **JR Video Studio**, claude.ai te upload korar ek-i skill (shob category + tool). Shudhu `SKILL.md` ekhane; baki file `tools/build_studio.sh` repo theke ney. Je kono niyom/tool bodlale `bash tools/zip_skills.sh` chalao. Ei repo te kaj korle main niyom ager motoi `jr-motion`.
+- `account-skills/jr-video-studio/` + `.zip`: **JR Video Studio**, claude.ai te upload korar ek-i skill (shob category + tool). Shudhu `SKILL.md` ekhane; baki file `tools/build_studio.sh` repo theke ney. Je kono niyom/tool bodlale `bash tools/zip_skills.sh` chalao. Ei repo te kaj korle main niyom ager motoi `jr-motion`. Onno AI: `jr-video-studio-codex-antigravity.zip`, ChatGPT Project: `jr-video-studio/other-ai/`.
 - `account-skills/2d-animation/` + `.zip`: 2D Animation skill (engine shoho). `account-skills/3d-animation/` + `.zip`: 3D Animation skill (kit shoho). Duita-i claude.ai te upload korar jonno; code edit korle zip abar banao (`bash tools/zip_skills.sh`).
 - `demo/`: test/tulona (9 style demo, soldier short). Video workflow er ongsho na.
 - `README.md` (manush) ar `AGENTS.md` (onno AI): English e repo map.
