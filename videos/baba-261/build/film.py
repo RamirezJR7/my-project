@@ -191,7 +191,7 @@ SIT = dict(hipo=(0, 31.5), lean=-6, hands=((8, 13), (9, 14)), feet=((22, 0), (25
 def puff(c, x, y, u, n=16):
     r = random.Random(8)
     if 0 < u < 1:
-        for _ in range(n): a = r.uniform(math.pi, 2 * math.pi); d = r.uniform(60, 300) * ease(u ** .6); c.drawCircle(x + math.cos(a) * d * 1.3, y + math.sin(a) * d * .5, r.uniform(26, 70) * (.6 + u), fill((226, 184, 134), 170 * (1 - u), 9))
+        for _ in range(n): a = r.uniform(math.pi, 2 * math.pi); d = r.uniform(60, 300) * ease(u ** .6); c.drawCircle(x + math.cos(a) * d * 1.3, y + math.sin(a) * d * .5, r.uniform(26, 70) * (.6 + u), fill((226, 184, 134), 170 * (1 - u) * min(1, u * 4), 9))
 def s09(t, T):
     s = surf(); c = s.getCanvas(); c.drawImage(yard_bg(), 0, 0); tf = 1.35; o = {}; v = 300; bx = 60 + v * min(t, tf); fx = 30 + v * min(t, .75) + (0 if t < .75 else 70 * ease(K(t, .75, .5))); wob = math.sin(t * 11) * 4 * K(t, .5, .6)
     def d(q):
@@ -341,6 +341,6 @@ if __name__ == '__main__':
         os.makedirs(sys.argv[2], exist_ok=True)
         for x in sys.argv[3:]: Image.fromarray(frame(int(round(float(x) * FPS)))).save(f'{sys.argv[2]}/{float(x):05.2f}.jpg', quality=90)
     else:
-        out, a, b = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=1440:2560:flags=lanczos', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+        out, a, b = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=1440:2560:flags=lanczos', '-c:v', 'libx264', '-crf', '22', '-preset', 'fast', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
         for n in range(a, b): p.stdin.write(np.ascontiguousarray(frame(n)).tobytes())
         p.stdin.close(); sys.exit(p.wait())
