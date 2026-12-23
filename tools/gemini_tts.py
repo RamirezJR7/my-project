@@ -37,6 +37,27 @@ class QuotaDay(Exception):
     pass
 
 
+def pcm_of(data):
+    """Raw 16-bit mono samples of an API answer. The API may send a whole WAV file: its header and trailing
+    metadata chunks are not sound (played as samples they are a loud burst at both ends of every clip)."""
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return data
+    i, pcm = 12, None
+    while i + 8 <= len(data):
+        cid, n = data[i:i + 4], int.from_bytes(data[i + 4:i + 8], "little")
+        body = data[i + 8:i + 8 + n]
+        if cid == b"fmt ":
+            fmt, ch, rate, bits = (int.from_bytes(body[a:b], "little") for a, b in ((0, 2), (2, 4), (4, 8), (14, 16)))
+            if (ch, rate, bits) != (1, RATE, 16) or fmt not in (1, 0xFFFE):
+                raise SystemExit(f"Gemini onno format dilo: format {fmt}, {ch} ch, {rate} Hz, {bits} bit")
+        elif cid == b"data":
+            pcm = body
+        i += 8 + n + (n & 1)
+    if pcm is None:
+        raise SystemExit("Gemini er WAV e data nai")
+    return pcm
+
+
 def request(text, voice):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
@@ -52,7 +73,7 @@ def request(text, voice):
                 res = json.load(r)
             for p in res.get("candidates", [{}])[0].get("content", {}).get("parts", []):
                 if p.get("inlineData"):
-                    return base64.b64decode(p["inlineData"]["data"])
+                    return pcm_of(base64.b64decode(p["inlineData"]["data"]))
             return None
         except urllib.error.HTTPError as e:
             msg = e.read().decode()
@@ -83,7 +104,7 @@ def synth(text, voice, cache):
         prompt = f"### DIRECTOR'S NOTES\nStyle: {style}\n\n### TRANSCRIPT\n{text}" if style else text
         cp = os.path.join(cache, hashlib.md5(f"{MODEL}|{voice}|{prompt}".encode()).hexdigest() + ".pcm")
         if os.path.exists(cp):
-            return trim(open(cp, "rb").read()), name
+            return trim(pcm_of(open(cp, "rb").read())), name
         pcm = request(prompt, voice)
         if pcm and len(pcm) / (2 * RATE) / chars <= MAX_SEC_PER_CHAR:
             open(cp, "wb").write(pcm)
