@@ -81,6 +81,7 @@ CAST = {
     'mother': dict(head=11.5, torso=(158, 118, 146), arm=WHITE, sleeve=((158, 118, 146), .5), leg=WHITE, shorts=None, shoe=(92, 70, 84), bun=True, dress=True, wide=.95),
     'rival':  dict(head=11.5, torso=(24, 146, 150), arm=WHITE, sleeve=((24, 146, 150), .45), leg=WHITE, shorts=((26, 27, 33), .52), shoe=(232, 232, 232), helmet=True, band=True, wide=1.0),
 }
+CAST['rival2'] = dict(CAST['rival'], torso=(112, 84, 150), sleeve=((112, 84, 150), .45)); CAST['rival3'] = dict(CAST['rival'], torso=(196, 170, 70), sleeve=((196, 170, 70), .45))
 dark = lambda v, k=.80: tuple(x * k for x in v) if v else v
 
 
@@ -205,11 +206,11 @@ def bike(c, x, y, R, kind='son', rot=0.0, crank=0.0, spin=False, part='all', pla
     return dict(ped=(ped(1), ped(0)), hood=q(2.93, -2.62), saddle=SD, drop=q(2.9, -2.2))
 
 
-def rider(c, ch, x, y, R, t=0.0, cad=1.5, speed=9.0, lean=0.0, stand=0.0, spin=True):
+def rider(c, ch, x, y, R, t=0.0, cad=1.5, speed=9.0, lean=0.0, stand=0.0, spin=True, plate=True, arms=0.0):
     """Cyclist: legs by IK on the pedals, torso bobbing with the stroke. stand 0..1 = out of the saddle."""
     s = CAST[ch]; o = max(2.4, R * .035); crank = t * cad * 2 * math.pi; rot = t * speed; sw = math.sin(crank) * stand * 3.2
     c.save(); c.translate(x + 1.45 * R, y); c.rotate(lean + sw); c.translate(-x - 1.45 * R, -y)
-    B = bike(c, x, y, R, 'son' if ch == 'teen' else 'rival', rot, crank, spin, 'far')
+    kind = 'rival' if ch.startswith('rival') else 'son'; B = bike(c, x, y, R, kind, rot, crank, spin, 'far')
     q = lambda a, b: (x + a * R, y + b * R); bob = .035 * math.sin(2 * crank)
     hip = q(.66 + .62 * stand, -2.92 - .28 * stand + bob * .6 + .05 * stand * math.sin(2 * crank)); sh = q(1.78 + .42 * stand, -3.92 - .10 * stand + bob); hr = .48 * R; hd = (sh[0] + .50 * R, sh[1] - .42 * R + bob * R * .3)
     aw, lw = .17 * R, .20 * R
@@ -217,9 +218,9 @@ def rider(c, ch, x, y, R, t=0.0, cad=1.5, speed=9.0, lean=0.0, stand=0.0, spin=T
         p = B['ped'][k]; an = .22 * math.sin(crank + (1 - k) * math.pi + .6); ank = (p[0] - .20 * R, p[1] - .24 * R - an * .25 * R); kn, e = ik((hip[0], hip[1] + .1 * R), ank, 1.27 * R, 1.24 * R, -1)
         limb(c, (hip[0], hip[1] + .1 * R), kn, e, lw, o, f(s['leg']), f(s['shorts'][0]), s['shorts'][1], foot=((p[0] + .16 * R, p[1] - .07 * R), f(s['shoe'])))
     def arm(f, d):
-        a = (sh[0] - .02 * R + d, sh[1] + .16 * R); e = (B['hood'][0] + d, B['hood'][1] - .05 * R); j, e = ik(a, e, .98 * R, .94 * R, 1); sl = s['sleeve']
+        a = (sh[0] - .02 * R + d, sh[1] + .16 * R); up = (sh[0] + (1.0 if d == 0 else -.75) * R, sh[1] - 1.35 * R); e = (B['hood'][0] + d + (up[0] - B['hood'][0]) * arms, B['hood'][1] - .05 * R + (up[1] - B['hood'][1]) * arms); j, e = ik(a, e, .98 * R, .94 * R, 1 if arms < .5 or d == 0 else -1); sl = s['sleeve']
         limb(c, a, j, e, aw, o, f(s['arm']), f(sl[0]) if sl else None, sl[1] if sl else 0)
-    far = lambda v: dark(v, .70); arm(far, .07 * R); leg(0, far); bike(c, x, y, R, 'son' if ch == 'teen' else 'rival', rot, crank, spin, 'main')
+    far = lambda v: dark(v, .70); arm(far, .07 * R); leg(0, far); bike(c, x, y, R, kind, rot, crank, spin, 'main', plate)
     c.drawPath(pth([sh, hd]), stroke(INK, .17 * R + 2 * o)); c.drawPath(pth([sh, hd]), stroke(WHITE, .17 * R))
     leg(1, lambda v: v); torso(c, ch, hip, sh, R * .055, o, .08); head(c, ch, *hd, hr, o, 14); arm(lambda v: v, 0); c.restore()
     return hd[0], hd[1], hr
@@ -285,18 +286,19 @@ def brand(c):
         p = skia.Paint(Alphaf=a); c.drawImageRect(L, skia.Rect.MakeXYWH(x, y, w, w * L.height() / L.width()), so, p)
 
 
-def subtitle(c, s, x, y, a=1.0, size=34, track=2.2):
+def subtitle(c, s, x, y, a=1.0, size=40, track=2.2):
     """Small, thin, white ALL-CAPS near the speaker's head. No box."""
     f = skia.Font(CAP, size); f.setSubpixel(True)
     for i, ln in enumerate(s.upper().split('\n')):
-        w = sum(f.measureText(ch) + track for ch in ln) - track; cx = max(64 + w / 2, min(W - 130 - w / 2, x)); xx = cx - w / 2; yy = y + i * size * 1.32
+        w = sum(f.measureText(ch) + track for ch in ln) - track; cx = max(64 + w / 2, min(W - 130 - w / 2, x)); xx = cx - w / 2; yy = y + i * 53
+        tw = xx; [c.drawString(ch, tw + sum(f.measureText(q) + track for q in ln[:j]), yy + 2, f, stroke((12, 8, 10), 9, 150 * a, 7)) for j, ch in enumerate(ln)]
         for ch in ln:
             c.drawString(ch, xx, yy + 1.5, f, fill((0, 0, 0), 150 * a, 3)); c.drawString(ch, xx, yy, f, fill((255, 255, 255), 242 * a)); xx += f.measureText(ch) + track
 
 
 def say(c, s, hd, dx=0, a=1.0):
     """Subtitle just above the speaker's head (hd = x, y, r)."""
-    n = s.count('\n'); subtitle(c, s, hd[0] + dx, hd[1] - hd[2] * 1.75 - 16 - n * 45, a)
+    n = s.count('\n'); subtitle(c, s, hd[0] + dx, hd[1] - hd[2] * 1.75 - 16 - n * 53, a)
 
 
 _vig = None
