@@ -1,37 +1,44 @@
-"""Full sound of baba-261: user's voice (only pauses moved), original music, rain, steps, chalk, bus, crowd. python3 film_sound.py <voice.wav> <out.wav>"""
-import sys, re, ast, os
+"""Full sound of baba-261: user's voice (only pauses moved), original music, and real recorded effects (no synthesized effects).
+python3 film_sound.py <voice.wav> <sfx dir> <out.wav>   (effects: vidIQ sound library, not in the repo; names are in the cue list below)"""
+import sys, re, ast, os, subprocess
 from sound import *
-src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'film.py')).read(); VOICE = ast.literal_eval(re.search(r'^VOICE = (\[.*?\])$', src, re.S | re.M).group(1)); DUR = 64.0; n = int(DUR * SR); T = np.arange(n) / SR
+from scipy.ndimage import uniform_filter1d
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'film.py')).read(); VOICE = ast.literal_eval(re.search(r'^VOICE = (\[.*?\])$', src, re.S | re.M).group(1)); DUR = 64.0; n = int(DUR * SR); T = np.arange(n) / SR; D = sys.argv[2]
 
 
 def env(pts): return np.interp(T, [p[0] for p in pts], [p[1] for p in pts])
-def add(x, s, at, g=1.0): j = int(at * SR); q = min(len(s), n - j); x[j:j + q] += s[:q] * g
-def hit(f, d, L=.3, noise=0.0, band=(200, 900)): t = np.arange(int(L * SR)) / SR; return (np.sin(2 * np.pi * f * t * (1 - .25 * t / L)) + noise * flt(rng.normal(size=len(t)), band, 'bandpass') * 4) * np.exp(-t * d) * np.minimum(1, t * 400)
-def bell(m, L=2.2): t = np.arange(int(L * SR)) / SR; f = 440 * 2 ** ((m - 69) / 12); return sum(np.sin(2 * np.pi * f * h * t) * g * np.exp(-t * (1.6 + h)) for h, g in ((1, .5), (2.76, .2), (5.4, .08)))
+def rec(name): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{D}/{name}.wav', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
+def fade(s, a=.01, b=.06): s = s.copy(); a = int(a * SR); b = int(b * SR); s[:a] *= np.linspace(0, 1, a); s[-b:] *= np.linspace(1, 0, b); return s
+def cut(name, a=0, b=None, fi=.01, fo=.06): s = rec(name); return fade(s[int(a * SR):int(b * SR) if b else None], fi, fo)
+def loop(name, x=1.0):
+    s = rec(name)[int(.2 * SR):-int(.2 * SR)]; f = int(x * SR); r = np.sqrt(np.linspace(0, 1, f)); out = np.zeros(n + len(s)); j = 0
+    while j < n: p = s.copy(); p[:f] *= r if j else 1; p[-f:] *= r[::-1]; out[j:j + len(p)] += p; j += len(s) - f
+    return out[:n]
+fx = np.zeros(n)
+def put(s, at, g): j = int(at * SR); q = min(len(s), n - j); fx[j:j + q] += s[:q] / np.abs(s).max() * g   # g = peak
+def hits(name, k, L=.42):
+    """The k loudest separate steps of a recording, in time order."""
+    s = rec(name); e = np.abs(s).copy(); o = []
+    while len(o) < k and e.max() > .05: i = int(e.argmax()); o.append(i); e[max(0, i - int(.3 * SR)):i + int(.3 * SR)] = 0
+    return [fade(s[max(0, i - int(.05 * SR)):i + int(L * SR)], .01, .15) for i in sorted(o)]
+def steps(name, k, times, g): S = hits(name, k); [put(S[i % len(S)], at - .05, g * (1, .8, .92, .85)[i % 4]) for i, at in enumerate(times)]
+
+
 v = level(load(sys.argv[1]), -18); voice = np.zeros(n)
-for a, b, at in VOICE:
-    s = v[int(a * SR):int(b * SR)].copy(); f = int(.02 * SR); s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f); add(voice, s, at)
-wet = env([(0, 1), (6.5, 1), (7, 0), (18.4, 0), (18.6, .9), (19.3, .9), (19.6, .1), (22.4, .12), (26.2, .12), (26.6, 0), (41.8, 0), (43, 1), (50.5, 1), (51, .5), (56, .35), (59, .3), (62.5, .2), (64, 0)])
-bed = level(rain(n), -36) * wet + level(tyres(n), -38) * env([(0, 0), (45.7, 0), (45.9, 1.3), (47, 1), (50.6, 1), (50.8, .6), (52.8, .3), (53.2, 0)])
-fx = np.zeros(n); w = lambda at, L, g: np.add(fx, whoosh(n, at, L) / .35 * g, out=fx)
-for at in (4.6, 5.05, 5.45, 6.0): w(at, .7, .09)
-for at, L, g in ((6.65, .9, .06), (14.65, .6, .04), (22.45, .7, .04), (40.9, 1.2, .06), (45.8, .5, .08), (46.9, .6, .08), (48.3, 1.0, .07), (52.4, .8, .08), (56.4, .9, .04)): w(at, L, g)
-for k in range(9): add(fx, hit(1900, 260, .03, 1), .15 + .1 * k * (1 + .22 * k), .035 * (1 - k / 10))  # freewheel clicks slowing down
-step = lambda: hit(92, 30, .16, .5, (150, 700))
-def steps(a, b, dt, g):
-    while a < b: add(fx, step(), a, g * rng.uniform(.8, 1.1)); a += dt
-steps(10.0, 11.0, .5, .045); steps(16.1, 17.4, .5, .06); steps(17.4, 22.3, .526, .065); steps(23.4, 24.9, .4, .035); steps(26.6, 28.5, .42, .035); steps(30.75, 31.5, .28, .05); steps(43.98, 45.0, .55, .05); steps(53.3, 54.6, .4, .05); steps(56.6, 63, .8, .035)
-eng = flt(np.sin(2 * np.pi * np.cumsum(38 + 26 * np.clip((T - 14.9) / 1.6, 0, 1)) / SR) + .7 * rng.normal(size=n), 240, 'lowpass'); fx += level(eng, -31) * env([(14.5, 0), (14.7, .8), (15.4, 1), (16.4, .35), (17, 0)])
-for i in range(20): add(fx, hit(2400, 60, .07, 1.2, (1800, 6000)), 23.1 + i * .145 + rng.uniform(-.02, .02), .022)  # chalk
-for m, at in ((76, 26.9), (79, 27.05), (84, 27.2)): add(fx, bell(m), at, .055)
-add(fx, bell(69), 6.8, .05); add(fx, hit(70, 13, .5, .9, (80, 600)), 32.28, .32)
-for i in range(60): add(fx, hit(700 + 8 * i, 70, .06, .8), 41.0 + i * .022, .012)
-add(fx, hit(58, 9, .8, .3, (60, 300)), 42.7, .28); add(fx, hit(50, 6, 1.0, .4, (50, 260)), 45.8, .22)
-cr = flt(rng.normal(size=n), [500, 2400], 'bandpass') * (1 + .35 * np.sin(2 * np.pi * 5.3 * T) * np.sin(2 * np.pi * 1.7 * T)); fx += level(cr, -28) * env([(50.6, 0), (50.9, .35), (52.2, .5), (52.6, 1.25), (54, .8), (56.2, .15), (57.5, 0)])
-for at in (59.9, 61.0): w(at, .5, .035)
-add(fx, hit(1500, 90, .06, .6), 62.1, .06)
+for a, b, at in VOICE: s = fade(v[int(a * SR):int(b * SR)], .02, .02); j = int(at * SR); q = min(len(s), n - j); voice[j:j + q] += s[:q]
+wet = env([(0, 1), (6.5, 1), (7, 0), (18.3, 0), (18.4, .9), (19.2, .9), (19.35, 0), (41.8, 0), (43, 1), (50.5, 1), (51, .55), (56, .4), (59, .3), (62.5, .2), (64, 0)])
+bed = level(loop('rain1'), -35) * wet + level(loop('rain2'), -44) * env([(0, 0), (22.3, 0), (22.8, 1), (30.4, 1), (30.8, 0)]) + level(loop('birds'), -44) * env([(0, 0), (14.4, 0), (15, 1), (18.2, 1), (18.4, 0), (30.6, 0), (31.2, 1), (40, 1), (40.6, 0)]) + level(loop('crickets'), -45) * env([(0, 0), (19.2, 0), (19.5, 1), (22.2, 1), (22.6, 0)])
+put(cut('fly2', 0, 1.9, .05, 1.2), .05, .05); put(cut('thunder', .9, 3.4, .1, 1.2), 1.9, .10)      # fallen bike's wheel, far thunder
+put(cut('fly1'), 4.6, .20); put(cut('wheel2', .8), 4.75, .20)                                       # rivals ride past
+put(cut('shopbell', fo=.5), 6.75, .07); steps('walk', 6, (10.23, 10.85), .13)
+put(cut('bus', 2.4, 5.95, .3, .5), 14.5, .22); steps('walk', 6, (16.37, 17.28, 17.93), .14); steps('puddle1', 5, (18.45, 18.98), .15); steps('walk', 6, (19.5, 20.03, 20.56, 21.08, 21.61, 22.14), .13)
+put(cut('chalk1'), 23.15, .10); steps('floor', 6, (24.13, 24.95), .09); steps('floor', 6, (27.15, 27.54, 27.96, 28.45), .08); put(cut('bell', 0, 1.0, .005, .3), 28.6, .09)
+steps('dirt', 6, (30.99, 31.27, 31.56), .11); put(cut('fly2', 0, 1.3, .1, .2), 30.8, .045); put(cut('fall', .9), 32.17, .30); put(cut('clatter'), 32.22, .16); put(cut('slide', 0, 1.2, .01, .6), 32.3, .08)
+put(cut('cloth', .2, 1.5, .05, .4), 35.95, .07); put(cut('air'), 40.9, .07); put(cut('thunder', .9, 4.2, .1, 1.5), 42.3, .22); put(cut('cloth', .2, 1.5, .05, .4), 44.2, .08)
+put(cut('gear'), 45.85, .16); put(cut('wheel2', .8), 47.75, .18); put(cut('cheer1', fo=.4), 52.2, .22); put(cut('cheer3', fo=.4), 52.85, .15); put(cut('cheer2', fo=.5), 53.7, .10)
+steps('puddle1', 5, (54.0, 54.6), .10); put(cut('cloth', .2, 1.8, .05, .6), 54.75, .08); steps('puddle1', 5, [56.3 + .806 * i for i in range(1, 5)], .07); put(cut('click'), 62.08, .10)
 m = level(music(n), -30) * env([(0, .25), (6, .3), (7, .9), (32, 1), (32.4, .35), (36, .5), (40.5, .8), (43.5, .8), (45.8, 1.35), (52, 1.6), (56, 1.25), (60, 1.1), (62.2, 1), (64, 0)])
-t = np.convolve(np.abs(voice), np.ones(14400) / 14400, 'same'); duck = 1 - .5 * np.clip(t / .05, 0, 1)
-side = np.roll(bed, 337) * .25; mid = voice + (bed + fx * .9 + m) * duck; end = np.minimum(1, np.minimum(T / .1, (DUR - T) / .5)); st = np.stack([(mid + side) * end, (mid - side) * end], 1); pk = np.abs(st).max(); st *= min(1.35, .8 / pk)
-print('peak', pk)
-with wave.open(sys.argv[2], 'wb') as o: o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(st, -1, 1) * 32767).astype(np.int16).tobytes())
+t = uniform_filter1d(np.abs(voice), 14400, mode='constant'); duck = 1 - .5 * np.clip(t / .05, 0, 1)
+side = np.roll(bed, 337) * .25; mid = voice + (bed + m) * duck + fx * (1 - .35 * np.clip(t / .05, 0, 1)); end = np.minimum(1, np.minimum(T / .1, (DUR - T) / .5)); st = np.stack([(mid + side) * end, (mid - side) * end], 1); pk = np.abs(st).max(); st *= min(1, .84 / pk)
+print('peak', round(pk, 3), 'voice', round(np.abs(voice).max(), 3), 'effects', round(np.abs(fx).max(), 3))
+with wave.open(sys.argv[3], 'wb') as o: o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(st, -1, 1) * 32767).astype(np.int16).tobytes())
