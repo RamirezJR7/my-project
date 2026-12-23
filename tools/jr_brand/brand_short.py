@@ -7,7 +7,8 @@ Needs (made by the tools in this folder):
                                                               ffmpeg -i brand/wmanim/wm_intro.mov brand/wmanim/wm_intro/%03d.png (same for wm_ident)
 Look (jr-motion section 0, user rules):
 - centre JR logo (~12 % width, 7 %); corner JR watermark fixed top-left (x 48, y 276, 55 %) for the whole short.
-- corner logo animates TV-style only 1-2 times in a 3D short (user 2026-12-05): intro at the start; one more ident
+- corner logo animates TV-style only 1-2 times in a 3D short (user 2026-12-05): intro after the hook (2.5 s; user
+  2026-12-18 test, keeps the first seconds for the story; JR_WM_INTRO_AT to change); one more ident
   at the middle only when the short is 60 s or longer. Still in between; the place never changes.
 - one word at a time (brand/subs/subs.json), strip at y=TOP (920..1340, above the bottom 30 %).
 - follow card from <follow_card_start_s> to the end."""
@@ -24,7 +25,8 @@ def alpha(im, a):
 WC = alpha(L("brand/wm_center.png"), 0.07)
 WS = alpha(L("brand/wm_small.png"), 0.55)
 WMDIR = "brand/wmanim"; WM_Y = 196                       # 720x240 canvas (logo 80 px from its top, room for the ring); logo rests at (48, 276) like the still
-WIN = [(0.0, "wm_intro")] + ([(round(DUR * 0.5, 2), "wm_ident")] if DUR >= 60 else [])
+INTRO_AT = float(os.environ.get("JR_WM_INTRO_AT", "2.5"))  # still watermark until then
+WIN = [(INTRO_AT, "wm_intro")] + ([(round(DUR * 0.5, 2), "wm_ident")] if DUR >= 60 else [])
 WIN = [(a, n, sorted(os.listdir(f"{WMDIR}/{n}"))) for a, n in WIN if os.path.isdir(f"{WMDIR}/{n}")]
 SUB = json.load(open("brand/subs/subs.json")); TOP = SUB["top"]
 LAY = {k: L(f"brand/layers/{k}.png") for k in ["question", "logo", "id0", "id1", "id2", "btn", "btn_on", "cursor"]}

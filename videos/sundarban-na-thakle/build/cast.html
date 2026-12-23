@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#f3ead8;font:28px 'BnSans',sans-serif}@font-face{font-family:BnSans;src:url(fonts/baloo-da-2-bengali-800-normal.woff2)}</style>
+<canvas id="c" width="2400" height="1200"></canvas>
+<script type="module">
+import * as T from './toon.js'; import { CAST } from './cast.js';
+await document.fonts.load("28px BnSans").catch(()=>{});
+const c = document.getElementById('c'), g = c.getContext('2d'); g.fillStyle = '#f3ead8'; g.fillRect(0,0,2400,1200);
+const keys = Object.keys(CAST), n = keys.length, tw = 2400 / n;
+keys.forEach((k, i) => {
+  const cv = document.createElement('canvas'); cv.width = 600; cv.height = 1000; const p = new T.Pen(cv.getContext('2d'));
+  const poses = { karim: ['hang','point'], rahima: ['cheek','hang'], rafi: ['wave','hang'], sumon: ['hang','point'], sharmin: ['hip','point'], rakib: ['point','hang'], mita: ['hang','point'], pupilB: ['up','hang'], pupilG: ['hang','wave'], dad: ['wave','hang'], mom: ['hang','wave'], nusrat: ['reach','hang'] }[k];
+  T.romanFront(p, CAST[k].O, { expr: i % 3 ? 'smile' : 'neutral', seed: 3 + i, L: poses[0], R: poses[1] });
+  const sc = (CAST[k].scale || 1) * 0.62, w = 600 * sc, h = 1000 * sc;
+  g.drawImage(cv, i * tw + (tw - w) / 2, 20 + (1000 * 0.62 - h), w, h);
+  // 2x close-up of head + torso
+  g.drawImage(cv, 100, 60, 400, 520, i * tw + 8, 680, tw - 16, (tw - 16) * 1.3);
+  g.fillStyle = '#241726'; g.font = '22px BnSans'; g.textAlign = 'center'; g.fillText(CAST[k].name, i * tw + tw / 2, 665);
+});
+window.ready = true;
+</script>

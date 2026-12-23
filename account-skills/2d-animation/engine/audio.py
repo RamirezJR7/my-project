@@ -120,6 +120,13 @@ def shutter():
     t = np.arange(len(out)) / SR; out += hp(rng.standard_normal(len(out)), 6000) * np.exp(-t * 12) * .12; return out
 def scribble(dur=.42): n = int(dur * SR); t = np.arange(n) / SR; return bp(rng.standard_normal(n), 1400, 5200) * (0.5 + 0.5 * np.sin(2 * np.pi * 13 * t)) * .26
 def boom(): n = int(1.6 * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi * 36 * t) * np.exp(-t * 2.4) * .8 + lp(rng.standard_normal(n), 180) * np.exp(-t * 3) * .4
+def rumble(dur=3.0):
+    n = int((dur + .6) * SR); t = np.arange(n) / SR; env = np.minimum(1, t / .35) * np.clip((dur + .6 - t) / .9, 0, 1)
+    x = lp(rng.standard_normal(n), 90) * 6 + np.sin(2 * np.pi * 31 * t + 3 * np.sin(2 * np.pi * .7 * t)) * .5
+    rat = bp(rng.standard_normal(n), 1800, 5000) * (rng.random(n) < .004).astype(float) * 6
+    return (x + lp(rat, 6000)) * env * .7
+
+
 def ding(): n = int(.9 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * 2637 * t) + .5 * np.sin(2 * np.pi * 3951 * t)) * np.exp(-t * 7) * .25
 def paper(): n = int(.35 * SR); t = np.arange(n) / SR; return bp(rng.standard_normal(n), 900, 7000) * np.sin(np.pi * t / .35) ** 2 * .35
 def sting():
@@ -128,6 +135,20 @@ def sting():
     return out
 SFX = dict(pop=lambda: popfx(rng.uniform(320, 440)), thud=thud, whoosh=lambda: whoosh(.45), tick=tick, shutter=shutter, scribble=scribble,
            boom=boom, ding=ding, paper=paper, step=step, sting=sting)
+
+
+def real_sfx(P):
+    """Real recorded effects: <project>/sfx/<name>.wav (or .mp3). None when the project has no sfx folder (synth sounds).
+    With the folder, a name without a file stays silent, so no synthetic effect gets in."""
+    d = os.path.join(P, "sfx")
+    if not os.path.isdir(d): return None
+    out = {}
+    for fn in sorted(os.listdir(d)):
+        name, ext = os.path.splitext(fn)
+        if ext.lower() not in (".wav", ".mp3"): continue
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(d, fn), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.float32).astype(np.float64); out[name] = x * .6 / (np.abs(x).max() + 1e-9)
+    return out
 
 
 def build(P, mood=None, music_db=-17.0, sfx_db=-9.0):
@@ -141,19 +162,25 @@ def build(P, mood=None, music_db=-17.0, sfx_db=-9.0):
     for (a, b, o) in tl.voice_segments(): place(voice, vx[int(a * SR):int(b * SR)], o)
     mutes = [(s["t0"], s["t1"]) for s in tl.shots if s["silent"] and s["spec"].get("kind") == "title"]
     music = music_bed(L, mood, mutes)[:N]; sfx = np.zeros((N, 2)); whips = whip_flags(tl)
-    for (a, b) in mutes: place(sfx, boom(), a, .6)
+    real = real_sfx(P); hush = np.zeros(1)
+    def fx(name, *a):
+        if real is not None: return real.get(name, hush)
+        return globals()[name](*a) if name not in SFX else SFX[name]()
+    if real is not None: print("real sfx:", ", ".join(real) or "none")
+    for (a, b) in mutes: place(sfx, fx("boom"), a, .6)
     for i, s in enumerate(tl.shots):
-        if whips[i]: place(sfx, whoosh(.45), s["t1"] - .3, .45, rng.uniform(-.3, .3))
-        if s["spec"].get("kind") == "title" and not s["silent"]: place(sfx, boom(), s["t0"], .4)
+        if whips[i]: place(sfx, fx("whoosh"), s["t1"] - .3, .45, rng.uniform(-.3, .3))
+        if s["spec"].get("kind") == "title" and not s["silent"]: place(sfx, fx("boom"), s["t0"], .4)
         shot = build_shot(s, tl, _G["cast"], _G["env"]) if True else None
         for name, t in shot.sfx_events():
             if name == "steps":
                 walk_d = (s["t1"] - s["t0"]) if any(a.walk for a in shot.actors) else 1.1
-                for k in range(int(walk_d / .285)): place(sfx, step(), t + .1 + k * .285, .35, -.4 + .03 * k)
+                for k in range(int(walk_d / .285)): place(sfx, fx("step"), t + .1 + k * .285, .35, -.4 + .03 * k)
             elif name == "tick":
-                for k in range(18): place(sfx, tick(), t + .05 + k * .07, .35, .2)
-            elif name in SFX: place(sfx, SFX[name](), t, .8 if name != "thud" else 1.0, rng.uniform(-.3, .3))
-        if shot.pol: place(sfx, sting(), shot.pol["t"], .5)
+                for k in range(18 if real is None else 1): place(sfx, fx("tick"), t + .05 + k * .07, .35, .2)
+            elif name.startswith("rumble:"): place(sfx, fx("rumble", float(name.split(":")[1])), t, .9)
+            elif name in SFX or name in (real or {}): place(sfx, fx(name), t, .8 if name != "thud" else 1.0, rng.uniform(-.3, .3))
+        if shot.pol: place(sfx, fx("sting"), shot.pol["t"], .5)
     sfx += (lp(rng.standard_normal(N), 400) * 0.003)[:, None]
     # ---- level lock (gated RMS of the voice is the reference; the voice itself is untouched)
     vm = np.abs(voice).mean(1); env = lp(vm, 6, 1); gate = env > np.percentile(env[env > 0], 40) * .5 if (env > 0).any() else env > 0
@@ -179,7 +206,7 @@ def loudness(src, dst, target=-14.0):
     m = re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr)
     if not m: raise SystemExit("loudness measurement failed:\n" + r.stderr[-800:])
     js = json.loads(m[-1]); gain = target - float(js["input_i"])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false", "-ar", str(SR), dst], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.75:level=false", "-ar", str(SR), dst], check=True)
     print(f"loudness: input {js['input_i']} LUFS -> gain {gain:+.1f} dB"); return dst
 
 

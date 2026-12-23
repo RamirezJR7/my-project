@@ -4,6 +4,48 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.68 — 2026-12-23
+- Stickman Motivation er notun default style (user: "etai rakho", `baba-261_v1` dekhe): mukh chara stickman, painterly background, nil raat / ushno flashback, ek video ek golpo, chhoto English ALL CAPS subtitle, soja pith. `categories/stickman-motivation/README.md` notun kore lekha; purono style `old-dark-style.md` (shudhu user chaile). Code: `videos/baba-261/build/`.
+
+## v2.67 — 2026-12-23
+- Notun `docs/CLAUDE_PROJECT.md`: claude.ai Project er naam, description ar instructions (Claude Code chara chat theke repo clone kore video banano; voice AI Studio theke user upload kore).
+
+## v2.66 — 2026-12-23
+- Sound effect niyom (user, shob video): sound effect realistic, asol record kora; code diye banano shobdo na (`jr-motion` 1.36, `3d-animation` 1.19, `2d-animation` 1.19). Karon: bidyut-lift er 26 s ar 40 s er shobdo user er baje legeche. Zip duita notun.
+- Environment `my-project-video` e `mcp.vidiq.com` allow kora holo (asol sound effect download, user OK).
+- 2D engine: project er `sfx/` folder e asol shobder file dile shudhu segulo baje (`engine/audio.py`); folder na thakle age er moto.
+
+## v2.65 — 2026-12-23
+- Voice noise fix (shob video): Gemini ekhon puro WAV file pathay; `tools/gemini_tts.py` header ar metadata-keo shobdo bhebe bajato, tai protita clip er shuru-sheshe jore noise. Ekhon shudhu asol audio ney (`pcm_of`). Purono cache-o thik hoy.
+
+## v2.64 — 2026-12-18
+- 3D Animation (user, test; kaj korle shob video): swipe-away komate hook niyom (frame 0 = shobcheye obak muhurto + 3-5 shobder lekha, line 1 ≤ 12 shobdo shock/proshno, tarikh/itihash diye shuru na, proshno pinned comment e). JR corner logo intro 0 s → 2.5 s (`tools/jr_brand/brand_short.py`, `JR_WM_INTRO_AT`). `categories/3d-animation/README.md`. Bhumikompo topic ar na.
+
+## v2.63 — 2026-12-15
+- Voice (user, shob video): `tools/gemini_tts.py` er default voice `Bodi` → **`Charon`** (user Charon ke "Bodi" bolen). CLAUDE.md, AGENTS.md, QUICKSTART, jr-motion v1.35, 2d-animation v1.18, 3d-animation v1.18 e likha; zip abar.
+
+## v2.62 — 2026-12-13
+- 2d-animation v1.17: polaroid ending ar "freeze" na (namar por dhire zoom/ghore); audio limiter 0.84 → 0.75 (AAC er por true peak -1 dBTP er niche). dhaka-bhumikompo-long_v2: 8 ta shot e lekha/position fix (fresh review).
+
+## v2.61 — 2026-12-13
+- 2d-animation v1.16 (engine, earthquake video `videos/dhaka-bhumikompo-long/`): notun set dhaka, lane, rubble, plates, platemap, soil, classroom, bedroom, stairs, field, flat; 24 ta notun icon (bag, bottle, food, torch, whistle, medicine, powerbank, lift, fire, gasleak, switch, spring, nail, seismo, building, pillow, shelf, mask, knock, pin, helmet, call, desk, crack); shot field `quake` (camera shake + debris + rumble SFX); pose duck/kneel/phone; actor `lie`. story-format.md e likha; zip abar.
+
+## v2.60 — 2026-12-13
+- Schedule mode (user, 2026-12-11): scheduled run e Claude **nijer top pick topic** build kore (proposal list + pick tobuo push e jay; user onno topic dile shetay switch). `docs/AUTONOMOUS.md` section 1.
+- Niyom (user, shob video): **shudhu final video-r jonno notification.** Deliver er age puro video nije check (1 frame/sec + protita shot er shuru/majh/shesh), ja paowa jay shob fix, abar check, kichu baki na thakle tobe MP4 + **ekta** push. `docs/AUTONOMOUS.md` section 2 + 6. Prothom: khejur-rosh-nipah-3d_v2 (3D short; 2D long version alada, `videos/khejur-rosh-nipah/`).
+
+## v2.59 — 2026-12-12
+- **Voice script er bhasha (user): ekdom shuddho, boier bhashay lekha promito Bangla** (হয়েছে, করেছে, দিয়েছে, গিয়েছে, ছেড়ে দিয়েছে; আপনি), jate professional lage. Age er "social media er kothar moto (হইছে/করছে)" niyom **bodol hoyeche**; samner shob video er voice_script e ei niyom. jr-motion v1.34, 2d-animation v1.15, 3d-animation v1.17, CLAUDE/AGENTS/QUICKSTART.
+
+## v2.58 — 2026-12-11
+- **Voice niyom (user, prottek video, shob category): Claude nije Gemini diye voice banay** (`tools/gemini_tts.py`): model shobshomoy `gemini-3.8-flash-tts`, male voice (default Bodi, user er pochondo), user er style ("Speak like a real Bangladeshi storyteller... Pause 1 second after every line and 2 seconds between paragraphs") Director's Notes + Transcript format e (style text er age dile model seta pore felto; systemInstruction e 400). 1 s / 2 s pause tool nije silence, `voice.lines.json` e line timing. **Style user er pura-i, noy style chara** (choto/bodlano style kokhono na; pura style kaj na korle style chara Gemini male voice); user ke bolte hobe na. **ElevenLabs voice check/user upload ar na.** Shudhu Gemini na parle (exit 3: roj-er limit/error) `voice_script.txt` user ke dao.
+- **Script er bhasha (user):** voice_script social media er kothar moto (হইছে, করছে, দিছে, গেছে; হয়েছে/করেছে na; গিয়া/বদলাইয়া/হইল er moto banano rup na).
+- Free tier e `gemini-3.8-flash-tts` e din e 10 request (`--chunk paragraph` e kom request).
+- jr-motion v1.33, 2d-animation v1.14, 3d-animation v1.16 (zip abar), CLAUDE/AGENTS/GEMINI/README/QUICKSTART/AUTONOMOUS, category README duita.
+
+## v2.57 — 2026-12-07
+- 2D Animation engine (khejur-rosh-nipah video, schedule mode): notun set `palm` (khejur bagan, hanri, `skirt` = bansher skirt), `palmtop` (gachher matha close), `hospital`, `pigfarm`, `kitchen` (mati-r chula); notun icon `bat virus pot glass pig boil camera fruit soap thermo syringe pitha palm`; `list` badge e Bangla number ("১"). 2D skill v1.13, story-format.md, zip.
+
 ## v2.56 — 2026-12-05
 - JR corner logo animation: intro-r ring ar frame er kinaray kata pore na (radius logo theke frame/canvas er kinara porjonto simito; user: mosha-na-thakle_v2 e bam dike kata chhilo). 9:16 e `JR_WM_TOP=80` (canvas y 196); 16:9 e o ring ar upore kata porbe na. jr-motion v1.32, 3d-animation v1.15.
 
