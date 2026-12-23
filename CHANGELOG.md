@@ -6,6 +6,7 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 
 ## v2.66 — 2026-12-23
 - Sound effect niyom (user, shob video): sound effect realistic, asol record kora; code diye banano shobdo na (`jr-motion` 1.36, `3d-animation` 1.19, `2d-animation` 1.19). Karon: bidyut-lift er 26 s ar 40 s er shobdo user er baje legeche. Zip duita notun.
+- Environment `my-project-video` e `mcp.vidiq.com` allow kora holo (asol sound effect download, user OK).
 - 2D engine: project er `sfx/` folder e asol shobder file dile shudhu segulo baje (`engine/audio.py`); folder na thakle age er moto.
 
 ## v2.65 — 2026-12-23
