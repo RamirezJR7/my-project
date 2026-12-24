@@ -1,11 +1,12 @@
 # then-the-bell-rang · "They laughed. Then the bell rang." (Stickman Motivation)
 
-Status: `then-the-bell-rang_v1.mp4` built 2026-12-24. 64 s, 1440x2560, 30 fps, 9:16. YouTube channel @AR_RAMIREZ7.
+Status: `then-the-bell-rang_v2.mp4` built 2026-12-24 (v1: same picture, but the user found the punch sounds not real). 64 s, 1440x2560, 30 fps, 9:16. YouTube channel @AR_RAMIREZ7.
 User's brief: like `baba-261`, but no voice-over, all text English, people compare and laugh at the hero, then he shows his real game; more aggressive.
 Approved for **this video only**: heavy drum score and loud punch sounds (the brand rule stays soft). Character sheet approved before the build.
 
 - Look: `baba-261` rig (faceless, straight spines, painterly), 120 bpm grid: cuts, blows and words land on the beat. Big slam text (Inter Black, key word red).
 - Sound: score made in code (`build/film_sound.py`); effects are real recordings from the free vidIQ sound library, not in the repo.
+- Punches (v2): `punch()` = real heavy bag + real leather glove, short and dry, each blow a little different; the drums drop just before and while a blow lands. Not again: concrete hit, floor fall or bass boost as a punch, or a drum on the same beat.
 - Brand: corner JR (intro + 3 idents), faint centre logo, follow pill at 29 s, English follow card (`build/brand_en.sh`).
 
 | Time | Text | Scene |
