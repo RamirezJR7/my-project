@@ -51,7 +51,7 @@ STEP 3: BUILD
 - Use the engine and commands from the repo for that video type. Do not write a new engine.
 - Every scene has a different setting and no big empty areas. Original characters only.
 - If there are characters, send me a character sheet and wait for my OK before rendering.
-- Add the JR branding from tools/jr_brand/ (watermark, follow card, and subscribe card on long videos) and subtitles as the rules say. YouTube handle: explainer = @AR_RAMIREZ7, 2D/3D = @JR7WhatIf.
+- Add the JR branding from tools/jr_brand/ (watermark, follow card, and subscribe card on long videos) and subtitles as the rules say. YouTube handle: explainer, documentary and stickman motivation = @AR_RAMIREZ7, 2D/3D = @JR7WhatIf.
 - Real recorded sound effects only, no synthesized ones. Music very soft; it must never cover the voice.
 
 STEP 4: CHECK, THEN PREVIEW
