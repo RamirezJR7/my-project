@@ -53,5 +53,6 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 | — | বাবা কেন ২৬১ দিন হেঁটেছিলেন? (baba-261_v1, Stickman Motivation) | - | - | 64 s | - | - | বন্ধুর prompt-এর style: মুখ ছাড়া stickman, painterly background, ছোট English subtitle; hook: রেসে পড়ে যাওয়া; user-এর নিজের voice |
 | — | পুরো দেশে বিদ্যুৎ চলে গেলে কী হবে? (bidyut-lift_v1, 3D Animation) | YouTube @JR7WhatIf + FB/IG Reels | - | 75.4 s | - | - | Swiped-away test ২ (লক্ষ্য <৩০%); hook: লিফটে একা + ফোনে ৪% + ৮ তলায় একা মা; তারিখ/তথ্য ৩০ s-এর পরে; আবেগের শেষ (মা হারিকেন হাতে); এক শব্দের pinned প্রশ্ন; Gemini Charon এক টানে |
 | — | পৃথিবী এক সেকেন্ড থামলে কী হবে? (prithibi-ek-second_v1, 3D Animation) | - | - | 73.8 s | - | - | user-er script ও voice; hook: ঢাকার উপর দিয়ে উড়ন্ত রাফি + "১ সেকেন্ড থামলে?" |
+| — | They Laughed. Then the Bell Rang. (then-the-bell-rang_v2, Stickman Motivation) | YouTube @AR_RAMIREZ7 | - | 64 s | - | - | voice ছাড়া, সব লেখা English; hook: সবাই হাসছে; তুলনা (সে ঘুমায় / সে দৌড়ায়) + ১,০০০ দিন + পাল্টা মার; ভারী ড্রাম |
 
 **তুলনা (২০২৬-১২-২৩, ৪-৭ দিন পর, তিনটাই ~১.৪-১.৬k view):** view প্রায় সমান, topic/hook বদলালেও বড় ফারাক নেই। like-rate: বিজয় দিবস ~১.৮% > ইন্টারনেট ~১.৫% > ঢাকার বাতাস ~০.৭%। ইতিহাস/আবেগের গল্পে like বেশি; "কুয়াশা, নাকি ধোঁয়া?" প্রশ্নেও comment আসেনি। পরের ভিডিওতে view বাড়ানোর জন্য hook/thumbnail-এ আলাদা কিছু পরীক্ষা করা দরকার।

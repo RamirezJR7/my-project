@@ -27,6 +27,7 @@
 - Voice majhe, shob miliye ~-16 LUFS, effect voice er 50 % er beshi na. Whoosh/dhakka khub norom, bass-drop na (`jr-motion` Step 4).
 
 ## Brand
+**YouTube channel (user, 2026-12-24): purono channel @AR_RAMIREZ7.** Kone handle bar, follow pill, follow card, post: shob khane ei handle (`export JR_YT=@AR_RAMIREZ7`; `pill.py` teo).
 Kone JR logo (intro + 3 ident), majhe halka logo, ~50 % e follow pill (3 s, matha/subtitle er upore khali jayga), shesh line er shathe follow card.
 
 ## Build (`videos/baba-261/build/`, copy kore notun video te bodlao)
@@ -40,7 +41,7 @@ Kone JR logo (intro + 3 ident), majhe halka logo, ~50 % e follow pill (3 s, math
 
 ```
 pip install skia-python scipy          # libEGL ba Inter font na thakle: apt-get install libegl1 libgl1 fonts-inter
-export BRAND=<scratch>/brand; mkdir -p $BRAND/wmanim/wm_intro $BRAND/wmanim/wm_ident
+export JR_YT=@AR_RAMIREZ7 BRAND=<scratch>/brand; mkdir -p $BRAND/wmanim/wm_intro $BRAND/wmanim/wm_ident
 python3 tools/jr_brand/make_overlays_short.py $BRAND "<proshno line 1>|<line 2>"
 JR_WM_ONLY=1 JR_WM_W=108 JR_WM_TOP=80 python3 tools/jr_brand/anim_cards.py $BRAND/wmanim
 for n in wm_intro wm_ident; do ffmpeg -i $BRAND/wmanim/$n.mov $BRAND/wmanim/$n/%03d.png; done

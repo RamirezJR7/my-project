@@ -2,7 +2,7 @@
 name: jr-video-studio
 description: "JR Video Studio: make every kind of video for the JR channel, in Bangla or English, from topic to finished MP4 with voice, music, sound effects, subtitles and JR branding. Covers explainers (long 16:9 or short 9:16), long 2D animated stories, 3D cartoon shorts, stickman motivation and documentary videos. Use whenever the user says 'video banao', 'video banabo', 'ভিডিও বানাও', '2D animation', '3D animation', 'animated story', 'cartoon short', 'Reels', 'stickman motivation' or 'documentary video', asks for a video idea, script, scene plan, title or thumbnail for the JR channel, or names JR Video Studio. Replaces the older skills jr-style-video, 2d-animation and 3d-animation."
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # JR Video Studio
@@ -51,7 +51,7 @@ A fix request changes only the part the user named and becomes `_v2`, `_v3`. Nev
 - **ElevenLabs credits:** never spend them on images, music or effects; ElevenLabs is for voice only, and only if the user asks. Photos of real objects come from Unsplash or Wikimedia Commons, or the user makes them in ChatGPT/Gemini from a prompt you write. Cut backgrounds locally (`rembg`) and paint out brand logos. No paid or watermarked stock.
 - **Subtitles, safe zone, watermark, follow card:** as the chosen guide says. 3D shorts show one word at a time, stickman videos small English capitals, the rest the large two-line subtitle.
 - **Pictures:** original characters, no emoji, no photographer names on screen, never edit the user's photo.
-- **Channel:** explainers go to YouTube `@AR_RAMIREZ7`; 2D and 3D Animation go to `@JR7WhatIf`. Facebook "Abdur Rahman" and Instagram `@ramirez.jr77` are the same for all.
+- **Channel:** explainers, documentaries and stickman motivation videos go to YouTube `@AR_RAMIREZ7`; 2D and 3D Animation go to `@JR7WhatIf`. Facebook "Abdur Rahman" and Instagram `@ramirez.jr77` are the same for all.
 - **Delivery:** `<topic-slug>_v1.mp4` as a file, with title, short description and a pinned-comment question. No hashtags unless asked. Long 16:9 videos also get 3 thumbnail prompts and 4-6 reference frames. The user puts files on Google Drive.
 - **New rule from the user:** ask where it applies (3D only, 2D only, all videos, or this video) before writing it down.
 

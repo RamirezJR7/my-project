@@ -5,6 +5,8 @@
 **Workflow:** `jr-motion` skill er step 1-6. Style + editorial niyom: ei file + `source/SKILL.md` (user er dewa "OP AI Documentary Style" guide), `source/references/style-guide.md`.
 **Standard (user er siddhanto, 2026-11-30): `documentary_demo_v2.mp4` er moto-i shob documentary.** Rong (teal + cream + lal) user er pochondo. Animation protibar aro realistic korar cheshta: flat cartoon/2D sepia insert ar na.
 
+- **YouTube channel (user, 2026-12-24): purono channel @AR_RAMIREZ7** (`JR_YT=@AR_RAMIREZ7`; kone handle bar, follow/subscribe card, post e ei handle).
+
 ## Format
 - Default long YouTube 16:9 (1920x1080 build, final `jr-motion` er moto). Short chaile 9:16 e same look (card/map boro, ek frame e ek jinish).
 - **Environment:** `my-project-video` (CLAUDE.md "Environment" dekho).
