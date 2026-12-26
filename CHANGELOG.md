@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.77 — 2026-12-26
+- User (**shudhu documentary**): camera beshirbhag shomoy **soja** (upor theke), baka angle majhe majhe (2-4 bar); jayga joruri hole **asol map** dekhano; golper **asol chobi collect kora mandatory, na pele user er kache chawa**. Voice default e thake, subtitle + desk er lekha voice er shathe. `categories/documentary/README.md`.
+- `tools/gemini_tts.py`: Gemini style-er lekha (English) pore felle ekhon dhora pore (clip er length `0.10 s x okkhor + 5 s` er beshi hole bad), purono cache er bhul clip o bad. Age paragraph mode e dhora porto na. Zip notun.
+
 ## v2.76 — 2026-12-26
 - `desk3d/`: thir drishye 4 frame er 1 ta render, baki gulo asol camera-r hishabe (`holds.py`, `fill.py`, `interp.py`; mean error ~1/255), render ~30% kom. "AI ke abishkar korechhilen" v1 PERFORMANCE e. Studio zip notun.
 

@@ -13,6 +13,8 @@
 
 ## Style (protita video te; user er prompt theke)
 1. **Ek duniya, ek camera.** Puro video ekta-i boro jayga (raater desk, boro map, ghor); camera ek tane ek station theke onno station e jay. **Cut na, slide na, fade diye scene bodol na.** Glide, push in, pull back; shuru/shesh norom (ease), **kokhono purapuri thame na** (thamleo halka drift), khub halka haat-er kapuni.
+   - **Camera beshirbhag somoy soja (user er niyom, 2026-12-26, shudhu documentary):** thik upor theke, frame er shathe soja. Chobi, kagoj, map, bochhor er lekha, phone er shuru: soja. **Majhe majhe baka angle** (puro video te 2-4 bar): jekhane jinish tar uchchota/gobhirota dekhano dorkar (typewriter), ar sheshe pechone uthar shomoy. Print/kagoj frame er shathe prai soja (ghura ≤ 1°). Shob shomoy baka angle na.
+   - Soja camera te "upor" dik World Y, baka te World Z: `look()` e duitar majhe mishao, noile 90° ghure jay.
 2. **Druto move e motion blur**, station e pouchhe focus. Film grain, norom glow, vignette shob shomoy.
 3. **Ek line = ek hero.** Ek shomoy ekta jinish-i alo ar focus e; baki shob andhokar/jhapsha. Beshi jinish na, shajano na.
 4. **Protita kotha screen e ek bar-i.** Ek-i lekha duibar na, label e line er kotha abar na.
@@ -36,14 +38,19 @@
 - AgX "Medium High Contrast". ~8 sample + OIDN denoise; 1280x720 e ~10 s/frame (4 core). Age 320x180 e puro camera path dekho (~1 min), tarpor background e render.
 - Desk chara onno jayga (jahaj, gari, building) o ek-i niyom e: Blender, asol alo, asol map (bump/roughness).
 - Banano ghotona/jayga dekhale kone **"3D RECONSTRUCTION · NOT FOOTAGE"** (ba "RECREATION").
-- **Asol map lagle:** Natural Earth (`tools/bake_map.mjs`), duniya-r mejhe/desk er upore boshano; hate-anka na.
+- **Map (user er niyom, 2026-12-26, shudhu documentary): golpe kono jayga joruri hole map dekhabe.** Asol map desk er upore bichhano; age puro map, tarpor camera soja neme jay oi shohor e, lal pencil er circle thik naam er upore, tarpor uthe porer jinish e.
+  - Purono asol map (America): USGS historical map, public domain: `https://prd-tnm.s3.amazonaws.com/?list-type=2&prefix=StagedProducts/Maps/HistoricalTopo/PDF/<STATE>/250000/` (cloud theke khola jay; `pdftoppm -r 225`). Golper juger edition nao; pashapashi sheet jora diye rong milao.
+  - Onno desh ba duniya: Natural Earth (`tools/bake_map.mjs`). Hate-anka na.
 
 ## Look
 - **Rong:** gara walnut/kalo, cream kagoj, sepia print, gorom lamp (~3000 K), thanda nil chhaya; lal shudhu circle/underline/suto te.
 - **Font:** Special Elite (typewriter: caption, typed page), EB Garamond (chapa kagoj, shal), Noto Serif Bengali 800 (key line), Noto Sans Bengali 700 (phone screen). Bangla font e "?" na thakle latin subset theke nao.
-- **Lekha:** label English; key line/thesis Bangla. Voice thakle subtitle `jr-motion` niyome (key line ar subtitle e ek kotha duibar na).
+- **Lekha:** label English; key line/thesis Bangla. **Voice default e thakbe** (`tools/gemini_tts.py`; user "voice sara" bolle na). Subtitle niche, je shobdo bola hocche sheta gorom rong e; joruri line ta subtitle na hoye desk er upore boro lekha hoy (ek kotha duibar na).
 - JR watermark upore-bame + majhe khub halka logo (`jr-motion`).
 - **Sound:** asol record kora (vidIQ search, free): lamp switch, kagoj, pencil, typewriter; ghorer raat er norom shobdo; whoosh khub norom. `jr-motion` Step 4.
+
+## Chobi collect kora mandatory (user er niyom, 2026-12-26, shudhu documentary)
+Golpe je manush, jayga ba jinish er kotha ache tar **asol chobi collect kortei hobe** (niche er krom onujayi, license milao). **Na pele user er kache chao:** kon chobi, keno, kemon. Chobi chara scene khali rakhbe na, onno jinisher chobi diye chaliye dibe na.
 
 ## Chobi kothay theke (krom onujayi; dorkar hole jekhan theke paro, user er niyom 2026-11-30)
 1. **User er dewa / Drive** e rakha chobi.
