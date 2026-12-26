@@ -231,7 +231,7 @@ def region(pts, pad=.035):
         t = bvh(); d = Vector(M['sun'])
         for q in P_[::3]: h = t.ray_cast(Vector(q) + d * .02, d); h[0] is not None and S_.append(tuple(h[0]))
     if S_: P_ = np.concatenate([P_, np.array(S_)])
-    q = project(P_); a = np.clip(q.min(0) - (pad, pad * .6), 0, 1); b = np.clip(q.max(0) + (pad, pad * .6), 0, 1); return a[0], a[1], b[0], b[1]
+    q = project(P_); a = np.clip(q.min(0) - (pad, pad * .6), 0, 1); b = np.clip(q.max(0) + (pad, pad * .6), 0, 1); return (a[0], a[1], b[0], b[1]) if min(b - a) > .02 else (0, 0, .05, .05)   # nobody in the picture yet: a small corner of empty scene
 def shoot(path, box=None):
     r = sc.render; r.use_border = r.use_crop_to_border = box is not None
     if box is not None: r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = box[0], box[2], 1 - box[3], 1 - box[1]

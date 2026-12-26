@@ -64,16 +64,16 @@ def s08(c, t, T, A):
 def s09(c, t, T, A): show(c, 's09', A, push(t, T, .05), 520, 1000); wet(c, A, 150, 100); flat(c, lambda: (big(c, 'HE FELL.', t, 0, 1.0, 420, 150), quote(c, '"TOLD YOU. HAHA!"', t, 1.0, T, 480, 500, 72)))
 def s10(c, t, T, A):
     if t < 1: show(c, 's10a', A, push(t, 1, .06), 620, 1100); dustp(c, 780, 1250, t - .48, .5, 3, a=80, n=5); flat(c, lambda: big(c, 'DAY *48.*', t, 0, 1.0, 330, 150))
-    else: h = (1.5, 2.0); s = last(t, h, 20); show(c, 's10b', A, push(t - 1, 1.5, .08), 640, 960, s['dx'], s['dy']); hitdust(c, t, h, 730, 1010, .8); flat(c, lambda: big(c, 'HE CUT IT|*AGAIN.*', t, 1.0, T, 340, 132))
+    else: h = (1.5, 2.0); s = last(t, h, 20); show(c, 's10b', A, push(t - 1, 1.5, .08), 640, 960, s['dx'], s['dy']); hitdust(c, t, h, 730, 1010, .8); flat(c, lambda: big(c, 'HE CUT IT|*AGAIN.*', t, 1.0, T, 292, 112))
 SH11 = [('s11a', 55, (.5,), 660, 1000, .7), ('s11b', 63, (0, .5), 630, 700, .5), ('s11c', 74, (0, .5), 660, 1010, .7), ('s11d', 86, (0, .5), 640, 1090, .5), ('s11e', 98, (0, .5), 660, 1080, .6)]
 def s11(c, t, T, A):
-    i = min(4, int(t + 1e-6)); u = t - i; n, d, h, x, y, s_ = SH11[i]; d += int(u >= .5); s = last(u, h, 17); show(c, n, A, 1 + .07 * u, 580, 900, s['dx'], s['dy']); hitdust(c, u, h, x, y, s_, COLD if i == 2 else (214, 192, 162)); i == 2 and wet(c, A, 110, 80); i > 2 and flat(c, lambda: glow(c, 860, 360, 900, (255, 214, 150), 90 + 20 * i)); flat(c, lambda: big(c, f'DAY *{d + 1}*', 1, 0, 9, 330 if i == 1 else 400, 170))
+    i = min(4, int(t + 1e-6)); u = t - i; n, d, h, x, y, s_ = SH11[i]; d += int(u >= .5); s = last(u, h, 17); show(c, n, A, 1 + .07 * u, 580, 900, s['dx'], s['dy']); hitdust(c, u, h, x, y, s_, COLD if i == 2 else (214, 192, 162)); i == 2 and wet(c, A, 110, 80); i > 2 and flat(c, lambda: glow(c, 860, 360, 900, (255, 214, 150), 90 + 20 * i)); flat(c, lambda: big(c, f'DAY *{d + 1}*', 1, 0, 9, 330 if i == 1 else 424, 160))
 def sunup(c, x, y, a=1.0): c.drawCircle(x, y, 1500, skia.Paint(BlendMode=skia.BlendMode.kScreen, Shader=skia.GradientShader.MakeRadial((x, y), 1500, [skia.Color(255, 236, 196, int(235 * a)), skia.Color(255, 206, 140, int(120 * a)), skia.Color(255, 170, 90, 0)], [0, .16, 1])))
 def s12(c, t, T, A): show(c, 's12', A, 1.10 - .10 * ease(t / T), 520, 1000); flat(c, lambda: (sunup(c, 830, 560, .8), c.drawPaint(fill((255, 246, 224), 225 * (1 - ease(K(t, .05, .9)))))))
 def s13(c, t, T, A):
     if t < 1: show(c, 's13a', A, push(t, 1, .06), 420, 1100); flat(c, lambda: big(c, 'TALENT|*WAITED.*', t, 0, 1, 370, 132))
     elif t < 2: show(c, 's13b', A, push(t - 1, 1, .06), 620, 1100); flat(c, lambda: big(c, 'MOTIVATION|*QUIT.*', t, 1, 2, 370, 132))
-    else: show(c, 's13c', A, 1.08 - .08 * ease(t - 2), 540, 1000); flat(c, lambda: (sunup(c, 540, 800, .85), big(c, 'DISCIPLINE|*CLIMBED.*', t, 2, T, 370, 132)))
+    else: show(c, 's13c', A, 1.08 - .08 * ease(t - 2), 540, 1000); flat(c, lambda: (sunup(c, 180, 640, .42), big(c, 'DISCIPLINE|*CLIMBED.*', t, 2, T, 370, 132)))
 def s14(c, t, T, A):
     j = show(c, 's14', A, 1.10 - .10 * ease(K(t, 0, 2.6)), 540, 700); beam(c, A, 470, 420, 1900, 200, 520, 40); n = len(j['steps']); lit = n * K(t, .15, 1.35)
     for k, (x, y) in enumerate(j['steps']):
