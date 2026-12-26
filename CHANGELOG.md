@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.74 — 2026-12-26
+- Notun video: `videos/three-men-one-pit/` (stickman motivation, voice chara, English lekha). User er kothay character aro bhalo kora: `build/pitmen.py` (alo-chhaya, muthi, juta-moja, kaporer bhaj). `brand_en.sh` e follow card er proshno `Q=` diye bodlano jay.
+
 ## v2.73 — 2026-12-24
 - User: **Documentary ar Stickman Motivation video purono channel @AR_RAMIREZ7 e jabe** (age shudhu explainer). Kone handle bar, follow pill, follow card, subscribe card, post e ei handle. `jr-motion` 1.38, duita category README, `jr-video-studio` 1.2, `docs/CLAUDE_PROJECT.md`; zip notun.
 - Notun video: `videos/then-the-bell-rang/` (stickman motivation, voice chara, English lekha).
