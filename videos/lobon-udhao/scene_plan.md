@@ -1,4 +1,4 @@
-# lobon-udhao: scene plan (script v1, user-er OK baki)
+# lobon-udhao: scene plan (script v1, user OK 2026-12-26)
 
 পৃথিবীর সব লবণ উধাও হলে কী হবে? 3D Animation, 9:16, ~70-75 s, @JR7WhatIf. Hook: তারিখ নেই, frame 0-তে একটা মুখ + একটা জিনিস।
 
@@ -26,3 +26,7 @@
 - ৫০ তলা: USGS-এর ৫০ quadrillion ton থেকে নিজের হিসাব (~১৫৫ মিটার)।
 - পাঁচ কোটি প্রাণ: প্রচলিত অনুমান, তাই "আনুমানিক"।
 - এক চা চামচের কম: WHO (<৫ গ্রাম/দিন)।
+
+## অবস্থা (২০২৬-১২-২৬)
+- Voice: Gemini Charon, এক টানে, ৭৫.৩ s। Line timing (transcription থেকে): `voice.lines.json`।
+- Character sheet: `build/web/cast.js` + `cast.html`; `roman.js` = `videos/prithibi-ek-second/build/web/roman.js`। User-এর OK বাকি।
