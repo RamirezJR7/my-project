@@ -34,15 +34,15 @@ def wet(c, A, n=150, a=95): flat(c, lambda: rain(c, A, n, a=a))
 def push(t, T, a=.05, b=0.0): return 1 + b + a * t / T
 def s01(c, t, T, A): show(c, 's01', A); flat(c, lambda: big(c, '3 MEN.|*1 PIT.*', t, -.2, T, 300, 150, slam=False))
 def s02(c, t, T, A):
-    z = push(t, T, .045); j = show(c, 's02', A, z, 540, 800); beam(c, A, 700, 460, 1500, 150, 430, 30); flat(c, lambda: big(c, 'WHO|*GETS OUT?*', t, 0, T, 380, 132))
-    for (x, y), n, a, v in zip(j['tags'], ('TALENT', 'MOTIVATION', 'DISCIPLINE'), (.5, 1.0, 1.5), (GOLD, BLUE, GREEN)): X = 540 + (x * W - 540) * z * 1.012; Y = 800 + (y * H - 800) * z * 1.012; w = 36; tag(c, n, t, a, min(max(X, 150), 850), Y - 118 - (24 if n == 'MOTIVATION' else 0), v, w)
+    z = push(t, T, .045); j = show(c, 's02', A, z, 160, 800); beam(c, A, 700, 460, 1500, 150, 430, 30); flat(c, lambda: big(c, 'WHO|*GETS OUT?*', t, 0, T, 380, 132))
+    for (x, y), n, a, v in zip(j['tags'], ('TALENT', 'MOTIVATION', 'DISCIPLINE'), (.5, 1.0, 1.5), (GOLD, BLUE, GREEN)): X = 160 + (x * W - 160) * z * 1.012; Y = 800 + (y * H - 800) * z * 1.012; w = 36; tag(c, n, t, a, min(max(X, 150), 850), Y - 118 - (24 if n == 'MOTIVATION' else 0), v, w)
 def s03(c, t, T, A):
     up, land = .77, 2.0; s = shake(t, land, 34, .45); show(c, 's03', A, push(t, T, .03), 480, 1300, s['dx'], s['dy']); beam(c, A, 640, 430, 1550, 120, 420, 26); dustp(c, 400, 1590, t - up, .8, 2); dustp(c, 520, 1600, t - land, 1.7, 5, a=150, n=16); flat(c, lambda: (big(c, 'DAY 1.', t, 0, .8, 380, 150), quote(c, '"EASY."', t, .1, 1.0, 507, 590, 84), big(c, '*NOPE.*', t, land, T, 420, 160)))
 def s04(c, t, T, A):
     e = 2.05; s = shake(t, e, 24, .35); show(c, 's04', A, push(t, T, .03), 640, 1100, s['dx'], s['dy']); beam(c, A, 560, 380, 1500, 130, 420, 24); [dustp(c, x, 1420, t - q, .45, i, a=70, n=5) for i, (q, x) in enumerate(((.22, 180), (.45, 330), (.68, 480), (.9, 600)))]; dustp(c, 700, 1400, t - e, 1.2, 8, a=130, n=12); flat(c, lambda: (quote(c, '"LET\'S GOOO!"', t, 0, 1.45, 480, 520, 84), big(c, '*NOPE.*', t, e, T, 420, 160)))
 def hitdust(c, t, hits, x, y, s=.7, v=(206, 184, 156)): [dustp(c, x, y, t - h, s, i + 3, v, 120, 7, .7, 90) for i, h in enumerate(hits)]
 def last(t, hits, a=11): h = [q for q in hits if t >= q - 1e-6]; return shake(t, h[-1], a, .2) if h else dict(dx=0, dy=0)
-def s05(c, t, T, A): h = (.5, 1.0, 1.5); s = last(t, h, 14); show(c, 's05', A, push(t, T, .07), 640, 980, s['dx'], s['dy']); hitdust(c, t, h, 730, 1080); flat(c, lambda: big(c, 'ONE|*STEP.*', t, 0, T, 330, 140))
+def s05(c, t, T, A): h = (.5, 1.0, 1.5); s = last(t, h, 14); show(c, 's05', A, push(t, T, .07), 640, 980, s['dx'], s['dy']); hitdust(c, t, h, 730, 1080); flat(c, lambda: big(c, 'ONE|*STEP.*', t, 0, T, 290, 108))
 def s06(c, t, T, A): show(c, 's06', A, push(t, T, .04), 600, 1000); beam(c, A, 420, 300, 1500, 130, 380, 24); flat(c, lambda: quote(c, '"ONE STEP? HAHA!"', t, .1, T, 507, 500, 74))
 LOWS = [('s07c', 16.5), ('s07d', 18.25), ('s07e', 18.75), ('s07f', 19.25), ('s07g', 19.75)]
 def s07(c, t, T, A):
