@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#f3ead8}@font-face{font-family:BnSans;src:url(fonts/baloo-da-2-bengali-800-normal.woff2)}</style>
+<canvas id="c" width="2400" height="1560"></canvas>
+<script type="module">
+import * as T from './toon.js'; import { CAST } from './cast.js';
+await document.fonts.load("28px BnSans", "তিথি").catch(()=>{});
+const c = document.getElementById('c'), g = c.getContext('2d'); g.fillStyle = '#f3ead8'; g.fillRect(0,0,2400,1560);
+g.fillStyle = '#241726'; g.textAlign = 'center'; g.font = '56px BnSans'; g.fillText('লবণ উধাও: চরিত্র', 1200, 74);
+const keys = Object.keys(CAST), n = keys.length, tw = 2400 / n, base = 790;
+keys.forEach((k, i) => {
+  const C = CAST[k], cv = document.createElement('canvas'); cv.width = 1200; cv.height = 2000; const cx = cv.getContext('2d'); cx.scale(2, 2);
+  T.romanFront(new T.Pen(cx), C.O, { expr: C.expr, seed: 3 + i, L: C.L, R: C.R, wv: 1 });
+  const sc = (C.scale || 1) * 0.68, w = 600 * sc, h = 1000 * sc;
+  g.fillStyle = '#00000018'; g.beginPath(); g.ellipse(i * tw + tw / 2, base - 0.025 * h, 110 * (C.scale || 1), 16, 0, 0, 7); g.fill();
+  g.drawImage(cv, i * tw + (tw - w) / 2, base - h, w, h);
+  g.fillStyle = '#241726'; g.font = '40px BnSans'; g.fillText(C.name, i * tw + tw / 2, 850);
+  g.fillStyle = '#7a5a4a'; g.font = '25px BnSans'; g.fillText(C.role, i * tw + tw / 2, 890);
+  g.fillStyle = i % 2 ? '#e9dcc0' : '#e2e6d6'; g.fillRect(i * tw + 10, 920, tw - 20, 620);
+  g.save(); g.beginPath(); g.rect(i * tw + 10, 920, tw - 20, 620); g.clip(); g.drawImage(cv, 220, 200, 760, 1240, i * tw + 10, 920, tw - 20, 620); g.restore();
+});
+window.ready = true;
+</script>
