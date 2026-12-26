@@ -1,0 +1,9 @@
+// JR "lobon-udhao" cast: present-day Bangladesh, original characters (no real people).
+export const CAST = {
+  tithi:   { name: "তিথি", role: "কলেজছাত্রী, মূল চরিত্র", L: "hang", R: "wave", expr: "smile", scale: 0.97, O: { female: true, kameez: true, short: true, tunic: "#2a9d8f", pants: "#b5522f", toga: "#f4b942", trim: "#f4b942", shoe: "#8a4b34", skin: "#c99067", hair: "#1e1714", hairStyle: "braids" } },
+  nani:    { name: "নানি", role: "তিথির নানি", L: "hang", R: "hip", expr: "smile_closed", scale: 0.9, O: { female: true, short: true, glasses: true, tunic: "#7a2f4a", sari: "#f1e9d6", border: "#b3293a", skin: "#b98260", hair: "#dcd8d0", hairStyle: "bun" } },
+  chhoto:  { name: "ছোট্ট তিথি", role: "ছোটবেলা, ৫ বছর", L: "belly", R: "hang", expr: "pained", scale: 0.62, O: { female: true, kameez: true, kameezLen: 0.42, short: true, tunic: "#e8718d", pants: "#8c3b5e", trim: "#fbf1e3", shoe: "#c99067", skin: "#c99067", hair: "#1e1714", hairStyle: "braids" } },
+  dokandar:{ name: "দোকানদার", role: "মুদি দোকান", L: "belly", R: "wave", expr: "shock", scale: 1, O: { short: true, plainShirt: true, pocket: true, stout: true, tunic: "#6f8fc4", lungi: "#7a4a2f", check: "#4f2e1d", shoe: "#5a3a2a", skin: "#a8693f", hair: "#2b211c", hairStyle: "sidepart", moustache: "#2b211c" } },
+  chashi:  { name: "লবণচাষি", role: "কক্সবাজারের লবণের মাঠ", L: "hip", R: "up", expr: "grin", scale: 1, O: { short: true, vest: true, tunic: "#f4efe2", lungi: "#2f6a9a", check: "#1d4468", toga: "#d2453c", shoe: "#8a5432", skin: "#8a5432", hair: "#1e1714", hairStyle: "headband", trim: "#d2453c" } },
+  porjotok:{ name: "পর্যটক", role: "সৈকতে পানি চেখে দেখে", L: "hang", R: "cheek", expr: "shock", scale: 1, O: { short: true, plainShirt: true, tunic: "#ef8354", button: "#fff6e0", pants: "#3d5a80", shoe: "#f2f0ea", skin: "#d0a077", hair: "#2b1c14", hairStyle: "curly" } },
+};

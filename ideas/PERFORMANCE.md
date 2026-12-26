@@ -55,5 +55,6 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 | — | পৃথিবী এক সেকেন্ড থামলে কী হবে? (prithibi-ek-second_v1, 3D Animation) | - | - | 73.8 s | - | - | user-er script ও voice; hook: ঢাকার উপর দিয়ে উড়ন্ত রাফি + "১ সেকেন্ড থামলে?" |
 | — | They Laughed. Then the Bell Rang. (then-the-bell-rang_v2, Stickman Motivation) | YouTube @AR_RAMIREZ7 | - | 64 s | - | - | voice ছাড়া, সব লেখা English; hook: সবাই হাসছে; তুলনা (সে ঘুমায় / সে দৌড়ায়) + ১,০০০ দিন + পাল্টা মার; ভারী ড্রাম |
 | — | 3 Men. 1 Pit. Who Gets Out? (three-men-one-pit_v1, Stickman Motivation) | YouTube @AR_RAMIREZ7 | - | 46 s | - | - | voice ছাড়া, সব লেখা English; আগেরটার চেয়ে ছোট (৪৬ s); hook: উপর থেকে গভীর গর্ত; Talent / Motivation / Discipline তুলনা; কমেন্ট প্রশ্ন "Which one are you?" |
+| — | পৃথিবীর সব লবণ উধাও হলে কী হবে? (lobon-udhao_v1, 3D Animation) | YouTube @JR7WhatIf | - | 76 s | - | - | "কী হবে যদি" hook, ঘরোয়া রান্নাঘর; মোড়: খাবার স্যালাইন ও বাংলাদেশ; শেষে হ্যাঁ/না প্রশ্ন |
 
 **তুলনা (২০২৬-১২-২৩, ৪-৭ দিন পর, তিনটাই ~১.৪-১.৬k view):** view প্রায় সমান, topic/hook বদলালেও বড় ফারাক নেই। like-rate: বিজয় দিবস ~১.৮% > ইন্টারনেট ~১.৫% > ঢাকার বাতাস ~০.৭%। ইতিহাস/আবেগের গল্পে like বেশি; "কুয়াশা, নাকি ধোঁয়া?" প্রশ্নেও comment আসেনি। পরের ভিডিওতে view বাড়ানোর জন্য hook/thumbnail-এ আলাদা কিছু পরীক্ষা করা দরকার।
