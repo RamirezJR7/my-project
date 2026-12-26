@@ -10,21 +10,13 @@ SH = os.environ['SHOTS']; big = V.big
 def plate(n): return np.asarray(PI.open(f'{SH}/{n}/plate.png').convert('RGB').resize((W, H) if not crop(n) else (W, round((crop(n)[1] - crop(n)[0]) * H)), PI.LANCZOS))
 @functools.lru_cache(40)
 def crop(n): d = f'{SH}/{n}'; j = next(x for x in sorted(os.listdir(d)) if x.endswith('.json')); return json.load(open(f'{d}/{j}'))['crop']
-def soft(r, p, le, ri, to, bo, d=170):
-    """A cast shadow that runs out of the rendered part fades out there instead of ending in a straight line; people and stones keep their edge."""
-    q = (r + 6) / (p + 6); lo, hi = q.min(-1), q.max(-1); sh = gaussian_filter(((hi < 1.03) & (lo > .28) & (hi - lo < .16)).astype(np.float32), 5); sh = np.clip((sh - .55) / .35, 0, 1); h, w = sh.shape; X = np.full(w, d, np.float32); Y = np.full(h, d, np.float32); a, b = np.arange(w), np.arange(h)
-    if le: X = np.minimum(X, a)
-    if ri: X = np.minimum(X, w - 1 - a)
-    if to: Y = np.minimum(Y, b)
-    if bo: Y = np.minimum(Y, h - 1 - b)
-    k = np.clip(np.minimum(X[None], Y[:, None]) / d, 0, 1); return 1 - sh * (1 - k * k * (3 - 2 * k))
 @functools.lru_cache(4)
 def pic(n, f):
     """Picture of shot n at film frame f: where the new render differs from the still plate it wins, elsewhere the plate stays, so rock never flickers."""
     d = f'{SH}/{n}'; j = json.load(open(f'{d}/{f:05d}.json')); im = PI.open(f'{d}/{f:05d}.png').convert('RGB')
     if j['box'] is None: return np.asarray(im.resize((W, H), PI.LANCZOS)), j
     b = plate(n).copy(); y0 = round(j['crop'][0] * H) if j['crop'] else 0; bx = j['box']; x, y = round(bx[0] * W), round(bx[1] * H) - y0; r = np.asarray(im).astype(np.float32); h, w = min(r.shape[0], b.shape[0] - y), min(r.shape[1], b.shape[1] - x); r = r[:h, :w]; p = b[y:y + h, x:x + w].astype(np.float32)
-    m = gaussian_filter(np.abs(r - p).max(-1), 2.0); m = np.clip((m - 5) / 8, 0, 1); m = gaussian_filter(m, 1.2); e = np.ones((h, w), np.float32); k = np.linspace(0, 1, 14); x and np.multiply(e[:, :14], k, e[:, :14]); y and np.multiply(e[:14], k[:, None], e[:14]); x + w < b.shape[1] and np.multiply(e[:, -14:], k[::-1], e[:, -14:]); y + h < b.shape[0] and np.multiply(e[-14:], k[::-1][:, None], e[-14:]); m = (m * e * soft(r, p, x > 0, x + w < b.shape[1] - 1, y > 0, y + h < b.shape[0] - 1))[..., None]; b[y:y + h, x:x + w] = (p * (1 - m) + r * m + .5).astype(np.uint8); return b, j
+    m = gaussian_filter(np.abs(r - p).max(-1), 2.0); m = np.clip((m - 5) / 8, 0, 1); m = gaussian_filter(m, 1.2); e = np.ones((h, w), np.float32); k = np.linspace(0, 1, 36); k = k * k * (3 - 2 * k); x and np.multiply(e[:, :36], k, e[:, :36]); y and np.multiply(e[:36], k[:, None], e[:36]); x + w < b.shape[1] and np.multiply(e[:, -36:], k[::-1], e[:, -36:]); y + h < b.shape[0] and np.multiply(e[-36:], k[::-1][:, None], e[-36:]); m = (m * e)[..., None]; b[y:y + h, x:x + w] = (p * (1 - m) + r * m + .5).astype(np.uint8); return b, j
 def fnum(n, t, t0, ev=1): a = sorted(int(x[:5]) for x in os.listdir(f'{SH}/{n}') if x[0].isdigit() and x.endswith('.json')); f = int(round(t * FPS)); f = max(a[0], min(a[-1], f)); return f if ev == 1 else a[0] + (f - a[0]) // ev * ev
 def show(c, n, A, z=1.0, cx=540, cy=960, dx=0, dy=0, rot=0):
     """The shot with a gentle push of the finished picture (z) and shake; leaves the canvas in picture coordinates."""
@@ -40,7 +32,7 @@ def beam(c, A, x0, x1, y1, w0, w1, a=34, v=(255, 236, 200)):
     for i in range(34): k = (r.random() + A * r.uniform(.008, .03)) % 1; x = lerp(x0, x1, k) + r.uniform(-1, 1) * lerp(w0, w1, k) + 14 * math.sin(A * r.uniform(.3, .9) + i); c.drawCircle(x, k * y1, r.uniform(1.2, 3.2), fill((255, 244, 220), int(90 * r.random() * math.sin(math.pi * k)), 1))
 def wet(c, A, n=150, a=95): flat(c, lambda: rain(c, A, n, a=a))
 def push(t, T, a=.05, b=0.0): return 1 + b + a * t / T
-def s01(c, t, T, A): show(c, 's01', A); flat(c, lambda: big(c, '3 MEN.|*1 PIT.*', t, -.2, T, 300, 150, slam=False))
+def s01(c, t, T, A): show(c, 's01', A); flat(c, lambda: big(c, '3 MEN.|*1 PIT.*', t, -.2, T, 392, 146, slam=False))
 def s02(c, t, T, A):
     z = push(t, T, .045); j = show(c, 's02', A, z, 160, 800); beam(c, A, 700, 460, 1500, 150, 430, 30); flat(c, lambda: big(c, 'WHO|*GETS OUT?*', t, 0, T, 380, 132))
     for (x, y), n, a, v in zip(j['tags'], ('TALENT', 'MOTIVATION', 'DISCIPLINE'), (.5, 1.0, 1.5), (GOLD, BLUE, GREEN)): X = 160 + (x * W - 160) * z * 1.012; Y = 800 + (y * H - 800) * z * 1.012; w = 36; tag(c, n, t, a, min(max(X, 150), 850), Y - 118 - (24 if n == 'MOTIVATION' else 0), v, w)
@@ -76,9 +68,9 @@ def s10(c, t, T, A):
     else: h = (1.5, 2.0); s = last(t, h, 20); show(c, 's10b', A, push(t - 1, 1.5, .08), 640, 960, s['dx'], s['dy']); hitdust(c, t, h, 730, 1010, .8); flat(c, lambda: big(c, 'HE CUT IT|*AGAIN.*', t, 1.0, T, 292, 112))
 SH11 = [('s11a', 55, (.5,), 660, 1000, .7), ('s11b', 63, (0, .5), 630, 700, .5), ('s11c', 74, (0, .5), 660, 1010, .7), ('s11d', 86, (0, .5), 640, 1090, .5), ('s11e', 98, (0, .5), 660, 1080, .6)]
 def s11(c, t, T, A):
-    i = min(4, int(t + 1e-6)); u = t - i; n, d, h, x, y, s_ = SH11[i]; d += int(u >= .5); s = last(u, h, 17); show(c, n, A, 1 + .07 * u, 580, 900, s['dx'], s['dy']); hitdust(c, u, h, x, y, s_, COLD if i == 2 else (214, 192, 162)); i == 2 and wet(c, A, 110, 80); i > 2 and flat(c, lambda: glow(c, 860, 360, 900, (255, 214, 150), 90 + 20 * i)); flat(c, lambda: big(c, f'DAY *{d + 1}*', 1, 0, 9, 330 if i == 1 else 424, 160))
+    i = min(4, int(t + 1e-6)); u = t - i; n, d, h, x, y, s_ = SH11[i]; d += int(u >= .5); s = last(u, h, 17); show(c, n, A, 1 + .07 * u, 580, 900, s['dx'], s['dy']); hitdust(c, u, h, x, y, s_, COLD if i == 2 else (214, 192, 162)); i == 2 and wet(c, A, 110, 80); i > 2 and flat(c, lambda: glow(c, 860, 360, 900, (255, 214, 150), 90 + 20 * i)); flat(c, lambda: big(c, f'DAY *{d + 1}*', 1, 0, 9, 424, 150 if i == 1 else 160))
 def sunup(c, x, y, a=1.0): c.drawCircle(x, y, 1500, skia.Paint(BlendMode=skia.BlendMode.kScreen, Shader=skia.GradientShader.MakeRadial((x, y), 1500, [skia.Color(255, 236, 196, int(235 * a)), skia.Color(255, 206, 140, int(120 * a)), skia.Color(255, 170, 90, 0)], [0, .16, 1])))
-def s12(c, t, T, A): show(c, 's12', A, 1.10 - .10 * ease(t / T), 520, 1000); flat(c, lambda: (sunup(c, 900, 520, .5), c.drawPaint(fill((255, 246, 224), 225 * (1 - ease(K(t, .05, .9)))))))
+def s12(c, t, T, A): show(c, 's12', A, 1.10 - .10 * ease(t / T), 520, 1000); flat(c, lambda: (sunup(c, 960, 480, .24), c.drawPaint(fill((255, 246, 224), 225 * (1 - ease(K(t, .05, .9)))))))
 def s13(c, t, T, A):
     if t < 1: show(c, 's13a', A, push(t, 1, .06), 420, 1100); flat(c, lambda: big(c, 'TALENT|*WAITED.*', t, 0, 1, 370, 132))
     elif t < 2: show(c, 's13b', A, push(t - 1, 1, .06), 620, 1100); flat(c, lambda: big(c, 'MOTIVATION|*QUIT.*', t, 1, 2, 370, 132))
