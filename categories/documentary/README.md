@@ -8,13 +8,15 @@
 - **YouTube channel (user, 2026-12-24): purono channel @AR_RAMIREZ7** (`JR_YT=@AR_RAMIREZ7`; kone handle bar, follow/subscribe card, post e ei handle).
 
 ## Format
-- Default long YouTube 16:9 (1920x1080 build, final `jr-motion` er moto). Short chaile 9:16 e same look (card/map boro, ek frame e ek jinish).
+- **Shob shomoy long video, kom pokkhe 8 minute (user er niyom, 2026-12-26, shudhu documentary):** YouTube 16:9, 1920x1080. Script ~850 shobdo, protita 60-90 s e notun proshno ba twist.
+- **60 fps (user er niyom, 2026-12-26):** `desk3d/warp60.py` diye.
+- **Age demo, tarpor final (user er niyom, 2026-12-26):** ~40 s er asol maner demo (voice, sur, 60 fps shoho) + puro script + scene plan → user er OK → tarpor-i final render.
+- Short chaile 9:16 e same look (card/map boro, ek frame e ek jinish).
 - **Environment:** `my-project-video` (CLAUDE.md "Environment" dekho).
 
 ## Style (protita video te; user er prompt theke)
 1. **Ek duniya, ek camera.** Puro video ekta-i boro jayga (raater desk, boro map, ghor); camera ek tane ek station theke onno station e jay. **Cut na, slide na, fade diye scene bodol na.** Glide, push in, pull back; shuru/shesh norom (ease), **kokhono purapuri thame na** (thamleo halka drift), khub halka haat-er kapuni.
-   - **Camera beshirbhag somoy soja (user er niyom, 2026-12-26, shudhu documentary):** thik upor theke, frame er shathe soja. Chobi, kagoj, map, bochhor er lekha, phone er shuru: soja. **Majhe majhe baka angle** (puro video te 2-4 bar): jekhane jinish tar uchchota/gobhirota dekhano dorkar (typewriter), ar sheshe pechone uthar shomoy. Print/kagoj frame er shathe prai soja (ghura ≤ 1°). Shob shomoy baka angle na.
-   - Soja camera te "upor" dik World Y, baka te World Z: `look()` e duitar majhe mishao, noile 90° ghure jay.
+   - **Camera: 3D look (user er niyom, 2026-12-26, v2 er soja camera dekhar por; shudhu documentary):** prothom video-r (v1) moto **3D angle** main: samne theke ~50° niche takano, 40-42 mm lens, jinisher uchchota, chhaya, jhapsha pechon dekha jay. Ek-i kona shob shomoy na: station theke station e kona (45°-75°) ar pash bodlao, typewriter/boi er jonno nichu kona (~15°), map er moto jinish e majhe majhe prai soja. **Puro video soja upor theke (v2) na**: user er kache v1 er look bhalo legeche.
 2. **Druto move e motion blur**, station e pouchhe focus. Film grain, norom glow, vignette shob shomoy.
 3. **Ek line = ek hero.** Ek shomoy ekta jinish-i alo ar focus e; baki shob andhokar/jhapsha. Beshi jinish na, shajano na.
 4. **Protita kotha screen e ek bar-i.** Ek-i lekha duibar na, label e line er kotha abar na.
@@ -28,6 +30,7 @@
 **Kaj er krom (mandatory):** age **beat table** (shomoy → line → ek hero → screen er lekha) user ke dekhao, OK nao → 2-4 ta still + chhoto motion namuna → puro render. Final render er age protita beat er still ar protita camera move er frame-shari dekho: bhir, ekta-r upore ekta, jhaki thakle thik koro.
 
 ## 3D (joto ta possible realistic)
+- **Jinish asol scan kora (2026-12-26 theke):** kath, boi, cha er cup, chashma, ghori, camera, daba: Poly Haven CC0 (`desk3d/get_assets.py`, `props.py`), asol map e (1 unit = 10 cm). Desk khali rakhbe na: hero-r pashe 1-3 ta jinish, halka jhapsha, golper jug er shathe mile. Pechon ekdom kalo na: boi er shari/ghori norom gorom alo te.
 - **Blender Cycles, code diye** (`pip install bpy`, Python 3.13; `desk3d/`): path tracing, asol lens er depth of field, motion blur, asol kach er refraction (magnifying glass). three.js shudhu preview te; final 3D te na.
 - **Alo:** ghorer HDRI khub kom (0.03-0.05) + ekta asol source (lamp, phone, janala) + pechone thanda rim. Sob jaygay soman alo dile nokol lage.
 - **Material:** shob kinara bevel, roughness ek rokom na, normal map (CC0 `@pmndrs/assets`), khub halka bump. Bump/normal beshi hole plastic lage. Kagoj ektu beka, kinar ektu utha.
@@ -74,5 +77,4 @@ Guide e Hindi voice + OP AI brand. Amra: **Bangla voice, JR watermark, amader Fo
 - Video repo te rakha hoy na.
 
 ## Porer bar aro bhalo korar list
-- Poly Haven / ambientCG er asol scan kora texture ar model (CC0), jodi host allow thake (`api.polyhaven.com`, `dl.polyhaven.org`, `ambientcg.com`).
-- Dhulo, lamp er alor rekha (volume), typewriter er key/typebar nora.
+- Lamp er alor rekha (volume), typewriter er typebar nora, kagoj er kinar er chhera/dag.

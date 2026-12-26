@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.78 — 2026-12-26
+- User (**shudhu documentary**): **age-r (v1) 3D look e fera** (soja upor-theke camera na), **shob shomoy long, 8+ minute**, **60 fps**, 3D joto realistic toto bhalo, **age demo tarpor final**. `categories/documentary/README.md`.
+- `desk3d/`: scan kora asol jinish (Poly Haven CC0: `get_assets.py`, `props.py`) ar 60 fps (`keyframes.py`, `render60.py`, `warp60.py`: ~15% frame render, baki asol 3D hishabe toiri). Environment e host: `api.polyhaven.com`, `dl.polyhaven.org`, `cdn.polyhaven.com`, `ambientcg.com`. `jr-video-studio` 1.6; zip notun.
+
 ## v2.77 — 2026-12-26
 - User (**shudhu documentary**): camera beshirbhag shomoy **soja** (upor theke), baka angle majhe majhe (2-4 bar); jayga joruri hole **asol map** dekhano; golper **asol chobi collect kora mandatory, na pele user er kache chawa**. Voice default e thake, subtitle + desk er lekha voice er shathe. `categories/documentary/README.md`.
 - `tools/gemini_tts.py`: Gemini style-er lekha (English) pore felle ekhon dhora pore (clip er length `0.10 s x okkhor + 5 s` er beshi hole bad), purono cache er bhul clip o bad. Age paragraph mode e dhora porto na. Zip notun.

@@ -1,6 +1,6 @@
 # desk3d: photoreal documentary world (Blender, code only)
 
-One night desk that a single camera travels over. Everything is modelled in code; no downloaded 3D models.
+One night desk that a single camera travels over. The first film is modelled in code only. From v3 on the wood, books, cup, watch, glasses, camera and chess set are scanned real things (Poly Haven, CC0).
 
 ## Setup
 ```bash
@@ -31,6 +31,15 @@ python3 $R/audio.py 80.6 && python3 $R/post.py all 0 1766 body.mp4     # then ad
 The first film took ~2.8 h on 4 cores (1250 of 1766 frames rendered). A background job stops after 2 h: start `film` again, it goes on from the frames on disk.
 
 Check stills of every beat **with** `post.py` (text can leave the frame or hit the logo), then the path sheet, then start `film`.
+
+## Standard from v3 on: 60 fps and scanned real things
+```bash
+ASSETS=$WORK/ph/a python3 $R/get_assets.py                             # models, wood, light maps (hosts: api.polyhaven.com, dl.polyhaven.org)
+```
+- `props.py` (exec inside the world): `place(asset, name pattern, (x,y,z), turn, pre-turn)` puts a scanned thing on the desk; `pbr()` makes scanned wood. 1 unit = 10 cm, so everything has its real size.
+- 60 fps: a path-traced frame takes about a minute, so only ~15% of the frames are rendered and the rest are rebuilt from them in true 3D:
+  `render60.py proj` → `keyframes.py` (which frames, from the event times of this film; many where things move, few where only the camera glides) → `render60.py geo` (distance per pixel) + `render60.py key` (the good frames, 1600x900, 9 samples) → `warp60.py` (moves every pixel with the real camera, mixes the two nearest frames, adds motion blur) → post.
+- Checked against really rendered frames (640x360): mean difference about 2-4 of 255, part of it is the added motion blur. Glass needs closer key frames (every 5-12) and its own alignment step (`glassfix`).
 
 ## Change for a new story
 - `world.py`: `EV` (beat times), `CAM` (time, camera, target), `state(t)` (lights, screens), `drop(t)` (falling prints), `PL` (where the Bangla lines lie), positions `TX EX PG DX CX MX PX`.
