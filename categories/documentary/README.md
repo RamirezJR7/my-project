@@ -16,7 +16,7 @@
 2. **Druto move e motion blur**, station e pouchhe focus. Film grain, norom glow, vignette shob shomoy.
 3. **Ek line = ek hero.** Ek shomoy ekta jinish-i alo ar focus e; baki shob andhokar/jhapsha. Beshi jinish na, shajano na.
 4. **Protita kotha screen e ek bar-i.** Ek-i lekha duibar na, label e line er kotha abar na.
-5. **Asol chobi ar kagoj jinisher moto pore:** shada border er print, typewriter caption, upor theke pore halka bounce, chhaya shoho. Kagoj er baki lekha dhushor rekha (fake lekha na); shudhu dorkari bakko-ta pora jay.
+5. **Asol chobi ar kagoj jinisher moto pore:** shada border er print, typewriter caption, upor theke pore halka bounce, chhaya shoho. **Kagoj er baki lekha o asol chhapa/typewriter lekha (user er niyom, 2026-12-26: dhushor rekha/dash na).** Hero bakko-r ashepashe oi document er **nijer asol shobdo** (web search e milao), chhoto ar halka; onek dure/jhapsha line gulo te shudhu okkhor er moto akar (`desk3d/pages.py` `soft()`), jeno banano bakko keu asol bole na pore. Asol patar gothon (journal er naam, tarikh, section number) rakho. Dorkari bakko-ta shobcheye boro ar gara.
 6. **Boro lekha:** phone e 1 second e pora jay. Shal/naam spaced serif ba typewriter; key line Bangla.
 7. **Lal pencil er circle/underline** thik shobder upore, jinisher gaye anka (kagojer texture e), upore bhasha na. Accent rong ektai: lal `#C62420`.
 8. **Rong diye mood:** norom gorom lamp alo = manusher golpo; thanda nil = baki shomoy / byartho / opekkha; bortoman = phone er alo.
@@ -30,6 +30,8 @@
 - **Alo:** ghorer HDRI khub kom (0.03-0.05) + ekta asol source (lamp, phone, janala) + pechone thanda rim. Sob jaygay soman alo dile nokol lage.
 - **Material:** shob kinara bevel, roughness ek rokom na, normal map (CC0 `@pmndrs/assets`), khub halka bump. Bump/normal beshi hole plastic lage. Kagoj ektu beka, kinar ektu utha.
 - **Focus:** hero te; samne-pichone jhapsha. Lens 40-50 mm, jinisher kachhakachhi.
+- Druto glide er pothe desk ekdom kalo rakhbe na: halka nil alo dao, noile ~1 s khali kalo screen lage. Kagoj porar shomoy camera-r khub kachh diye na jay (puro frame dheke fele).
+- Typewriter dekhale **shotti type koro**: ek ek okkhor, carriage bame sore, key nichu hoy, protita okkhor er nijer shobdo; camera carriage er shathe sore.
 - Kagoj ar kach-er jinish er moddhe faka rakho (kagoj desk er niche dhuke gele kach er bhitor desh dekha jay, 2026-12-26 e hoyechilo).
 - AgX "Medium High Contrast". ~8 sample + OIDN denoise; 1280x720 e ~10 s/frame (4 core). Age 320x180 e puro camera path dekho (~1 min), tarpor background e render.
 - Desk chara onno jayga (jahaj, gari, building) o ek-i niyom e: Blender, asol alo, asol map (bump/roughness).

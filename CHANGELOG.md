@@ -4,6 +4,10 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.75 — 2026-12-26
+- User: **documentary te kagoj er baki lekha dhushor rekha na, asol chhapa/typewriter lekha** (document er nijer shobdo, chhoto ar halka). `categories/documentary/README.md` style 5.
+- `desk3d/` e puro film er code: `pages.py` (Turing 1950 pata, 1955 prostab okkhor dhore), `post.py` (Bangla line desk er upore, bochhor counter, dhulo, grain), `audio.py` (sur + beat e shobdo), typewriter shotti type kore, shudhu druto frame e motion blur. `jr-video-studio` 1.4; zip notun.
+
 ## v2.74 — 2026-12-26
 - User: **documentary style bodlano (3D chara shob), ar 3D joto ta possible realistic.** Notun standard "Ek-tana camera": ek duniya, ek camera, cut na; ek line = ek hero; protita kotha ek bar; lal pencil circle kagojer upore; build er age beat table. `categories/documentary/README.md`.
 - 3D ekhon Blender Cycles (code diye): `categories/documentary/desk3d/` (desk, lamp, magnifying glass, typewriter, phone, print). three.js shudhu preview te.
