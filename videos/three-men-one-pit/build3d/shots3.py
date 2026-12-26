@@ -104,7 +104,7 @@ def s06():
     pitfloor(9, ((0, .8, 1.9),)); steps(1, 1); day(); sun((-.045, .125, -1), 8.5); look((.18, -2.45, 1.0), (.02, 1.2, 1.42), 24.5, 3.1, 5); a, b, c = crew(); c.tool = 2; a0 = ang(-.6)
     def act(t): a.pose(dict(laugh(POINT, t, 1.1), root=fl(.32, .55), yaw=rad(134))); lg = joints(dict(laugh(KNEES, t - .08, 1.1, 2), root=fl(1.02, .95), yaw=rad(158)), b.h); b.pose(dict(laugh(KNEES, t, 1.1, 2), root=fl(1.02, .95), yaw=rad(158)), t, lg); c.pose(dict(breathe(P(nod=20, curl=(.6, 1), hands=((.03, .03, -.29), (.05, .05, -.27))), t), root=fl(-.98, 1.45), yaw=rad(20), turn=-34 * ez(K(t, .7, .5)), nod=20 - 8 * ez(K(t, .7, .5)))); return a.pts + b.pts + c.pts
     return act
-TOP, MID, LOW = (.354, .646), (.396, .604), (.25, .75)   # part of the picture used by each stripe
+TOP, MID, LOW = (.354, .646), (.396, .604), (.19, .69)   # part of the picture used by each stripe
 @shot('s07a', 15, 20.5, every=2, crop=TOP)
 def s07a():
     pitfloor(5, ((0, .7, 1.3),)); world((.55, .38, .30), .8); area((-2, -1.5, 3), (0, .7, 0), 70, 1.4, (1, .66, .40)); area((2, -1, 1.4), (0, .7, .2), 10, 1, (.6, .7, 1)); look((.1, -2.0, .85), (.0, .8, .38), 27, 2.8, 4); a = Man('talent'); pz = dict(LIE, nod=26, hands=((-.035, .02, .15), (-.035, .02, .15)), elb=((-.1, 1, .5), (-.1, 1, .5)), feet=((-.03, .055, -.445), (.03, .0, -.435)))

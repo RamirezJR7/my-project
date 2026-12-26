@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.75 — 2026-12-26
+- `videos/three-men-one-pit/` v2: user er kothay (2D unrealistic lage) puro video **3D look** e (`build3d/`, Blender Cycles: asol alo-chhaya, pathor, dhulo, brishti). Golpo, lekha, shobdo ager motoi.
+
 ## v2.74 — 2026-12-26
 - Notun video: `videos/three-men-one-pit/` (stickman motivation, voice chara, English lekha). User er kothay character aro bhalo kora: `build/pitmen.py` (alo-chhaya, muthi, juta-moja, kaporer bhaj). `brand_en.sh` e follow card er proshno `Q=` diye bodlano jay.
 
