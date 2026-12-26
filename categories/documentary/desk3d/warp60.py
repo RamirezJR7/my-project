@@ -3,7 +3,7 @@
    needs proj4.json (render60.py proj), keys.json (keyframes.py), geo/*.npz (render60.py geo), keydir/*.png (render60.py key)
    object numbers in geo: 1.. = things that move by themselves (their matrices are in proj4.json), 4 = the magnifying glass"""
 import sys,os,json,numpy as np,cv2
-ZG=float(os.environ.get('ZG','.1')); cv2.setNumThreads(1); k,n=int(sys.argv[1]),int(sys.argv[2]); KD,OD=(x+'/' for x in sys.argv[3:5]); W,H=int(sys.argv[5]),int(sys.argv[6]); r=[float(x) for x in sys.argv[7:9]] or [0,1e9]; os.makedirs(OD,exist_ok=True)
+RG=int(os.environ.get('RG','1')); ZG=float(os.environ.get('ZG','.1')); cv2.setNumThreads(1); k,n=int(sys.argv[1]),int(sys.argv[2]); KD,OD=(x+'/' for x in sys.argv[3:5]); W,H=int(sys.argv[5]),int(sys.argv[6]); r=[float(x) for x in sys.argv[7:9]] or [0,1e9]; os.makedirs(OD,exist_ok=True)
 P=json.load(open('proj4.json')); NF=P['nf']; CM=np.array(P['cam']); MO=np.array(P['mov']); SP=np.array(P['speed']); F=60
 KF=[f for f in json.load(open('keys.json')) if os.path.exists(KD+f'{f:05d}.png')]; gw,gh=960,540; fo=42/36*gw
 u,v=np.meshgrid(np.arange(gw)+.5,np.arange(gh)+.5); RX=((u-gw/2)/fo).astype('f8'); RY=(-(v-gh/2)/fo).astype('f8')
@@ -33,15 +33,22 @@ def world(f,t):      # where the points seen in key f are at time t (Z here is t
     return X,ix
 def proj(X,t):
     M=lerpM(CM,t); c=X@M[:,:3].T+M[:,3]; z=np.maximum(-c[...,2],1e-3); return fo*c[...,0]/z+gw/2,-fo*c[...,1]/z+gh/2,z
+_rg={}
+def ring(f):
+    if f not in _rg:
+        if len(_rg)>4: _rg.pop(next(iter(_rg)))
+        ix=geo(f)[1]; m=((ix>0)&(ix<4)).astype('u1'); _rg[f]=(cv2.dilate(m,np.ones((9,9)))>0)&(m==0)
+    return _rg[f]
 def splat(f,t):      # depth and object number seen at time t, from key f; -> the source position in key f for each pixel
-    X,ix=world(f,t); x,y,z=proj(X,t); w=1/np.where(ix==4,geo(f)[0],z); qz=np.zeros((gh+2,gw+2)); bx=np.full((gh+2,gw+2),np.nan); by=bx.copy(); xi=np.floor(x-.5).astype(int); yi=np.floor(y-.5).astype(int)
+    X,ix=world(f,t); x,y,z=proj(X,t); w=1/np.where(ix==4,geo(f)[0],z); qz=np.zeros((gh+2,gw+2)); bi=np.zeros((gh+2,gw+2),'u1'); rg=ring(f).ravel() if RG else None; bx=np.full((gh+2,gw+2),np.nan); by=bx.copy(); xi=np.floor(x-.5).astype(int); yi=np.floor(y-.5).astype(int)
     sx=u; sy=v; o=np.argsort(w,axis=None)      # far first, near overwrites
+    if RG: o=o[~rg[o]]
     for dx,dy in((0,0),(1,0),(0,1),(1,1)):
         a=(xi+dx+1).ravel()[o]; b=(yi+dy+1).ravel()[o]; g=(a>0)&(a<=gw)&(b>0)&(b<=gh); a,b,oo=a[g],b[g],o[g]; ww=w.ravel()[oo]
-        nr=ww>=qz[b,a]*.985; a,b,oo,ww=a[nr],b[nr],oo[nr],ww[nr]; qz[b,a]=ww
+        nr=ww>=qz[b,a]*.985; a,b,oo,ww=a[nr],b[nr],oo[nr],ww[nr]; qz[b,a]=ww; bi[b,a]=ix.ravel()[oo]
         # exact landing: shift by the sub-pixel miss (local motion is close to a translation)
         bx[b,a]=sx.ravel()[oo]+((a-1+.5)-x.ravel()[oo]); by[b,a]=sy.ravel()[oo]+((b-1+.5)-y.ravel()[oo])
-    return bx[1:-1,1:-1],by[1:-1,1:-1],qz[1:-1,1:-1]
+    return bx[1:-1,1:-1],by[1:-1,1:-1],bi[1:-1,1:-1]
 def fillm(m,bad):
     if not bad.any(): return m
     q=m.copy(); q[bad]=0; w=(~bad).astype('f4'); o=q.astype('f4'); 
@@ -50,12 +57,12 @@ def fillm(m,bad):
         B=cv2.blur(np.where(bad,0,m).astype('f4'),(s,s)); Wt=cv2.blur((~bad).astype('f4'),(s,s)); z=(w<1e-3)&(Wt>1e-3); o[z]=B[z]/Wt[z]; w[z]=1
     return o
 def warp(f,t):
-    if f==t: return key(f),np.ones((H,W),'f4')
-    bx,by,qz=splat(f,t); bad=np.isnan(bx); dx=fillm(np.where(bad,0,bx-u),bad); dy=fillm(np.where(bad,0,by-v),bad)
+    if f==t: return key(f),np.ones((H,W),'f4'),geo(f)[1]
+    bx,by,bi=splat(f,t); bad=np.isnan(bx); dx=fillm(np.where(bad,0,bx-u),bad); dy=fillm(np.where(bad,0,by-v),bad)
     good=cv2.erode((~bad).astype('u1'),np.ones((3,3)),borderValue=1).astype('f4'); good=cv2.GaussianBlur(good,(5,5),0)
     s=W/gw; dx=cv2.resize(dx.astype('f4'),(W,H),interpolation=cv2.INTER_LINEAR)*s; dy=cv2.resize(dy.astype('f4'),(W,H),interpolation=cv2.INTER_LINEAR)*s
     X,Y=np.meshgrid(np.arange(W,dtype='f4'),np.arange(H,dtype='f4')); mx,my=X+dx,Y+dy; im=cv2.remap(key(f),mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-    e=np.clip(np.minimum(np.minimum(mx,W-1-mx),np.minimum(my,H-1-my))/12+1,0,1); return np.clip(im,0,1),cv2.resize(good,(W,H))*e
+    e=np.clip(np.minimum(np.minimum(mx,W-1-mx),np.minimum(my,H-1-my))/12+1,0,1); return np.clip(im,0,1),cv2.resize(good,(W,H))*e,bi
 KA=np.array(KF); _dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
 def glassfix(a,b,t,A,B,w):      # inside the glass the picture bends: line the two views up by what is seen in them
     if not (geo(a)[1]==4).any() or not (geo(b)[1]==4).any(): return A,B
@@ -68,7 +75,10 @@ def glassfix(a,b,t,A,B,w):      # inside the glass the picture bends: line the t
 def frame(t):
     i=int(np.searchsorted(KA,t+1e-6))-1; a=KF[max(i,0)]; b=KF[min(i+1,len(KF)-1)]
     if a==b or abs(t-a)<1e-6: return key(a)
-    s=(t-a)/(b-a); w=s*s*(3-2*s); A,ga=warp(a,t); B,gb=warp(b,t); A,B=glassfix(a,b,t,A,B,w); wa=(1-w)*(ga+1e-3); wb=w*(gb+1e-3); q=(wa/(wa+wb))[...,None]; return A*q+B*(1-q)
+    s=(t-a)/(b-a); w=s*s*(3-2*s); A,ga,ia=warp(a,t); B,gb,ib=warp(b,t)
+    if RG:      # one view already shows the moving thing here, the other does not yet: the thing is in front
+        ma,mb=((x>0)&(x<4) for x in(ia,ib)); up=lambda m:cv2.resize(cv2.GaussianBlur(m.astype('f4'),(3,3),0),(W,H)); ga=ga*(1-up(mb&~ma)); gb=gb*(1-up(ma&~mb))
+    A,B=glassfix(a,b,t,A,B,w); wa=(1-w)*(ga+1e-3); wb=w*(gb+1e-3); q=(wa/(wa+wb))[...,None]; return A*q+B*(1-q)
 def full(f):
     m=SP[f]*W/1920*.5; N=int(np.clip(np.ceil(m/2.2),1,9))      # half-open shutter: the blur of a real camera
     if N==1: return frame(float(f))
