@@ -2,7 +2,7 @@
 name: jr-video-studio
 description: "JR Video Studio: make every kind of video for the JR channel, in Bangla or English, from topic to finished MP4 with voice, music, sound effects, subtitles and JR branding. Covers explainers (long 16:9 or short 9:16), long 2D animated stories, 3D cartoon shorts, stickman motivation and documentary videos. Use whenever the user says 'video banao', 'video banabo', 'ভিডিও বানাও', '2D animation', '3D animation', 'animated story', 'cartoon short', 'Reels', 'stickman motivation' or 'documentary video', asks for a video idea, script, scene plan, title or thumbnail for the JR channel, or names JR Video Studio. Replaces the older skills jr-style-video, 2d-animation and 3d-animation."
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 # JR Video Studio

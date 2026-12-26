@@ -830,7 +830,7 @@ Segment gulo `ffmpeg -f concat -c copy` e jora, tarpor audio (volume + limiter) 
 **Trigger:** user "documentary video banao <topic>" / "investigation video" / "documentary style" bolle ei category.
 **Kon topic e:** itihash, rohossho, scam/tech/business er asol golpo, boro ghotona: jekhane tarikh, jayga, praman ache.
 **Workflow:** `jr-motion` skill er step 1-6. Style + editorial niyom: ei file + `source/GUIDE.md` (user er dewa "OP AI Documentary Style" guide), `source/references/style-guide.md`.
-**Standard (user er siddhanto, 2026-11-30): `documentary_demo_v2.mp4` er moto-i shob documentary.** Rong (teal + cream + lal) user er pochondo. Animation protibar aro realistic korar cheshta: flat cartoon/2D sepia insert ar na.
+**Standard (user er siddhanto, 2026-12-26): "Ek-tana camera" style** (user er dewa 2nd reference video, `references/REFERENCES.md` REF-02, ar tar prompt). Purono style (`documentary_demo_v2`: teal board, card fly-in, protita scene alada) **ar standard na**; shudhu 3D rakha hoyeche, kintu **3D joto ta possible realistic** (Blender Cycles, niche "3D").
 
 - **YouTube channel (user, 2026-12-24): purono channel @AR_RAMIREZ7** (`JR_YT=@AR_RAMIREZ7`; kone handle bar, follow/subscribe card, post e ei handle).
 
@@ -838,21 +838,37 @@ Segment gulo `ffmpeg -f concat -c copy` e jora, tarpor audio (volume + limiter) 
 - Default long YouTube 16:9 (1920x1080 build, final `jr-motion` er moto). Short chaile 9:16 e same look (card/map boro, ek frame e ek jinish).
 - **Environment:** `my-project-video` (CLAUDE.md "Environment" dekho).
 
-## Video er gothon (protita video te ei layer gulo ghuriye)
-1. **3D reconstruction (three.js)** jekhane ghotona dekhate hobe (jahaj, gari, building, plane, durghotona): asol 3D jinish, aloy-chhaya, fog, raat/din, camera dolly + halka handheld drift, dhakka e shake + flash + tukro (debris). Kone **"3D RECONSTRUCTION · NOT FOOTAGE"**.
-2. **Evidence board (3D perspective):** board 3D te ghure dhoke (rotationY + blur → shthir); card upor theke ure eshe pore (rotationX/Y, z), upore thakle chhaya boro + halka, porle chhoto + gara; ek tana camera push/pan, halka tilt.
-3. **Asol map:** Natural Earth coastline (`tools/bake_map.mjs`), desh gulo ekta ekta pop-in, great-circle route lal line e draw, route e marker chole, tarikh ticker, ghotonar jaygay lal circle + X + tag. Hate-anka map na. Satellite/tile pele (bake-basemap) aro bhalo.
-4. **Case notes / document:** procedural kagoj (`tools/make_textures.py`: fibre, dag, gara kinara), chhera kinara (clip-path), typewriter mono; underline/circle thik shobder upore (span er bhitore, hishab kore).
-5. **Number:** counter (shonkha count up) + bar chart + STAMP (1-2 ta per video, slam + shake).
-6. **Transition:** board theke 3D e jete map er jaygay zoom-in → kalo fade → 3D; 3D theke board e swing-in. Kalo fade 0.25-0.6 s.
-7. **Shesh (THESIS):** mono line e lal strike ("UNSINKABLE") → Bangla serif uttor, lal "।", pichone halka kalo band.
+## Style (protita video te; user er prompt theke)
+1. **Ek duniya, ek camera.** Puro video ekta-i boro jayga (raater desk, boro map, ghor); camera ek tane ek station theke onno station e jay. **Cut na, slide na, fade diye scene bodol na.** Glide, push in, pull back; shuru/shesh norom (ease), **kokhono purapuri thame na** (thamleo halka drift), khub halka haat-er kapuni.
+2. **Druto move e motion blur**, station e pouchhe focus. Film grain, norom glow, vignette shob shomoy.
+3. **Ek line = ek hero.** Ek shomoy ekta jinish-i alo ar focus e; baki shob andhokar/jhapsha. Beshi jinish na, shajano na.
+4. **Protita kotha screen e ek bar-i.** Ek-i lekha duibar na, label e line er kotha abar na.
+5. **Asol chobi ar kagoj jinisher moto pore:** shada border er print, typewriter caption, upor theke pore halka bounce, chhaya shoho. Kagoj er baki lekha dhushor rekha (fake lekha na); shudhu dorkari bakko-ta pora jay.
+6. **Boro lekha:** phone e 1 second e pora jay. Shal/naam spaced serif ba typewriter; key line Bangla.
+7. **Lal pencil er circle/underline** thik shobder upore, jinisher gaye anka (kagojer texture e), upore bhasha na. Accent rong ektai: lal `#C62420`.
+8. **Rong diye mood:** norom gorom lamp alo = manusher golpo; thanda nil = baki shomoy / byartho / opekkha; bortoman = phone er alo.
+9. **Kichu ghotar muhurto thik beat e** (voice er shobdo; voice na thakle music/sound): alo jola, chobi pora, circle shesh hoa.
+10. **Shesh:** camera pechone uthe puro duniya ek shathe dekhay, tarpor follow card.
+
+**Kaj er krom (mandatory):** age **beat table** (shomoy → line → ek hero → screen er lekha) user ke dekhao, OK nao → 2-4 ta still + chhoto motion namuna → puro render. Final render er age protita beat er still ar protita camera move er frame-shari dekho: bhir, ekta-r upore ekta, jhaki thakle thik koro.
+
+## 3D (joto ta possible realistic)
+- **Blender Cycles, code diye** (`pip install bpy`, Python 3.13; `desk3d/`): path tracing, asol lens er depth of field, motion blur, asol kach er refraction (magnifying glass). three.js shudhu preview te; final 3D te na.
+- **Alo:** ghorer HDRI khub kom (0.03-0.05) + ekta asol source (lamp, phone, janala) + pechone thanda rim. Sob jaygay soman alo dile nokol lage.
+- **Material:** shob kinara bevel, roughness ek rokom na, normal map (CC0 `@pmndrs/assets`), khub halka bump. Bump/normal beshi hole plastic lage. Kagoj ektu beka, kinar ektu utha.
+- **Focus:** hero te; samne-pichone jhapsha. Lens 40-50 mm, jinisher kachhakachhi.
+- Kagoj ar kach-er jinish er moddhe faka rakho (kagoj desk er niche dhuke gele kach er bhitor desh dekha jay, 2026-12-26 e hoyechilo).
+- AgX "Medium High Contrast". ~8 sample + OIDN denoise; 1280x720 e ~10 s/frame (4 core). Age 320x180 e puro camera path dekho (~1 min), tarpor background e render.
+- Desk chara onno jayga (jahaj, gari, building) o ek-i niyom e: Blender, asol alo, asol map (bump/roughness).
+- Banano ghotona/jayga dekhale kone **"3D RECONSTRUCTION · NOT FOOTAGE"** (ba "RECREATION").
+- **Asol map lagle:** Natural Earth (`tools/bake_map.mjs`), duniya-r mejhe/desk er upore boshano; hate-anka na.
 
 ## Look
-- **Rong:** board gara teal `#16282A` (felt texture), cream `#EAE3D2`, sepia; **lal `#D0312D` shudhu** route, circle, underline, suto, pin, stamp e. 3D raat: shomudro `#021017` (Lambert, specular na: specular dile sada jhapsha dag hoy), chad + tara, fog `#0a1419`.
-- **Font:** typewriter mono (FreeMono Bold) label/notes; bold serif (Caladea Bold) year/shonkha; Bangla serif (Noto Serif Bengali 800, npm `@fontsource/noto-serif-bengali`) thesis/key line.
-- **Lekha:** label English mono (documentary look); key line/thesis Bangla. Voice thakle subtitle `jr-motion` niyome.
-- **Texture:** film grain (seed 12/s), vignette. JR watermark upore-bame.
-- **Sound (effect asol record kora, whoosh/thud khub norom: `jr-motion` Step 4):** `source/scripts/sound_bed.py` (drone, whoosh, typing, thud, engine); voice sobcheye upore, music/effect niche (`jr-motion` niyom).
+- **Rong:** gara walnut/kalo, cream kagoj, sepia print, gorom lamp (~3000 K), thanda nil chhaya; lal shudhu circle/underline/suto te.
+- **Font:** Special Elite (typewriter: caption, typed page), EB Garamond (chapa kagoj, shal), Noto Serif Bengali 800 (key line), Noto Sans Bengali 700 (phone screen). Bangla font e "?" na thakle latin subset theke nao.
+- **Lekha:** label English; key line/thesis Bangla. Voice thakle subtitle `jr-motion` niyome (key line ar subtitle e ek kotha duibar na).
+- JR watermark upore-bame + majhe khub halka logo (`jr-motion`).
+- **Sound:** asol record kora (vidIQ search, free): lamp switch, kagoj, pencil, typewriter; ghorer raat er norom shobdo; whoosh khub norom. `jr-motion` Step 4.
 
 ## Chobi kothay theke (krom onujayi; dorkar hole jekhan theke paro, user er niyom 2026-11-30)
 1. **User er dewa / Drive** e rakha chobi.
@@ -871,16 +887,13 @@ Segment gulo `ffmpeg -f concat -c copy` e jora, tarpor audio (volume + limiter) 
 Guide e Hindi voice + OP AI brand. Amra: **Bangla voice, JR watermark, amader Follow card**.
 
 ## Build
-- **`demo_build_v2.py` (standard):** `ship3d` (three.js scene + overlay tag/thesis), `board1` (map), `board2` (notes + number), `grain`. Chalate: `tools/` e `npm i three@0.149.0 d3-geo@3.1.0 topojson-client@3.1.0 world-atlas@2.0.2`, `node tools/bake_map.mjs map.json`, `python3 tools/make_textures.py <out>/assets/img`, tarpor `WORK=<folder> MAP=<map.json> OUT=<out> python3 demo_build_v2.py`. Notun topic e 3D jinish, map view (`bake_map.mjs` er `view`/`P`), card lekha bodlao.
-- three.js render software GL e dhire (~3 s/frame): age `snapshot` diye kayekta frame dekho, tarpor full render background e.
-- `demo_build.py` (v1, flat board) shudhu reference; `source/scripts/` user er guide er Python engine (reference).
-- Demo: `documentary_demo_v2.mp4` (25.6 s, Titanic). Video repo te rakha hoy na.
-- Reference frame: `reference_ww1_frames.jpg` (user er WW1 presentation video: desh pop-in map, 3D object, chhera kagoj, card fly-in).
+- **`desk3d/` (standard, 2026-12-26):** Blender duniya code. `textures.py` (print, chapa kagoj, typed page, phone screen, lal circle), `world.py` (desk, lamp, magnifier, phone, camera path, alo), `typewriter.py`, `render.py` (still / quick path / final frame). Chalano: `desk3d/README.md`.
+- Purono (reference): `demo_build_v2.py` (three.js + evidence board), `demo_build.py`, `source/scripts/`, `reference_ww1_frames.jpg`. Map er jonno `tools/bake_map.mjs` ekhono kaje lage.
+- Video repo te rakha hoy na.
 
-## Porer bar aro bhalo korar list (user: "ekhonkar jonno ok, aro bhalo hote parto")
-- Asol archival chobi board e (Commons/Unsplash) + parallax cutout (samne-pichone layer alada nora).
-- 3D model aro detail (lifeboat, deck rail, dhoa, pani chhitano), shomudre chader jhilik.
-- Map e satellite/relief texture.
+## Porer bar aro bhalo korar list
+- Poly Haven / ambientCG er asol scan kora texture ar model (CC0), jodi host allow thake (`api.polyhaven.com`, `dl.polyhaven.org`, `ambientcg.com`).
+- Dhulo, lamp er alor rekha (volume), typewriter er key/typebar nora.
 
 
 ==================== PART: ideas/PERFORMANCE.md ====================
@@ -940,6 +953,6 @@ Kon video beshi chole, sheta dekhe porer video thik kora hoy.
 | — | বাবা কেন ২৬১ দিন হেঁটেছিলেন? (baba-261_v1, Stickman Motivation) | - | - | 64 s | - | - | বন্ধুর prompt-এর style: মুখ ছাড়া stickman, painterly background, ছোট English subtitle; hook: রেসে পড়ে যাওয়া; user-এর নিজের voice |
 | — | পুরো দেশে বিদ্যুৎ চলে গেলে কী হবে? (bidyut-lift_v1, 3D Animation) | YouTube @JR7WhatIf + FB/IG Reels | - | 75.4 s | - | - | Swiped-away test ২ (লক্ষ্য <৩০%); hook: লিফটে একা + ফোনে ৪% + ৮ তলায় একা মা; তারিখ/তথ্য ৩০ s-এর পরে; আবেগের শেষ (মা হারিকেন হাতে); এক শব্দের pinned প্রশ্ন; Gemini Charon এক টানে |
 | — | পৃথিবী এক সেকেন্ড থামলে কী হবে? (prithibi-ek-second_v1, 3D Animation) | - | - | 73.8 s | - | - | user-er script ও voice; hook: ঢাকার উপর দিয়ে উড়ন্ত রাফি + "১ সেকেন্ড থামলে?" |
-| — | They Laughed. Then the Bell Rang. (then-the-bell-rang_v1, Stickman Motivation) | YouTube @AR_RAMIREZ7 | - | 64 s | - | - | voice ছাড়া, সব লেখা English; hook: সবাই হাসছে; তুলনা (সে ঘুমায় / সে দৌড়ায়) + ১,০০০ দিন + পাল্টা মার; ভারী ড্রাম |
+| — | They Laughed. Then the Bell Rang. (then-the-bell-rang_v2, Stickman Motivation) | YouTube @AR_RAMIREZ7 | - | 64 s | - | - | voice ছাড়া, সব লেখা English; hook: সবাই হাসছে; তুলনা (সে ঘুমায় / সে দৌড়ায়) + ১,০০০ দিন + পাল্টা মার; ভারী ড্রাম |
 
 **তুলনা (২০২৬-১২-২৩, ৪-৭ দিন পর, তিনটাই ~১.৪-১.৬k view):** view প্রায় সমান, topic/hook বদলালেও বড় ফারাক নেই। like-rate: বিজয় দিবস ~১.৮% > ইন্টারনেট ~১.৫% > ঢাকার বাতাস ~০.৭%। ইতিহাস/আবেগের গল্পে like বেশি; "কুয়াশা, নাকি ধোঁয়া?" প্রশ্নেও comment আসেনি। পরের ভিডিওতে view বাড়ানোর জন্য hook/thumbnail-এ আলাদা কিছু পরীক্ষা করা দরকার।
