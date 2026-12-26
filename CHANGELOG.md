@@ -4,6 +4,26 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.78 — 2026-12-26
+- User (**shudhu documentary**): **age-r (v1) 3D look e fera** (soja upor-theke camera na), **shob shomoy long, 8+ minute**, **60 fps**, 3D joto realistic toto bhalo, **age demo tarpor final**. `categories/documentary/README.md`.
+- `desk3d/`: scan kora asol jinish (Poly Haven CC0: `get_assets.py`, `props.py`) ar 60 fps (`keyframes.py`, `render60.py`, `warp60.py`: ~15% frame render, baki asol 3D hishabe toiri). `warp60.py`: pora chobir charpashe bhuture dag thik. Subtitle print er caption er upore bosbe na. Environment e host: `api.polyhaven.com`, `dl.polyhaven.org`, `cdn.polyhaven.com`, `ambientcg.com`. `jr-video-studio` 1.6; zip notun.
+
+## v2.77 — 2026-12-26
+- User (**shudhu documentary**): camera beshirbhag shomoy **soja** (upor theke), baka angle majhe majhe (2-4 bar); jayga joruri hole **asol map** dekhano; golper **asol chobi collect kora mandatory, na pele user er kache chawa**. Voice default e thake, subtitle + desk er lekha voice er shathe. `categories/documentary/README.md`.
+- `tools/gemini_tts.py`: Gemini style-er lekha (English) pore felle ekhon dhora pore (clip er length `0.10 s x okkhor + 5 s` er beshi hole bad), purono cache er bhul clip o bad. Age paragraph mode e dhora porto na. Zip notun.
+
+## v2.76 — 2026-12-26
+- `desk3d/`: thir drishye 4 frame er 1 ta render, baki gulo asol camera-r hishabe (`holds.py`, `fill.py`, `interp.py`; mean error ~1/255), render ~30% kom. "AI ke abishkar korechhilen" v1 PERFORMANCE e. Studio zip notun.
+
+## v2.75 — 2026-12-26
+- User: **documentary te kagoj er baki lekha dhushor rekha na, asol chhapa/typewriter lekha** (document er nijer shobdo, chhoto ar halka). `categories/documentary/README.md` style 5.
+- `desk3d/` e puro film er code: `pages.py` (Turing 1950 pata, 1955 prostab okkhor dhore), `post.py` (Bangla line desk er upore, bochhor counter, dhulo, grain), `audio.py` (sur + beat e shobdo), typewriter shotti type kore, shudhu druto frame e motion blur. `jr-video-studio` 1.4; zip notun.
+
+## v2.74 — 2026-12-26
+- User: **documentary style bodlano (3D chara shob), ar 3D joto ta possible realistic.** Notun standard "Ek-tana camera": ek duniya, ek camera, cut na; ek line = ek hero; protita kotha ek bar; lal pencil circle kagojer upore; build er age beat table. `categories/documentary/README.md`.
+- 3D ekhon Blender Cycles (code diye): `categories/documentary/desk3d/` (desk, lamp, magnifying glass, typewriter, phone, print). three.js shudhu preview te.
+- Reference: REF-02 (user er pochonder documentary + tar prompt), REF-03 (user er Pinterest save). `jr-video-studio` 1.3; zip notun.
+
 ## v2.73 — 2026-12-24
 - User: **Documentary ar Stickman Motivation video purono channel @AR_RAMIREZ7 e jabe** (age shudhu explainer). Kone handle bar, follow pill, follow card, subscribe card, post e ei handle. `jr-motion` 1.38, duita category README, `jr-video-studio` 1.2, `docs/CLAUDE_PROJECT.md`; zip notun.
 - Notun video: `videos/then-the-bell-rang/` (stickman motivation, voice chara, English lekha).

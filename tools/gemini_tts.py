@@ -30,7 +30,9 @@ FULL_STYLE = ("Speak like a real Bangladeshi storyteller talking to a friend, no
               "curious tone on questions, excited on surprising facts. "
               "Pause 1 second after every line and 2 seconds between paragraphs.")
 STYLES = [("full", FULL_STYLE), ("none", "")]  # user rule: full style or none, no shortened version
-MAX_SEC_PER_CHAR = 0.45  # above this the style was probably read aloud
+# Clean Bangla speech is 0.06-0.09 s per letter. The style read aloud adds 12-20 s of English at the start of the clip
+# (2026-12-26: 7 of 8 paragraph clips), so a clip longer than this is not the script alone.
+MAX_SEC = lambda chars: 0.10 * chars + 5
 
 
 class QuotaDay(Exception):
@@ -118,16 +120,21 @@ def trim(pcm, thr=300, keep=0.08):
 
 def synth(text, voice, cache):
     """One request (with style fallback ladder), cached on disk."""
-    chars = max(3, len(text))
+    ok = lambda pcm: len(pcm) / (2 * RATE) <= MAX_SEC(max(3, len(text)))
     for name, style in STYLES:
         prompt = f"### DIRECTOR'S NOTES\nStyle: {style}\n\n### TRANSCRIPT\n{text}" if style else text
         cp = os.path.join(cache, hashlib.md5(f"{MODEL}|{voice}|{prompt}".encode()).hexdigest() + ".pcm")
         if os.path.exists(cp):
-            return fade(trim(strip_tail(pcm_of(open(cp, "rb").read())))), name
+            old = trim(strip_tail(pcm_of(open(cp, "rb").read())))
+            if ok(old):
+                return fade(old), name
+            continue  # an older run kept a clip with the style read aloud: no second request for it
         pcm = request(prompt, voice)
-        if pcm and len(pcm) / (2 * RATE) / chars <= MAX_SEC_PER_CHAR:
+        if pcm:
             open(cp, "wb").write(pcm)
-            return fade(trim(strip_tail(pcm))), name
+            new = trim(strip_tail(pcm))
+            if ok(new):
+                return fade(new), name
         print(f"  style '{name}' kaj kore ni (error ba style pora hoyeche), porerta try korchi", file=sys.stderr)
     raise SystemExit(3)
 
