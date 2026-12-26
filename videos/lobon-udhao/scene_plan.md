@@ -29,4 +29,6 @@
 
 ## অবস্থা (২০২৬-১২-২৬)
 - Voice: Gemini Charon, এক টানে, ৭৫.৩ s। Line timing (transcription থেকে): `voice.lines.json`।
-- Character sheet: `build/web/cast.js` + `cast.html`; `roman.js` = `videos/prithibi-ek-second/build/web/roman.js`। User-এর OK বাকি।
+- Character sheet: `build/web/cast.js` + `cast.html`; `roman.js` = `videos/prithibi-ek-second/build/web/roman.js`। User OK দিয়েছেন।
+- দৃশ্য: ২৫টা শট, ১৩টা সেট। Source: `build/web/` (`story.js` শট/ক্যামেরা/লেখা, `sets_body.js` সেট), sound: `build/audio.py` (আসল SFX, vidIQ library), headline ও follow pill: `build/overlays.py`।
+- বানানোর ধাপ: `mk.sh` → `render.mjs` → `overlays.py` → `brand_short.py ... 2296 73.0` → `mix.py` (শেষে নীরবতা জোড়া voice) → `finish.sh`।

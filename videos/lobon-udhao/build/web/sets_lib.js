@@ -1,0 +1,55 @@
+  ST.update = {};
+  const G = (x, y, z, parent) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const cyl = (r0, r1, h, m, x, y, z, p, seg = 12) => add(new THREE.CylinderGeometry(r0, r1, h, seg), m, x, y, z, p);
+  const sph = (r, m, x, y, z, p) => add(new THREE.SphereGeometry(r, 14, 10), m, x, y, z, p);
+  const sign = (lines, bg, fg, w, h, x, y, z, parent, o = {}) => plane(w, h, signM(signTex(lines, bg, fg, 768, Math.round(768 * h / w), o)), x, y, z, parent, 0, o.rotY || 0);
+  const gable = (w, d, h) => { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(0, h); s.lineTo(w / 2, 0); s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2); return g; };
+  // a thrown thing: rest pose p0, thrown at frame f0 with velocity v (m/s), spin w (rad/s)
+  const throwIt = (o, f, f0, p0, v, w = [0, 0, 0], r0 = [0, 0, 0], gy = -1.2) => { const t = Math.max(0, (f - f0) / 30), e = t * Math.min(1, t * 4); o.position.set(p0[0] + v[0] * e, Math.max(-0.2, p0[1] + v[1] * e + gy * t * t), p0[2] + v[2] * e); o.rotation.set(r0[0] + w[0] * e, r0[1] + w[1] * e, r0[2] + w[2] * e); };
+
+  // ---------- Earth ----------
+  const earthTex = (() => { const [c, g] = cv(4096, 2048), X = (l) => (l + 180) / 360 * 4096, Y = (l) => (90 - l) / 180 * 2048;
+    const unwrap = (r) => { let o = 0, p = r[0][0]; return r.map(([a, b]) => { if (a - p > 180) o -= 360; else if (a - p < -180) o += 360; p = a; return [a + o, b]; }); }; const path = (r) => { const u = unwrap(r); for (const s of [-360, 0, 360]) { u.forEach(([a, b], i) => (i ? g.lineTo(X(a + s), Y(b)) : g.moveTo(X(a + s), Y(b)))); if (Math.abs(u[0][0] - u[u.length - 1][0]) > 300) { g.lineTo(X(u[u.length - 1][0] + s), 2048); g.lineTo(X(u[0][0] + s), 2048); } g.closePath(); } }; const poly = (r) => { g.beginPath(); path(r); };
+    const gr = g.createLinearGradient(0, 0, 0, 2048); gr.addColorStop(0, '#5f9fd6'); gr.addColorStop(0.5, '#2f7fc4'); gr.addColorStop(1, '#5f9fd6'); g.fillStyle = gr; g.fillRect(0, 0, 4096, 2048);
+    const r = P.rng(12); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 6; for (let i = 0; i < 160; i++) { const x = r() * 4096, y = r() * 2048; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 50, y - 16, x + 100, y); g.stroke(); }
+    g.lineJoin = 'round'; g.strokeStyle = '#1f3f5a'; g.lineWidth = 12; LAND.forEach((p) => { poly(p); g.stroke(); });
+    g.fillStyle = '#6fae52'; g.strokeStyle = '#6fae52'; g.lineWidth = 3; LAND.forEach((p) => { poly(p); g.fill(); g.stroke(); });
+    g.save(); g.beginPath(); LAND.forEach(path); g.clip(); for (let i = 0; i < 700; i++) { g.fillStyle = r() < 0.5 ? 'rgba(50,110,50,.22)' : 'rgba(180,200,90,.2)'; g.beginPath(); g.ellipse(r() * 4096, 300 + r() * 1300, 20 + r() * 60, 12 + r() * 30, 0, 0, 7); g.fill(); } g.restore();
+    g.fillStyle = '#e2c47c'; g.strokeStyle = '#e2c47c'; DESERT.forEach((p) => { poly(p); g.fill(); g.stroke(); });
+    g.fillStyle = '#f2f6fa'; g.strokeStyle = '#f2f6fa'; ICE.forEach((p) => { poly(p); g.fill(); g.stroke(); }); g.fillRect(0, Y(-84), 4096, 200);
+    g.fillStyle = '#d9372c'; g.strokeStyle = '#5a1512'; g.lineWidth = 4; BD.forEach((p) => { poly(p); g.fill(); g.stroke(); });
+    return c; })();
+  const cloudTex = (() => { const [c, g] = cv(2048, 1024), r = P.rng(33); for (let i = 0; i < 44; i++) { const x = r() * 2048, y = 130 + r() * 760; g.fillStyle = 'rgba(255,255,255,.85)'; for (let k = 0; k < 6; k++) { g.beginPath(); g.ellipse(x + (k - 3) * 26, y + (r() - 0.5) * 18, 26 + r() * 22, 9 + r() * 9, 0, 0, 7); g.fill(); } } return c; })();
+  const earthMat = toon({ map: T(earthTex) }), cloudMat = new THREE.MeshBasicMaterial({ map: T(cloudTex), transparent: true, opacity: 0.8, depthWrite: false });
+  const makeEarth = (parent, R, x = 0, y = 0, z = 0, seg = 64) => { const o = G(x, y, z, parent); const e = add(new THREE.SphereGeometry(R, seg, seg / 2), earthMat, 0, 0, 0, o, { cast: false }); e.receiveShadow = false;
+    const cl = skip(add(new THREE.SphereGeometry(R * 1.015, seg, seg / 2), cloudMat, 0, 0, 0, o, { cast: false })); cl.renderOrder = 2; return { o, e, cl }; };
+  const DHAKA = Math.atan2(-Math.cos(90.4 * Math.PI / 180), -Math.sin(90.4 * Math.PI / 180));
+  const llPos = (lat, lon, R) => { const a = lat * Math.PI / 180, b = lon * Math.PI / 180; return [Math.cos(a) * Math.cos(b) * R, Math.sin(a) * R, -Math.cos(a) * Math.sin(b) * R]; };
+  const starTex = (() => { const [c, g] = cv(2048, 1024), r = P.rng(77); const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#0a0d2c'); gr.addColorStop(0.5, '#1b1a4c'); gr.addColorStop(1, '#0a0d2c'); g.fillStyle = gr; g.fillRect(0, 0, 2048, 1024);
+    for (let i = 0; i < 26; i++) { const x = r() * 2048, y = 300 + r() * 420, q = g.createRadialGradient(x, y, 0, x, y, 150); q.addColorStop(0, r() < 0.5 ? 'rgba(120,80,190,.22)' : 'rgba(60,110,200,.2)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(x - 150, y - 150, 300, 300); }
+    for (let i = 0; i < 1100; i++) { const s = r() < 0.08 ? 3.4 : 0.8 + r() * 1.6; g.fillStyle = ['#ffffff', '#ffe9b8', '#bcd4ff'][(r() * 3) | 0]; g.beginPath(); g.arc(r() * 2048, r() * 1024, s, 0, 7); g.fill(); } return c; })();
+  const stars = (parent) => { const s = add(new THREE.SphereGeometry(300, 32, 16), new THREE.MeshBasicMaterial({ map: T(starTex, 3, 2), side: THREE.BackSide, fog: false, toneMapped: false }), 0, 0, 0, parent, { cast: false }); s.userData.sky = true; s.receiveShadow = false; return s; };
+  const halo = (parent, R, x, y, z) => { const [c, g] = cv(512, 512), q = g.createRadialGradient(256, 256, 180, 256, 256, 256); q.addColorStop(0, 'rgba(120,190,255,.95)'); q.addColorStop(0.35, 'rgba(90,160,255,.4)'); q.addColorStop(1, 'rgba(60,120,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 512, 512);
+    const h = skip(plane(R * 2.82, R * 2.82, new THREE.MeshBasicMaterial({ map: T(c), transparent: true, depthWrite: false, fog: false, toneMapped: false }), x, y, z, parent)); return h; };
+
+  // ---------- small things ----------
+  const TEA = col('#c27434'), GLASS = toon({ color: '#dff0f4', transparent: true, opacity: 0.45 });
+  const glassCup = (parent, x, y, z, k = 1) => { const g = G(x, y, z, parent); g.scale.setScalar(k); cyl(0.05, 0.04, 0.12, GLASS, 0, 0.06, 0, g, 16); g.userData.tea = cyl(0.044, 0.036, 0.085, TEA, 0, 0.047, 0, g, 16); return g; };
+  const kettle = (parent, x, y, z, k = 1) => { const g = G(x, y, z, parent); g.scale.setScalar(k); const b = sph(0.15, MAT.steel, 0, 0.13, 0, g); b.scale.y = 0.85; cyl(0.06, 0.09, 0.05, MAT.steel, 0, 0.26, 0, g); sph(0.025, MAT.black, 0, 0.3, 0, g); const s = cyl(0.018, 0.035, 0.2, MAT.steel, 0.18, 0.17, 0, g, 8); s.rotation.z = -0.8; const h = add(new THREE.TorusGeometry(0.12, 0.014, 6, 16, Math.PI), MAT.black, 0, 0.23, 0, g); return g; };
+  const jar = (parent, x, y, z, c) => { const g = G(x, y, z, parent); cyl(0.1, 0.1, 0.24, toon({ color: c }), 0, 0.12, 0, g); cyl(0.105, 0.105, 0.05, MAT.red, 0, 0.265, 0, g); return g; };
+  const stool = (parent, x, y, z, c = '#3d7bd9') => { const g = G(x, y, z, parent); add(box(0.42, 0.06, 0.32), col(c), 0, 0.42, 0, g); for (const a of [-1, 1]) for (const b of [-1, 1]) add(box(0.05, 0.42, 0.05), col(c), a * 0.16, 0.21, b * 0.11, g); return g; };
+  const benchG = (parent, x, y, z, w = 1.5) => { const g = G(x, y, z, parent); add(box(w, 0.07, 0.36), MAT.wood, 0, 0.43, 0, g); for (const s of [-1, 1]) add(box(0.08, 0.42, 0.3), MAT.woodD, s * (w / 2 - 0.12), 0.21, 0, g); return g; };
+  const flag = (parent, x, y, z, w, h, m) => { const f = add(new THREE.PlaneGeometry(w, h, 14, 4), m, x, y, z, parent); f.geometry.translate(w / 2, 0, 0); f.material.side = THREE.DoubleSide; return f; };
+  const waveCloth = (o, f, amp, sp = 0.35) => { const p = o.geometry.attributes.position; if (!o.userData.b) o.userData.b = p.array.slice(); const b = o.userData.b; for (let i = 0; i < p.count; i++) { const x = b[i * 3]; p.setZ(i, amp * x * Math.sin(x * 6 - f * sp)); p.setY(i, b[i * 3 + 1] + amp * 0.35 * x * Math.sin(x * 4 - f * sp * 0.8)); } p.needsUpdate = true; o.geometry.computeVertexNormals(); };
+  // dust / foam puffs: painted once, moved per frame
+  const puffTex = (c1, c2) => { const [c, g] = cv(256, 256), r = P.rng(5), B = []; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; B.push([128 + Math.cos(a) * 58, 128 + Math.sin(a) * 50, 42 + r() * 16]); } B.push([128, 128, 74]);
+    g.fillStyle = '#241726'; B.forEach(([x, y, s]) => { g.beginPath(); g.arc(x, y, s + 5, 0, 7); g.fill(); }); g.fillStyle = c1; B.forEach(([x, y, s]) => { g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); }); g.fillStyle = c2; B.forEach(([x, y, s]) => { g.beginPath(); g.arc(x - 8, y - 12, s * 0.72, 0, 7); g.fill(); }); return c; };
+  const puffs = (parent, n, c1, c2, fog = true) => { const t = T(puffTex(c1, c2)), nd = K.cardNd(t); return Array.from({ length: n }, (_, i) => { const m = skip(add(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog }), 0, -50, 0, parent, { cast: false })); m.renderOrder = 4; m.userData.nd = nd; return m; }); };
+  const H1 = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+  // liquid ribbon: a tube through points, rebuilt per frame
+  const ribbon = (parent, m) => { const o = add(new THREE.BufferGeometry(), m, 0, 0, 0, parent); o.frustumCulled = false; return (pts, r) => { o.visible = !!pts; if (!pts) return; o.geometry.dispose(); const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 30, 1, 10), p = g.attributes.position, c = g.parameters.path; for (let i = 0; i <= 30; i++) { const q = c.getPointAt(i / 30), rr = r(i / 30); for (let j = 0; j <= 10; j++) { const k = i * 11 + j; p.setXYZ(k, q.x + (p.getX(k) - q.x) * rr, q.y + (p.getY(k) - q.y) * rr, q.z + (p.getZ(k) - q.z) * rr); } } g.computeVertexNormals(); o.geometry = g; }; };
+  const setPuff = (m, x, y, z, s, a = 1, rot = 0) => { m.position.set(x, y, z); m.scale.setScalar(s); m.material.opacity = a; m.rotation.z = rot; m.visible = a > 0.01; m.userData.ndSkip = a < 0.7; };
+  const palm = (parent, x, z, h = 5) => { const g = G(x, 0, z, parent), seg = []; let p = g; for (let i = 0; i < 6; i++) { const s = G(0, i ? h / 6 : 0, 0, p); cyl(0.11, 0.13, h / 6 + 0.04, MAT.trunk, 0, h / 12, 0, s, 8); seg.push(s); p = s; }
+    const top = G(0, h / 6, 0, p); for (let k = 0; k < 9; k++) { const l = G(0, 0, 0, top); l.rotation.y = k / 9 * 6.283; const a = add(new THREE.SphereGeometry(1, 10, 6), MAT.leaf, 0.75, 0.05, 0, l); a.scale.set(0.8, 0.06, 0.2); a.rotation.z = -0.25; const b = add(new THREE.SphereGeometry(1, 10, 6), MAT.leaf, 1.65, -0.42, 0, l); b.scale.set(0.5, 0.05, 0.14); b.rotation.z = -0.75; }
+    for (let k = 0; k < 4; k++) sph(0.13, col('#6a8a3a'), Math.cos(k * 1.6) * 0.18, -0.12, Math.sin(k * 1.6) * 0.18, top); return { g, seg, bend: (b) => seg.forEach((s, i) => { if (i) s.rotation.z = -b / 5; else s.rotation.z = -b * 0.12; }) }; };
+
