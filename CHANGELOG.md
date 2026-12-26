@@ -6,7 +6,7 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 
 ## v2.78 — 2026-12-26
 - User (**shudhu documentary**): **age-r (v1) 3D look e fera** (soja upor-theke camera na), **shob shomoy long, 8+ minute**, **60 fps**, 3D joto realistic toto bhalo, **age demo tarpor final**. `categories/documentary/README.md`.
-- `desk3d/`: scan kora asol jinish (Poly Haven CC0: `get_assets.py`, `props.py`) ar 60 fps (`keyframes.py`, `render60.py`, `warp60.py`: ~15% frame render, baki asol 3D hishabe toiri). `warp60.py`: pora chobir charpashe bhuture dag thik. Environment e host: `api.polyhaven.com`, `dl.polyhaven.org`, `cdn.polyhaven.com`, `ambientcg.com`. `jr-video-studio` 1.6; zip notun.
+- `desk3d/`: scan kora asol jinish (Poly Haven CC0: `get_assets.py`, `props.py`) ar 60 fps (`keyframes.py`, `render60.py`, `warp60.py`: ~15% frame render, baki asol 3D hishabe toiri). `warp60.py`: pora chobir charpashe bhuture dag thik. Subtitle print er caption er upore bosbe na. Environment e host: `api.polyhaven.com`, `dl.polyhaven.org`, `cdn.polyhaven.com`, `ambientcg.com`. `jr-video-studio` 1.6; zip notun.
 
 ## v2.77 — 2026-12-26
 - User (**shudhu documentary**): camera beshirbhag shomoy **soja** (upor theke), baka angle majhe majhe (2-4 bar); jayga joruri hole **asol map** dekhano; golper **asol chobi collect kora mandatory, na pele user er kache chawa**. Voice default e thake, subtitle + desk er lekha voice er shathe. `categories/documentary/README.md`.

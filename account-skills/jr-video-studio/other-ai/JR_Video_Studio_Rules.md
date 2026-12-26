@@ -875,7 +875,7 @@ Segment gulo `ffmpeg -f concat -c copy` e jora, tarpor audio (volume + limiter) 
 ## Look
 - **Rong:** gara walnut/kalo, cream kagoj, sepia print, gorom lamp (~3000 K), thanda nil chhaya; lal shudhu circle/underline/suto te.
 - **Font:** Special Elite (typewriter: caption, typed page), EB Garamond (chapa kagoj, shal), Noto Serif Bengali 800 (key line), Noto Sans Bengali 700 (phone screen). Bangla font e "?" na thakle latin subset theke nao.
-- **Lekha:** label English; key line/thesis Bangla. **Voice default e thakbe** (`tools/gemini_tts.py`; user "voice sara" bolle na). Subtitle niche, je shobdo bola hocche sheta gorom rong e; joruri line ta subtitle na hoye desk er upore boro lekha hoy (ek kotha duibar na).
+- **Lekha:** label English; key line/thesis Bangla. **Voice default e thakbe** (`tools/gemini_tts.py`; user "voice sara" bolle na). Subtitle niche, je shobdo bola hocche sheta gorom rong e; **print er caption er upore subtitle na:** chobi bame thakle subtitle dan pashe (bochhor er niche), 2 line soman kore; joruri line ta subtitle na hoye desk er upore boro lekha hoy (ek kotha duibar na).
 - JR watermark upore-bame + majhe khub halka logo (`jr-motion`).
 - **Sound:** asol record kora (vidIQ search, free): lamp switch, kagoj, pencil, typewriter; ghorer raat er norom shobdo; whoosh khub norom. `jr-motion` Step 4.
 
