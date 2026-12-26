@@ -88,6 +88,12 @@ def s04():
         u = t - t3; q = d * (rw - 1.05); s = math.exp(-u * 8); p = add(dict(SIT, hands=((-.13, .10, -.26), (-.13, .10, -.26)), elb=((-1, .6, 0), (-1, .6, 0)), lean=-10, nod=8), lean=26 * s * math.cos(u * 16), nod=26 * s, feet=((0, 0, .09 * s), (0, 0, .13 * s))); p = mixp(p, dict(p, nod=20, turn=0, lean=4), ez(K(u, .35, .4))); return fl(*q) + (0, 0, .05 * abs(math.sin(min(1, u / .16) * math.pi))), rad(-42), p
     def act(t): r_, y, p = pos(t); p.update(root=r_, yaw=y); q = pos(max(0, t - .07)); lg = joints(dict(q[2], root=q[0], yaw=q[1]), b.h); b.pose(p, t, lg); w = laugh(mixp(AKI, dict(KNEES, lean=30, hip=(-.05, 0, .475)), .8 * ez(K(t, 2.05, .3))), t, .25 + .9 * K(t, 1.9, .3)); a.pose(dict(w, root=fl(-.62, 1.45), yaw=rad(-10 + 16 * ez(K(t, .5, .6))))); return a.pts + b.pts
     return act
+def niche(k, h=1.62, gap=.07):
+    """Moves the wall back beside the worker's head, as deep as his poses on step k need, so he never bends into the rock."""
+    M.pop('niche', None); c = []; g = np.random.default_rng(1).normal(size=(500, 3)); g /= np.linalg.norm(g, axis=1)[:, None]
+    for x in np.linspace(0, 1, 9): q = joints(dict(mixp(C0, C1, x), **ledgeman(k)), h)['head']; w = q + g * .105 * h; c.append((float((np.hypot(w[:, 0], w[:, 1]) - wall_r(np.arctan2(w[:, 1], w[:, 0]), w[:, 2])).max()), q))
+    need = max(x[0] for x in c) + gap; q = np.mean([x[1] for x in c], 0)
+    if need > gap + .04: M['niche'] = (math.atan2(q[1], q[0]), max(q[2], RISE * k + 1.30), need * 1.35)
 def carving(k, hits, day_tool=2, mud=0.0, grow=False):
     m = Man('disc', tool=day_tool, mud=mud); bl = Block(k + 2); ch = Chips(40, k); o = outdir(k + 2); e = edge(k + 2)
     def act(t):
@@ -118,7 +124,7 @@ def s07b():
 def low(name, t0, t1, k, hits, sk, key, e, warm=None, side=0.0):
     @shot(name, t0, t1, crop=LOW)
     def f():
-        start(); wallpart(k, 2.6, 4.0); 
+        start(); niche(k); wallpart(k, 2.6, 4.0); 
         if k < 9: ground(); 
         steps(max(1, k - 9), k + 1); tint(sk, .9, key, e, k, warm); climbcam(k, 4.5, .55, .62, side, 40); m, act = carving(k, [h - t0 for h in hits], mud=min(.5, k / 80)); return act
 low('s07c', 16.5, 18.25, 1, (17.5, 18.0), (.42, .58, .85), (1, .9, .75), 70, 6); low('s07d', 18.25, 18.75, 12, (18.5,), (.6, .40, .32), (1, .62, .36), 80, None, .25); low('s07e', 18.75, 19.25, 21, (19.0,), (.16, .24, .5), (.5, .65, 1), 60, None, -.2); low('s07f', 19.25, 19.75, 30, (19.5,), (.42, .58, .85), (1, .9, .75), 70, 6, .2); low('s07g', 19.75, 20.5, 40, (20.0,), (.2, .28, .55), (.55, .68, 1), 62, None, -.15)
@@ -162,7 +168,7 @@ def s10a():
 def climb(name, t0, t1, k, hits, cam, li, wet=0.0, mud=.6, rim=False, part=(3.4, 4.6), below=12, expo=.4):
     @shot(name, t0, t1, expo=expo)
     def f():
-        start(wet)
+        start(wet); niche(k)
         if rim: wallpart(k, part[0], RIM - RISE * k, 60); rimland(60000)
         else: wallpart(k, *part)
         steps(max(1, k - below), k + 1); name == 's11b' and static(np.array([(-4, -4, RISE * k - 9), (4, -4, RISE * k - 9), (4, 4, RISE * k - 9), (-4, 4, RISE * k - 9)]), np.array([(0, 1, 2, 3)]), M['rock'], np.tile((.03, .022, .018), (4, 1))); li(k); cam(k); m, act = carving(k, [h - t0 for h in hits], mud=mud); return act
@@ -225,7 +231,7 @@ def s14():
 def run(name, out, thr, only=None, spp=6, pc=100):
     s = S[name]; d = f'{out}/{name}'; os.makedirs(d, exist_ok=True); n0, n1 = round(s['t0'] * FPS), round(s['t1'] * FPS); todo = [n for n in range(n0, n1, s['every']) if not os.path.exists(f'{d}/{n:05d}.json')] if only is None else only
     if not todo: return
-    act = s['f'](); setup(pc, spp, thr, s['expo']); cy = s['crop']; clip = lambda b: b if cy is None else (b[0], max(b[1], cy[0]), b[2], min(b[3], cy[1]))
+    M.pop('niche', None); act = s['f'](); setup(pc, spp, thr, s['expo']); cy = s['crop']; clip = lambda b: b if cy is None else (b[0], max(b[1], cy[0]), b[2], min(b[3], cy[1]))
     if not s['full'] and not os.path.exists(f'{d}/plate.png'):
         hide = []; act(0); B.sc.cycles.samples = 26 if pc > 50 else 5
         for o in list(B.sc.objects):

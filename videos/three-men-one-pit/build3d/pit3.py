@@ -19,7 +19,7 @@ def fbm(p, s, n, o=0.0): return sum(nz(p, s * 2 ** k, o + 7.1 * k) * .55 ** k fo
 def ridge(p, s, o=0.0): return 1 - 2 * np.abs(nz(p, s, o))
 def wall_r(a, z):
     a, z = np.broadcast_arrays(np.asarray(a, float), np.asarray(z, float)); p = np.stack([np.cos(a) * 2.6, np.sin(a) * 2.6, z], -1); q = p + .35 * np.stack([nz(p, .6), nz(p, .6, 9), nz(p, .6, 17)], -1)
-    return R + .42 * nz(p, .35) + .24 * ridge(q, .8) - .12 + .13 * ridge(q, 2.0, 3) + .075 * nz(p, 4.5) + .045 * nz(p, 10) + .02 * nz(p, 23)
+    c = M.get('niche'); return (0 if not c else c[2] * np.exp(-((((a - c[0] + np.pi) % (2 * np.pi)) - np.pi) / .34) ** 2 - ((z - c[1]) / .50) ** 2)) + R + .42 * nz(p, .35) + .24 * ridge(q, .8) - .12 + .13 * ridge(q, 2.0, 3) + .075 * nz(p, 4.5) + .045 * nz(p, 10) + .02 * nz(p, 23)
 def floor_z(x, y): p = np.stack(np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float), 0.0), -1); return .06 * nz(p, .8) + .03 * nz(p, 2.6) + .013 * nz(p, 8) + .006 * nz(p, 20)
 # ---- mesh helpers
 def link(o): sc.collection.objects.link(o); return o
