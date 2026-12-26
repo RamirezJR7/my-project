@@ -4,6 +4,9 @@ Protita setup/skill/reference edit e notun version upore add koro. Format: `vX.Y
 - Major (X): workflow ba brand e boro poriborton.
 - Minor (Y): notun reference, chhoto niyom, voice bodlano.
 
+## v2.76 — 2026-12-26
+- `desk3d/`: thir drishye 4 frame er 1 ta render, baki gulo asol camera-r hishabe (`holds.py`, `fill.py`, `interp.py`; mean error ~1/255), render ~30% kom. "AI ke abishkar korechhilen" v1 PERFORMANCE e. Studio zip notun.
+
 ## v2.75 — 2026-12-26
 - User: **documentary te kagoj er baki lekha dhushor rekha na, asol chhapa/typewriter lekha** (document er nijer shobdo, chhoto ar halka). `categories/documentary/README.md` style 5.
 - `desk3d/` e puro film er code: `pages.py` (Turing 1950 pata, 1955 prostab okkhor dhore), `post.py` (Bangla line desk er upore, bochhor counter, dhulo, grain), `audio.py` (sur + beat e shobdo), typewriter shotti type kore, shudhu druto frame e motion blur. `jr-video-studio` 1.4; zip notun.

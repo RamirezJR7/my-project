@@ -23,9 +23,13 @@ python3 $R/textures.py turing essay phone typed mccarthy dhall && python3 $R/pag
 python3 $R/render.py proj                                   # after every camera change; post.py and film need it
 python3 $R/render.py still 640 360 6 7.5 13.5 27 34 && python3 $R/post.py sf 0 0 png 7.5 13.5 27 34   # out/p_*.png
 for k in 0 1 2 3; do python3 $R/render.py path $k 4 4 & done; wait     # ~70 s: the whole camera move
+python3 $R/holds.py 6.5-9.2 12.95-14.2 30.35-30.95 31.95-35 36.95-41 42.3-49.7 51.5-55.8 57.7-62 66.3-73.6   # still holds: render 1 frame in 4
 for k in 0 1 2 3; do python3 $R/render.py film $k 4 & done; wait       # ~7 s a frame on 4 cores; resumes after a stop
-python3 $R/audio.py 80.6 && python3 $R/post.py fr2 0 1766 body.mp4     # then add the JR cards (tools/jr_brand/anim_cards.py)
+for k in 0 1 2 3; do python3 $R/fill.py $k 4 & done; wait              # the frames between, moved with the real camera -> all/
+python3 $R/audio.py 80.6 && python3 $R/post.py all 0 1766 body.mp4     # then add the JR cards (tools/jr_brand/anim_cards.py)
 ```
+The first film took ~2.8 h on 4 cores (1250 of 1766 frames rendered). A background job stops after 2 h: start `film` again, it goes on from the frames on disk.
+
 Check stills of every beat **with** `post.py` (text can leave the frame or hit the logo), then the path sheet, then start `film`.
 
 ## Change for a new story

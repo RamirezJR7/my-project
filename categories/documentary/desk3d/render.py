@@ -39,8 +39,9 @@ elif m=='film':
                 o.keyframe_insert('location',frame=g)
                 if o is not CAR: o.keyframe_insert('rotation_quaternion' if o is C else 'rotation_euler',frame=g)
     order=[f for s0 in(0,2,1,3) for f in range(s0,NF,4)]      # every 4th frame first, so a problem shows early
+    SKIP=set(json.load(open(A+'skip.json'))) if os.path.exists(A+'skip.json') else set()      # still holds: made later by fill.py
     for i,f in enumerate(order):
-        if i%n!=k or os.path.exists(A+f'fr2/{f:04d}.png'): continue
+        if i%n!=k or f in SKIP or os.path.exists(A+f'fr2/{f:04d}.png'): continue
         t=f/FPS; b=fast(f); sc.render.use_motion_blur=b; cy.seed=f; state(t)
         if b: keys(f); sc.frame_set(f)
         else: [o.animation_data_clear() for o in obs]; look(t); CAR.location.x=typed(t)[2]; drop(t)

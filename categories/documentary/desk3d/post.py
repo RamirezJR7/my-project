@@ -31,9 +31,9 @@ def center(t,k,TWx=1600,THx=450,s=190):
     for j,w in enumerate(ws): d.text((x,60),w,font=f,fill=int(255*ss(j/(n+1.2),(j+2.2)/(n+1.2),k))); x+=f.getlength(w+' ')
     return im
 def year(t):    # odometer 1956 -> 2022, blurred by its own speed
-    w,h=1600,523; fo=F('garamond',430); cw=max(fo.getlength(c) for c in '0123456789'); sp=70; x0=(w-(cw*4+sp*3))/2; acc=np.zeros((h,w),np.float32); N=7
+    w,h=1600,523; fo=F('garamond',430); cw=max(fo.getlength(c) for c in '0123456789'); sp=70; x0=(w-(cw*4+sp*3))/2; acc=np.zeros((h,w),np.float32); N=28
     def val(q): x=min(1,max(0,(q-EV['roll'])/(EV['roll1']-EV['roll']))); return 1956+66*(x*x*x*(x*(6*x-15)+10))
-    M=N if val(t+.02)-val(t-.02)>.004 else 1
+    M=int(min(N,max(1,(val(t+.02)-val(t-.02))*26)))
     for m in range(M):
         v=val(t+(m/M-.5)*.55/FPS); im=Image.new('L',(w,h)); d=ImageDraw.Draw(im)
         for p in range(4):
@@ -71,7 +71,9 @@ ENDL=[('প্রশ্নটা টুরিংয়ের।',66.4,150),('ন
 def frame(i):
     t=i/FPS; im=Image.open(f'{src}/{i:04d}.png').convert('RGB'); up=im.size[0]<1000; im=im.resize((W,H),Image.LANCZOS)
     if not up: im=im.filter(ImageFilter.UnsharpMask(1.6,55,2))
-    a=dust(np.asarray(im,np.float32),i,t)
+    a=np.asarray(im,np.float32); gn=1+.42*ss(56.6,57.6,t)*(1-ss(62.2,64,t))+.16*ss(63,66,t)      # lift the phone and the last wide a little
+    if gn>1: a=255*(1-(1-np.clip(a/255,0,1))**gn)
+    a=dust(a,i,t)
     for pl,yr,ln,t0,t1 in TX:
         o=ss(t0-.05,t0+.12,t)*(1-ss(t1-.5,t1,t))
         if o>0: a=lay(a,card(yr,ln,min(1,max(0,(t-t0)/1.25))),pl,i,o,COLD if pl=='pho' else WARM)
